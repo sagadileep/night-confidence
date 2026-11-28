@@ -4,13 +4,19 @@
 
 Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen
 
+![Night Confidence prototype on real night footage: without (left) and with (right)](docs/demo.gif)
+
+*The prototype on a real night drive: original on the left, Night Confidence on the right. Pedestrians are framed in calm amber.*
+
 ## The idea
 
 Night driving is stressful and dangerous. Many drivers strain their eyes, get blinded by glare, or avoid driving after dark altogether; older drivers most of all. Night Confidence combines sensors a modern car already has (thermal camera, radar, front cameras, head-up display) with AI computer vision and a fleet-refreshed daytime road layer. The driver sees the real night, gently lifted, with every hazard framed early in calm amber.
 
 ## Concept film
 
-`concept_film.mp4` (2:12) tells the full story: three friends and the problems of night driving, the equipment, a before-and-after comparison, more ideas for the future, and this working prototype.
+[![Concept film: before and after](docs/preview_film.jpg)](concept_film.mp4)
+
+[**Watch the concept film (2:12)**](concept_film.mp4): three friends and the problems of night driving, the equipment, a before-and-after comparison, more ideas for the future, and this working prototype.
 
 ## What this prototype does
 
@@ -33,19 +39,27 @@ Options:
 
 - `--side-by-side`: shows "without" and "with" next to each other
 - `--labels`: shows class labels (Person, Cyclist, Animal) on the frames
-- `--conf 0.3`: detection confidence threshold
+- `--conf 0.25`: detection confidence threshold (default 0.25)
+- `--imgsz 960`: detection resolution in pixels (default 960; higher finds smaller pedestrians but is slower)
+- `--ground 0.5`: ground check; ignores hazards whose bottom edge is above this fraction of the image height (default 0.5)
 - `--max-width 1280`: resizes large videos for speed
-- `--model yolov8n.pt --imgsz 640`: faster but misses more small pedestrians (default is `yolov8s.pt` at 960 px)
+- `--model yolov8n.pt --imgsz 640`: a faster but less accurate setup (default is `yolov8s.pt` at 960 px)
 
-The model weights (`yolov8n.pt`) download automatically on the first run.
+The model weights (`yolov8s.pt`, about 22 MB) download automatically on the first run.
+
+You can also run it from IDLE: open the file and press F5. With no arguments, it asks for the path to your video and saves the result next to it.
 
 ## Results on real night footage
 
-`demo_night_city.mp4` shows a real night drive through a city, without (left) and with Night Confidence (right). Pedestrians on the sidewalks are framed in amber; the view is gently lifted.
+[![Night city demo](docs/preview_city.jpg)](demo_night_city.mp4)
+
+[**`demo_night_city.mp4`**](demo_night_city.mp4) shows a real night drive through a city, without (left) and with Night Confidence (right). Pedestrians on the sidewalks are framed in amber; the view is gently lifted.
 
 Footage: "Taxis driving through the streets at night" from [Mixkit](https://mixkit.co), used under the Mixkit License.
 
-`demo_rainy_crossing.mp4` is a stress test: a rainy night crossing in Times Square, filmed from street level. Rain, wet reflections, umbrellas and billboards full of faces. The prototype framed up to 13 pedestrians at once, ignored the faces on the billboards, and turned on the amber edge glow when people came close to the camera.
+[![Rainy night stress test](docs/preview_rain.jpg)](demo_rainy_crossing.mp4)
+
+[**`demo_rainy_crossing.mp4`**](demo_rainy_crossing.mp4) is a stress test: a rainy night crossing in Times Square, filmed from street level. Rain, wet reflections, umbrellas and billboards full of faces. The prototype framed up to 13 pedestrians at once, ignored the faces on the billboards, and turned on the amber edge glow when people came close to the camera.
 
 Footage: "Times Square during a rainy night" from [Mixkit](https://mixkit.co), used under the Mixkit License.
 
