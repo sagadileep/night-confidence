@@ -4,6 +4,8 @@
 
 Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen
 
+📓 **[Project diary](DIARY.md):** how the project grew, from the first idea to the latest test, including what went wrong.
+
 ![Night Confidence prototype on real night footage: without (left) and with (right)](docs/demo.gif)
 
 *The prototype on a real night drive: original on the left, Night Confidence on the right. Pedestrians are framed in calm amber.*

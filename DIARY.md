@@ -1,0 +1,140 @@
+# Night Confidence: project diary
+
+An honest log of how this project grew: what I did, what went wrong, what I learned
+and what I decided. Newest entries at the bottom.
+
+*Independent student concept by Saga Dileep Sai (M.Sc. Robotic Systems Engineering,
+RWTH Aachen). Not affiliated with BMW or any carmaker.*
+
+**How I work:** I build this with an AI assistant (Claude). It helps me write code,
+render the film and draft documents. The idea, the decisions and the direction are
+mine, and every result here was run and checked.
+
+---
+
+## Late November 2026: the first idea
+
+**Idea:** a "VR edition" for cars. Many people are afraid of driving at night. What if
+glasses or the car's screen could show the road as if it were daytime? Sensors and
+computer vision would find the real obstacles and place them into real daytime photos
+of the same road (Street View-style pictures, not AI-made scenes).
+
+**First honest check:**
+- Night vision already exists in some premium cars (thermal cameras with a picture on
+  the dashboard). So "a car that sees at night" alone is not new.
+- VR glasses for the driver are not realistic: they block the real view and would not
+  be legal or safe.
+- Old daytime photos go stale: parked cars, roadworks and new signs. Showing them as
+  if they were live could mislead the driver.
+
+**Decisions:**
+- Show the **real night view, gently brightened**, with hazards made clearer. The
+  daytime road layer is only background context, refreshed by the car fleet.
+- Show it on the **head-up display**, with the infotainment screen as the simpler option.
+- Main users: **older, safety-minded drivers** who avoid driving at night.
+- It is **not free**: it is a paid software upgrade for the car.
+- Rollout: start with selected cities and their outskirts, first in **dark zones and
+  zones with many night accidents**, then grow with usage data.
+- I first thought of paying people to photograph roads. I dropped it, because cars that
+  already drive these roads can refresh the layer better.
+
+## Late November 2026: designing the view
+
+- Hazards (people, cyclists, animals, cars) get a **calm amber frame**.
+- Text labels like "Person" are **off by default** and can be switched on, so the view
+  stays clean.
+- The road edges get **airport-runway-style lights**.
+- My guiding line: *this is just the seed of an idea, which can grow into a tree of ideas.*
+
+## Late November 2026: pitch deck and concept film
+
+- **Pitch deck (24 slides):** problem, users, the idea, how it works, equipment,
+  before/after, business model, rollout, risks, what's new, and further ideas for
+  using the right technology in the right place.
+- **Concept film (2:12):** three friends at night. One decides not to drive, one drives
+  scared, and one has a sudden accident. Then the same night with Night Confidence.
+  Rendered in Python (procedural graphics with skia-python and ffmpeg) with a
+  synthesized soundtrack, not stock footage.
+- **Lesson:** the solution has to be shown more convincingly than the problem. I
+  reworked the film so the "after" part is the strongest.
+
+## 25 November 2026: working prototype
+
+I don't own a car, so I tested on free night-driving clips from Mixkit.
+
+**Built:** a Python prototype that takes a night video, brightens it gently (CLAHE on
+the lightness channel), finds hazards with YOLOv8, tracks them, and draws amber
+frames and a small HUD.
+
+**What went wrong, and how I fixed it:**
+- The glow effect blurred the whole frame. It is now drawn on a separate layer.
+- Tracking failed because a library (`lap`) was missing.
+- The smallest model (YOLOv8n at 640 px) missed distant pedestrians, so I switched to
+  YOLOv8s at 960 px.
+- In Times Square it framed faces on billboards, so I added a "ground check".
+- **Stress test:** in rainy Times Square it framed up to 13 pedestrians at once.
+
+**Published:** public GitHub repo with code, demos and the film
+(commits `b8858a5` to `c3e1c13`).
+
+## 28 November 2026: cleaning up the repo
+
+- Fixed the README (correct model and options) and added preview images and a GIF
+  (`d5de7c5`).
+
+## 3–4 December 2026: going public
+
+- Added the project to my LinkedIn profile, with a before/after picture.
+- **4 Dec:** LinkedIn post with the concept film and the GitHub link.
+
+## 9 December 2026: measuring it on 2,000 real night images
+
+**Question:** the videos look good, but how well does it really see at night?
+
+**Test:** 2,000 night and 500 daytime dashcam images from BDD100K (UC Berkeley), with
+labels for every pedestrian, cyclist and vehicle. I ran the prototype's detector and
+compared its output with the labels. I counted "nearby" road users (at least 60 px
+tall) separately, because they matter most for the driver.
+
+**Results** (`096ac93`, details in [eval/RESULTS.md](eval/RESULTS.md)):
+
+| Nearby road users found | Day | Night |
+|---|---|---|
+| People | 77% | **58%** |
+| Cyclists & motorbikes | 60% | **28%** |
+| Vehicles | 93% | **75%** |
+
+**What I learned:**
+1. **Night really is the problem.** It is now measured, not assumed.
+2. **Brightening helps the driver's eyes, not the AI.** Detection on the brightened
+   image was no better, and found about 10 points fewer vehicles.
+   → The prototype now detects on the original frame and brightens only the view.
+3. **My own billboard filter was wrong for real dashcam images.** It removed 12 points
+   of nearby pedestrians. → Now off by default (`--ground 0.5` still turns it on).
+
+Two of my three findings went against my own first design. That is the point of
+measuring.
+
+**Next:** brightening alone won't close the gap, so the detector itself must get
+better at night. I built a Colab notebook (`86cc07c`) that trains the detector on
+about 1,900 *other* night images and re-runs exactly the same test.
+
+---
+
+## Next steps
+
+- [ ] Run the night training in Colab and compare before/after on the same 2,000 images
+- [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
+- [ ] Test on thermal driving images (Teledyne FLIR ADAS dataset)
+- [ ] Add deer and wild boar to the detector
+
+<!--
+Template for new entries:
+
+## DD Month YYYY: title
+**Goal:**
+**Done:**
+**What went wrong / what I learned:**
+**Decision:**
+**Next:**
+-->
