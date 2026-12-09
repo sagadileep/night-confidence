@@ -21,9 +21,11 @@ ap.add_argument('--split', required=True)
 ap.add_argument('--lift', action='store_true')
 ap.add_argument('--model', default='yolov8s.pt')
 ap.add_argument('--imgsz', type=int, default=960)
+ap.add_argument('--limit', type=int, default=0, help='only the first N images (quick test)')
 a = ap.parse_args()
 
 items = json.load(open(a.subset))[a.split]
+if a.limit: items = items[:a.limit]
 model = YOLO(a.model)
 res = json.load(open(a.out)) if os.path.exists(a.out) else {}
 t0 = time.time()

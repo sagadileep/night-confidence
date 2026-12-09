@@ -90,7 +90,13 @@ if __name__ == '__main__':
     allres = {}
     for f in a.dets:
         dets = json.load(open(f))
-        allres[f] = {g: metrics(per_image(items, dets, g, a.ground)) for g in GROUPS}
+        missing = [e for e in items if os.path.basename(e['file']) not in dets]
+        if missing:
+            print(f'WARNING {f}: {len(missing)} images have no detections saved; scoring the other {len(items)-len(missing)}')
+            items_f = [e for e in items if os.path.basename(e['file']) in dets]
+        else:
+            items_f = items
+        allres[f] = {g: metrics(per_image(items_f, dets, g, a.ground)) for g in GROUPS}
         print(f)
         for g, m in allres[f].items():
             print(f"  {g:13s} AP50 {m['AP50']:.3f}  recall {m['recall']:.3f}  near-recall {m['recall_near']:.3f}"

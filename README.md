@@ -88,7 +88,7 @@ What I learned while testing:
 
 ## Next steps
 
-- Fine-tune the detector on BDD100K night images and re-run the same test
+- Fine-tune the detector on BDD100K night images and re-run the same test ([Colab notebook](https://colab.research.google.com/github/sagadileep/night-confidence/blob/main/eval/finetune_night_colab.ipynb), in progress)
 - Test on public thermal driving datasets
 - Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone
