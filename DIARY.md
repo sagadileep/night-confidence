@@ -119,11 +119,42 @@ measuring.
 better at night. I built a Colab notebook (`86cc07c`) that trains the detector on
 about 1,900 *other* night images and re-runs exactly the same test.
 
+## 9 December 2026 (evening): training the detector for night
+
+**Goal:** make the AI itself see better at night, since brightening could not.
+
+**Done:** ran my Colab notebook on a free T4 GPU. It trained YOLOv8s on about 1,740
+BDD100K night images that are **not** in the test set (22 epochs, about 25 minutes),
+then re-ran exactly the same test on the same 2,000 night images.
+
+**Results** (details in [eval/RESULTS.md](eval/RESULTS.md), section 4):
+
+| Nearby found at night | Before | After |
+|---|---|---|
+| People | 58% | **67%** |
+| Cyclists & motorbikes | 28% | 35% (likely, not certain) |
+| Vehicles | 75% | **90%** |
+
+**What I learned:**
+- Training on night data works far better than brightening: about half of the
+  day–night gap for pedestrians is gone, and most of it (about 80%) for vehicles.
+- It has a price: a few more false alarms (0.14 instead of 0.09 per image for people),
+  and weaker by day for cyclists and motorbikes (60% → 47%). Animals are not in this
+  dataset, so I couldn't test them.
+- The original model gave identical numbers in Colab and in my first test, so the
+  comparison is fair.
+
+**Decision:** a car would use the night model only at night. Better still: one model
+trained on day and night images together.
+
+**Next:** train on day + night together and check that day performance holds.
+
 ---
 
 ## Next steps
 
-- [ ] Run the night training in Colab and compare before/after on the same 2,000 images
+- [x] Run the night training in Colab and compare before/after on the same 2,000 images
+- [ ] Train on day + night images together and check day performance
 - [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
 - [ ] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [ ] Add deer and wild boar to the detector

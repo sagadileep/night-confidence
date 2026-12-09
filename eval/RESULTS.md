@@ -66,9 +66,50 @@ further down the road often stand above the middle line of a dashcam image.
 **Fix (now in the demo):** the filter is off by default; `--ground 0.5` remains for
 billboard-heavy city clips.
 
+## 4. Training the detector on night images
+
+Brightening could not close the gap, so I trained the detector itself on night images.
+
+- **Training data:** about 1,740 BDD100K night images (plus about 190 for validation),
+  **none of them in the 2,000-image test set**.
+- **Training:** YOLOv8s from the same COCO weights, 960 px, Google Colab T4 GPU. It
+  stopped early after 22 epochs (best at epoch 14), in about 25 minutes.
+  [Notebook](finetune_night_colab.ipynb), [training curves](../docs/train_curves_night.png).
+- **Test:** exactly the same as above, on the same 2,000 night test images. Re-running
+  the original model in Colab gave the same numbers as before, so the two runs compare fairly.
+
+![Before and after night training](../docs/eval_night_before_after.png)
+
+| At night | Nearby found, original | Nearby found, night-trained | Change | AP50 |
+|---|---|---|---|---|
+| People | 58.3% | **67.4%** | **+9.1 pts [+5.6, +12.7]** | 0.45 → 0.54 |
+| Cyclists & motorbikes | 27.9% | 35.3% | +7.4 pts [−2.5, +16.4]: likely, not certain | 0.19 → 0.25 |
+| Vehicles | 74.9% | **89.9%** | **+15.0 pts [+13.8, +16.3]** | 0.52 → 0.73 |
+
+**The price:**
+- **More false alarms for people:** 0.14 per image instead of 0.09, and precision fell
+  from 75.7% to 72.3% (−3.4 pts [−6.5, −0.4]).
+- **Slightly worse by day**, checked on the 500 daytime images:
+
+| By day | Original | Night-trained | Change |
+|---|---|---|---|
+| People | 77.3% | 76.3% | no real change [−4.3, +2.6] |
+| Cyclists & motorbikes | 60.4% | 47.2% | **−13.2 pts [−22.8, −2.1]** |
+| Vehicles | 93.3% | 89.7% | −3.6 pts [−4.8, −2.5] |
+
+- **Animals are not tested.** BDD100K has no animal labels, and the model was trained
+  without animals, so it has probably become worse at them.
+
+**What it means:** training on night images closed about half of the day–night gap
+for people (night 58% → 67%, day 77%) and most of it (about 80%) for vehicles. The same
+model did *not* get better by day, which suggests it learned night conditions, not
+only BDD's labelling style. The day drop and the extra false alarms are a real
+trade-off. A car would switch to the night model only at night, or use one model
+trained on day and night images together.
+
 ## Limits (honest)
 
-- A general COCO model, not trained for night or for driving. These are baseline numbers.
+- Sections 1–3 use a general COCO model, not trained for night or for driving. These are baseline numbers.
 - Normal camera images only; the concept's thermal camera and radar are not tested here.
 - Cyclists & motorbikes: few labelled examples (159 at night, 120 by day), so wide ranges.
 - The daytime set is smaller (500 images) than the night set (2,000).
@@ -81,7 +122,9 @@ billboard-heavy city clips.
 2. Making the image brighter is not enough. Closing the gap needs **better night
    sensing**: a detector trained on night data, and in the full concept a thermal
    camera and radar.
-3. Next test: fine-tune on BDD100K night training images and re-run this exact test.
+3. Training on night images helps a lot (section 4): nearby pedestrians found at night
+   rose from 58% to 67%, vehicles from 75% to 90%. The rest of the gap is where thermal
+   cameras and radar come in.
 
 ## Reproduce
 

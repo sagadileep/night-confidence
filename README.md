@@ -60,6 +60,9 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 - **Night is the real problem.** The same detector finds 77% of nearby pedestrians by day but only 58% at night. For cyclists and motorbikes it drops from 60% to 28%.
 - **Brightening helps the driver, not the AI.** Running detection on the brightened image did not help, and for vehicles it found 10 points fewer. So the prototype now detects on the original frame and brightens only the driver's view.
 - **One of my own filters was wrong.** The billboard filter removed 12 points of nearby pedestrians on real dashcam images, so it is now off by default.
+- **Training on night images closes much of the gap.** I trained the detector on about 1,740 other night images in Colab. On the same 2,000 test images, it now finds **67%** of nearby pedestrians (was 58%) and **90%** of nearby vehicles (was 75%). The price: a few more false alarms, and somewhat weaker by day for cyclists.
+
+![Before and after night training](docs/eval_night_before_after.png)
 
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
@@ -90,7 +93,7 @@ What I learned while testing:
 
 ## Next steps
 
-- Fine-tune the detector on BDD100K night images and re-run the same test ([Colab notebook](https://colab.research.google.com/github/sagadileep/night-confidence/blob/main/eval/finetune_night_colab.ipynb), in progress)
+- Train one model on day and night images together, so it stays strong by day
 - Test on public thermal driving datasets
 - Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone
