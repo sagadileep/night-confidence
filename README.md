@@ -23,8 +23,8 @@ Night driving is stressful and dangerous. Many drivers strain their eyes, get bl
 For each frame of a night driving video:
 
 1. **Lift:** gently brightens the real image (CLAHE on the lightness channel). Nothing is invented.
-2. **Detect:** a YOLOv8 model finds people, cyclists, motorbikes and animals.
-3. **Track:** keeps a stable ID on each hazard, so frames don't flicker. A ground check ignores "people" whose feet are above road level, such as faces on billboards.
+2. **Detect:** a YOLOv8 model finds people, cyclists, motorbikes and animals. It runs on the original frame; the lift is only for what the driver sees ([why](eval/RESULTS.md)).
+3. **Track:** keeps a stable ID on each hazard, so frames don't flicker. An optional ground check (`--ground 0.5`) ignores "people" whose feet are above road level, such as faces on billboards.
 4. **Frame:** draws a calm amber frame around each hazard. Text labels are off by default and can be switched on.
 5. **HUD:** a small "Night Confidence" indicator with a hazard count, plus an amber edge glow when a hazard is close.
 
@@ -41,13 +41,25 @@ Options:
 - `--labels`: shows class labels (Person, Cyclist, Animal) on the frames
 - `--conf 0.25`: detection confidence threshold (default 0.25)
 - `--imgsz 960`: detection resolution in pixels (default 960; higher finds smaller pedestrians but is slower)
-- `--ground 0.5`: ground check; ignores hazards whose bottom edge is above this fraction of the image height (default 0.5)
+- `--ground 0.5`: ground check; ignores hazards whose bottom edge is above this fraction of the image height (off by default; use 0.5 for billboard-heavy streets)
 - `--max-width 1280`: resizes large videos for speed
 - `--model yolov8n.pt --imgsz 640`: a faster but less accurate setup (default is `yolov8s.pt` at 960 px)
 
 The model weights (`yolov8s.pt`, about 22 MB) download automatically on the first run.
 
 You can also run it from IDLE: open the file and press F5. With no arguments, it asks for the path to your video and saves the result next to it.
+
+## Measured: 2,000 real night images
+
+The videos show the idea; this test measures it. I ran the prototype's detector on 2,000 night and 500 daytime dashcam images from BDD100K (UC Berkeley), with ground-truth labels.
+
+![Day vs night](docs/eval_day_vs_night.png)
+
+- **Night is the real problem.** The same detector finds 77% of nearby pedestrians by day but only 58% at night. For cyclists and motorbikes it drops from 60% to 28%.
+- **Brightening helps the driver, not the AI.** Running detection on the brightened image did not help, and for vehicles it found 10 points fewer. So the prototype now detects on the original frame and brightens only the driver's view.
+- **One of my own filters was wrong.** The billboard filter removed 12 points of nearby pedestrians on real dashcam images, so it is now off by default.
+
+Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Results on real night footage
 
@@ -66,7 +78,7 @@ Footage: "Times Square during a rainy night" from [Mixkit](https://mixkit.co), u
 What I learned while testing:
 
 - The smallest model (YOLOv8n at 640 px) missed several distant pedestrians. YOLOv8s at 960 px found most of them, at about 3× the compute.
-- The detector framed people printed on a billboard. A simple ground check (feet must be below road level) removed these false alarms.
+- The detector framed people printed on a billboard. A simple ground check (feet must be below road level) removed these false alarms in this clip (run with `--ground 0.5`). Measured on 2,000 dashcam images it cost too many real pedestrians, so it is off by default now.
 
 ## Honest limits
 
@@ -76,6 +88,7 @@ What I learned while testing:
 
 ## Next steps
 
+- Fine-tune the detector on BDD100K night images and re-run the same test
 - Test on public thermal driving datasets
-- Fine-tune the detector on night images, including deer and wild boar
+- Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone

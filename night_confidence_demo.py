@@ -6,9 +6,11 @@ What it does, frame by frame:
   1. LIFT     - gently brightens the real night image (CLAHE on the lightness channel),
                 without inventing anything.
   2. DETECT   - a YOLOv8 model finds people, cyclists and animals (the hazards).
+                It runs on the original frame; the lift is only for what the driver sees
+                (see eval/RESULTS.md for why).
   3. TRACK    - keeps the same ID on each hazard so the frames don't flicker.
-               A ground check drops 'people' whose feet are above road level
-               (for example, faces on billboards).
+               An optional ground check (--ground 0.5) drops 'people' whose feet are
+               above road level (for example, faces on billboards).
   4. FRAME    - draws a calm amber frame around each hazard. Text labels are OFF
                 by default (switch on with --labels), so the view stays clean.
   5. HUD      - a small "NIGHT CONFIDENCE" indicator, plus an amber edge glow when
@@ -112,8 +114,10 @@ def main():
     ap.add_argument('--model', default='yolov8s.pt')
     ap.add_argument('--conf', type=float, default=0.25)
     ap.add_argument('--imgsz', type=int, default=960)
-    ap.add_argument('--ground', type=float, default=0.5,
-                    help='ignore hazards whose bottom edge is above this fraction of the image height (e.g. people on billboards)')
+    ap.add_argument('--ground', type=float, default=0.0,
+                    help='ignore hazards whose bottom edge is above this fraction of the image height, '
+                         'e.g. 0.5 for billboard-heavy streets. Off by default: on BDD100K night images '
+                         'a 0.5 check dropped about 12 points of near-pedestrian recall')
     ap.add_argument('--labels', action='store_true')
     ap.add_argument('--side-by-side', action='store_true')
     ap.add_argument('--max-width', type=int, default=1280)
@@ -142,8 +146,10 @@ def main():
         if not ok:
             break
         frame = cv2.resize(frame, (W, H))
-        lifted = lift(frame)
-        res = model.track(lifted, conf=args.conf, imgsz=args.imgsz, persist=True, verbose=False, classes=list(HAZARDS))[0]
+        lifted = lift(frame)   # the lift is for the driver's eyes only
+        # detect on the ORIGINAL frame: tested on 2,000 BDD100K night images, detecting on the
+        # lifted frame lowered near-object recall (vehicles -10 points), so the two are decoupled
+        res = model.track(frame, conf=args.conf, imgsz=args.imgsz, persist=True, verbose=False, classes=list(HAZARDS))[0]
         view = lifted.copy()
         big = 0.0
         count = 0
