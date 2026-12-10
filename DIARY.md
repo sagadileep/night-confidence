@@ -272,6 +272,29 @@ wave of light running forward. Amber stays for hazards only.
 **Next:** a show clip for Dad. This needs a real dark-road driving video. The FLIR night
 frames are bright city streets at about 10 frames per second, which isn't good enough.
 
+## 10 December 2026 (evening): my design rule, and a show clip for Dad
+
+**My idea: use every source the car has.** Like a map that already knows the road
+shape: the system should combine everything it has and trust each source as much as
+it deserves. Map (OpenStreetMap) for the road shape far ahead and the next curve, the
+normal camera for exact edges close by, thermal for people and animals in the dark,
+radar for distance and movement in fog or rain. When a source is missing or the sources
+disagree, the view shows *less*, never more. (Google Maps data can't be used this way
+under its terms; OpenStreetMap can. GPS alone is a few metres off, so the map gives the
+far shape and the camera corrects it close by.)
+
+**Show clip:** I needed a real dark country road. The thermal dataset's night frames
+are bright city streets at about 10 frames per second, so I used a free Pexels clip of a
+European country road at night: no streetlights, reflector posts, oncoming cars. It is
+shown side by side, plain view vs Night Confidence (brightened view, runway lights,
+day + night camera model), with a title and an end card.
+
+**Honest limits:** no person or animal appears in the clip, so no amber frames show
+("Road clear"). It is a normal camera, not thermal. Runway lights follow the right edge
+well; the left edge only shows where it is seen.
+
+**Next:** show it to Dad and write down his exact words. Map + camera test with OpenStreetMap.
+
 ---
 
 ## Next steps
@@ -283,6 +306,8 @@ frames are bright city streets at about 10 frames per second, which isn't good e
 - [x] Train the detector on thermal images and re-test
 - [x] Detection by distance vs stopping distance (up to 60 m)
 - [ ] Long-range test (80–150 m) for 100 km/h country roads
+- [ ] Show clip reviewed by Dad (first user feedback)
+- [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [ ] Combine thermal + normal camera (and test on hot-night data)
 - [ ] Add deer and wild boar to the detector
 
