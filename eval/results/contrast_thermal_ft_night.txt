@@ -1,0 +1,6 @@
+793 people; darker than surroundings: 0.6%
+  darker than background         n=    5  found  60.0%
+  warmer, low contrast (0-10)    n=   20  found  70.0%
+  warmer, medium (10-25)         n=   76  found  94.7%
+  warmer, high (25+)             n=  692  found  93.9%
+[{"band": "darker than background", "n": 5, "found": 0.6}, {"band": "warmer, low contrast (0-10)", "n": 20, "found": 0.7}, {"band": "warmer, medium (10-25)", "n": 76, "found": 0.9473684210526315}, {"band": "warmer, high (25+)", "n": 692, "found": 0.9393063583815029}]

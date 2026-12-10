@@ -70,7 +70,9 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 - **A thermal camera sees what the normal camera misses.** On 311 real night scenes filmed by both cameras at once (FLIR ADAS), the same detector found **84%** of nearby pedestrians in the thermal image but only **61%** in the normal image, with fewer false alarms. And this was without ever training it on thermal images. It still found 87% of people who looked *colder* than a sun-heated road, because it recognises shape, not just heat. Details: [eval/THERMAL.md](eval/THERMAL.md).
 
-![Thermal vs normal camera at night](docs/eval_thermal_vs_normal.png)
+- **Trained on thermal images, it gets better still.** After training on FLIR's 4,129 thermal training images, it finds **93%** of nearby pedestrians at night, against 61% with the normal camera. At the same false-alarm level as before it still finds 89%.
+
+![Normal vs thermal vs thermal-trained](docs/eval_thermal_trained.png)
 
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
@@ -101,6 +103,6 @@ What I learned while testing:
 
 ## Next steps
 
-- Train the detector on thermal images, then combine thermal and normal camera
+- Combine thermal and normal camera, and tune the alert threshold for false alarms
 - Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone

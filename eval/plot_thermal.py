@@ -28,12 +28,12 @@ for k, ((lab, _, _), v) in enumerate(zip(setups, vals)):
     for b, y in zip(bars, v):
         ax.text(b.get_x() + b.get_width()/2, y + 0.015, f'{y*100:.0f}%', ha='center', color='#191919', fontsize=12)
 ax.set_xticks(x, [n for _, n in groups], color='#191919')
-ax.set_ylim(0, 1.05); ax.set_yticks([0, .25, .5, .75, 1], ['0%', '25%', '50%', '75%', '100%'], color='#666666')
+ax.set_ylim(0, 1.05 if n < 3 else 1.17); ax.set_yticks([0, .25, .5, .75, 1], ['0%', '25%', '50%', '75%', '100%'], color='#666666')
 for s in ['top', 'right', 'left']: ax.spines[s].set_visible(False)
 ax.spines['bottom'].set_color('#cccccc'); ax.tick_params(length=0)
 ax.yaxis.grid(True, color='#eeeeee'); ax.set_axisbelow(True)
-ax.legend(frameon=False, loc='upper left', ncol=n, fontsize=10 if n > 2 else 11)
-ax.set_title('Nearby road users found at night: normal vs thermal camera, same scenes', loc='left', fontsize=14, color='#191919', pad=14)
+ax.legend(frameon=False, loc='upper left', ncol=n, fontsize=10 if n > 2 else 11, bbox_to_anchor=(0, 1.0) if n < 3 else (0, 1.03))
+ax.set_title('Nearby road users found at night: normal vs thermal camera, same scenes', loc='left', fontsize=14, color='#191919', pad=14 if n < 3 else 22)
 fig.text(0.01, 0.01, '311 FLIR ADAS night frames, aligned pairs, never used in training. YOLOv8s, score ≥ 0.25, IoU ≥ 0.5, nearby = ≥ 43 px tall.',
          fontsize=8.5, color='#666666')
 fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(out, facecolor='white')

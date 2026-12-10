@@ -63,6 +63,34 @@ how much they stand out: brightness inside the box minus the area around it. The
   often (65% and 40%), but there are only 25 of them, so this is a hint, not a
   measurement. Hot summer nights need their own test.
 
+## 3. Training the detector on thermal images
+
+I trained YOLOv8s on FLIR's 4,129 thermal **training** images (day and night; the
+1,013 test pairs were never used), on a Colab T4: 40 epochs, best at epoch 33, about
+40 minutes ([notebook](finetune_thermal_colab.ipynb)). Then I ran the same test.
+
+![Normal vs thermal vs thermal-trained](../docs/eval_thermal_trained.png)
+
+| At night, nearby found | Normal camera | Thermal, original model | **Thermal, trained** |
+|---|---|---|---|
+| People | 60.5% | 84.2% | **93.2%** (+9.0 pts [+6.5, +11.5] vs original) |
+| Cyclists & motorbikes | 34.5% | 34.5% | **79.3%** (only 29 nearby; [+21, +65]) |
+| Vehicles | 76.5% | 84.9% | **96.5%** (+11.6 pts [+8.4, +15.2]) |
+
+- Against the normal camera, the thermal-trained model finds **about 33 more nearby
+  pedestrians out of every 100** at night (60.5% → 93.2%, [+28, +37]).
+- **The price:** with the same score threshold it gives more false alarms for people
+  (0.85 per frame instead of 0.44; precision 80.1% instead of 86.2%).
+- **Fair comparison at equal false alarms:** at a threshold of 0.45 the trained model
+  gives 0.43 false alarms per frame, the same as the original, with higher precision
+  (88.0%). It still finds **89.2%** of nearby pedestrians, against 84.2%: about 5 more
+  out of every 100 without extra false alarms.
+- **Low-contrast people** (night, nearby): found 70% of those with low contrast
+  (was 65%) and 3 of 5 who looked colder than the background (was 2 of 5). Still too
+  few cases to measure. By day, people who looked colder than the sun-heated road were
+  found **89%** of the time (was 87%).
+- By day the trained model also improves (people 85.5% → 88.7%), with more false alarms.
+
 ## What this means for the concept
 
 1. **Thermal is the right core sensor for night.** It closes most of the night gap for
@@ -70,9 +98,9 @@ how much they stand out: brightness inside the box minus the area around it. The
 2. **Shape matters more than raw heat.** A detector that learns shapes keeps working
    when people are not warmer than the road. Movement over several frames and radar
    can cover the remaining low-contrast cases.
-3. **Next:** train the detector on thermal images (FLIR's 4,129 training pairs) and
-   re-test. It should only get better. Then combine thermal and normal camera, and test
-   on hot-night data.
+3. **Training on thermal works:** 93% of nearby pedestrians at night (section 3).
+4. **Next:** combine thermal and normal camera, tune the alert threshold for false
+   alarms, and test on hot-night data.
 
 ## Limits (honest)
 
@@ -84,7 +112,9 @@ how much they stand out: brightness inside the box minus the area around it. The
   normal camera a little at IoU 0.5.
 - The normal camera uses automatic exposure, so its night images are brighter than
   what a driver's eye sees.
-- One region (California). Cyclists & motorbikes: too few at night to judge.
+- One region (California). Cyclists & motorbikes: few at night, so wide ranges.
+- The thermal training and test images come from the same camera and region; another
+  camera or country could score lower.
 - Night/day is decided by image brightness, not by a timestamp.
 
 ## Reproduce

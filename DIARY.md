@@ -201,6 +201,29 @@ false alarms, which matter less because the HUD frames people, cyclists and anim
 
 **Next:** train the detector on thermal images.
 
+## 10 December 2026 (evening): training on thermal images
+
+**Done:** trained the detector on FLIR's 4,129 thermal training images in Colab (about
+40 minutes), then re-ran the thermal test on the 311 night scenes it had never seen.
+
+| Nearby found at night | Normal camera | Thermal, original | Thermal, trained |
+|---|---|---|---|
+| People | 61% | 84% | **93%** |
+| Cyclists & motorbikes | 34% | 34% | **79%** (few examples) |
+| Vehicles | 76% | 85% | **96%** |
+
+**What I learned:**
+- Thermal + training is the strongest setup so far: about 33 more nearby pedestrians
+  out of every 100 than the normal camera.
+- It also gives more false alarms at the same threshold. With a stricter threshold
+  (0.45) the false alarms match the original model, and it still finds 89%.
+- The low-contrast cases improved slightly, but there are still too few to be sure.
+
+**Decision:** the thermal-trained model is the core night detector. The alert threshold
+has to be tuned, because a calm HUD needs few false alarms.
+
+**Next:** combine thermal + normal camera, and decide on the alert threshold.
+
 ---
 
 ## Next steps
@@ -209,7 +232,7 @@ false alarms, which matter less because the HUD frames people, cyclists and anim
 - [x] Train on day + night images together and check day performance
 - [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
-- [ ] Train the detector on thermal images and re-test
+- [x] Train the detector on thermal images and re-test
 - [ ] Combine thermal + normal camera (and test on hot-night data)
 - [ ] Add deer and wild boar to the detector
 
