@@ -107,6 +107,37 @@ only BDD's labelling style. The day drop and the extra false alarms are a real
 trade-off. A car would switch to the night model only at night, or use one model
 trained on day and night images together.
 
+## 5. One model trained on day and night together
+
+The night-only model got weaker by day. So I trained one model on a mix: about 1,930
+night, 1,930 daytime and 780 dawn/dusk BDD100K images (none in the test sets), on a
+Colab T4: 28 epochs, best at epoch 17, about 57 minutes
+([notebook](finetune_daynight_colab.ipynb)).
+
+![Three models compared](../docs/eval_three_models.png)
+
+| Nearby found | Original | Night only | **Day + night** |
+|---|---|---|---|
+| People, night | 58.3% | 67.4% | **66.1%** |
+| Cyclists & motorbikes, night | 27.9% | 35.3% | **36.8%** |
+| Vehicles, night | 74.9% | 89.9% | **90.8%** |
+| People, day | 77.3% | 76.3% | **80.9%** |
+| Cyclists & motorbikes, day | 60.4% | 47.2% | **58.5%** |
+| Vehicles, day | 93.3% | 89.7% | **94.1%** |
+
+- **At night it is as good as the night-only model** (people: −1.3 pts [−3.8, +1.2],
+  no real difference), and still clearly better than the original (+7.8 pts [+4.7, +10.7]).
+- **People precision is back to the original level** at night (75.8% vs 75.7%), where
+  the night-only model had fallen to 72.3%.
+- **By day it no longer loses:** people +3.6 pts over the original [+0.5, +7.0];
+  cyclists & motorbikes back to the original level (58.5% vs 60.4%, [−12.7, +11.7]).
+- **The price:** more false alarms for *vehicles* (night 1.07 → 1.81 per image;
+  day precision 86.4% → 81.1%). Part of this may be BDD100K's labelling (not every
+  distant or parked car is boxed). For Night Confidence this matters less: the HUD
+  frames people, cyclists and animals, not every car.
+
+**Decision:** the day + night model is the best detector so far for the camera path.
+
 ## Limits (honest)
 
 - Sections 1–3 use a general COCO model, not trained for night or for driving. These are baseline numbers.

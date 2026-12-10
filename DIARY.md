@@ -181,12 +181,32 @@ not a must, since the feature only runs at night.
 
 **Next:** train the detector on thermal images, then combine thermal + normal camera.
 
+## 10 December 2026 (afternoon): one model for day and night
+
+**Done:** the Colab run trained one model on about 1,930 night, 1,930 day and 780
+dusk images (about 57 minutes on a T4) and re-ran the same tests.
+
+| Nearby found | Original | Night only | Day + night |
+|---|---|---|---|
+| People, night | 58% | 67% | **66%** |
+| Vehicles, night | 75% | 90% | **91%** |
+| People, day | 77% | 76% | **81%** |
+| Cyclists & motorbikes, day | 60% | 47% | **58%** |
+
+**What I learned:** mixing day and night keeps the night gains and removes the day
+losses. People false alarms are back to the original level. The cost is more vehicle
+false alarms, which matter less because the HUD frames people, cyclists and animals.
+
+**Decision:** the day + night model is the camera detector from now on.
+
+**Next:** train the detector on thermal images.
+
 ---
 
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
-- [ ] Train on day + night images together and check day performance
+- [x] Train on day + night images together and check day performance
 - [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [ ] Train the detector on thermal images and re-test
