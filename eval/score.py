@@ -85,7 +85,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('subset'); ap.add_argument('dets', nargs='+'); ap.add_argument('--split', required=True)
     ap.add_argument('--ground', action='store_true'); ap.add_argument('--json')
+    ap.add_argument('--near-px', type=float, default=NEAR_PX, help='min box height for "nearby" (60 for 720p BDD100K, 43 for 512p FLIR)')
     a = ap.parse_args()
+    NEAR_PX = a.near_px
     items = json.load(open(a.subset))[a.split]
     allres = {}
     for f in a.dets:

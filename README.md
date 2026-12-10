@@ -64,6 +64,10 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![Before and after night training](docs/eval_night_before_after.png)
 
+- **A thermal camera sees what the normal camera misses.** On 311 real night scenes filmed by both cameras at once (FLIR ADAS), the same detector found **84%** of nearby pedestrians in the thermal image but only **61%** in the normal image, with fewer false alarms. And this was without ever training it on thermal images. It still found 87% of people who looked *colder* than a sun-heated road, because it recognises shape, not just heat. Details: [eval/THERMAL.md](eval/THERMAL.md).
+
+![Thermal vs normal camera at night](docs/eval_thermal_vs_normal.png)
+
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Results on real night footage
@@ -94,6 +98,6 @@ What I learned while testing:
 ## Next steps
 
 - Train one model on day and night images together, so it stays strong by day
-- Test on public thermal driving datasets
+- Train the detector on thermal images, then combine thermal and normal camera
 - Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone

@@ -149,6 +149,38 @@ trained on day and night images together.
 
 **Next:** train on day + night together and check that day performance holds.
 
+## 10 December 2026: thermal camera vs normal camera
+
+**Thinking first:** Night Confidence only runs at night, so day performance matters less
+than I thought. The real question is the thermal camera. I asked: what about hot summer
+nights, when the road is as warm as a person? My answer: the AI should recognise the
+**shape and movement** of a living being, not just a heat difference.
+
+**Test:** 311 real night scenes from the FLIR ADAS dataset, each filmed by a thermal and
+a normal camera at the same moment. The same detector (never trained on thermal) ran
+on both.
+
+**Results** (details in [eval/THERMAL.md](eval/THERMAL.md)):
+
+| At night | Normal camera | Thermal camera |
+|---|---|---|
+| Nearby people found | 61% | **84%** |
+| Nearby vehicles found | 76% | **85%** |
+| False alarms per frame (people) | 0.62 | **0.44** |
+
+**What I learned:**
+- Thermal finds about 24 more nearby pedestrians out of every 100 at night. Night
+  hardly affects it: by day it scores almost the same.
+- My shape idea holds. On sunny days the hot road made more than half of the people
+  look *colder* than their surroundings, and the detector still found 87% of them.
+- Weak spot: the few night cases with low heat contrast were found less often, but
+  there were too few to measure properly. Hot summer nights need their own test.
+
+**Also running:** a Colab training on day + night images together. It's a plus,
+not a must, since the feature only runs at night.
+
+**Next:** train the detector on thermal images, then combine thermal + normal camera.
+
 ---
 
 ## Next steps
@@ -156,7 +188,9 @@ trained on day and night images together.
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
 - [ ] Train on day + night images together and check day performance
 - [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
-- [ ] Test on thermal driving images (Teledyne FLIR ADAS dataset)
+- [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
+- [ ] Train the detector on thermal images and re-test
+- [ ] Combine thermal + normal camera (and test on hot-night data)
 - [ ] Add deer and wild boar to the detector
 
 <!--
