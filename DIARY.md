@@ -295,6 +295,26 @@ well; the left edge only shows where it is seen.
 
 **Next:** show it to Dad and write down his exact words. Map + camera test with OpenStreetMap.
 
+## 10 December 2026 (night): runway lights that reach far ahead
+
+**My feedback on the first clip:** the lights stopped too close to the car. At higher
+speed the driver needs to see further, and the lights should flow past the car like
+real runway lights.
+
+**Done:** a concept renderer ([concept_runway_demo.py](concept_runway_demo.py)) for this road:
+- Lights follow **my own lane**: the centre line on the left, the road edge line on the right.
+- They are **fixed to the road** (every 6 m), so they come towards the car and pass it.
+- **Bright close by, softer far ahead**, all the way towards the horizon.
+- **Reach grows with speed:** stopping distance plus 2 seconds of travel, for example
+  about 100 m at 80 km/h.
+- **Speed** is estimated from how often the centre-line dashes pass (about 80 km/h on
+  average). In a car it would come from the speedometer; road shape far ahead from map + GPS.
+
+**Honest limits:** speed and the road ahead are reconstructed from the video, not
+measured. At one sharp bend the far lights cross. The video is blurry; no hazards appear.
+
+**Next:** show v2 to Dad.
+
 ---
 
 ## Next steps
