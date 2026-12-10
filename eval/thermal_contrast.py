@@ -20,6 +20,7 @@ ap.add_argument('subset'); ap.add_argument('dets'); ap.add_argument('img_dir'); 
 ap.add_argument('--min-h', type=float, default=0, help='only people at least this many px tall')
 a = ap.parse_args()
 items = json.load(open(a.subset))[a.split]; dets = json.load(open(a.dets))
+items = [e for e in items if e['file'] in dets]   # (all of them in a full run)
 rows = []
 for e in items:
     W, H = e['w'], e['h']

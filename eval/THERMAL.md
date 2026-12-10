@@ -90,6 +90,7 @@ how much they stand out: brightness inside the box minus the area around it. The
 ## Reproduce
 
 ```bash
+# chart: python eval/plot_thermal.py chart.png "Normal camera" flir/sub_validation_rgb.json det_rgb_night.json "Thermal camera" flir/sub_validation_thermal.json det_thermal_night.json
 # aligned.zip from huggingface.co/datasets/jsonhash/FLIR_aligned (FLIR ADAS terms apply)
 python eval/flir_prep.py align/ flir/
 for m in thermal rgb; do for s in night daytime; do
