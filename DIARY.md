@@ -249,13 +249,36 @@ distance band, on the same 311 night scenes.
 
 **Next:** runway lights and the show clip for Dad; later, long-range data (80–150 m) and animals.
 
+## 10 December 2026 (evening): runway lights in the prototype
+
+**Goal:** bring the runway lights from the concept film into the real prototype.
+
+**Done:** `--runway` option ([runway.py](runway.py)). A road-area model (YOLOP, trained on
+BDD100K including night) finds the road straight ahead. The left and right edges are
+fitted as smooth curves, smoothed over time, and lights are drawn along them: closer
+together further away, cool blue-white on the edges, a faint warm centre row, and a slow
+wave of light running forward. Amber stays for hazards only.
+
+**What went wrong / what I learned:**
+- First try: almost no lights visible. The road patch was searched at the very bottom of
+  the image, where the car's own bonnet is.
+- Curves bent wildly where an edge was only seen for a short stretch. Now each side is
+  only drawn where it was actually seen, with straight lines for short stretches.
+- It looks right on open roads and highways. In city traffic the "edge" is often a row
+  of parked cars, so the lights are patchy. Country roads, the real use case, should suit it best.
+
+**Decision:** keep lights honest: no light where no edge is seen.
+
+**Next:** a show clip for Dad. This needs a real dark-road driving video. The FLIR night
+frames are bright city streets at about 10 frames per second, which isn't good enough.
+
 ---
 
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
 - [x] Train on day + night images together and check day performance
-- [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
+- [x] Runway-style road-edge lights in the prototype (road-area model + edge fitting)
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [x] Train the detector on thermal images and re-test
 - [x] Detection by distance vs stopping distance (up to 60 m)

@@ -13,7 +13,10 @@ What it does, frame by frame:
                above road level (for example, faces on billboards).
   4. FRAME    - draws a calm amber frame around each hazard. Text labels are OFF
                 by default (switch on with --labels), so the view stays clean.
-  5. HUD      - a small "NIGHT CONFIDENCE" indicator, plus an amber edge glow when
+  5. RUNWAY   - optional (--runway): soft guide lights along the road edges, like an airport
+                runway, from a road-area model (YOLOP). Lights only appear where an
+                edge is actually seen; otherwise they fade out. See runway.py.
+  6. HUD      - a small "NIGHT CONFIDENCE" indicator, plus an amber edge glow when
                 a hazard is large in view (close / getting closer).
 
 Usage:
@@ -21,11 +24,15 @@ Usage:
   python night_confidence_demo.py input.mp4 output.mp4 --side-by-side   (before | after)
   python night_confidence_demo.py input.mp4 output.mp4 --labels         (show class labels)
   python night_confidence_demo.py input.mp4 output.mp4 --model yolov8n.pt --imgsz 640   (faster, less accurate)
+  python night_confidence_demo.py input.mp4 output.mp4 --runway         (runway lights; needs
+         weights/yolop-640-640.onnx from github.com/hustvl/YOLOP and: pip install onnxruntime)
 
 Limits (honest): this demo uses a normal camera video, not a thermal camera, and a
 general-purpose model trained mostly on daytime images. Deer are not a separate class
-in this model, so animals may be labelled as other animals. The fleet day layer and
-the head-up display are not part of this demo.
+in this model, so animals may be labelled as other animals. The runway lights follow the
+road area a model sees in the camera image, so they work best on open roads with clear
+edges and can be patchy in dense city traffic. The fleet day layer and the head-up
+display are not part of this demo.
 """
 import argparse
 import cv2
@@ -121,6 +128,8 @@ def main():
     ap.add_argument('--labels', action='store_true')
     ap.add_argument('--side-by-side', action='store_true')
     ap.add_argument('--max-width', type=int, default=1280)
+    ap.add_argument('--runway', action='store_true', help='draw runway-style lights along the road edges')
+    ap.add_argument('--road-model', default='weights/yolop-640-640.onnx')
     import sys
     if len(sys.argv) == 1:
         # Started from IDLE (F5) without arguments: ask for the video instead.
@@ -141,6 +150,10 @@ def main():
     writer = cv2.VideoWriter(args.output, cv2.VideoWriter_fourcc(*'mp4v'), fps, (out_w, H))
     alert = 0.0
     n = 0
+    runway = None
+    if args.runway:
+        from runway import RunwayLights
+        runway = RunwayLights(args.road_model)
     while True:
         ok, frame = cap.read()
         if not ok:
@@ -151,6 +164,9 @@ def main():
         # lifted frame lowered near-object recall (vehicles -10 points), so the two are decoupled
         res = model.track(frame, conf=args.conf, imgsz=args.imgsz, persist=True, verbose=False, classes=list(HAZARDS))[0]
         view = lifted.copy()
+        if runway is not None:
+            runway.update(frame)
+            runway.draw(view, n / fps)   # lights first, so hazard frames stay on top
         big = 0.0
         count = 0
         for b in res.boxes:

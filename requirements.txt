@@ -2,3 +2,4 @@ ultralytics>=8.0
 lap
 opencv-python
 numpy
+onnxruntime   # only for --runway

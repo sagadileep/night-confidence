@@ -51,6 +51,12 @@ The model weights (`yolov8s.pt`, about 22 MB) download automatically on the firs
 
 You can also run it from IDLE: open the file and press F5. With no arguments, it asks for the path to your video and saves the result next to it.
 
+## Runway lights (new)
+
+`--runway` draws soft guide lights along the road edges, like an airport runway at night: cool blue-white along the edges, a faint warm centre row, and a slow wave of brightness running forward. Amber stays reserved for hazards. A road-area model ([YOLOP](https://github.com/hustvl/YOLOP), MIT licence) finds the road; lights only appear where an edge is actually seen, and fade out when the road is unclear. Setup: `pip install onnxruntime` and put `yolop-640-640.onnx` from YOLOP's `weights/` folder into `weights/`.
+
+Honest status: it works well on open roads with clear edges; in dense city traffic, where parked cars form the "edge", it is patchy. Built in [runway.py](runway.py).
+
 ## Measured: 2,000 real night images
 
 The videos show the idea; this test measures it. I ran the prototype's detector on 2,000 night and 500 daytime dashcam images from BDD100K (UC Berkeley), with ground-truth labels.
