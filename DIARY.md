@@ -315,13 +315,28 @@ measured. At one sharp bend the far lights cross. The video is blurry; no hazard
 
 **Next:** show v2 to Dad.
 
+## 10 December 2026 (night): runway lights paused
+
+**What I saw:** on curves, the far lights in the concept clip run straight ahead, off the
+road and into the wall, while the road bends. Honestly that's a 10/100 for curves.
+
+**Why:** beyond the headlights the camera sees nothing, so the code assumed the road
+continues straight. A real car can do this properly because it has map + GPS (where the
+road bends), motion sensors (exact speed and turning), a calibrated camera and lane
+tracking over time. A blurry stock video has none of these.
+
+**Decision:** runway lights are paused. The idea stays in the concept; the near-range
+version (lights only where the edge is seen) stays in the prototype. Later, with map
+data and a dataset that has GPS, they get a proper test.
+
 ---
 
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
 - [x] Train on day + night images together and check day performance
-- [x] Runway-style road-edge lights in the prototype (road-area model + edge fitting)
+- [x] Runway-style road-edge lights in the prototype, near range (road-area model + edge fitting)
+- [ ] Runway lights far ahead and on curves (needs map + GPS data): paused
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [x] Train the detector on thermal images and re-test
 - [x] Detection by distance vs stopping distance (up to 60 m)
