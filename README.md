@@ -74,6 +74,10 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![Normal vs thermal vs thermal-trained](docs/eval_thermal_trained.png)
 
+- **It sees further.** At 40–60 m the normal camera found only 3% of pedestrians at night; the thermal-trained model found 82%. That covers the emergency stopping distance up to about 80 km/h and gives about 2 more seconds of warning at 70–80 km/h. The 100 km/h country-road case (80 m+) is not measured yet. Details: [eval/DISTANCE.md](eval/DISTANCE.md).
+
+![Pedestrians found at night by distance](docs/eval_distance_night.png)
+
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Results on real night footage

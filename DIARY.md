@@ -224,6 +224,31 @@ has to be tuned, because a calm HUD needs few false alarms.
 
 **Next:** combine thermal + normal camera, and decide on the alert threshold.
 
+## 10 December 2026 (evening): how far ahead can it see?
+
+**Why:** Night Confidence is mainly for dark roads outside cities. There, the speed is
+higher, so the real question is *how far ahead* the system finds someone, compared with
+the stopping distance.
+
+**Done:** estimated each pedestrian's distance from their size in the thermal image
+(camera field of view 37°, person 1.7 m), then measured how many each setup found per
+distance band, on the same 311 night scenes.
+
+| Distance | Normal camera | Thermal, trained |
+|---|---|---|
+| 0–20 m | 84% | 94% |
+| 20–40 m | **24%** | **91%** |
+| 40–60 m | **3%** | **82%** |
+
+**What I learned:**
+- The normal camera is reliable only to about 20 m, which is enough to stop from about
+  40 km/h. Thermal stays reliable to about 60 m, enough to stop from about 80 km/h:
+  about 2 more seconds of warning.
+- For 100 km/h country roads the car needs 80 m or more, and this dataset has almost
+  no labelled people that far away. That is the next gap.
+
+**Next:** runway lights and the show clip for Dad; later, long-range data (80–150 m) and animals.
+
 ---
 
 ## Next steps
@@ -233,6 +258,8 @@ has to be tuned, because a calm HUD needs few false alarms.
 - [ ] Runway-style road-edge lights in the prototype (lane/road-edge detection)
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [x] Train the detector on thermal images and re-test
+- [x] Detection by distance vs stopping distance (up to 60 m)
+- [ ] Long-range test (80–150 m) for 100 km/h country roads
 - [ ] Combine thermal + normal camera (and test on hot-night data)
 - [ ] Add deer and wild boar to the detector
 
