@@ -1,4 +1,5 @@
-"""Build a YOLO training set from the BDD100K night images that are NOT in the test set.
+"""Build a YOLO training set from BDD100K images that are NOT in the test set
+(night only by default; --tods night,daytime for a day + night mix).
 
 Labels are written with COCO class ids, so the fine-tuned model keeps the same class
 numbers as the original (person 0, bicycle 1, car 2, motorcycle 3, bus 5, truck 7) and
@@ -26,13 +27,21 @@ ap = argparse.ArgumentParser()
 ap.add_argument('samples'); ap.add_argument('subset'); ap.add_argument('out')
 ap.add_argument('--val-frac', type=float, default=0.1)
 ap.add_argument('--limit', type=int, default=0, help='use only N images (quick test)')
+ap.add_argument('--tods', default='night', help='times of day to include, e.g. night or night,daytime')
+ap.add_argument('--max-per-tod', type=int, default=0, help='cap images per time of day (to balance day and night)')
 a = ap.parse_args()
 
 s = json.load(open(a.samples))['samples']
 test = {os.path.basename(e['file']) for v in json.load(open(a.subset)).values() for e in v}
-pool = [x for x in s if x.get('timeofday') and x['timeofday']['label'] == 'night'
-        and os.path.basename(x['filepath']) not in test]
-random.seed(11); random.shuffle(pool)
+tods = a.tods.split(',')
+pool = []
+for i, tod in enumerate(tods):
+    p = [x for x in s if x.get('timeofday') and x['timeofday']['label'] == tod
+         and os.path.basename(x['filepath']) not in test]
+    random.seed(11 + i); random.shuffle(p)   # night only: same order as the first night run
+    pool += p[:a.max_per_tod] if a.max_per_tod else p
+if len(tods) > 1:
+    random.seed(11); random.shuffle(pool)    # mix day and night
 if a.limit: pool = pool[:a.limit]
 n_val = max(1, int(len(pool) * a.val_frac))
 
@@ -56,4 +65,4 @@ with ThreadPoolExecutor(16) as ex:
 with open(os.path.join(a.out, 'data.yaml'), 'w') as f:
     f.write(f"path: {os.path.abspath(a.out)}\ntrain: train/images\nval: val/images\nnames:\n")
     f.writelines(f"  {i}: {n}\n" for i, n in enumerate(COCO))
-print(f'train {len(pool) - n_val}  val {n_val}  (test images excluded: {len(test)})')
+print(f'times of day {a.tods}: train {len(pool) - n_val}  val {n_val}  (test images excluded: {len(test)})')
