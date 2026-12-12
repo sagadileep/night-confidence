@@ -488,6 +488,26 @@ standing still, a straight road, no rain or fog. Real thermal driving video is t
 
 ---
 
+## 12 December 2026 (afternoon): first test on real German night drives (ZUT)
+
+**Goal:** test the steady-warning rule on real video, not a simulation.
+
+**What we did:** I downloaded the Germany part of the ZUT FIR ADAS dataset (20 GB). The model ran on my own
+laptop, straight from the zip, on the three night drives: Berlin and Berlin → Szczecin, 110 minutes, 19,727 thermal
+frames, 8,211 people. The camera is new to the model (320×240, frosty November nights).
+
+**Result:**
+- With the steady rule (seen in 2 of 3 frames), 68% of people got a warning, and 9 in 10 of those within 1 s of
+  first being visible.
+- The new camera drops single-frame finding to 59% (93% on FLIR). Same lesson as KAIST: train on several thermal cameras.
+- False steady warnings: 8.6 per 10 minutes at the calm threshold, too many for a calm HUD, and 1.4 at a stricter
+  one. Looking at examples: mostly posts, poles and car parts, plus a few real people that weren't labelled.
+- People in this data are only passed below 50 km/h, so it can't test 120 km/h.
+
+**Next:** train thermal on FLIR + KAIST + ZUT together, then test these drives again.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -503,11 +523,12 @@ standing still, a straight road, no rain or fog. Real thermal driving video is t
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
-- [ ] Same rule on real thermal driving video (false alarms of the confirmed warning)
+- [x] Same rule on real thermal driving video (ZUT, Berlin nights): 68% warned, 8.6 false warnings per 10 min
+- [ ] Cut false warnings in the city (posts, poles) without losing people
 - [ ] Test on hot-night data
 - [x] Results for the darkest scenes only (camera models, BDD100K)
 - [x] Thermal vs camera on darker roads and a new thermal camera (KAIST)
-- [ ] Train thermal on several cameras (FLIR + KAIST)
+- [ ] Train thermal on several cameras (FLIR + KAIST + ZUT)
 - [x] Pitch deck updated with measured results
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads

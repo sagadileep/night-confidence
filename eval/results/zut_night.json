@@ -1,0 +1,86 @@
+{
+ "Thermal-trained, calm threshold": {
+  "threshold": 0.43,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.5921325051759835,
+  "false_alarms_per_frame": 0.03959040908399655,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.5934402153959124
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.34210526315789475
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.20267489711934156
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.6445150594086765
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.6834239130434783,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.9065606361829026,
+  "false_steady_warnings": 94,
+  "false_steady_warnings_per_10min": 8.578381667004663
+ },
+ "Thermal-trained, strict threshold": {
+  "threshold": 0.6,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.4441602728047741,
+  "false_alarms_per_frame": 0.010290464845136108,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.44535552563945663
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.21052631578947367
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.06893004115226338
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.49461177120751587
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.53125,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.8797953964194374,
+  "false_steady_warnings": 15,
+  "false_steady_warnings_per_10min": 1.3688906915432975
+ }
+}
