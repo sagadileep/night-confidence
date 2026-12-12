@@ -89,6 +89,10 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 ![Animal outlines at night](docs/animal_outlines.jpg)
 
 - **The darkest scenes.** The darker the road, the worse the normal camera sees people: 62% → 53% → 49% of nearby pedestrians from the brightest to the darkest third of night images. Night training holds up in the dark, and thermal measures heat, not light, so it should not drop there. A direct thermal test on truly dark roads is still open. Details: [eval/DARKNESS.md](eval/DARKNESS.md).
+- **Darker roads, new cameras (KAIST, Korea).** On 796 night frames from a different car and thermal camera, in the darkest third the normal camera finds only 20% of nearby people at a calm false-alarm level, thermal **60%**. A model trained on one thermal camera (FLIR) did worse on the new one, but combining it with the untrained model fixed most of that. Details: [eval/DARKNESS.md](eval/DARKNESS.md).
+
+![KAIST night: nearby people found](docs/eval_kaist_dark.png)
+
 - **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. The camera stays as a backup for the cases thermal misses. Details: [eval/FUSION.md](eval/FUSION.md).
 
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).

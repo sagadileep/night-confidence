@@ -412,6 +412,29 @@ compared the darkest third with the rest.
 
 **Next:** a thermal + camera dataset with truly dark roads (KAIST or LLVIP).
 
+## 12 December 2026: darker roads and a new thermal camera (KAIST)
+
+**Goal:** test thermal where my product matters most, in the dark, and on a thermal camera
+it has never seen.
+
+**Done:** KAIST multispectral night drives (Korea): 796 frames, thermal + normal camera of the
+same moment, improved labels from the research community. Split by how lit the road is.
+
+| Nearby people found, ≤ 0.1 false alarms per frame | Darkest third | All night frames |
+|---|---|---|
+| Normal camera | 20% | 43% |
+| Thermal, FLIR-trained | 43% | 54% |
+| Thermal, two models combined | **60%** | 55% |
+| Thermal ×2 + camera | **62%** | **59%** |
+
+**What I learned:**
+- In the dark, the camera collapses and thermal finds about 3 times as many people.
+- A model trained on one thermal camera can get *worse* on another one. Combining it with
+  an untrained model fixed most of that. So: train on several thermal cameras, and keep
+  combining sources.
+
+**Next:** train thermal on FLIR + KAIST together; update the pitch deck with all the numbers.
+
 ---
 
 ## Next steps
@@ -430,7 +453,8 @@ compared the darkest third with the rest.
 - [ ] Confirm objects over several frames (cut flickering false alarms)
 - [ ] Test on hot-night data
 - [x] Results for the darkest scenes only (camera models, BDD100K)
-- [ ] Thermal vs camera on truly dark roads (KAIST / LLVIP)
+- [x] Thermal vs camera on darker roads and a new thermal camera (KAIST)
+- [ ] Train thermal on several cameras (FLIR + KAIST)
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads
 - [ ] "Approaching" warning for animals on video

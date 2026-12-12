@@ -36,9 +36,54 @@ The FLIR thermal test scenes are all lit city streets at night, so there is no t
 road to test thermal on. What the data does show: thermal finds about as many nearby
 pedestrians by day (85.5%) as at night (84.2%) ([THERMAL.md](THERMAL.md)), because it
 measures heat, not light. So thermal should not drop in darkness the way the camera does.
-That is physics plus indirect evidence, **not a measurement on dark roads yet.**
+That is physics plus indirect evidence; the KAIST test below measures it on darker roads.
+
+## Thermal on darker roads: KAIST night drives (Korea)
+
+To test thermal in the dark *and* on a camera it has never seen, I used the **KAIST
+multispectral** test set: a thermal and a normal camera on a car, night drives in Korea,
+796 night frames with the improved labels by Liu et al.
+([kaist_prep.py](kaist_prep.py), [kaist_eval.py](kaist_eval.py)). The frames were split
+into thirds by how lit the road is. Crowds and unsure people are ignore regions, as in the
+official KAIST protocol.
+
+![KAIST night: nearby people found](../docs/eval_kaist_dark.png)
+
+**Nearby people found at the same calm false-alarm level (≤ 0.1 per frame):**
+
+| Setup | Darkest third (166 people) | All night frames (774 people) |
+|---|---|---|
+| Normal camera (day + night model) | **20%** | 43% |
+| Thermal, original model (never trained on thermal) | 58% | 41% |
+| Thermal, FLIR-trained | 43% | 54% |
+| **Thermal, both models combined** | **60%** | 55% |
+| **Both thermal models + normal camera** | **62%** | **59%** |
+
+At the standard score ≥ 0.25: the normal camera finds 52% → 30% → 16% from the brightest
+to the darkest third; thermal (FLIR-trained) finds more than twice as many as the camera
+in the darkest third (36% vs 16%, difference +10 to +30 points).
+
+**What this shows:**
+- **In the dark, the normal camera collapses** (about 1 in 5 nearby people), and thermal
+  finds **3 times as many**. That is the core claim of Night Confidence, now measured on
+  darker roads.
+- **A new thermal camera is harder:** on KAIST the FLIR-trained model finds about 54%,
+  far below its 93% on FLIR. It learned the look of FLIR's camera. In the darkest third
+  it was even worse than the untrained model (43% vs 58%).
+- **Combining two thermal models fixes most of that:** the untrained one knows general
+  shapes, the FLIR-trained one knows thermal images. Together they keep the best of both
+  (60% in the darkest third), and the normal camera adds a little more.
+- **Lesson for the product:** train on many thermal cameras, and keep combining models and
+  sensors. This is the "use every source" rule paying off.
+
+**Honest notes:** KAIST's thermal images are low-resolution and low-contrast compared with
+FLIR's; most KAIST nights are still lit Korean streets, so "darkest third" means the
+darkest of these drives, not rural roads; the darkest frames come mostly from one drive
+(set09), so other differences (route, background) can add to the darkness effect; the
+false-alarm thresholds were chosen on the same frames, so they are slightly optimistic.
 
 ## Next
 
-Test thermal vs camera on truly dark roads: the KAIST multispectral dataset (thermal and
-normal camera on a car, day and night) or LLVIP (very dark scenes), with their labels.
+- Train the thermal detector on several thermal cameras (FLIR + KAIST training sets), so it
+  does not depend on one camera's look.
+- Truly rural dark roads with thermal and labels are still missing in public data.
