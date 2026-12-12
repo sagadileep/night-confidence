@@ -40,6 +40,10 @@ straight from the zip ([zut_run.py](zut_run.py)); scoring in [zut_score.py](zut_
   too many for a calm HUD. At 0.6 it drops to 1.4, but then only 53% of people are warned. Looking at 16 random
   false warnings: most are thin warm objects (posts, poles, parts of parked cars); a few look like real people
   the dataset did not label. So the true false-warning rate is somewhat lower than measured.
+- **City vs motorway:** the false warnings come mostly from the city. Per drive, at the calm threshold:
+  Berlin city (43 min) 17.2 per 10 min; Berlin → Szczecin, mostly motorway up to 180 km/h (61 min), **3.1 per 10 min**;
+  at the strict threshold 3.3 and **0.2 per 10 min**. On the fast road, where the long warning distance matters, the
+  HUD is already calm.
 - **Speed:** almost all labelled people in these drives are passed below 50 km/h (city). The motorway part has
   almost no people, as expected. So this data cannot test 100–120 km/h; the range work stays with
   [RANGE.md](RANGE.md).
