@@ -48,6 +48,26 @@ straight from the zip ([zut_run.py](zut_run.py)); scoring in [zut_score.py](zut_
   almost no people, as expected. So this data cannot test 100–120 km/h; the range work stays with
   [RANGE.md](RANGE.md).
 
+## Cutting false warnings without new training
+
+Tested on the same Berlin night results (calm threshold 0.43 unless noted; people warned / false steady warnings per 10 min):
+
+| Change | People warned | False warnings per 10 min |
+|---|---|---|
+| Today's setup (2 of 3 frames, 0.43) | 68% | 8.6 |
+| Drop boxes wider than a standing person (height < 1.5 × width) | 68% | **7.0** |
+| Threshold 0.5 | 63% | 4.9 |
+| Stricter rule: 3 of the last 4 frames | 58% | 2.9 |
+| Speed-adaptive: 0.55 below 50 km/h, 0.43 above | 60% | 3.6 |
+| Threshold 0.6 | 53% | 2.9 (city) |
+
+- **The shape check is free:** false warnings drop by about a fifth with no people lost. Most false boxes are squat or
+  small (posts, parts of parked cars); people are 1.7–3.3 times taller than wide.
+- **Everything else is a trade-off:** fewer false warnings always cost warned people. Threshold, stricter frame rule or
+  speed-adaptive threshold all land on the same curve.
+- So the real fix is the model itself (training on this camera), not the warning rules. That run is in progress
+  ([train_multicam_colab.ipynb](train_multicam_colab.ipynb)).
+
 ## Limits
 - One dataset, one camera, three drives, frosty November nights in Berlin and Brandenburg.
 - About 3 labelled frames per second, not the full 30. A real system sees 10× more frames, so the steady rule
