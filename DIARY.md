@@ -508,6 +508,25 @@ frames, 8,211 people. The camera is new to the model (320×240, frosty November 
 
 ---
 
+## 12 December 2026 (evening): thermal trained on two cameras
+
+**Goal:** fix the "new camera" problem from the Korean and German tests.
+
+**What we did:** cut a small training set from the German data on my laptop (Hamburg drives), trained YOLOv8s in
+Colab on FLIR (USA) + ZUT (Germany) thermal images (my first Google account was out of free GPU, so I used the second).
+Then tested on the Berlin nights (laptop) and on the Korean KAIST camera, which the model never saw.
+
+**Result:**
+- **Unseen Korean camera, darkest scenes: 43% → 80% of nearby people found** (all night frames 54% → 74%), at a
+  calm false-alarm level. Training on two cameras made it work on a third.
+- Berlin nights: 72% of people warned (was 68%) with fewer false warnings (7.2 vs 8.6 per 10 min). Small step,
+  because the German training drives were daytime with few people.
+- The original US camera didn't get worse (93%).
+
+**Still open:** false warnings from posts and poles in the city.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -528,7 +547,7 @@ frames, 8,211 people. The camera is new to the model (320×240, frosty November 
 - [ ] Test on hot-night data
 - [x] Results for the darkest scenes only (camera models, BDD100K)
 - [x] Thermal vs camera on darker roads and a new thermal camera (KAIST)
-- [ ] Train thermal on several cameras (FLIR + KAIST + ZUT)
+- [x] Train thermal on several cameras (FLIR + ZUT): unseen KAIST camera 43% → 80% in the darkest scenes
 - [x] Pitch deck updated with measured results
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads

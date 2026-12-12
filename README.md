@@ -101,6 +101,10 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 - **Real German night drives (ZUT, Berlin).** 110 minutes, 19,727 thermal frames, 8,211 people, a new 320×240 camera the model never saw. With the steady rule (seen in 2 of 3 frames), 68% of people get a warning, and 9 in 10 of those within 1 second of first being visible. Two real problems: the new camera drops single-frame finding to 59% (FLIR: 93%), and in the city there are 8.6 false steady warnings per 10 minutes at the calm threshold (1.4 at a stricter one). Next: train on several thermal cameras. Details: [eval/ZUT.md](eval/ZUT.md).
 
+- **Trained on two thermal cameras.** Training on FLIR (USA) + ZUT (Germany) made the model far better on a third camera it never saw (KAIST, Korea): nearby people found in the darkest scenes **43% → 80%**, all night frames 54% → 74%, at a calm false-alarm level. On the German night drives: 72% of people warned (was 68%) with fewer false warnings; the original camera stayed at 93%. Details: [eval/MULTICAM.md](eval/MULTICAM.md).
+
+![Unseen camera: nearby people found](docs/eval_kaist_multicam.png)
+
 - **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. The camera stays as a backup for the cases thermal misses. Details: [eval/FUSION.md](eval/FUSION.md).
 
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).

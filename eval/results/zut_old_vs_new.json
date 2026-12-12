@@ -1,0 +1,170 @@
+{
+ "Old (FLIR only), 0.43": {
+  "threshold": 0.43,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.5921325051759835,
+  "false_alarms_per_frame": 0.03959040908399655,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.5934402153959124
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.34210526315789475
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.20267489711934156
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.6445150594086765
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.6834239130434783,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.9065606361829026,
+  "false_steady_warnings": 94,
+  "false_steady_warnings_per_10min": 8.578381667004663
+ },
+ "New (two cameras), 0.43": {
+  "threshold": 0.43,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.659237608086713,
+  "false_alarms_per_frame": 0.04851219141278451,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.6606290539713622
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.39473684210526316
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.2993827160493827
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.70765404807958
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.7323369565217391,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.9424860853432282,
+  "false_steady_warnings": 114,
+  "false_steady_warnings_per_10min": 10.403569255729062
+ },
+ "Old, 0.6": {
+  "threshold": 0.6,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.4441602728047741,
+  "false_alarms_per_frame": 0.010290464845136108,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.44535552563945663
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.21052631578947367
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.06893004115226338
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.49461177120751587
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.53125,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.8797953964194374,
+  "false_steady_warnings": 15,
+  "false_steady_warnings_per_10min": 1.3688906915432975
+ },
+ "New, 0.6": {
+  "threshold": 0.6,
+  "frames": 19727,
+  "minutes": 109.6,
+  "targets": 8211,
+  "found_single_frame": 0.5015223480696627,
+  "false_alarms_per_frame": 0.013382673493181934,
+  "by_speed": {
+   "< 50 km/h": {
+    "n": 8171,
+    "found": 0.5028760249663444
+   },
+   "50-80 km/h": {
+    "n": 38,
+    "found": 0.23684210526315788
+   },
+   "80+ km/h": {
+    "n": 2,
+    "found": 0.0
+   }
+  },
+  "by_size": {
+   "< 15 px": {
+    "n": 1,
+    "found": 0.0
+   },
+   "15-30 px": {
+    "n": 972,
+    "found": 0.10493827160493827
+   },
+   "30+ px": {
+    "n": 7238,
+    "found": 0.5548494059132357
+   }
+  },
+  "people_tracks": 736,
+  "warned_steady": 0.5896739130434783,
+  "seconds_from_first_visible_to_steady_warning_median": 0.3333333333333333,
+  "warned_within_1s": 0.8940092165898618,
+  "false_steady_warnings": 20,
+  "false_steady_warnings_per_10min": 1.8251875887243965
+ }
+}

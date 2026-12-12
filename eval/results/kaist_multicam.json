@@ -1,0 +1,21 @@
+{
+ "budget": "<=0.1 false alarms per frame",
+ "nearby_people_found": {
+  "Thermal, untrained": {
+   "darkest third": 0.58,
+   "all": 0.41
+  },
+  "Thermal, FLIR-trained": {
+   "darkest third": 0.43,
+   "all": 0.54
+  },
+  "Two thermal models (untrained + FLIR-trained)": {
+   "darkest third": 0.6,
+   "all": 0.55
+  },
+  "Thermal, trained on two cameras (FLIR + ZUT)": {
+   "darkest third": 0.795,
+   "all": 0.739
+  }
+ }
+}
