@@ -544,6 +544,23 @@ Then tested on the Berlin nights (laptop) and on the Korean KAIST camera, which 
 
 ---
 
+## 12 December 2026 (night): back to the original idea, the day layer
+
+**Goal:** the idea I started with: at night, show the road as it looks by day, faintly (40-50 %), with tonight's
+real objects kept sharp. Smooth like a game, not an animation.
+
+**What we did:** found a public set with the same Oxford street driven at night and the next morning, with exact
+camera poses and depth. Matched each night frame to the day frame of the same spot (SuperPoint + LightGlue + PnP),
+re-projected the day image into the night camera with depth, rendered in-between frames for smooth 30 fps, and
+blended the day layer at 42 % on the static scene only (day cars, people and sky masked; night cars kept).
+
+**Result:** a 34-second video of a real night drive with the daytime street faintly visible. Geometry lines up well
+(buildings, kerbs, road markings). Still rough: smearing close to the car where depth is missing, some ghosting.
+
+**Next:** see what the user thinks; then fix the near-field smearing and think about running it live.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
