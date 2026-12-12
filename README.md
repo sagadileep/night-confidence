@@ -93,9 +93,11 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![KAIST night: nearby people found](docs/eval_kaist_dark.png)
 
-- **Warning distance at 100–120 km/h.** For an older driver to stop calmly, the warning must come about **190 m** ahead at 100 km/h and **257 m** at 120 km/h (2.5 s reaction, firm braking). Shrinking real night thermal frames shows a person must be about **20 px tall** to be found 3 times in 4 in one frame (1280 px input). A wide 640×512 thermal camera reaches only about 65–95 m, so 120 km/h needs a tele thermal view or a 1280×1024 sensor. Details: [eval/RANGE.md](eval/RANGE.md).
+- **Warning distance at 100–120 km/h.** For an older driver to stop calmly, the warning must come about **190 m** ahead at 100 km/h and **257 m** at 120 km/h (2.5 s reaction, firm braking). Shrinking real night thermal frames shows a person must be about **20 px tall** to be found 3 times in 4 in one frame (1280 px input). A wide 640×512 thermal camera reaches only about 65–95 m, so 120 km/h needs a tele thermal view or a 1280×1024 sensor. In a simulated approach at 120 km/h with a 12° tele thermal view, a steady warning (person seen in 3 of 5 frames) comes at a median of **231 m**: 77% of people by 190 m, 90% by 150 m. Details: [eval/RANGE.md](eval/RANGE.md).
 
 ![People found by height in pixels](docs/eval_range_pixels.png)
+
+![Steady warning by distance, simulated approach at 120 km/h](docs/eval_approach_120kmh.png)
 
 - **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. The camera stays as a backup for the cases thermal misses. Details: [eval/FUSION.md](eval/FUSION.md).
 

@@ -466,6 +466,24 @@ with a 24° lens. Radar can tell thermal where to look.
 
 ---
 
+## 12 December 2026 (afternoon): simulated approach at 120 km/h
+
+**Goal:** see when a steady warning comes on, when the car drives towards a person at 120 km/h.
+I couldn't find real thermal video with people 250 m away (the ZUT dataset exists, but it is about 30 GB a part).
+
+**What we did:** built the approach from 48 real night thermal frames: each frame shrunk step by step as if a
+tele thermal camera (640×512, 12° lens) drives from 250 m towards the person, 15 frames a second, with the
+sensor noise added back. The warning only turns on when the person is seen in 3 of the last 5 frames.
+
+**Result:** steady warning at a median of **231 m** (1280 input). 77% of people warned by 190 m, 90% by 150 m,
+96% by 100 m, and once on, the warning stays on 99% of the time. That's enough for a calm stop at 100 km/h for
+most people, and for hard braking at 120 km/h for 3 in 4.
+
+**Limits:** it's a simulation: grey border instead of a real far scene (so false alarms can't be measured), a person
+standing still, a straight road, no rain or fog. Real thermal driving video is the next check.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -480,7 +498,8 @@ with a 24° lens. Radar can tell thermal where to look.
 - [ ] Show clip reviewed by Dad (first user feedback)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
-- [ ] Confirm objects over several frames (cut flickering false alarms)
+- [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
+- [ ] Same rule on real thermal driving video (false alarms of the confirmed warning)
 - [ ] Test on hot-night data
 - [x] Results for the darkest scenes only (camera models, BDD100K)
 - [x] Thermal vs camera on darker roads and a new thermal camera (KAIST)

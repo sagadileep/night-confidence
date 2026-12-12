@@ -87,9 +87,52 @@ The first row matches the measured result (82% at 40–60 m), which supports the
   so gentle motorway curves stay in view. Fewer parts, but the sensor costs more.
 - **Radar** already looks 200 m+ ahead in many cars and sees cars well, but people and deer only weakly.
   It can tell thermal *where* to look first, and give the exact distance and closing speed.
-- **Several frames help:** at 120 km/h a person found in 1 frame out of 2 is seen many times in the
-  last second before 250 m. How much that helps on real video is the next measurement
-  (frames are not independent, so it is less than the simple sum).
+- **Several frames help:** see section 4, where a steady warning (3 of 5 frames) comes at a median of 231 m.
+
+## 4. Simulated approach at 120 km/h: when does a steady warning come?
+
+No public thermal driving video shows people 250 m away, so the approach was built from real frames
+([approach_sim.py](approach_sim.py), [approach_score.py](approach_score.py)).
+
+**Method.** 48 FLIR night thermal frames, each with a clearly visible standing person (at least 80 px tall),
+spread over the whole night test set. For each, a drive towards the person at 120 km/h is imitated
+with a 640×512 thermal camera and a 12° tele lens: from 250 m until the person reaches their real size in
+the source frame (about 40–65 m), 15 frames per second, 2.2 m apart. Every frame is the real frame shrunk to
+the right size. The sensor noise that shrinking removes is measured and added back, so far people are as
+noisy as in a real image. A frame *sees* the person at the calm threshold from section 2 (≤ 0.1 false alarms
+per frame), IoU ≥ 0.3.
+
+- **Steady warning** = the person was seen in 3 of the last 5 frames (a third of a second). This is the
+  "confirm over several frames" rule: one lucky or unlucky frame no longer switches the warning.
+
+![Share of people with a steady warning, by distance](../docs/eval_approach_120kmh.png)
+
+| | Thermal-trained, 640 input | Thermal-trained, **1280 input** |
+|---|---|---|
+| First sighting (median) | 237 m | 247 m |
+| **Steady warning (median)** | 216 m | **231 m** |
+| Steady warning at 240 m or more | 29% | 46% |
+| at 190 m or more (calm stop at 100 km/h) | 54% | **77%** |
+| at 150 m or more | 75% | 90% |
+| at 100 m or more | 90% | 96% |
+| Never steady | 1 of 48 | 2 of 48 |
+| Warning stays on after it starts | 99% of frames | 99% of frames |
+
+(numbers per person: [results/approach_120kmh.json](results/approach_120kmh.json))
+
+- **With a tele thermal view and the 1280 input, 3 in 4 people get a steady warning by 190 m and 9 in 10
+  by 150 m, at 120 km/h.** At 120 km/h the hard-braking minimum is 186 m, and a calm stop needs 257 m.
+  So 100 km/h with a calm stop is close; 120 km/h is mostly in reach for hard braking, not yet for a calm stop.
+- Several frames help more than the single-frame numbers suggest: a person 20 px tall (about 250 m) is
+  found 3 times in 4 in one frame, so 3 hits in 5 frames come quickly.
+- Once on, the warning hardly ever drops out (99%).
+- The test starts at 250 m, so warnings further away cannot show up here.
+
+**Limits of the simulation (important):** the far scene is the source frame shrunk inside a plain grey border,
+so there are fewer warm objects that could cause false alarms than on a real road, and the false-alarm rate of
+the confirmed warning could not be measured here. The person stands still on a straight road; no rain, fog or
+warm-night contrast loss. Real thermal driving video (for example the ZUT FIR ADAS set) is the check that
+comes next.
 
 ## Honest limits
 
