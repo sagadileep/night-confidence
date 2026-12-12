@@ -88,6 +88,8 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![Animal outlines at night](docs/animal_outlines.jpg)
 
+- **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. By day the combination helps a bit (+2 to +4 points). Details: [eval/FUSION.md](eval/FUSION.md).
+
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Results on real night footage
@@ -117,6 +119,6 @@ What I learned while testing:
 
 ## Next steps
 
-- Combine thermal and normal camera, and tune the alert threshold for false alarms
+- Confirm objects over several frames to cut flickering false alarms
 - Add deer and wild boar to the detector
 - Measure how much earlier hazards are framed compared with headlights alone

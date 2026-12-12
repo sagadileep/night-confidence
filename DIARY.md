@@ -356,6 +356,29 @@ the next day on another account up to epoch 60. Outlines come from MobileSAM.
 **Next:** more boar and roe-deer data (ideally thermal, from roads), then the
 "approaching" warning on video.
 
+## 12 December 2026: combining both cameras, and a calm alert threshold
+
+**Goal:** my "use every source" rule, tested: merge thermal and normal-camera detections of
+the same moment, and find the alert threshold for a calm HUD (few false alarms).
+
+**Done:** late fusion on the FLIR pairs (overlapping boxes merged, scores combined), then
+nearby people found at fixed false-alarm budgets.
+
+| Night, ≤ 0.2 false alarms per frame | Nearby people found |
+|---|---|
+| Normal camera | 51% |
+| Thermal | **82%** |
+| Both combined | 82% |
+
+**What I learned:**
+- At night, thermal carries the system. The camera catches about 1 in 4 of thermal's misses
+  but adds its own false alarms, so overall it's a draw. By day, combining helps a little.
+- A calm HUD is possible: thermal at a threshold of about 0.6 keeps false alarms at or
+  below 0.2 per frame and still finds 82% of nearby people.
+
+**Decision:** thermal leads at night; the camera is the backup. Next: confirm objects over
+several frames, so single-frame false alarms never reach the driver.
+
 ---
 
 ## Next steps
@@ -370,7 +393,9 @@ the next day on another account up to epoch 60. Outlines come from MobileSAM.
 - [ ] Long-range test (80–150 m) for 100 km/h country roads
 - [ ] Show clip reviewed by Dad (first user feedback)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
-- [ ] Combine thermal + normal camera (and test on hot-night data)
+- [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
+- [ ] Confirm objects over several frames (cut flickering false alarms)
+- [ ] Test on hot-night data
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads
 - [ ] "Approaching" warning for animals on video
