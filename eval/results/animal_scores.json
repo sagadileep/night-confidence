@@ -1,0 +1,128 @@
+{
+ "all": {
+  "deer": {
+   "n": 32,
+   "AP50": 0.68375,
+   "found_as_animal": 0.75,
+   "right_species": 0.6875
+  },
+  "wild_boar": {
+   "n": 1,
+   "AP50": 1.0,
+   "found_as_animal": 1.0,
+   "right_species": 1.0
+  },
+  "fox": {
+   "n": 47,
+   "AP50": 0.9690751638918229,
+   "found_as_animal": 1.0,
+   "right_species": 0.9787234042553191
+  },
+  "hare": {
+   "n": 34,
+   "AP50": 0.19453781512605045,
+   "found_as_animal": 0.47058823529411764,
+   "right_species": 0.2647058823529412
+  },
+  "dog": {
+   "n": 150,
+   "AP50": 0.8004041805211413,
+   "found_as_animal": 0.9066666666666666,
+   "right_species": 0.7866666666666666
+  },
+  "cat": {
+   "n": 29,
+   "AP50": 0.46387520525451564,
+   "found_as_animal": 0.9310344827586207,
+   "right_species": 0.4482758620689655
+  },
+  "other": {
+   "n": 1511,
+   "AP50": 0.880920074284426,
+   "found_as_animal": 0.8775645268034414,
+   "right_species": 0.8749172733289212
+  }
+ },
+ "night": {
+  "deer": {
+   "n": 27,
+   "AP50": 0.7001763668430335,
+   "found_as_animal": 0.7407407407407407,
+   "right_species": 0.7037037037037037
+  },
+  "wild_boar": {
+   "n": 1,
+   "AP50": 1.0,
+   "found_as_animal": 1.0,
+   "right_species": 1.0
+  },
+  "fox": {
+   "n": 38,
+   "AP50": 0.9633692402540369,
+   "found_as_animal": 1.0,
+   "right_species": 0.9736842105263158
+  },
+  "hare": {
+   "n": 25,
+   "AP50": 0.27032994250331716,
+   "found_as_animal": 0.52,
+   "right_species": 0.36
+  },
+  "dog": {
+   "n": 26,
+   "AP50": 0.07692307692307693,
+   "found_as_animal": 0.6538461538461539,
+   "right_species": 0.07692307692307693
+  },
+  "cat": {
+   "n": 24,
+   "AP50": 0.520477207977208,
+   "found_as_animal": 0.9583333333333334,
+   "right_species": 0.5
+  },
+  "other": {
+   "n": 663,
+   "AP50": 0.8738850815271991,
+   "found_as_animal": 0.8763197586726998,
+   "right_species": 0.8748114630467572
+  }
+ },
+ "day": {
+  "deer": {
+   "n": 5,
+   "AP50": 0.6,
+   "found_as_animal": 0.8,
+   "right_species": 0.6
+  },
+  "fox": {
+   "n": 9,
+   "AP50": 1.0,
+   "found_as_animal": 1.0,
+   "right_species": 1.0
+  },
+  "hare": {
+   "n": 9,
+   "AP50": 0.0,
+   "found_as_animal": 0.3333333333333333,
+   "right_species": 0.0
+  },
+  "dog": {
+   "n": 124,
+   "AP50": 0.9522018068671578,
+   "found_as_animal": 0.9596774193548387,
+   "right_species": 0.9354838709677419
+  },
+  "cat": {
+   "n": 5,
+   "AP50": 0.2,
+   "found_as_animal": 0.8,
+   "right_species": 0.2
+  },
+  "other": {
+   "n": 848,
+   "AP50": 0.8895195120821195,
+   "found_as_animal": 0.8785377358490566,
+   "right_species": 0.875
+  }
+ }
+}

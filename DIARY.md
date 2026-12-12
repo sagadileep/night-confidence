@@ -329,6 +329,33 @@ tracking over time. A blurry stock video has none of these.
 version (lights only where the edge is seen) stays in the prototype. Later, with map
 data and a dataset that has GPS, they get a proper test.
 
+## 11–12 December 2026: animals at night
+
+**Goal (my idea):** recognise the animal's shape, name the species, and later warn when
+it's approaching; in the HUD, show the animal brighter.
+
+**Done:** trained a 7-class animal detector (deer, wild boar, fox, hare, dog, cat, other)
+on camera-trap photos, many of them infrared at night. Whole camera spots were kept apart
+for testing. Colab's free GPU ran out at epoch 27, so I saved the checkpoint and continued
+the next day on another account up to epoch 60. Outlines come from MobileSAM.
+
+| At night (unseen camera spots) | Found | Right species |
+|---|---|---|
+| Deer (27) | 74% | 70% |
+| Fox (38) | 100% | 97% |
+| Cat (24) | 96% | 50% |
+| Hare (25) | 52% | 36% |
+| Wild boar | only 1 test example: not measurable | |
+
+**What I learned:**
+- Deer and foxes work well at night. Small or similar animals get mixed up, but "an animal
+  is there" is found much more often than the exact name.
+- The outlines follow the real shape (legs, head, tail) on clear animals.
+- Wild boar is the gap: almost all boar photos come from one or two camera spots.
+
+**Next:** more boar and roe-deer data (ideally thermal, from roads), then the
+"approaching" warning on video.
+
 ---
 
 ## Next steps
@@ -344,7 +371,9 @@ data and a dataset that has GPS, they get a proper test.
 - [ ] Show clip reviewed by Dad (first user feedback)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [ ] Combine thermal + normal camera (and test on hot-night data)
-- [ ] Add deer and wild boar to the detector
+- [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
+- [ ] More wild boar / roe deer data, ideally thermal from roads
+- [ ] "Approaching" warning for animals on video
 
 <!--
 Template for new entries:

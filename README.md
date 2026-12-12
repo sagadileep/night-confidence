@@ -84,6 +84,10 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![Pedestrians found at night by distance](docs/eval_distance_night.png)
 
+- **Animals at night.** Trained on camera-trap photos (44% infrared at night) and tested on camera spots it had never seen, the animal model finds **74% of deer and 100% of foxes at night**, and names them correctly almost every time it finds them. It also outlines the animal's shape. Wild boar could not be tested yet (too few camera spots). Details: [eval/ANIMALS.md](eval/ANIMALS.md).
+
+![Animal outlines at night](docs/animal_outlines.jpg)
+
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Results on real night footage
