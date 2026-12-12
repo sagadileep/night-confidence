@@ -130,6 +130,9 @@ def main():
     ap.add_argument('--max-width', type=int, default=1280)
     ap.add_argument('--runway', action='store_true', help='draw runway-style lights along the road edges')
     ap.add_argument('--road-model', default='weights/yolop-640-640.onnx')
+    ap.add_argument('--steady', default='3/5',
+                    help='show a hazard only once it was seen in K of the last N frames (K/N); it stays on while seen '
+                         'at least once in the last N. "1/1" shows every single detection. See eval/RANGE.md')
     import sys
     if len(sys.argv) == 1:
         # Started from IDLE (F5) without arguments: ask for the video instead.
@@ -151,6 +154,8 @@ def main():
     alert = 0.0
     n = 0
     runway = None
+    k_need, n_win = (int(v) for v in args.steady.split('/'))
+    history = {}   # track id -> {'seen': last N booleans, 'box', 'cls', 'on'}
     if args.runway:
         from runway import RunwayLights
         runway = RunwayLights(args.road_model)
@@ -169,12 +174,29 @@ def main():
             runway.draw(view, n / fps)   # lights first, so hazard frames stay on top
         big = 0.0
         count = 0
+        now = {}
         for b in res.boxes:
-            cls = int(b.cls[0])
+            if b.id is None and k_need > 1:   # not tracked yet: cannot be confirmed
+                continue
+            tid = int(b.id[0]) if b.id is not None else -len(now) - 1
             box = b.xyxy[0].tolist()
             if box[3] < args.ground * H:   # ground check: real road users stand on the ground
                 continue
-            draw_frame(view, box, HAZARDS[cls] if args.labels else None)
+            now[tid] = (int(b.cls[0]), box)
+        for tid in set(history) | set(now):
+            h = history.setdefault(tid, {'seen': [], 'on': False})
+            h['seen'] = (h['seen'] + [tid in now])[-n_win:]
+            if tid in now:
+                h['cls'], h['box'] = now[tid]
+            hits = sum(h['seen'])
+            h['on'] = hits >= k_need or (h['on'] and hits > 0)   # steady rule, with hold
+            if hits == 0:
+                del history[tid]
+        for h in history.values():
+            if not h['on']:
+                continue
+            box = h['box']
+            draw_frame(view, box, HAZARDS[h['cls']] if args.labels else None)
             count += 1
             big = max(big, (box[3] - box[1]) / H)
         alert = 0.8 * alert + 0.2 * (1.0 if big > 0.35 else 0.0)

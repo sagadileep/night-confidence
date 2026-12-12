@@ -479,6 +479,10 @@ sensor noise added back. The warning only turns on when the person is seen in 3 
 96% by 100 m, and once on, the warning stays on 99% of the time. That's enough for a calm stop at 100 km/h for
 most people, and for hard braking at 120 km/h for 3 in 4.
 
+**Also:** the prototype (`night_confidence_demo.py`) now uses the same rule by default: a hazard frame only
+appears once the object was seen in 3 of the last 5 frames, and stays while it is seen at least once in the last 5
+(`--steady 1/1` switches it off).
+
 **Limits:** it's a simulation: grey border instead of a real far scene (so false alarms can't be measured), a person
 standing still, a straight road, no rain or fog. Real thermal driving video is the next check.
 
