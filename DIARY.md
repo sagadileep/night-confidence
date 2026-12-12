@@ -527,6 +527,23 @@ Then tested on the Berlin nights (laptop) and on the Korean KAIST camera, which 
 
 ---
 
+## 12 December 2026 (evening): videos for Dad, and the in-car experience
+
+**What we did:**
+- A 68-second "what we built so far" video from the real test footage (camera vs thermal on dark roads, the Berlin night
+  drive with steady warnings, the 120 km/h warning distance, animals), in English and Telugu for my dad. Private,
+  because it uses research-dataset images.
+- Checked what production cars do: BMW and Audi night vision recognise people at about 100 m (their manuals), while
+  120 km/h needs about 190 m or more. Our simulated 231 m with a zoom thermal view is the interesting gap.
+- A 31-second concept video of the actual experience: real dark-country-road footage seen through a windscreen,
+  first without, then with Night Confidence (gently lifted view, an amber frame around a deer at the roadside from
+  150 m, a small HUD with speed and "Deer at the roadside"). The deer and the HUD are added and the video says so.
+  English and Telugu. Script: `concept/make_hud_experience.py`.
+
+**Next:** my dad's feedback on the videos.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -538,7 +555,7 @@ Then tested on the Berlin nights (laptop) and on the Korean KAIST camera, which 
 - [x] Detection by distance vs stopping distance (up to 60 m)
 - [x] Warning distance for 100–120 km/h, and pixels needed (shrunk thermal frames)
 - [ ] Real long-range thermal footage (150–250 m)
-- [ ] Show clip reviewed by Dad (first user feedback)
+- [ ] Dad's feedback on the progress and experience videos (sent 12 Dec)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
