@@ -4,6 +4,8 @@
 
 Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen
 
+**The goal: full darkness, where human eyes alone are not enough.** Extra training data is welcome, but every result is judged by how well it works in the dark, and nothing may make it worse there.
+
 📓 **[Project diary](DIARY.md):** how the project grew, from the first idea to the latest test, including what went wrong.
 
 ![Night Confidence prototype on real night footage: without (left) and with (right)](docs/demo.gif)
@@ -66,13 +68,11 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 - **Night is the real problem.** The same detector finds 77% of nearby pedestrians by day but only 58% at night. For cyclists and motorbikes it drops from 60% to 28%.
 - **Brightening helps the driver, not the AI.** Running detection on the brightened image did not help, and for vehicles it found 10 points fewer. So the prototype now detects on the original frame and brightens only the driver's view.
 - **One of my own filters was wrong.** The billboard filter removed 12 points of nearby pedestrians on real dashcam images, so it is now off by default.
-- **Training on night images closes much of the gap.** I trained the detector on about 1,740 other night images in Colab. On the same 2,000 test images, it now finds **67%** of nearby pedestrians (was 58%) and **90%** of nearby vehicles (was 75%). The price: a few more false alarms, and somewhat weaker by day for cyclists.
+- **Training on night images closes much of the gap.** I trained the detector on about 1,740 other night images in Colab. On the same 2,000 test images, it now finds **67%** of nearby pedestrians (was 58%) and **90%** of nearby vehicles (was 75%). The price: a few more false alarms.
 
 ![Before and after night training](docs/eval_night_before_after.png)
 
-- **One model for day and night.** Trained on a mix of day, night and dusk images, it keeps the night gains (66% of nearby pedestrians, 91% of vehicles) and is as good as or better than the original by day. Details: [eval/RESULTS.md](eval/RESULTS.md), section 5.
-
-![Three models compared](docs/eval_three_models.png)
+- **Adding day and dusk images to the training** keeps the night results (66% of nearby pedestrians, 91% of vehicles) and makes the model steadier at dusk, when the system switches on. Details: [eval/RESULTS.md](eval/RESULTS.md), section 5.
 
 - **A thermal camera sees what the normal camera misses.** On 311 real night scenes filmed by both cameras at once (FLIR ADAS), the same detector found **84%** of nearby pedestrians in the thermal image but only **61%** in the normal image, with fewer false alarms. And this was without ever training it on thermal images. It still found 87% of people who looked *colder* than a sun-heated road, because it recognises shape, not just heat. Details: [eval/THERMAL.md](eval/THERMAL.md).
 
@@ -88,7 +88,7 @@ The videos show the idea; this test measures it. I ran the prototype's detector 
 
 ![Animal outlines at night](docs/animal_outlines.jpg)
 
-- **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. By day the combination helps a bit (+2 to +4 points). Details: [eval/FUSION.md](eval/FUSION.md).
+- **Combining both cameras.** At night, thermal does almost all the work: with a calm alert threshold (≤ 0.2 false alarms per frame) it finds 82% of nearby people, and adding the normal camera changes little. The camera stays as a backup for the cases thermal misses. Details: [eval/FUSION.md](eval/FUSION.md).
 
 Full method, tables, confidence ranges and limits: [eval/RESULTS.md](eval/RESULTS.md).
 

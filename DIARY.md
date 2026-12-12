@@ -379,6 +379,16 @@ nearby people found at fixed false-alarm budgets.
 **Decision:** thermal leads at night; the camera is the backup. Next: confirm objects over
 several frames, so single-frame false alarms never reach the driver.
 
+## 12 December 2026: the main rule
+
+**My rule:** Night Confidence is for **full darkness, where human eyes alone are not
+enough**. We can train on as much data as we like (day, dusk, city), but every result is
+judged by how it works in the dark, and nothing may make it worse there. Day numbers are
+only background; the main story shows night results only.
+
+**Next:** measure the darkest scenes on their own (no streetlights), because most of our
+night test images are lit city streets.
+
 ---
 
 ## Next steps
@@ -396,6 +406,7 @@ several frames, so single-frame false alarms never reach the driver.
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [ ] Confirm objects over several frames (cut flickering false alarms)
 - [ ] Test on hot-night data
+- [ ] Results for the darkest scenes only (no streetlights)
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads
 - [ ] "Approaching" warning for animals on video
