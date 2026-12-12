@@ -435,6 +435,14 @@ same moment, improved labels from the research community. Split by how lit the r
 
 **Next:** train thermal on FLIR + KAIST together; update the pitch deck with all the numbers.
 
+## 12 December 2026: pitch deck updated with the measured results
+
+Three new slides after the stress test: "Measured, not claimed" (49% for the camera on the
+darkest roads, 3× more with thermal on dark roads, 93% with thermal trained on thermal, 82%
+at 40–60 m), "Where eyes fail" (the KAIST dark-road and distance charts) and "Animals at night"
+(deer 74%, fox 100%, outlines, wild boar still untested). The billboard-filter, prototype and
+next-step slides now match what the measurements showed.
+
 ---
 
 ## Next steps
@@ -455,6 +463,7 @@ same moment, improved labels from the research community. Split by how lit the r
 - [x] Results for the darkest scenes only (camera models, BDD100K)
 - [x] Thermal vs camera on darker roads and a new thermal camera (KAIST)
 - [ ] Train thermal on several cameras (FLIR + KAIST)
+- [x] Pitch deck updated with measured results
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads
 - [ ] "Approaching" warning for animals on video
