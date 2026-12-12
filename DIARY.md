@@ -445,6 +445,27 @@ next-step slides now match what the measurements showed.
 
 ---
 
+## 12 December 2026: how early must the warning come at 100–120 km/h?
+
+**Goal:** my target: find and warn early enough to slow down safely at 100–120 km/h.
+
+**What we did:** worked out the warning distance needed (speed × reaction time + braking distance).
+For older drivers I used 2.5 s reaction and firm, calm braking: **191 m at 100 km/h, 257 m at 120 km/h**.
+Then measured how many pixels a person must have to be found: 311 night thermal frames shrunk up to 6×
+(6,186 people from 5 to 200+ px tall), calm false-alarm level.
+
+**Result:** about 20 px tall → 3 in 4 found in a single frame; 14 px → 1 in 2; under 10 px → almost
+nothing. Running the thermal model on a 1280 px enlarged image helps small people a lot (32% → 51% at
+14–20 px). Turned into lenses: a wide 640×512 thermal camera reaches only about 65–95 m. For 250 m we need a
+12° tele thermal view (pointed along the road with map + GPS on curves) or a 1280×1024 thermal sensor
+with a 24° lens. Radar can tell thermal where to look.
+
+**Limits:** shrinking doesn't imitate rain, fog or warm summer nights. People only, not deer yet.
+
+**Next:** confirm objects over several frames on real video, to see how much earlier a steady warning comes.
+
+---
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -454,7 +475,8 @@ next-step slides now match what the measurements showed.
 - [x] Test on thermal driving images (Teledyne FLIR ADAS dataset)
 - [x] Train the detector on thermal images and re-test
 - [x] Detection by distance vs stopping distance (up to 60 m)
-- [ ] Long-range test (80–150 m) for 100 km/h country roads
+- [x] Warning distance for 100–120 km/h, and pixels needed (shrunk thermal frames)
+- [ ] Real long-range thermal footage (150–250 m)
 - [ ] Show clip reviewed by Dad (first user feedback)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)

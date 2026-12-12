@@ -1,0 +1,49 @@
+{
+ "t_system": 0.3,
+ "cases": [
+  {
+   "label": "Target: older driver, calm braking (2.5 s, 3.4 m/s\u00b2)",
+   "t_driver": 2.5,
+   "decel": 3.4
+  },
+  {
+   "label": "Older driver, hard braking on wet road (2.5 s, 6 m/s\u00b2)",
+   "t_driver": 2.5,
+   "decel": 6.0
+  },
+  {
+   "label": "Alert driver, full braking on dry road (1.5 s, 8 m/s\u00b2)",
+   "t_driver": 1.5,
+   "decel": 8.0
+  }
+ ],
+ "metres": {
+  "Target: older driver, calm braking (2.5 s, 3.4 m/s\u00b2)": {
+   "50": 67,
+   "70": 110,
+   "80": 135,
+   "100": 191,
+   "110": 223,
+   "120": 257,
+   "130": 293
+  },
+  "Older driver, hard braking on wet road (2.5 s, 6 m/s\u00b2)": {
+   "50": 55,
+   "70": 86,
+   "80": 103,
+   "100": 142,
+   "110": 163,
+   "120": 186,
+   "130": 210
+  },
+  "Alert driver, full braking on dry road (1.5 s, 8 m/s\u00b2)": {
+   "50": 37,
+   "70": 59,
+   "80": 71,
+   "100": 98,
+   "110": 113,
+   "120": 129,
+   "130": 147
+  }
+ }
+}
