@@ -389,6 +389,29 @@ only background; the main story shows night results only.
 **Next:** measure the darkest scenes on their own (no streetlights), because most of our
 night test images are lit city streets.
 
+## 12 December 2026: the darkest scenes
+
+**Why:** my main rule says full darkness comes first, but most "night" test images are lit
+city streets.
+
+**Done:** sorted the 2,000 BDD100K night images by how much of the road area is lit and
+compared the darkest third with the rest.
+
+| Nearby people found (normal camera) | Darkest | Middle | Brightest |
+|---|---|---|---|
+| Original model | 49% | 53% | 62% |
+| Day + night model | 58% | 60% | 69% |
+
+**What I learned:**
+- The camera gets worse exactly where my product is needed: in the dark.
+- Night training still helps in the darkest third, and adding day and dusk images did not
+  make the dark scenes worse. The rule holds.
+- The thermal test data (FLIR) has no truly dark roads, only lit streets. Thermal looks
+  equally good day and night (it sees heat, not light), but that is not yet a measurement
+  on dark roads.
+
+**Next:** a thermal + camera dataset with truly dark roads (KAIST or LLVIP).
+
 ---
 
 ## Next steps
@@ -406,7 +429,8 @@ night test images are lit city streets.
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [ ] Confirm objects over several frames (cut flickering false alarms)
 - [ ] Test on hot-night data
-- [ ] Results for the darkest scenes only (no streetlights)
+- [x] Results for the darkest scenes only (camera models, BDD100K)
+- [ ] Thermal vs camera on truly dark roads (KAIST / LLVIP)
 - [x] Animal detector: deer, fox, hare, dog, cat (wild boar not yet testable)
 - [ ] More wild boar / roe deer data, ideally thermal from roads
 - [ ] "Approaching" warning for animals on video
