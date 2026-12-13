@@ -1,0 +1,229 @@
+"""Night Confidence in CARLA: the same drive at night and by day, the day layer, and calm hazard frames.
+
+Runs on Windows with the CARLA 0.9.15 package (CarlaUE4.exe running) and Python 3.10:
+    py -3.10 -m pip install carla==0.9.15 numpy opencv-python
+    py -3.10 nc_carla.py --test          # 3 test frames -> out/test_*.jpg (check the look first)
+    py -3.10 nc_carla.py                 # full drive -> out/*.mp4 + out/results.json
+
+How it works
+* The car is moved along the road by the script (not by physics), so every output frame can be rendered twice
+  from exactly the same position: once with night weather, once with day weather. The two images line up pixel-perfectly.
+* Night view + day layer (DAY_ALPHA, default 0.45) on the static scene only: sky, people, bikes and cars always come
+  from the night image (semantic segmentation decides which pixels are which).
+* Hazard frames: people and cyclists from the simulator's ground truth (it stands in for the thermal detector that
+  was measured separately on real data), shown once they are closer than DETECT_RANGE metres.
+* Measurement: for every person, the distance at which they first become visible to the eye in the plain night
+  image (contrast against their surroundings), versus the distance at which the frame appears.
+"""
+import argparse, json, math, os, queue, time
+import numpy as np, cv2
+import carla
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--host', default='127.0.0.1'); ap.add_argument('--port', type=int, default=2000)
+ap.add_argument('--town', default='Town07')
+ap.add_argument('--seconds', type=float, default=24.0)
+ap.add_argument('--speed', type=float, default=70.0, help='km/h')
+ap.add_argument('--width', type=int, default=1280); ap.add_argument('--height', type=int, default=720)
+ap.add_argument('--fov', type=float, default=80.0)
+ap.add_argument('--night-ev', type=float, default=7.5, help='night camera exposure (EV100): lower = brighter')
+ap.add_argument('--day-ev', type=float, default=11.5, help='day camera exposure (EV100)')
+ap.add_argument('--alpha', type=float, default=0.45, help='strength of the day layer')
+ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when a hazard frame appears')
+ap.add_argument('--start', type=int, default=0, help='index of the spawn point to start from')
+ap.add_argument('--settle', type=int, default=1, help='ticks after a weather change before capturing')
+ap.add_argument('--test', action='store_true')
+ap.add_argument('--out', default='out')
+args = ap.parse_args()
+os.makedirs(args.out, exist_ok=True)
+FPS = 30
+W, H = args.width, args.height
+PERSON_TAGS = (12, 13)           # Pedestrian, Rider (CARLA 0.9.14+ semantic tags)
+DYNAMIC_TAGS = (12, 13, 14, 15, 16, 18, 19)
+SKY_TAG = 11
+AMBER = (64, 190, 255)
+
+client = carla.Client(args.host, args.port); client.set_timeout(120.0)
+world = client.get_world()
+if world.get_map().name.split('/')[-1] != args.town:
+    print('loading', args.town); world = client.load_world(args.town); time.sleep(5)
+bl = world.get_blueprint_library(); mp = world.get_map()
+
+settings = world.get_settings(); orig_settings = world.get_settings()
+settings.synchronous_mode = True; settings.fixed_delta_seconds = 1.0 / 60   # two ticks (night, day) per output frame
+world.apply_settings(settings)
+
+NIGHT = carla.WeatherParameters(cloudiness=15.0, precipitation=0.0, sun_altitude_angle=-90.0, sun_azimuth_angle=0.0,
+                                fog_density=2.0, wetness=0.0)
+DAY = carla.WeatherParameters(cloudiness=35.0, precipitation=0.0, sun_altitude_angle=40.0, sun_azimuth_angle=120.0,
+                              fog_density=0.0, wetness=0.0)
+
+actors = []
+try:
+    # ---------- route along the road ----------
+    sps = mp.get_spawn_points()
+    start = mp.get_waypoint(sps[args.start % len(sps)].location, project_to_road=True, lane_type=carla.LaneType.Driving)
+    step = args.speed / 3.6 / FPS
+    n_frames = 3 if args.test else int(args.seconds * FPS)
+    route, wp = [], start
+    for _ in range(n_frames + 2000):
+        route.append(wp.transform)
+        nxt = wp.next(step)
+        if not nxt: break
+        wp = min(nxt, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
+    if len(route) < n_frames + 10: raise SystemExit('route too short from this start: try --start with another number')
+
+    def along(d):                      # transform d metres along the route
+        return route[min(len(route) - 1, int(d / step))]
+
+    def offset(tf, right, fwd=0.0):
+        f, r = tf.get_forward_vector(), tf.get_right_vector()
+        return carla.Location(tf.location.x + f.x * fwd + r.x * right, tf.location.y + f.y * fwd + r.y * right, tf.location.z + 1.0)
+
+    # ---------- ego car + cameras ----------
+    t0f = carla.Transform(carla.Location(route[0].location.x, route[0].location.y, route[0].location.z + 0.5), route[0].rotation)
+    ego = world.spawn_actor(bl.find('vehicle.lincoln.mkz_2020'), t0f); actors.append(ego)
+    ego.set_simulate_physics(False)
+    ego.set_light_state(carla.VehicleLightState(carla.VehicleLightState.LowBeam | carla.VehicleLightState.Position))
+    cam_tf = carla.Transform(carla.Location(x=1.6, z=1.45))
+
+    def cam(kind, ev=None):
+        b = bl.find(kind)
+        b.set_attribute('image_size_x', str(W)); b.set_attribute('image_size_y', str(H)); b.set_attribute('fov', str(args.fov))
+        if kind == 'sensor.camera.rgb':
+            b.set_attribute('motion_blur_intensity', '0.0')
+            b.set_attribute('exposure_mode', 'histogram')
+            b.set_attribute('exposure_min_bright', str(ev)); b.set_attribute('exposure_max_bright', str(ev))
+        s = world.spawn_actor(b, cam_tf, attach_to=ego); actors.append(s)
+        q = queue.Queue(); s.listen(q.put); return q
+
+    q_night = cam('sensor.camera.rgb', args.night_ev)
+    q_day = cam('sensor.camera.rgb', args.day_ev)
+    q_seg = cam('sensor.camera.semantic_segmentation')
+    q_inst = cam('sensor.camera.instance_segmentation')
+    q_dep = cam('sensor.camera.depth')
+
+    # ---------- people and a cyclist along the road ----------
+    total = n_frames * step
+    walkers = []                         # (actor, start_location, direction vector, speed)
+    plan = [(0.40, 3.2, 0.0, 0.0), (0.62, 2.6, 1.0, 1.1), (0.80, -3.5, 0.0, 0.0), (0.92, 4.0, -1.0, 0.9)]  # (fraction, right offset, cross dir, speed)
+    if args.test: plan = [(0.0, 3.0, 0.0, 0.0)]
+    wbps = bl.filter('walker.pedestrian.*')
+    for k, (fr, right, cross, spd) in enumerate(plan):
+        tf = along(60 if args.test else fr * total + 60)
+        loc = offset(tf, right)
+        b = wbps[(k * 7) % len(wbps)]
+        if b.has_attribute('is_invincible'): b.set_attribute('is_invincible', 'false')
+        w = world.try_spawn_actor(b, carla.Transform(loc, carla.Rotation(yaw=tf.rotation.yaw + (90 if cross < 0 else -90 if cross > 0 else 0))))
+        if w is None: continue
+        actors.append(w)
+        r = tf.get_right_vector(); d = carla.Vector3D(-r.x * cross, -r.y * cross, 0) if cross else carla.Vector3D(0, 0, 0)
+        walkers.append((w, d, spd))
+    bike = None
+    if not args.test:
+        tfb = along(0.22 * total + 60)
+        bike = world.try_spawn_actor(bl.find('vehicle.diamondback.century'), carla.Transform(offset(tfb, 1.4), tfb.rotation))
+        if bike: actors.append(bike); bike.set_simulate_physics(False)
+    bike_d0 = 0.22 * total + 60
+
+    def get(q, frame):
+        while True:
+            x = q.get(timeout=60)
+            if x.frame == frame: return x
+
+    def to_np(img):
+        return np.frombuffer(img.raw_data, np.uint8).reshape(img.height, img.width, 4)
+
+    def lum(a): return cv2.cvtColor(a, cv2.COLOR_BGR2GRAY).astype(np.float32)
+
+    def rr(img, x0, y0, x1, y1, col, t, r):
+        for (cx, cy, a0) in ((x0 + r, y0 + r, 180), (x1 - r, y0 + r, 270), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90)):
+            cv2.ellipse(img, (cx, cy), (r, r), a0, 0, 90, col, t, cv2.LINE_AA)
+        for a, b in (((x0 + r, y0), (x1 - r, y0)), ((x0 + r, y1), (x1 - r, y1)), ((x0, y0 + r), (x0, y1 - r)), ((x1, y0 + r), (x1, y1 - r))):
+            cv2.line(img, a, b, col, t, cv2.LINE_AA)
+
+    def hazard(img, box, k):
+        x0, y0, x1, y1 = box
+        pad = max(6, int((x1 - x0) * 0.25)); x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad // 2
+        r = max(5, min(16, (x1 - x0) // 4))
+        glow = np.zeros_like(img); rr(glow, x0, y0, x1, y1, AMBER, 8, r)
+        cv2.add(img, (cv2.GaussianBlur(glow, (0, 0), 6) * 0.7 * k).astype(np.uint8), dst=img)
+        lay = img.copy(); rr(lay, x0, y0, x1, y1, AMBER, 2, r)
+        cv2.addWeighted(lay, k, img, 1 - k, 0, dst=img)
+
+    if not args.test:
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        v_night = cv2.VideoWriter(os.path.join(args.out, 'night_only.mp4'), fourcc, FPS, (W, H))
+        v_nc = cv2.VideoWriter(os.path.join(args.out, 'night_confidence.mp4'), fourcc, FPS, (W, H))
+        v_sbs = cv2.VideoWriter(os.path.join(args.out, 'side_by_side.mp4'), fourcc, FPS, (W, H // 2))
+    seen_eye, seen_frame, fade = {}, {}, {}
+    t0 = time.time()
+    for i in range(n_frames):
+        tf = route[i] if not args.test else along(0)
+        ego.set_transform(tf)
+        if bike:
+            tb = along(bike_d0 + i * (18 / 3.6) / FPS); bike.set_transform(carla.Transform(offset(tb, 1.4), tb.rotation))
+        for w, d, spd in walkers:
+            w.apply_control(carla.WalkerControl(direction=d, speed=spd))
+        # night tick(s)
+        world.set_weather(NIGHT)
+        for _ in range(args.settle): world.tick()
+        f_night = world.tick()
+        night = to_np(get(q_night, f_night))[:, :, :3].copy()
+        seg = to_np(get(q_seg, f_night))[:, :, 2]
+        inst = to_np(get(q_inst, f_night))
+        dep_raw = to_np(get(q_dep, f_night)).astype(np.float32)
+        depth = (dep_raw[:, :, 2] + dep_raw[:, :, 1] * 256 + dep_raw[:, :, 0] * 65536) / (256 ** 3 - 1) * 1000.0
+        # day tick(s), same position
+        world.set_weather(DAY)
+        for _ in range(args.settle): world.tick()
+        f_day = world.tick()
+        day = to_np(get(q_day, f_day))[:, :, :3].copy()
+        # drain day-camera images taken on night ticks and vice versa
+        for q in (q_night, q_day, q_seg, q_inst, q_dep):
+            while not q.empty(): q.get_nowait()
+
+        # day layer on the static scene only
+        keep_night = np.isin(seg, DYNAMIC_TAGS) | (seg == SKY_TAG)
+        a = (~keep_night).astype(np.float32)
+        a = cv2.GaussianBlur(a, (0, 0), 2.0) * args.alpha
+        out = (night.astype(np.float32) * (1 - a[:, :, None]) + day.astype(np.float32) * a[:, :, None]).astype(np.uint8)
+
+        # people / riders: boxes, distance, eye visibility
+        pm = np.isin(inst[:, :, 2], PERSON_TAGS)
+        ids = (inst[:, :, 1].astype(np.int32) + inst[:, :, 0].astype(np.int32) * 256)
+        L = lum(night)
+        for pid in np.unique(ids[pm]):
+            m = pm & (ids == pid)
+            if m.sum() < 6: continue
+            ys, xs = np.nonzero(m)
+            box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+            dist = float(np.median(depth[m]))
+            x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
+            ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
+            contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
+            if contrast > 12 and m.sum() > 30 and pid not in seen_eye: seen_eye[int(pid)] = dist
+            if dist <= args.detect_range:
+                if pid not in seen_frame: seen_frame[int(pid)] = dist
+                fade[int(pid)] = min(1.0, fade.get(int(pid), 0) + 1 / 8)
+                hazard(out, box, fade[int(pid)])
+        if args.test:
+            cv2.imwrite(os.path.join(args.out, f'test_{i}_night.jpg'), night)
+            cv2.imwrite(os.path.join(args.out, f'test_{i}_day.jpg'), day)
+            cv2.imwrite(os.path.join(args.out, f'test_{i}_nc.jpg'), out)
+        else:
+            v_night.write(night); v_nc.write(out)
+            v_sbs.write(np.hstack([cv2.resize(night, (W // 2, H // 2)), cv2.resize(out, (W // 2, H // 2))]))
+        if i % 30 == 0: print(f'frame {i}/{n_frames}  ({(i + 1) / (time.time() - t0):.1f} frames/s)', flush=True)
+
+    if not args.test:
+        for v in (v_night, v_nc, v_sbs): v.release()
+    res = dict(speed_kmh=args.speed, detect_range_m=args.detect_range, day_alpha=args.alpha,
+               people={str(k): dict(first_visible_to_eye_m=seen_eye.get(k), frame_shown_at_m=v) for k, v in seen_frame.items()})
+    json.dump(res, open(os.path.join(args.out, 'results.json' if not args.test else 'test_results.json'), 'w'), indent=1)
+    print(json.dumps(res, indent=1)); print('done ->', os.path.abspath(args.out))
+finally:
+    world.apply_settings(orig_settings)
+    for a in actors[::-1]:
+        try: a.destroy()
+        except Exception: pass
