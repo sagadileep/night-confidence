@@ -26,7 +26,7 @@ ap.add_argument('--seconds', type=float, default=24.0)
 ap.add_argument('--speed', type=float, default=70.0, help='km/h')
 ap.add_argument('--width', type=int, default=1280); ap.add_argument('--height', type=int, default=720)
 ap.add_argument('--fov', type=float, default=80.0)
-ap.add_argument('--night-ev', type=float, default=10.5, help='night camera exposure (EV100): lower = brighter')
+ap.add_argument('--night-ev', type=float, default=12.5, help='night camera exposure (EV100): lower = brighter')
 ap.add_argument('--day-ev', type=float, default=9.5, help='day camera exposure (EV100)')
 ap.add_argument('--alpha', type=float, default=0.45, help='strength of the day layer')
 ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when a hazard frame appears')
@@ -70,8 +70,27 @@ try:
         route.append(wp.transform)
         nxt = wp.next(step)
         if not nxt: break
-        wp = min(nxt, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
-    if len(route) < n_frames + 10: raise SystemExit('route too short from this start: try --start with another number')
+        w2 = min(nxt, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
+        if abs(((w2.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180) > 25: break   # no sharp turns
+        wp = w2
+    if len(route) < n_frames + 10 and not args.test:
+        best = None
+        for si in range(len(sps)):          # find the start with the longest straight-ish road
+            w0 = mp.get_waypoint(sps[si].location, project_to_road=True, lane_type=carla.LaneType.Driving); n = 0
+            while n < n_frames + 10:
+                nx = w0.next(step)
+                if not nx: break
+                w1 = min(nx, key=lambda w: abs(((w.transform.rotation.yaw - w0.transform.rotation.yaw + 180) % 360) - 180))
+                if abs(((w1.transform.rotation.yaw - w0.transform.rotation.yaw + 180) % 360) - 180) > 25: break
+                w0 = w1; n += 1
+            if best is None or n > best[1]: best = (si, n)
+            if n >= n_frames + 10: break
+        print('using start', best[0], 'with', best[1], 'frames of road')
+        n_frames = min(n_frames, best[1] - 10)
+        route, wp = [], mp.get_waypoint(sps[best[0]].location, project_to_road=True, lane_type=carla.LaneType.Driving)
+        for _ in range(n_frames + 10):
+            route.append(wp.transform)
+            nx = wp.next(step); wp = min(nx, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
 
     def along(d):                      # transform d metres along the route
         return route[min(len(route) - 1, int(d / step))]
