@@ -276,7 +276,7 @@ try:
         # runway lights: fixed to the lane edges, reaching as far as the car needs to stop calmly
         if not args.no_runway:
             reach = v * (0.3 + 2.5) + v * v / (2 * 3.4)
-            glow = np.zeros_like(out); core = np.zeros_like(out)
+            glow = np.zeros_like(out); core = np.zeros_like(out); n_drawn = n_hidden = n_off = 0
             first = int(math.ceil((s_pos + 4) / 6.0)); last = int((s_pos + reach) / 6.0)
             for kk in range(first, last + 1):
                 d_w = kk * 6.0; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
@@ -286,31 +286,37 @@ try:
                     pr = project(P)
                     if pr is None: continue
                     u, vv, x = pr
-                    if not (0 <= u < W and 0 <= vv < H): continue
-                    if depth[int(vv), int(u)] < x - 2.0: continue          # hidden behind something
+                    if not (0 <= u < W and 0 <= vv < H): n_off += 1; continue
+                    if depth[int(vv), int(u)] < x - 2.0: n_hidden += 1; continue          # hidden behind something
+                    n_drawn += 1
                     k = max(0.15, 1 - ((d_w - s_pos) / reach) ** 1.5)
                     rad = max(1.5, min(9.0, 260.0 / x))
                     col = tuple(int(c * k) for c in (255, 228, 175))     # blue-white (BGR)
                     cv2.circle(glow, (int(u), int(vv)), int(rad * 3), col, -1, cv2.LINE_AA)
                     cv2.circle(core, (int(u), int(vv)), max(1, int(rad)), tuple(int(255 * k) for _ in range(3)), -1, cv2.LINE_AA)
+            if args.test: print(f'runway lights: drawn {n_drawn}, hidden {n_hidden}, off-screen {n_off}, reach {reach:.0f} m', flush=True)
             cv2.add(out, (cv2.GaussianBlur(glow, (0, 0), 6) * 0.55).astype(np.uint8), dst=out)
             cv2.add(out, (cv2.GaussianBlur(core, (0, 0), 1.2) * 0.9).astype(np.uint8), dst=out)
 
-        # hazards: box from the projected 3D bounding box, object pixels from depth; distance; eye visibility
+        # hazards: pixels from the instance camera (instance id = actor id), distance from depth, eye visibility
+        ids = (inst[:, :, 1].astype(np.int32) + inst[:, :, 0].astype(np.int32) * 256)
         L = lum(night)
+        dbg = out.copy() if args.test else None
         for act in hazards:
-            try: verts = act.bounding_box.get_world_vertices(act.get_transform())
-            except Exception: continue
-            pts = [project(vx) for vx in verts]
-            if any(p_ is None for p_ in pts): continue
-            us = [p_[0] for p_ in pts]; vs = [p_[1] for p_ in pts]; dist = min(p_[2] for p_ in pts)
-            x0, y0, x1, y1 = int(max(0, min(us))), int(max(0, min(vs))), int(min(W - 1, max(us))), int(min(H - 1, max(vs)))
-            if x1 - x0 < 1 or y1 - y0 < 1: continue
-            dbox = depth[y0:y1 + 1, x0:x1 + 1]
-            m = np.zeros((H, W), bool); m[y0:y1 + 1, x0:x1 + 1] = np.abs(dbox - dist) < 2.5
-            if m.sum() < 4: continue                       # hidden behind something
-            pid = int(act.id); box = (x0, y0, x1, y1)
-            pad = max(4, (x1 - x0))
+            pid = int(act.id)
+            m = ids == pid
+            if args.test:      # debug: where the projection puts this actor (red) vs where it really is (green)
+                try:
+                    pts = [project(vx) for vx in act.bounding_box.get_world_vertices(act.get_transform())]
+                    if all(p_ is not None for p_ in pts):
+                        cv2.rectangle(dbg, (int(min(p_[0] for p_ in pts)), int(min(p_[1] for p_ in pts))),
+                                      (int(max(p_[0] for p_ in pts)), int(max(p_[1] for p_ in pts))), (0, 0, 255), 2)
+                except Exception as e: print('projection debug failed:', e)
+            if m.sum() < 4: continue
+            ys, xs = np.nonzero(m); box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+            if args.test: cv2.rectangle(dbg, box[:2], box[2:], (0, 255, 0), 2)
+            dist = float(np.median(depth[m]))
+            x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
             ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
             contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
             if contrast > 12 and m.sum() > 30 and pid not in seen_eye: seen_eye[pid] = dist
@@ -318,6 +324,10 @@ try:
                 if pid not in seen_frame: seen_frame[pid] = dist
                 fade[pid] = min(1.0, fade.get(pid, 0) + 1 / 8)
                 hazard(out, box, fade[pid])
+        if args.test:
+            uniq = np.unique(ids[np.isin(inst[:, :, 2], PERSON_TAGS)])
+            print('hazard actor ids:', [int(h.id) for h in hazards], ' ids seen in instance image:', uniq[:10].tolist(), flush=True)
+            cv2.imwrite(os.path.join(args.out, f'test_{i}_debug.jpg'), dbg)
         if args.test:
             cv2.imwrite(os.path.join(args.out, f'test_{i}_night.jpg'), night)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_day.jpg'), day)
