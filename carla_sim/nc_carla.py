@@ -26,8 +26,8 @@ ap.add_argument('--seconds', type=float, default=24.0)
 ap.add_argument('--speed', type=float, default=70.0, help='km/h')
 ap.add_argument('--width', type=int, default=1280); ap.add_argument('--height', type=int, default=720)
 ap.add_argument('--fov', type=float, default=80.0)
-ap.add_argument('--night-ev', type=float, default=7.5, help='night camera exposure (EV100): lower = brighter')
-ap.add_argument('--day-ev', type=float, default=11.5, help='day camera exposure (EV100)')
+ap.add_argument('--night-ev', type=float, default=10.5, help='night camera exposure (EV100): lower = brighter')
+ap.add_argument('--day-ev', type=float, default=9.5, help='day camera exposure (EV100)')
 ap.add_argument('--alpha', type=float, default=0.45, help='strength of the day layer')
 ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when a hazard frame appears')
 ap.add_argument('--start', type=int, default=0, help='index of the spawn point to start from')
@@ -114,11 +114,17 @@ try:
         loc = offset(tf, right)
         b = wbps[(k * 7) % len(wbps)]
         if b.has_attribute('is_invincible'): b.set_attribute('is_invincible', 'false')
-        w = world.try_spawn_actor(b, carla.Transform(loc, carla.Rotation(yaw=tf.rotation.yaw + (90 if cross < 0 else -90 if cross > 0 else 0))))
-        if w is None: continue
+        w = None
+        for rr_ in (right, right * 0.8, right * 0.6, right * 1.2, 2.0 if right > 0 else -2.0):
+            loc = offset(tf, rr_)
+            w = world.try_spawn_actor(b, carla.Transform(loc, carla.Rotation(yaw=tf.rotation.yaw + (90 if cross < 0 else -90 if cross > 0 else 0))))
+            if w is not None: break
+        if w is None:
+            print('could not place person', k); continue
         actors.append(w)
         r = tf.get_right_vector(); d = carla.Vector3D(-r.x * cross, -r.y * cross, 0) if cross else carla.Vector3D(0, 0, 0)
         walkers.append((w, d, spd))
+    print('people placed:', len(walkers), flush=True)
     bike = None
     if not args.test:
         tfb = along(0.22 * total + 60)
