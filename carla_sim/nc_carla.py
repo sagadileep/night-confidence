@@ -33,6 +33,8 @@ ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when 
 ap.add_argument('--start', type=int, default=0, help='index of the spawn point to start from')
 ap.add_argument('--settle', type=int, default=1, help='ticks after a weather change before capturing')
 ap.add_argument('--test', action='store_true')
+ap.add_argument('--no-runway', action='store_true', help='switch the runway lights off')
+ap.add_argument('--no-brake', action='store_true', help='keep speed even when something crosses')
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
@@ -66,8 +68,9 @@ try:
     step = args.speed / 3.6 / FPS
     n_frames = 3 if args.test else int(args.seconds * FPS)
     route, wp = [], start
+    lanew = []
     for _ in range(n_frames + 2000):
-        route.append(wp.transform)
+        route.append(wp.transform); lanew.append(wp.lane_width)
         nxt = wp.next(step)
         if not nxt: break
         w2 = min(nxt, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
@@ -88,8 +91,9 @@ try:
         print('using start', best[0], 'with', best[1], 'frames of road')
         n_frames = min(n_frames, best[1] - 10)
         route, wp = [], mp.get_waypoint(sps[best[0]].location, project_to_road=True, lane_type=carla.LaneType.Driving)
+        lanew = []
         for _ in range(n_frames + 10):
-            route.append(wp.transform)
+            route.append(wp.transform); lanew.append(wp.lane_width)
             nx = wp.next(step); wp = min(nx, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
 
     def along(d):                      # transform d metres along the route
@@ -151,6 +155,28 @@ try:
         if bike: actors.append(bike); bike.set_simulate_physics(False)
     bike_d0 = 0.22 * total + 60
 
+    # the movie moment: something crosses the dark road ahead
+    animal_bps = [b for b in bl if any(k in b.id.lower() for k in ('deer', 'animal', 'dog', 'cow', 'horse', 'boar', 'fox'))]
+    print('animal blueprints in this CARLA:', [b.id for b in animal_bps][:10], flush=True)
+    crosser, cross_kind, cross_d, cross_state = None, None, 0.70 * total + 40, 'wait'
+    if not args.test:
+        tfc = along(cross_d)
+        for b in animal_bps:
+            crosser = world.try_spawn_actor(b, carla.Transform(offset(tfc, -4.5), carla.Rotation(yaw=tfc.rotation.yaw + 90)))
+            if crosser: cross_kind = 'animal'; break
+        if crosser is None:
+            b = wbps[3 % len(wbps)]
+            for lat in (-4.5, -4.0, -3.5, -3.0):
+                crosser = world.try_spawn_actor(b, carla.Transform(offset(tfc, lat), carla.Rotation(yaw=tfc.rotation.yaw + 90)))
+                if crosser: cross_kind = 'person'; break
+        if crosser:
+            actors.append(crosser)
+            if cross_kind == 'animal':
+                try: crosser.set_simulate_physics(False)
+                except Exception: pass
+        print('crossing:', cross_kind, flush=True)
+    hazards = [w for w, _, _ in walkers] + ([bike] if bike else []) + ([crosser] if crosser else [])
+
     def get(q, frame):
         while True:
             x = q.get(timeout=60)
@@ -183,9 +209,30 @@ try:
         v_sbs = cv2.VideoWriter(os.path.join(args.out, 'side_by_side.mp4'), fourcc, FPS, (W, H // 2))
     seen_eye, seen_frame, fade = {}, {}, {}
     t0 = time.time()
+    V0 = args.speed / 3.6; v = V0; s_pos = 0.0; braking = False
     for i in range(n_frames):
-        tf = route[i] if not args.test else along(0)
+        idx = min(len(route) - 1, int(s_pos / step))
+        tf = route[idx] if not args.test else along(0)
         ego.set_transform(tf)
+        # crossing: starts when the car is 115 m away; car brakes calmly once warned, if not --no-brake
+        if crosser and not args.test:
+            dist_c = cross_d - s_pos
+            if cross_state == 'wait' and dist_c < 115: cross_state = 'go'
+            tfc = along(cross_d); r = tfc.get_right_vector()
+            spd_c = 3.0 if cross_kind == 'animal' else 1.5
+            if cross_state == 'go':
+                if cross_kind == 'animal':
+                    loc = crosser.get_location()
+                    crosser.set_transform(carla.Transform(carla.Location(loc.x + r.x * spd_c / FPS, loc.y + r.y * spd_c / FPS, loc.z), crosser.get_transform().rotation))
+                else:
+                    crosser.apply_control(carla.WalkerControl(direction=carla.Vector3D(r.x, r.y, 0), speed=spd_c))
+            lat = (crosser.get_location().x - tfc.location.x) * r.x + (crosser.get_location().y - tfc.location.y) * r.y
+            in_path = -4.0 < lat < 4.0 and 0 < dist_c < args.detect_range
+            if not args.no_brake:
+                if in_path and cross_state == 'go': braking = True
+                if braking and (lat >= 4.0 or dist_c < 0): braking = False
+        v = max(25 / 3.6, v - 3.0 / FPS) if braking else min(V0, v + 1.5 / FPS)
+        s_pos += v / FPS
         if bike:
             tb = along(bike_d0 + i * (18 / 3.6) / FPS); bike.set_transform(carla.Transform(offset(tb, 1.4), tb.rotation))
         for w, d, spd in walkers:
@@ -214,24 +261,63 @@ try:
         a = cv2.GaussianBlur(a, (0, 0), 2.0) * args.alpha
         out = (night.astype(np.float32) * (1 - a[:, :, None]) + day.astype(np.float32) * a[:, :, None]).astype(np.uint8)
 
-        # people / riders: boxes, distance, eye visibility
-        pm = np.isin(inst[:, :, 2], PERSON_TAGS)
-        ids = (inst[:, :, 1].astype(np.int32) + inst[:, :, 0].astype(np.int32) * 256)
+        # camera pose for projections
+        cam_world = carla.Transform(ego.get_transform().transform(cam_tf.location), ego.get_transform().rotation)
+        Fv, Rv, Uv, C = cam_world.get_forward_vector(), cam_world.get_right_vector(), cam_world.get_up_vector(), cam_world.location
+        foc = W / (2 * math.tan(math.radians(args.fov) / 2))
+
+        def project(P):
+            dx, dy, dz = P.x - C.x, P.y - C.y, P.z - C.z
+            x = dx * Fv.x + dy * Fv.y + dz * Fv.z
+            if x < 0.5: return None
+            y = dx * Rv.x + dy * Rv.y + dz * Rv.z; z = dx * Uv.x + dy * Uv.y + dz * Uv.z
+            return W / 2 + foc * y / x, H / 2 - foc * z / x, x
+
+        # runway lights: fixed to the lane edges, reaching as far as the car needs to stop calmly
+        if not args.no_runway:
+            reach = v * (0.3 + 2.5) + v * v / (2 * 3.4)
+            glow = np.zeros_like(out); core = np.zeros_like(out)
+            first = int(math.ceil((s_pos + 4) / 6.0)); last = int((s_pos + reach) / 6.0)
+            for kk in range(first, last + 1):
+                d_w = kk * 6.0; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
+                half = lanew[j] / 2 - 0.15; rv = t_w.get_right_vector()
+                for side in (-1, 1):
+                    P = carla.Location(t_w.location.x + rv.x * half * side, t_w.location.y + rv.y * half * side, t_w.location.z + 0.08)
+                    pr = project(P)
+                    if pr is None: continue
+                    u, vv, x = pr
+                    if not (0 <= u < W and 0 <= vv < H): continue
+                    if depth[int(vv), int(u)] < x - 2.0: continue          # hidden behind something
+                    k = max(0.15, 1 - ((d_w - s_pos) / reach) ** 1.5)
+                    rad = max(1.5, min(9.0, 260.0 / x))
+                    col = tuple(int(c * k) for c in (255, 228, 175))     # blue-white (BGR)
+                    cv2.circle(glow, (int(u), int(vv)), int(rad * 3), col, -1, cv2.LINE_AA)
+                    cv2.circle(core, (int(u), int(vv)), max(1, int(rad)), tuple(int(255 * k) for _ in range(3)), -1, cv2.LINE_AA)
+            cv2.add(out, (cv2.GaussianBlur(glow, (0, 0), 6) * 0.55).astype(np.uint8), dst=out)
+            cv2.add(out, (cv2.GaussianBlur(core, (0, 0), 1.2) * 0.9).astype(np.uint8), dst=out)
+
+        # hazards: box from the projected 3D bounding box, object pixels from depth; distance; eye visibility
         L = lum(night)
-        for pid in np.unique(ids[pm]):
-            m = pm & (ids == pid)
-            if m.sum() < 6: continue
-            ys, xs = np.nonzero(m)
-            box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
-            dist = float(np.median(depth[m]))
-            x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
+        for act in hazards:
+            try: verts = act.bounding_box.get_world_vertices(act.get_transform())
+            except Exception: continue
+            pts = [project(vx) for vx in verts]
+            if any(p_ is None for p_ in pts): continue
+            us = [p_[0] for p_ in pts]; vs = [p_[1] for p_ in pts]; dist = min(p_[2] for p_ in pts)
+            x0, y0, x1, y1 = int(max(0, min(us))), int(max(0, min(vs))), int(min(W - 1, max(us))), int(min(H - 1, max(vs)))
+            if x1 - x0 < 1 or y1 - y0 < 1: continue
+            dbox = depth[y0:y1 + 1, x0:x1 + 1]
+            m = np.zeros((H, W), bool); m[y0:y1 + 1, x0:x1 + 1] = np.abs(dbox - dist) < 2.5
+            if m.sum() < 4: continue                       # hidden behind something
+            pid = int(act.id); box = (x0, y0, x1, y1)
+            pad = max(4, (x1 - x0))
             ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
             contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
-            if contrast > 12 and m.sum() > 30 and pid not in seen_eye: seen_eye[int(pid)] = dist
+            if contrast > 12 and m.sum() > 30 and pid not in seen_eye: seen_eye[pid] = dist
             if dist <= args.detect_range:
-                if pid not in seen_frame: seen_frame[int(pid)] = dist
-                fade[int(pid)] = min(1.0, fade.get(int(pid), 0) + 1 / 8)
-                hazard(out, box, fade[int(pid)])
+                if pid not in seen_frame: seen_frame[pid] = dist
+                fade[pid] = min(1.0, fade.get(pid, 0) + 1 / 8)
+                hazard(out, box, fade[pid])
         if args.test:
             cv2.imwrite(os.path.join(args.out, f'test_{i}_night.jpg'), night)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_day.jpg'), day)
@@ -243,7 +329,7 @@ try:
 
     if not args.test:
         for v in (v_night, v_nc, v_sbs): v.release()
-    res = dict(speed_kmh=args.speed, detect_range_m=args.detect_range, day_alpha=args.alpha,
+    res = dict(speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
                people={str(k): dict(first_visible_to_eye_m=seen_eye.get(k), frame_shown_at_m=v) for k, v in seen_frame.items()})
     json.dump(res, open(os.path.join(args.out, 'results.json' if not args.test else 'test_results.json'), 'w'), indent=1)
     print(json.dumps(res, indent=1)); print('done ->', os.path.abspath(args.out))
