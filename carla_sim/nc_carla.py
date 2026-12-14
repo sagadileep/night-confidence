@@ -33,6 +33,7 @@ ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when 
 ap.add_argument('--start', type=int, default=0, help='index of the spawn point to start from')
 ap.add_argument('--settle', type=int, default=1, help='ticks after a weather change before capturing')
 ap.add_argument('--test', action='store_true')
+ap.add_argument('--eye-offset', type=float, default=0.0, help='metres to the right of the centre camera (VR: -0.032 left eye, +0.032 right eye)')
 ap.add_argument('--no-runway', action='store_true', help='switch the runway lights off')
 ap.add_argument('--no-nav', action='store_true', help='no destination set: runway lights stop before the next junction')
 ap.add_argument('--no-brake', action='store_true', help='keep speed even when something crosses')
@@ -109,7 +110,7 @@ try:
     ego = world.spawn_actor(bl.find('vehicle.lincoln.mkz_2020'), t0f); actors.append(ego)
     ego.set_simulate_physics(False)
     ego.set_light_state(carla.VehicleLightState(carla.VehicleLightState.LowBeam | carla.VehicleLightState.Position))
-    cam_tf = carla.Transform(carla.Location(x=1.6, z=1.45))
+    cam_tf = carla.Transform(carla.Location(x=1.6, y=args.eye_offset, z=1.45))
 
     def cam(kind, ev=None):
         b = bl.find(kind)
