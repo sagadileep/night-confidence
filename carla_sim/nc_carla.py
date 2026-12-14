@@ -244,7 +244,8 @@ try:
         night = to_np(get(q_night, f_night))[:, :, :3].copy()
         seg = to_np(get(q_seg, f_night))[:, :, 2]
         inst = to_np(get(q_inst, f_night))
-        dep_raw = to_np(get(q_dep, f_night)).astype(np.float32)
+        dep_img = get(q_dep, f_night)
+        dep_raw = to_np(dep_img).astype(np.float32)
         depth = (dep_raw[:, :, 2] + dep_raw[:, :, 1] * 256 + dep_raw[:, :, 0] * 65536) / (256 ** 3 - 1) * 1000.0
         # day tick(s), same position
         world.set_weather(DAY)
@@ -262,15 +263,14 @@ try:
         out = (night.astype(np.float32) * (1 - a[:, :, None]) + day.astype(np.float32) * a[:, :, None]).astype(np.uint8)
 
         # camera pose for projections
-        cam_world = carla.Transform(ego.get_transform().transform(cam_tf.location), ego.get_transform().rotation)
-        Fv, Rv, Uv, C = cam_world.get_forward_vector(), cam_world.get_right_vector(), cam_world.get_up_vector(), cam_world.location
+        # projection with the camera's own pose at the moment of capture (the official CARLA way)
+        W2C = np.array(dep_img.transform.get_inverse_matrix())
         foc = W / (2 * math.tan(math.radians(args.fov) / 2))
 
         def project(P):
-            dx, dy, dz = P.x - C.x, P.y - C.y, P.z - C.z
-            x = dx * Fv.x + dy * Fv.y + dz * Fv.z
+            q = W2C @ np.array([P.x, P.y, P.z, 1.0])
+            x, y, z = q[0], q[1], q[2]            # x forward, y right, z up (camera frame)
             if x < 0.5: return None
-            y = dx * Rv.x + dy * Rv.y + dz * Rv.z; z = dx * Uv.x + dy * Uv.y + dz * Uv.z
             return W / 2 + foc * y / x, H / 2 - foc * z / x, x
 
         # runway lights: fixed to the lane edges, reaching as far as the car needs to stop calmly
