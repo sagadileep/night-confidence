@@ -156,7 +156,7 @@ try:
     bike_d0 = 0.22 * total + 60
 
     # the movie moment: something crosses the dark road ahead
-    animal_bps = [b for b in bl if any(k in b.id.lower() for k in ('deer', 'animal', 'dog', 'cow', 'horse', 'boar', 'fox'))]
+    animal_bps = [b for b in bl if not b.id.startswith('static.') and any(k in b.id.lower() for k in ('deer', 'animal', 'dog', 'cow', 'horse', 'boar', 'fox'))]
     print('animal blueprints in this CARLA:', [b.id for b in animal_bps][:10], flush=True)
     crosser, cross_kind, cross_d, cross_state = None, None, 0.70 * total + 40, 'wait'
     if not args.test:
@@ -277,9 +277,9 @@ try:
         if not args.no_runway:
             reach = v * (0.3 + 2.5) + v * v / (2 * 3.4)
             glow = np.zeros_like(out); core = np.zeros_like(out); n_drawn = n_hidden = n_off = 0
-            first = int(math.ceil((s_pos + 4) / 6.0)); last = int((s_pos + reach) / 6.0)
+            SP = 5.0; first = int(math.ceil((s_pos + 6) / SP)); last = int((s_pos + reach) / SP)
             for kk in range(first, last + 1):
-                d_w = kk * 6.0; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
+                d_w = kk * SP; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
                 half = lanew[j] / 2 - 0.15; rv = t_w.get_right_vector()
                 for side in (-1, 1):
                     P = carla.Location(t_w.location.x + rv.x * half * side, t_w.location.y + rv.y * half * side, t_w.location.z + 0.08)
@@ -289,13 +289,13 @@ try:
                     if not (0 <= u < W and 0 <= vv < H): n_off += 1; continue
                     if depth[int(vv), int(u)] < x - 2.0: n_hidden += 1; continue          # hidden behind something
                     n_drawn += 1
-                    k = max(0.15, 1 - ((d_w - s_pos) / reach) ** 1.5)
-                    rad = max(1.5, min(9.0, 260.0 / x))
+                    k = max(0.15, 1 - ((d_w - s_pos) / reach) ** 1.5) * min(1.0, (d_w - s_pos - 6) / 10 + 0.35)   # soft near the car
+                    rad = max(1.2, min(4.0, 110.0 / x))
                     col = tuple(int(c * k) for c in (255, 228, 175))     # blue-white (BGR)
-                    cv2.circle(glow, (int(u), int(vv)), int(rad * 3), col, -1, cv2.LINE_AA)
+                    cv2.circle(glow, (int(u), int(vv)), int(rad * 2.5), col, -1, cv2.LINE_AA)
                     cv2.circle(core, (int(u), int(vv)), max(1, int(rad)), tuple(int(255 * k) for _ in range(3)), -1, cv2.LINE_AA)
             if args.test: print(f'runway lights: drawn {n_drawn}, hidden {n_hidden}, off-screen {n_off}, reach {reach:.0f} m', flush=True)
-            cv2.add(out, (cv2.GaussianBlur(glow, (0, 0), 6) * 0.55).astype(np.uint8), dst=out)
+            cv2.add(out, (cv2.GaussianBlur(glow, (0, 0), 4) * 0.4).astype(np.uint8), dst=out)
             cv2.add(out, (cv2.GaussianBlur(core, (0, 0), 1.2) * 0.9).astype(np.uint8), dst=out)
 
         # hazards: pixels from the instance camera (instance id = actor id), distance from depth, eye visibility
