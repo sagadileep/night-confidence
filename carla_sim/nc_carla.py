@@ -28,12 +28,13 @@ ap.add_argument('--width', type=int, default=1280); ap.add_argument('--height', 
 ap.add_argument('--fov', type=float, default=80.0)
 ap.add_argument('--night-ev', type=float, default=12.5, help='night camera exposure (EV100): lower = brighter')
 ap.add_argument('--day-ev', type=float, default=9.5, help='day camera exposure (EV100)')
-ap.add_argument('--alpha', type=float, default=0.45, help='strength of the day layer')
+ap.add_argument('--alpha', type=float, default=0.28, help='strength of the day layer')
 ap.add_argument('--detect-range', type=float, default=150.0, help='metres: when a hazard frame appears')
 ap.add_argument('--start', type=int, default=0, help='index of the spawn point to start from')
 ap.add_argument('--settle', type=int, default=1, help='ticks after a weather change before capturing')
 ap.add_argument('--test', action='store_true')
 ap.add_argument('--no-runway', action='store_true', help='switch the runway lights off')
+ap.add_argument('--no-nav', action='store_true', help='no destination set: runway lights stop before the next junction')
 ap.add_argument('--no-brake', action='store_true', help='keep speed even when something crosses')
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
@@ -68,9 +69,9 @@ try:
     step = args.speed / 3.6 / FPS
     n_frames = 3 if args.test else int(args.seconds * FPS)
     route, wp = [], start
-    lanew = []
+    lanew = []; junc = []
     for _ in range(n_frames + 2000):
-        route.append(wp.transform); lanew.append(wp.lane_width)
+        route.append(wp.transform); lanew.append(wp.lane_width); junc.append(wp.is_junction)
         nxt = wp.next(step)
         if not nxt: break
         w2 = min(nxt, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
@@ -91,9 +92,9 @@ try:
         print('using start', best[0], 'with', best[1], 'frames of road')
         n_frames = min(n_frames, best[1] - 10)
         route, wp = [], mp.get_waypoint(sps[best[0]].location, project_to_road=True, lane_type=carla.LaneType.Driving)
-        lanew = []
+        lanew = []; junc = []
         for _ in range(n_frames + 10):
-            route.append(wp.transform); lanew.append(wp.lane_width)
+            route.append(wp.transform); lanew.append(wp.lane_width); junc.append(wp.is_junction)
             nx = wp.next(step); wp = min(nx, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
 
     def along(d):                      # transform d metres along the route
@@ -195,7 +196,8 @@ try:
 
     def hazard(img, box, k):
         x0, y0, x1, y1 = box
-        pad = max(6, int((x1 - x0) * 0.25)); x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad // 2
+        pad = max(6, int((x1 - x0) * 0.25))
+        x0, y0, x1, y1 = max(3, x0 - pad), max(3, y0 - pad), min(W - 4, x1 + pad), min(H - 4, y1 + pad // 2)
         r = max(5, min(16, (x1 - x0) // 4))
         glow = np.zeros_like(img); rr(glow, x0, y0, x1, y1, AMBER, 8, r)
         cv2.add(img, (cv2.GaussianBlur(glow, (0, 0), 6) * 0.7 * k).astype(np.uint8), dst=img)
@@ -280,7 +282,9 @@ try:
             SP = 5.0; first = int(math.ceil((s_pos + 6) / SP)); last = int((s_pos + reach) / SP)
             for kk in range(first, last + 1):
                 d_w = kk * SP; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
-                half = lanew[j] / 2 - 0.15; rv = t_w.get_right_vector()
+                if junc[j] and args.no_nav: break          # no destination: the car's way through the junction is unknown
+                lw = 3.5 if junc[j] else lanew[j]          # inside junctions lane widths are unreliable: use a normal lane
+                half = lw / 2 - 0.15; rv = t_w.get_right_vector()
                 for side in (-1, 1):
                     P = carla.Location(t_w.location.x + rv.x * half * side, t_w.location.y + rv.y * half * side, t_w.location.z + 0.08)
                     pr = project(P)
