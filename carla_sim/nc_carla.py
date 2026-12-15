@@ -41,7 +41,9 @@ ap.add_argument('--no-brake', action='store_true', help='keep speed even when so
 ap.add_argument('--detector', default='yolo', choices=['yolo', 'gt'], help='what draws the frames: a real detector or ground truth')
 ap.add_argument('--sensor-ev', type=float, default=9.5, help='low-light sensor camera exposure (EV100), brighter than the eye')
 ap.add_argument('--sensor-noise', type=float, default=6.0, help='sensor noise (grey levels, std)')
-ap.add_argument('--yolo', default='yolov8s.pt'); ap.add_argument('--conf', type=float, default=0.30)
+ap.add_argument('--yolo', default='yolov8s.pt'); ap.add_argument('--conf', type=float, default=0.40)
+ap.add_argument('--tele-fov', type=float, default=30.0, help='second, narrow long-range camera for the detector (degrees; 0 = off)')
+ap.add_argument('--confirm', type=int, default=3, help='frames in a row a detection needs before its frame is shown')
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
@@ -129,9 +131,9 @@ try:
     ego.set_light_state(carla.VehicleLightState(carla.VehicleLightState.LowBeam | carla.VehicleLightState.Position))
     cam_tf = carla.Transform(carla.Location(x=1.6, y=args.eye_offset, z=1.45))
 
-    def cam(kind, ev=None):
+    def cam(kind, ev=None, fov=None):
         b = bl.find(kind)
-        b.set_attribute('image_size_x', str(W)); b.set_attribute('image_size_y', str(H)); b.set_attribute('fov', str(args.fov))
+        b.set_attribute('image_size_x', str(W)); b.set_attribute('image_size_y', str(H)); b.set_attribute('fov', str(fov or args.fov))
         if kind == 'sensor.camera.rgb':
             b.set_attribute('motion_blur_intensity', '0.0')
             b.set_attribute('exposure_mode', 'histogram')
@@ -145,6 +147,9 @@ try:
     q_inst = cam('sensor.camera.instance_segmentation')
     q_dep = cam('sensor.camera.depth')
     q_sens = cam('sensor.camera.rgb', args.sensor_ev)
+    q_tele = cam('sensor.camera.rgb', args.sensor_ev, args.tele_fov) if args.tele_fov > 0 else None
+    # the long-range camera sits at the same spot and looks the same way, so its pixels map to the wide image by a zoom about the centre
+    tele_k = math.tan(math.radians(args.tele_fov) / 2) / math.tan(math.radians(args.fov) / 2) if args.tele_fov > 0 else 1.0
     model = None
     if args.detector == 'yolo':
         try:
@@ -237,7 +242,7 @@ try:
         v_nc = cv2.VideoWriter(os.path.join(args.out, 'night_confidence.mp4'), fourcc, FPS, (W, H))
         v_sbs = cv2.VideoWriter(os.path.join(args.out, 'side_by_side.mp4'), fourcc, FPS, (W, H // 2))
     seen_eye, seen_frame, seen_view, seen_gt = {}, {}, {}, {}
-    eye_run, eye_first, tracks, next_id, false_tracks = {}, {}, [], [0], set()
+    eye_run, eye_first, tracks, next_id, false_tracks, raw_first = {}, {}, [], [0], set(), {}
     t0 = time.time()
     V0 = args.speed / 3.6; v = V0; s_pos = 0.0; braking = False
     for i in range(n_frames):
@@ -276,8 +281,11 @@ try:
         inst = to_np(get(q_inst, f_night))
         dep_img = get(q_dep, f_night)
         sens = to_np(get(q_sens, f_night))[:, :, :3].copy()
+        tele = to_np(get(q_tele, f_night))[:, :, :3].copy() if q_tele else None
+        noisy = lambda im: np.clip(im.astype(np.int16) + rng.normal(0, args.sensor_noise, im.shape).astype(np.int16), 0, 255).astype(np.uint8)
         if args.sensor_noise > 0:
-            sens = np.clip(sens.astype(np.int16) + rng.normal(0, args.sensor_noise, sens.shape).astype(np.int16), 0, 255).astype(np.uint8)
+            sens = noisy(sens)
+            if tele is not None: tele = noisy(tele)
         dep_raw = to_np(dep_img).astype(np.float32)
         depth = (dep_raw[:, :, 2] + dep_raw[:, :, 1] * 256 + dep_raw[:, :, 0] * 65536) / (256 ** 3 - 1) * 1000.0
         # day tick(s), same position
@@ -286,7 +294,7 @@ try:
         f_day = world.tick()
         day = to_np(get(q_day, f_day))[:, :, :3].copy()
         # drain day-camera images taken on night ticks and vice versa
-        for q in (q_night, q_day, q_seg, q_inst, q_dep, q_sens):
+        for q in [q_night, q_day, q_seg, q_inst, q_dep, q_sens] + ([q_tele] if q_tele else []):
             while not q.empty(): q.get_nowait()
 
         # day layer on the static scene only
@@ -362,16 +370,29 @@ try:
                 if eye_run[pid] >= 3 and pid not in seen_eye: seen_eye[pid] = eye_first[pid]
             else: eye_run[pid] = 0
 
-        # what draws the frames: the detector on the low-light camera (or ground truth)
-        if args.detector == 'yolo':
-            r_ = model.predict(sens, imgsz=1280, conf=args.conf, classes=[0, 1, 3], verbose=False)[0]
-            dets = [tuple(int(c) for c in b) for b in r_.boxes.xyxy.cpu().numpy()]
-        else:
-            dets = [b for b, _ in gt.values()]
         def iou(a, b):
             ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
             u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
             return ix * iy / u if u > 0 else 0.0
+
+        # what draws the frames: the detector on the low-light cameras (wide + long-range), or ground truth
+        if args.detector == 'yolo':
+            imgs = [sens] + ([tele] if tele is not None else [])
+            rs = model.predict(imgs, imgsz=1280, conf=args.conf, classes=[0, 1, 3], verbose=False)
+            wide = [tuple(int(c) for c in b) for b in rs[0].boxes.xyxy.cpu().numpy()]
+            far = []
+            if tele is not None:
+                for b in rs[1].boxes.xyxy.cpu().numpy():     # tele pixel -> wide pixel
+                    x0, y0, x1, y1 = [float(c) for c in b]
+                    far.append((int(W / 2 + (x0 - W / 2) * tele_k), int(H / 2 + (y0 - H / 2) * tele_k),
+                                int(math.ceil(W / 2 + (x1 - W / 2) * tele_k)), int(math.ceil(H / 2 + (y1 - H / 2) * tele_k))))
+            dets = wide + [b for b in far if all(iou(b, w_) < 0.2 for w_ in wide)]   # the long-range camera adds what the wide one missed
+            for name, group in (('wide', wide), ('far', far)):
+                for pid, (gb, dd) in gt.items():
+                    if any(iou(gb, b) > 0.2 or (gb[0] <= (b[0] + b[2]) / 2 <= gb[2] and gb[1] <= (b[1] + b[3]) / 2 <= gb[3]) for b in group):
+                        raw_first.setdefault(name, {}).setdefault(pid, dd)
+        else:
+            dets = [b for b, _ in gt.values()]
         new_tracks = []
         for b in dets:
             dd = float(np.percentile(depth[max(0, b[1]):b[3] + 1, max(0, b[0]):b[2] + 1], 25))   # nearest part = the object, not the background
@@ -383,11 +404,11 @@ try:
                 t = dict(box=b, hits=1, fade=0.0, id=next_id[0], miss=0, dist=dd); next_id[0] += 1
             new_tracks.append(t)
         for t in tracks:                       # keep a missed track briefly so frames do not flicker
-            if t not in [n.get('prev') for n in new_tracks] and t['miss'] < 4 and t['hits'] >= 2:
+            if t not in [n.get('prev') for n in new_tracks] and t['miss'] < 4 and t['hits'] >= args.confirm:
                 new_tracks.append(dict(t, miss=t['miss'] + 1, prev=None))
         tracks[:] = [dict({k: w for k, w in t.items() if k != 'prev'}) for t in new_tracks]
         for t in tracks:
-            if t['hits'] < 2: continue         # needs two frames in a row before it is shown
+            if t['hits'] < args.confirm: continue   # needs a few frames in a row before it is shown
             t['fade'] = min(1.0, t['fade'] + 1 / 8) if t['miss'] == 0 else t['fade'] * 0.8
             hazard(out, t['box'], t['fade'])
             match = [pid for pid, (gb, _) in gt.items() if iou(gb, t['box']) > 0.2 or
@@ -403,6 +424,7 @@ try:
             cv2.imwrite(os.path.join(args.out, f'test_{i}_night.jpg'), night)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_day.jpg'), day)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_sensor.jpg'), sens)
+            if tele is not None: cv2.imwrite(os.path.join(args.out, f'test_{i}_tele.jpg'), tele)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_nc.jpg'), out)
         else:
             v_night.write(night); v_nc.write(out)
@@ -412,10 +434,10 @@ try:
     if not args.test:
         for v in (v_night, v_nc, v_sbs): v.release()
     res = dict(speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
-               detector=args.detector if args.detector == 'gt' else f'{args.yolo} on low-light camera (EV {args.sensor_ev}, noise {args.sensor_noise})',
+               detector=args.detector if args.detector == 'gt' else f'{args.yolo} on low-light cameras {args.fov:.0f} + {args.tele_fov:.0f} deg (EV {args.sensor_ev}, noise {args.sensor_noise}, conf {args.conf}, {args.confirm} frames)',
                seconds=n_frames / FPS, false_frames=len(false_tracks),
                people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k),
-                                    perfect_detector_m=seen_gt.get(k), frame_shown_at_m=seen_frame.get(k)) for k, vv in seen_view.items()})
+                                    perfect_detector_m=seen_gt.get(k), wide_camera_first_hit_m=raw_first.get('wide', {}).get(k), long_range_camera_first_hit_m=raw_first.get('far', {}).get(k), frame_shown_at_m=seen_frame.get(k)) for k, vv in seen_view.items()})
     json.dump(res, open(os.path.join(args.out, 'results.json' if not args.test else 'test_results.json'), 'w'), indent=1)
     print(json.dumps(res, indent=1)); print('done ->', os.path.abspath(args.out))
 finally:
