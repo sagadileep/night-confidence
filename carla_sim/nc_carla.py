@@ -10,8 +10,9 @@ How it works
   from exactly the same position: once with night weather, once with day weather. The two images line up pixel-perfectly.
 * Night view + day layer (DAY_ALPHA, default 0.45) on the static scene only: sky, people, bikes and cars always come
   from the night image (semantic segmentation decides which pixels are which).
-* Hazard frames: people and cyclists from the simulator's ground truth (it stands in for the thermal detector that
-  was measured separately on real data), shown once they are closer than DETECT_RANGE metres.
+* Hazard frames come from a real detector (YOLOv8, --detector yolo, the default) running on a simulated low-light
+  camera (brighter exposure than the eye + sensor noise; CARLA has no thermal camera). --detector gt uses the
+  simulator's ground truth instead (a perfect detector, the best case). Both are always measured.
 * Measurement: for every person, the distance at which they first become visible to the eye in the plain night
   image (contrast against their surroundings), versus the distance at which the frame appears.
 """
@@ -37,6 +38,10 @@ ap.add_argument('--eye-offset', type=float, default=0.0, help='metres to the rig
 ap.add_argument('--no-runway', action='store_true', help='switch the runway lights off')
 ap.add_argument('--no-nav', action='store_true', help='no destination set: runway lights stop before the next junction')
 ap.add_argument('--no-brake', action='store_true', help='keep speed even when something crosses')
+ap.add_argument('--detector', default='yolo', choices=['yolo', 'gt'], help='what draws the frames: a real detector or ground truth')
+ap.add_argument('--sensor-ev', type=float, default=9.5, help='low-light sensor camera exposure (EV100), brighter than the eye')
+ap.add_argument('--sensor-noise', type=float, default=6.0, help='sensor noise (grey levels, std)')
+ap.add_argument('--yolo', default='yolov8s.pt'); ap.add_argument('--conf', type=float, default=0.30)
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
@@ -46,6 +51,7 @@ PERSON_TAGS = (12, 13)           # Pedestrian, Rider (CARLA 0.9.14+ semantic tag
 DYNAMIC_TAGS = (12, 13, 14, 15, 16, 18, 19)
 SKY_TAG = 11
 AMBER = (64, 190, 255)
+HAZARD_TAGS = (12, 13, 14, 15, 16, 18, 19)   # people, riders, vehicles, bikes
 
 client = carla.Client(args.host, args.port); client.set_timeout(120.0)
 world = client.get_world()
@@ -98,6 +104,17 @@ try:
             route.append(wp.transform); lanew.append(wp.lane_width); junc.append(wp.is_junction)
             nx = wp.next(step); wp = min(nx, key=lambda w: abs(((w.transform.rotation.yaw - wp.transform.rotation.yaw + 180) % 360) - 180))
 
+    # smooth centre line for the runway lights (raw waypoints kink and overlap inside junctions)
+    P = np.array([[t.location.x, t.location.y, t.location.z] for t in route])
+    LW = np.array([3.5 if j else w for w, j in zip(lanew, junc)], np.float64)
+    win = max(1, int(6.0 / step))
+    ker = np.ones(2 * win + 1) / (2 * win + 1)
+    pad = lambda a: np.concatenate([np.repeat(a[:1], win), a, np.repeat(a[-1:], win)])
+    PS = np.stack([np.convolve(pad(P[:, k]), ker, 'valid') for k in range(3)], 1)
+    LWS = np.convolve(pad(LW), ker, 'valid')
+    G = np.gradient(PS[:, :2], axis=0); G /= np.linalg.norm(G, axis=1, keepdims=True) + 1e-9
+    RIGHT = np.stack([-G[:, 1], G[:, 0]], 1)          # CARLA: x forward, y right
+
     def along(d):                      # transform d metres along the route
         return route[min(len(route) - 1, int(d / step))]
 
@@ -127,6 +144,15 @@ try:
     q_seg = cam('sensor.camera.semantic_segmentation')
     q_inst = cam('sensor.camera.instance_segmentation')
     q_dep = cam('sensor.camera.depth')
+    q_sens = cam('sensor.camera.rgb', args.sensor_ev)
+    model = None
+    if args.detector == 'yolo':
+        try:
+            from ultralytics import YOLO
+            model = YOLO(args.yolo); print('detector:', args.yolo, flush=True)
+        except Exception as e:
+            print('detector not available, using ground truth:', e, flush=True); args.detector = 'gt'
+    rng = np.random.default_rng(0)
 
     # ---------- people and a cyclist along the road ----------
     total = n_frames * step
@@ -210,7 +236,8 @@ try:
         v_night = cv2.VideoWriter(os.path.join(args.out, 'night_only.mp4'), fourcc, FPS, (W, H))
         v_nc = cv2.VideoWriter(os.path.join(args.out, 'night_confidence.mp4'), fourcc, FPS, (W, H))
         v_sbs = cv2.VideoWriter(os.path.join(args.out, 'side_by_side.mp4'), fourcc, FPS, (W, H // 2))
-    seen_eye, seen_frame, fade, seen_view = {}, {}, {}, {}
+    seen_eye, seen_frame, seen_view, seen_gt = {}, {}, {}, {}
+    eye_run, eye_first, tracks, next_id, false_tracks = {}, {}, [], [0], set()
     t0 = time.time()
     V0 = args.speed / 3.6; v = V0; s_pos = 0.0; braking = False
     for i in range(n_frames):
@@ -248,6 +275,9 @@ try:
         seg = to_np(get(q_seg, f_night))[:, :, 2]
         inst = to_np(get(q_inst, f_night))
         dep_img = get(q_dep, f_night)
+        sens = to_np(get(q_sens, f_night))[:, :, :3].copy()
+        if args.sensor_noise > 0:
+            sens = np.clip(sens.astype(np.int16) + rng.normal(0, args.sensor_noise, sens.shape).astype(np.int16), 0, 255).astype(np.uint8)
         dep_raw = to_np(dep_img).astype(np.float32)
         depth = (dep_raw[:, :, 2] + dep_raw[:, :, 1] * 256 + dep_raw[:, :, 0] * 65536) / (256 ** 3 - 1) * 1000.0
         # day tick(s), same position
@@ -256,7 +286,7 @@ try:
         f_day = world.tick()
         day = to_np(get(q_day, f_day))[:, :, :3].copy()
         # drain day-camera images taken on night ticks and vice versa
-        for q in (q_night, q_day, q_seg, q_inst, q_dep):
+        for q in (q_night, q_day, q_seg, q_inst, q_dep, q_sens):
             while not q.empty(): q.get_nowait()
 
         # day layer on the static scene only
@@ -282,13 +312,12 @@ try:
             glow = np.zeros_like(out); core = np.zeros_like(out); n_drawn = n_hidden = n_off = 0
             SP = 5.0; first = int(math.ceil((s_pos + 6) / SP)); last = int((s_pos + reach) / SP)
             for kk in range(first, last + 1):
-                d_w = kk * SP; j = min(len(route) - 1, int(d_w / step)); t_w = route[j]
+                d_w = kk * SP; j = min(len(route) - 1, int(d_w / step))
                 if junc[j] and args.no_nav: break          # no destination: the car's way through the junction is unknown
-                lw = 3.5 if junc[j] else lanew[j]          # inside junctions lane widths are unreliable: use a normal lane
-                half = lw / 2 - 0.15; rv = t_w.get_right_vector()
+                half = LWS[j] / 2 - 0.15                   # smoothed centre line and lane width: no kinks in junctions
                 for side in (-1, 1):
-                    P = carla.Location(t_w.location.x + rv.x * half * side, t_w.location.y + rv.y * half * side, t_w.location.z + 0.08)
-                    pr = project(P)
+                    Lp = carla.Location(float(PS[j, 0] + RIGHT[j, 0] * half * side), float(PS[j, 1] + RIGHT[j, 1] * half * side), float(PS[j, 2] + 0.08))
+                    pr = project(Lp)
                     if pr is None: continue
                     u, vv, x = pr
                     if not (0 <= u < W and 0 <= vv < H): n_off += 1; continue
@@ -303,33 +332,68 @@ try:
             cv2.add(out, (cv2.GaussianBlur(glow, (0, 0), 4) * 0.4).astype(np.uint8), dst=out)
             cv2.add(out, (cv2.GaussianBlur(core, (0, 0), 1.2) * 0.9).astype(np.uint8), dst=out)
 
-        # hazards: pixels from the instance camera (instance id = actor id), distance from depth, eye visibility
+        # ground truth: pixels from the instance camera (instance id = actor id, checked against the semantic tag),
+        # distance from depth, checked against the actor's true position (rejects id clashes with other objects)
         ids = (inst[:, :, 1].astype(np.int32) + inst[:, :, 0].astype(np.int32) * 256)
+        tagok = np.isin(inst[:, :, 2], HAZARD_TAGS)
         L = lum(night)
         dbg = out.copy() if args.test else None
+        gt = {}
         for act in hazards:
             pid = int(act.id)
-            m = ids == pid
-            if args.test:      # debug: where the projection puts this actor (red) vs where it really is (green)
-                try:
-                    pts = [project(vx) for vx in act.bounding_box.get_world_vertices(act.get_transform())]
-                    if all(p_ is not None for p_ in pts):
-                        cv2.rectangle(dbg, (int(min(p_[0] for p_ in pts)), int(min(p_[1] for p_ in pts))),
-                                      (int(max(p_[0] for p_ in pts)), int(max(p_[1] for p_ in pts))), (0, 0, 255), 2)
-                except Exception as e: print('projection debug failed:', e)
-            if m.sum() < 4: continue
+            m = (ids == pid) & tagok
+            if m.sum() < 4: eye_run[pid] = 0; continue
+            prc = project(act.get_location())
+            dist = float(np.median(depth[m]))
+            if prc is None or abs(dist - prc[2]) > 6.0: eye_run[pid] = 0; continue
             ys, xs = np.nonzero(m); box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
             if args.test: cv2.rectangle(dbg, box[:2], box[2:], (0, 255, 0), 2)
-            dist = float(np.median(depth[m]))
+            gt[pid] = (box, dist)
             if pid not in seen_view: seen_view[pid] = dict(m=dist, speed_kmh=v * 3.6)
+            if dist <= args.detect_range and pid not in seen_gt: seen_gt[pid] = dist
+            # eye: clear contrast against the surroundings in the plain night image, for 3 frames in a row
             x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
             ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
             contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
-            if contrast > 12 and m.sum() > 30 and pid not in seen_eye: seen_eye[pid] = dist
-            if dist <= args.detect_range:
-                if pid not in seen_frame: seen_frame[pid] = dist
-                fade[pid] = min(1.0, fade.get(pid, 0) + 1 / 8)
-                hazard(out, box, fade[pid])
+            if contrast > 12 and m.sum() > 30:
+                eye_run[pid] = eye_run.get(pid, 0) + 1
+                if eye_run[pid] == 1: eye_first[pid] = dist
+                if eye_run[pid] >= 3 and pid not in seen_eye: seen_eye[pid] = eye_first[pid]
+            else: eye_run[pid] = 0
+
+        # what draws the frames: the detector on the low-light camera (or ground truth)
+        if args.detector == 'yolo':
+            r_ = model.predict(sens, imgsz=1280, conf=args.conf, classes=[0, 1, 3], verbose=False)[0]
+            dets = [tuple(int(c) for c in b) for b in r_.boxes.xyxy.cpu().numpy()]
+        else:
+            dets = [b for b, _ in gt.values()]
+        def iou(a, b):
+            ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+            u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
+            return ix * iy / u if u > 0 else 0.0
+        new_tracks = []
+        for b in dets:
+            dd = float(np.percentile(depth[max(0, b[1]):b[3] + 1, max(0, b[0]):b[2] + 1], 25))   # nearest part = the object, not the background
+            if dd > args.detect_range: continue
+            best = max(tracks, key=lambda t: iou(t['box'], b), default=None)
+            if best is not None and iou(best['box'], b) > 0.15 and best not in [t['prev'] for t in new_tracks if 'prev' in t]:
+                t = dict(box=b, hits=best['hits'] + 1, fade=best['fade'], id=best['id'], miss=0, prev=best, dist=dd)
+            else:
+                t = dict(box=b, hits=1, fade=0.0, id=next_id[0], miss=0, dist=dd); next_id[0] += 1
+            new_tracks.append(t)
+        for t in tracks:                       # keep a missed track briefly so frames do not flicker
+            if t not in [n.get('prev') for n in new_tracks] and t['miss'] < 4 and t['hits'] >= 2:
+                new_tracks.append(dict(t, miss=t['miss'] + 1, prev=None))
+        tracks[:] = [dict({k: w for k, w in t.items() if k != 'prev'}) for t in new_tracks]
+        for t in tracks:
+            if t['hits'] < 2: continue         # needs two frames in a row before it is shown
+            t['fade'] = min(1.0, t['fade'] + 1 / 8) if t['miss'] == 0 else t['fade'] * 0.8
+            hazard(out, t['box'], t['fade'])
+            match = [pid for pid, (gb, _) in gt.items() if iou(gb, t['box']) > 0.2 or
+                     (gb[0] <= (t['box'][0] + t['box'][2]) / 2 <= gb[2] and gb[1] <= (t['box'][1] + t['box'][3]) / 2 <= gb[3])]
+            for pid in match:
+                if pid not in seen_frame: seen_frame[pid] = gt[pid][1]
+            if not match and t['miss'] == 0: false_tracks.add(t['id'])
         if args.test:
             uniq = np.unique(ids[np.isin(inst[:, :, 2], PERSON_TAGS)])
             print('hazard actor ids:', [int(h.id) for h in hazards], ' ids seen in instance image:', uniq[:10].tolist(), flush=True)
@@ -337,6 +401,7 @@ try:
         if args.test:
             cv2.imwrite(os.path.join(args.out, f'test_{i}_night.jpg'), night)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_day.jpg'), day)
+            cv2.imwrite(os.path.join(args.out, f'test_{i}_sensor.jpg'), sens)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_nc.jpg'), out)
         else:
             v_night.write(night); v_nc.write(out)
@@ -346,7 +411,10 @@ try:
     if not args.test:
         for v in (v_night, v_nc, v_sbs): v.release()
     res = dict(speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
-               people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k), frame_shown_at_m=seen_frame.get(k)) for k, vv in seen_view.items()})
+               detector=args.detector if args.detector == 'gt' else f'{args.yolo} on low-light camera (EV {args.sensor_ev}, noise {args.sensor_noise})',
+               seconds=n_frames / FPS, false_frames=len(false_tracks),
+               people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k),
+                                    perfect_detector_m=seen_gt.get(k), frame_shown_at_m=seen_frame.get(k)) for k, vv in seen_view.items()})
     json.dump(res, open(os.path.join(args.out, 'results.json' if not args.test else 'test_results.json'), 'w'), indent=1)
     print(json.dumps(res, indent=1)); print('done ->', os.path.abspath(args.out))
 finally:
