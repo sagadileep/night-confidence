@@ -210,7 +210,7 @@ try:
         v_night = cv2.VideoWriter(os.path.join(args.out, 'night_only.mp4'), fourcc, FPS, (W, H))
         v_nc = cv2.VideoWriter(os.path.join(args.out, 'night_confidence.mp4'), fourcc, FPS, (W, H))
         v_sbs = cv2.VideoWriter(os.path.join(args.out, 'side_by_side.mp4'), fourcc, FPS, (W, H // 2))
-    seen_eye, seen_frame, fade = {}, {}, {}
+    seen_eye, seen_frame, fade, seen_view = {}, {}, {}, {}
     t0 = time.time()
     V0 = args.speed / 3.6; v = V0; s_pos = 0.0; braking = False
     for i in range(n_frames):
@@ -321,6 +321,7 @@ try:
             ys, xs = np.nonzero(m); box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
             if args.test: cv2.rectangle(dbg, box[:2], box[2:], (0, 255, 0), 2)
             dist = float(np.median(depth[m]))
+            if pid not in seen_view: seen_view[pid] = dict(m=dist, speed_kmh=v * 3.6)
             x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
             ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
             contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
@@ -345,7 +346,7 @@ try:
     if not args.test:
         for v in (v_night, v_nc, v_sbs): v.release()
     res = dict(speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
-               people={str(k): dict(first_visible_to_eye_m=seen_eye.get(k), frame_shown_at_m=v) for k, v in seen_frame.items()})
+               people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k), frame_shown_at_m=seen_frame.get(k)) for k, vv in seen_view.items()})
     json.dump(res, open(os.path.join(args.out, 'results.json' if not args.test else 'test_results.json'), 'w'), indent=1)
     print(json.dumps(res, indent=1)); print('done ->', os.path.abspath(args.out))
 finally:
