@@ -316,7 +316,8 @@ try:
                 if junc[j] and args.no_nav: break          # no destination: the car's way through the junction is unknown
                 half = LWS[j] / 2 - 0.15                   # smoothed centre line and lane width: no kinks in junctions
                 for side in (-1, 1):
-                    Lp = carla.Location(float(PS[j, 0] + RIGHT[j, 0] * half * side), float(PS[j, 1] + RIGHT[j, 1] * half * side), float(PS[j, 2] + 0.08))
+                    C = PS[j] if junc[j] else P[j]             # smoothed path only inside junctions; real road height always
+                    Lp = carla.Location(float(C[0] + RIGHT[j, 0] * half * side), float(C[1] + RIGHT[j, 1] * half * side), float(P[j, 2] + 0.08))
                     pr = project(Lp)
                     if pr is None: continue
                     u, vv, x = pr
