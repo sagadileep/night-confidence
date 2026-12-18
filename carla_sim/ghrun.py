@@ -157,11 +157,15 @@ class Run:
             for part in (self.rel + '/' + p).split('/')[:-1]: node = node.setdefault(part, {})
             node[p.split('/')[-1]] = blob
         commit = self.git('commit-tree', self._mktree(tree), '-m', f'save point {self.run} {note}'.strip())
-        for k in range(3):
+        err = ''
+        for k in range(8):                     # network hiccups happen: retry for about 6 minutes in all
             r = self.git('push', '--force', self.remote, f'{commit}:refs/heads/{self.branch}', check=False, quiet=True)
             if r.returncode == 0: print(f'saved {self.run} ({len(files)} files) -> {self.branch}'); return commit
-            time.sleep(5 * (k + 1))
-        raise Stop(f'STOP: could not push save point to {self.branch}')
+            err = (r.stderr or '').strip().splitlines()[-1:] or ['']
+            print(f'push of save point failed (try {k + 1}/8): {err[0][:200]}', flush=True)
+            time.sleep(min(10 * 2 ** k, 120))
+        raise Stop(f'STOP: could not push save point to {self.branch}: {err[0][:200]}. '
+                   'Finished drives up to the last save are safe on GitHub: Run all again to continue.')
 
     # ---------- finish: results to main, delete the branch ----------
     def finish(self, result_files):
