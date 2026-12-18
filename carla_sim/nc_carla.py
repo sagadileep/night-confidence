@@ -395,7 +395,9 @@ try:
             dets = [b for b, _ in gt.values()]
         new_tracks = []
         for b in dets:
-            dd = float(np.percentile(depth[max(0, b[1]):b[3] + 1, max(0, b[0]):b[2] + 1], 25))   # nearest part = the object, not the background
+            patch = depth[max(0, b[1]):min(H, b[3] + 1), max(0, b[0]):min(W, b[2] + 1)]
+            if patch.size == 0: continue
+            dd = float(np.percentile(patch, 25))   # nearest part = the object, not the background
             if dd > args.detect_range: continue
             best = max(tracks, key=lambda t: iou(t['box'], b), default=None)
             if best is not None and iou(best['box'], b) > 0.15 and best not in [t['prev'] for t in new_tracks if 'prev' in t]:
