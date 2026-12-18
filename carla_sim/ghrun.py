@@ -40,9 +40,18 @@ class Run:
         os.makedirs(self.dir, exist_ok=True)
 
     # ---------- git helpers ----------
+    NET = ('unable to access', 'Could not resolve', 'Failed to connect', 'Couldn\'t connect', 'RPC failed', 'hung up',
+           'timed out', 'Connection reset', 'unexpected disconnect', 'early EOF', 'Operation too slow')
+
     def git(self, *a, input=None, check=True, quiet=False):
-        r = subprocess.run(['git', '-C', self.repo, *a], input=input, capture_output=True, env=_env(),
-                           text=not isinstance(input, bytes))
+        tries = 7 if a and a[0] in ('ls-remote', 'fetch', 'push', 'pull') else 1
+        for k in range(tries):                 # network commands: ride out short connection drops (about 7 minutes in all)
+            r = subprocess.run(['git', '-C', self.repo, *a], input=input, capture_output=True, env=_env(),
+                               text=not isinstance(input, bytes))
+            err = r.stderr if isinstance(r.stderr, str) else r.stderr.decode(errors='replace')
+            if r.returncode == 0 or k == tries - 1 or not any(w in err for w in self.NET): break
+            print(f'GitHub connection problem during git {a[0]} (try {k + 1}/{tries}), waiting...', flush=True)
+            time.sleep(min(10 * 2 ** k, 120))
         if check and r.returncode != 0:
             err = r.stderr if isinstance(r.stderr, str) else r.stderr.decode(errors='replace')
             raise Stop(f'git {a[0]} failed: {err.strip()[-400:]}')
