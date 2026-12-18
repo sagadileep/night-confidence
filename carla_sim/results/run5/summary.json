@@ -1,0 +1,8 @@
+{
+ "run": "run5",
+ "jobs": 20,
+ "people": 118,
+ "seen_by_eye": 6,
+ "detector_framed": 103,
+ "note": "speed sweep, error bars and the thermal model: python carla_sim/analyze_run.py run5"
+}

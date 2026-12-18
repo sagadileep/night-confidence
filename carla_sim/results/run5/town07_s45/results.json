@@ -1,0 +1,68 @@
+{
+ "town": "Town07",
+ "start": 45,
+ "measure": true,
+ "speed_kmh": 70.0,
+ "crossing": "person",
+ "detect_range_m": 150.0,
+ "day_alpha": 0.28,
+ "detector": "yolov8s.pt on low-light cameras 80 + 30 deg (EV 9.5, noise 6.0, conf 0.4, 3 frames)",
+ "seconds": 24.0,
+ "false_frames": 2,
+ "people": {
+  "239": {
+   "first_in_camera_view_m": 42.40126037597656,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 42.40126037597656,
+   "wide_camera_first_hit_m": 3.2785537242889404,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": 2.613187074661255
+  },
+  "235": {
+   "first_in_camera_view_m": 74.95541381835938,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 74.95541381835938,
+   "wide_camera_first_hit_m": 8.351326942443848,
+   "long_range_camera_first_hit_m": 9.220749855041504,
+   "frame_shown_at_m": null
+  },
+  "237": {
+   "first_in_camera_view_m": 157.72573852539062,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 144.1414794921875,
+   "wide_camera_first_hit_m": 65.71245574951172,
+   "long_range_camera_first_hit_m": 182.801025390625,
+   "frame_shown_at_m": 182.801025390625
+  },
+  "240": {
+   "first_in_camera_view_m": 104.1830825805664,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": 27.454198837280273,
+   "perfect_detector_m": 104.1830825805664,
+   "wide_camera_first_hit_m": 85.87450408935547,
+   "long_range_camera_first_hit_m": 123.99250793457031,
+   "frame_shown_at_m": 117.18780517578125
+  },
+  "236": {
+   "first_in_camera_view_m": 88.42308044433594,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 88.42308044433594,
+   "wide_camera_first_hit_m": null,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": null
+  },
+  "238": {
+   "first_in_camera_view_m": 49.58441925048828,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 49.58441925048828,
+   "wide_camera_first_hit_m": null,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": null
+  }
+ }
+}

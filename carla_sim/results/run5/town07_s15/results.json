@@ -1,0 +1,59 @@
+{
+ "town": "Town07",
+ "start": 15,
+ "measure": true,
+ "speed_kmh": 70.0,
+ "crossing": "person",
+ "detect_range_m": 150.0,
+ "day_alpha": 0.28,
+ "detector": "yolov8s.pt on low-light cameras 80 + 30 deg (EV 9.5, noise 6.0, conf 0.4, 3 frames)",
+ "seconds": 24.0,
+ "false_frames": 1,
+ "people": {
+  "171": {
+   "first_in_camera_view_m": 96.93781280517578,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": 38.6519775390625,
+   "perfect_detector_m": 96.93781280517578,
+   "wide_camera_first_hit_m": 63.90304183959961,
+   "long_range_camera_first_hit_m": 91.10850524902344,
+   "frame_shown_at_m": 89.82438659667969
+  },
+  "172": {
+   "first_in_camera_view_m": 12.761772155761719,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": 12.761772155761719,
+   "perfect_detector_m": 12.761772155761719,
+   "wide_camera_first_hit_m": 12.761772155761719,
+   "long_range_camera_first_hit_m": 12.761772155761719,
+   "frame_shown_at_m": 11.464567184448242
+  },
+  "175": {
+   "first_in_camera_view_m": 66.48612976074219,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": 65.18797302246094,
+   "perfect_detector_m": 66.48612976074219,
+   "wide_camera_first_hit_m": 33.42378234863281,
+   "long_range_camera_first_hit_m": 64.53250122070312,
+   "frame_shown_at_m": 64.53250122070312
+  },
+  "170": {
+   "first_in_camera_view_m": 66.068359375,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 66.068359375,
+   "wide_camera_first_hit_m": 17.392637252807617,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": 13.18574047088623
+  },
+  "174": {
+   "first_in_camera_view_m": 72.72232055664062,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 72.72232055664062,
+   "wide_camera_first_hit_m": 17.808618545532227,
+   "long_range_camera_first_hit_m": 86.10272979736328,
+   "frame_shown_at_m": 83.6003189086914
+  }
+ }
+}
