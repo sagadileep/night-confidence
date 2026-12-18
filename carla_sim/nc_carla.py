@@ -43,7 +43,7 @@ ap.add_argument('--sensor-ev', type=float, default=9.5, help='low-light sensor c
 ap.add_argument('--sensor-noise', type=float, default=6.0, help='sensor noise (grey levels, std)')
 ap.add_argument('--yolo', default='yolov8s.pt'); ap.add_argument('--conf', type=float, default=0.40)
 ap.add_argument('--tele-fov', type=float, default=30.0, help='second, narrow long-range camera for the detector (degrees; 0 = off)')
-ap.add_argument('--confirm', type=int, default=3, help='frames in a row a detection needs before its frame is shown')
+ap.add_argument('--confirm', type=int, default=3, help='a frame is shown once a detection was seen in this many of the last 5 frames')
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
@@ -393,25 +393,37 @@ try:
                         raw_first.setdefault(name, {}).setdefault(pid, dd)
         else:
             dets = [b for b, _ in gt.values()]
-        new_tracks = []
+        # tracking: match by centre distance relative to box size (small far-away boxes barely overlap from frame to frame),
+        # show a frame once a detection was seen in CONFIRM of the last 5 frames
+        cands = []
         for b in dets:
             patch = depth[max(0, b[1]):min(H, b[3] + 1), max(0, b[0]):min(W, b[2] + 1)]
             if patch.size == 0: continue
             dd = float(np.percentile(patch, 25))   # nearest part = the object, not the background
-            if dd > args.detect_range: continue
-            best = max(tracks, key=lambda t: iou(t['box'], b), default=None)
-            if best is not None and iou(best['box'], b) > 0.15 and best not in [t['prev'] for t in new_tracks if 'prev' in t]:
-                t = dict(box=b, hits=best['hits'] + 1, fade=best['fade'], id=best['id'], miss=0, prev=best, dist=dd)
-            else:
-                t = dict(box=b, hits=1, fade=0.0, id=next_id[0], miss=0, dist=dd); next_id[0] += 1
-            new_tracks.append(t)
-        for t in tracks:                       # keep a missed track briefly so frames do not flicker
-            if t not in [n.get('prev') for n in new_tracks] and t['miss'] < 4 and t['hits'] >= args.confirm:
-                new_tracks.append(dict(t, miss=t['miss'] + 1, prev=None))
-        tracks[:] = [dict({k: w for k, w in t.items() if k != 'prev'}) for t in new_tracks]
+            if dd <= args.detect_range: cands.append((b, dd))
+        ctr = lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        pairs = []
+        for ti, t in enumerate(tracks):
+            for di, (b, _) in enumerate(cands):
+                (cx, cy), (tx, ty) = ctr(b), ctr(t['box'])
+                cost = math.hypot(cx - tx, cy - ty) / max(10.0, t['box'][3] - t['box'][1], b[3] - b[1])
+                if cost < 1.5: pairs.append((cost, ti, di))
+        used_t, used_d = set(), set()
+        for cost, ti, di in sorted(pairs):
+            if ti in used_t or di in used_d: continue
+            used_t.add(ti); used_d.add(di)
+            t = tracks[ti]; t['box'] = cands[di][0]; t['hist'] = (t['hist'] + [1])[-5:]; t['miss'] = 0
+        for di, (b, _) in enumerate(cands):
+            if di not in used_d:
+                tracks.append(dict(box=b, hist=[1], fade=0.0, id=next_id[0], miss=0)); next_id[0] += 1
+        for ti, t in enumerate(tracks[:len(tracks) - (len(cands) - len(used_d))]):
+            if ti not in used_t:
+                t['hist'] = (t['hist'] + [0])[-5:]; t['miss'] += 1
+        tracks[:] = [t for t in tracks if sum(t['hist']) > 0 and t['miss'] <= 6]
         for t in tracks:
-            if t['hits'] < args.confirm: continue   # needs a few frames in a row before it is shown
-            t['fade'] = min(1.0, t['fade'] + 1 / 8) if t['miss'] == 0 else t['fade'] * 0.8
+            shown = sum(t['hist']) >= args.confirm or (t['fade'] > 0 and t['miss'] <= 6)
+            if not shown: continue
+            t['fade'] = min(1.0, t['fade'] + 1 / 8) if t['miss'] == 0 else t['fade'] * 0.85
             hazard(out, t['box'], t['fade'])
             match = [pid for pid, (gb, _) in gt.items() if iou(gb, t['box']) > 0.2 or
                      (gb[0] <= (t['box'][0] + t['box'][2]) / 2 <= gb[2] and gb[1] <= (t['box'][1] + t['box'][3]) / 2 <= gb[3])]
