@@ -561,6 +561,27 @@ blended the day layer at 42 % on the static scene only (day cars, people and sky
 
 ---
 
+## 13–18 December 2026: simulator runs 1–4, and one goal
+**Goal:** check in a driving simulator (CARLA, Town07, 70 and 100 km/h) when the eye sees a person at night versus when the system warns.
+**Done:**
+- Every frame rendered at night and by day from the same spot; day layer (28%), runway lights to stopping distance, amber frames; VR 3D video.
+- 56 people over 10 drives. Eye alone: 5 seen, **0 early enough to stop** (2.5 s reaction, 3.4 m/s² braking). Perfect detector: 16 in time,
+  which is every person who came into view far enough ahead; the other 40 appeared from behind bends and barns.
+- Normal low-light camera + YOLOv8: 1 in time (median 27 m). Adding a narrow 30° long-range camera: 4 in time (median 35 m),
+  false frames 8.9 → 3.8 per minute. The long-range camera often saw people at 107–140 m, but my tracker dropped the small boxes;
+  fixed (centre matching, 3 of 5 frames), tested on a simulated far target.
+**What went wrong / what I learned:** the sensor matters more than the display. Prior work is closer than I hoped:
+Lynred (arXiv 2410.04928) set thermal camera requirements for 60 km/h; the EU JRC (Donà et al., TRR 2025) measured thermal detection
+up to 150 m (about 15 px tall) and simulated the safety benefit on rural roads, finding the high-resolution thermal camera clearly
+better mainly at higher speeds. What they do not seem to model: road shape and line of sight, and a human-eye baseline.
+Colab's free limit stopped runs twice; moving between Google accounts via Drive was clumsy.
+**Decision:** one goal. Find out how many pedestrians *any* forward sensor can warn in time at 100–120 km/h on real road shapes at night
+(the line-of-sight ceiling), and how much of that ceiling headlights, a normal camera and a thermal camera reach. Proven with many drives
+and error bars, failures reported. Dropped: VR, day-layer polish, concept videos, posting before the final figure.
+Runs are now GitHub-only (save points on ckpt/<run>, results on main), so any Google account can continue a run.
+**Next:** run 5 (20 drives on Town07, Town04, Town06, per-frame logs); offline speed sweep with bootstrap error bars; thermal model from
+the measured FLIR "detection vs pixels" curve, checked against Lynred's and JRC's published ranges.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -574,6 +595,8 @@ blended the day layer at 42 % on the static scene only (day cars, people and sky
 - [ ] Real long-range thermal footage (150–250 m)
 - [ ] Dad's feedback on the progress and experience videos (sent 12 Dec)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
+- [ ] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
+- [ ] Read the full JRC paper (Donà et al. 2025) and position against it
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
 - [x] Same rule on real thermal driving video (ZUT, Berlin nights): 68% warned, 8.6 false warnings per 10 min

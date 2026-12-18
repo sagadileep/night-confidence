@@ -1,0 +1,193 @@
+{
+ "run": "run5",
+ "purpose": "per-frame line-of-sight and detection log on three maps (measure mode, 70 km/h); speed sweeps and the thermal model are computed offline from frames.csv.gz",
+ "common_args": [
+  "--measure",
+  "--speed",
+  "70",
+  "--seconds",
+  "24"
+ ],
+ "jobs": [
+  {
+   "name": "town07_s3",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "3"
+   ]
+  },
+  {
+   "name": "town07_s9",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "9"
+   ]
+  },
+  {
+   "name": "town07_s15",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "15"
+   ]
+  },
+  {
+   "name": "town07_s21",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "21"
+   ]
+  },
+  {
+   "name": "town07_s27",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "27"
+   ]
+  },
+  {
+   "name": "town07_s33",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "33"
+   ]
+  },
+  {
+   "name": "town07_s39",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "39"
+   ]
+  },
+  {
+   "name": "town07_s45",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "45"
+   ]
+  },
+  {
+   "name": "town04_s0",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "0"
+   ]
+  },
+  {
+   "name": "town04_s10",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "10"
+   ]
+  },
+  {
+   "name": "town04_s20",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "20"
+   ]
+  },
+  {
+   "name": "town04_s30",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "30"
+   ]
+  },
+  {
+   "name": "town04_s40",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "40"
+   ]
+  },
+  {
+   "name": "town04_s50",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "50"
+   ]
+  },
+  {
+   "name": "town06_s0",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "0"
+   ]
+  },
+  {
+   "name": "town06_s10",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "10"
+   ]
+  },
+  {
+   "name": "town06_s20",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "20"
+   ]
+  },
+  {
+   "name": "town06_s30",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "30"
+   ]
+  },
+  {
+   "name": "town06_s40",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "40"
+   ]
+  },
+  {
+   "name": "town06_s50",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "50"
+   ]
+  }
+ ]
+}

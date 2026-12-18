@@ -18,3 +18,12 @@ Options: `--speed 70`, `--seconds 24`, `--alpha 0.45` (day layer strength), `--n
 
 Hazard frames use the simulator's ground truth for people; it stands in for the thermal detector that was
 measured on real night data elsewhere in this repo (eval/).
+
+## Runs on Colab (GitHub only, no Google Drive)
+
+Open `carla_sim/nc_run_colab.ipynb` in Colab, set `RUN` (the job list is `carla_sim/runs/<RUN>.json`) and Run all.
+The token comes only from Colab Secrets (`GITHUB_TOKEN`, fine-grained, Contents = Read and write on this repo).
+After every finished job the progress is saved to the branch `ckpt/<RUN>` (one commit, replaced each time); any Google
+account that opens the notebook later continues from there. When all jobs are done the small result files
+(`results.json`, `frames.csv.gz`, `summary.json`) go to `main` under `carla_sim/results/<RUN>/` and the branch is deleted.
+Test of this system: `bash carla_sim/tests/test_ghrun.sh` (local bare repo as GitHub).

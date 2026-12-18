@@ -44,8 +44,10 @@ ap.add_argument('--sensor-noise', type=float, default=6.0, help='sensor noise (g
 ap.add_argument('--yolo', default='yolov8s.pt'); ap.add_argument('--conf', type=float, default=0.40)
 ap.add_argument('--tele-fov', type=float, default=30.0, help='second, narrow long-range camera for the detector (degrees; 0 = off)')
 ap.add_argument('--confirm', type=int, default=3, help='a frame is shown once a detection was seen in this many of the last 5 frames')
+ap.add_argument('--measure', action='store_true', help='measurement only: night tick only, no day layer, no videos, no braking; writes frames.csv.gz')
 ap.add_argument('--out', default='out')
 args = ap.parse_args()
+if args.measure: args.no_brake = True; args.no_runway = True
 os.makedirs(args.out, exist_ok=True)
 FPS = 30
 W, H = args.width, args.height
@@ -62,7 +64,7 @@ if world.get_map().name.split('/')[-1] != args.town:
 bl = world.get_blueprint_library(); mp = world.get_map()
 
 settings = world.get_settings(); orig_settings = world.get_settings()
-settings.synchronous_mode = True; settings.fixed_delta_seconds = 1.0 / 60   # two ticks (night, day) per output frame
+settings.synchronous_mode = True; settings.fixed_delta_seconds = 1.0 / (30 if args.measure else 60)   # measure: one tick per frame
 world.apply_settings(settings)
 
 NIGHT = carla.WeatherParameters(cloudiness=15.0, precipitation=0.0, sun_altitude_angle=-90.0, sun_azimuth_angle=0.0,
@@ -142,7 +144,7 @@ try:
         q = queue.Queue(); s.listen(q.put); return q
 
     q_night = cam('sensor.camera.rgb', args.night_ev)
-    q_day = cam('sensor.camera.rgb', args.day_ev)
+    q_day = cam('sensor.camera.rgb', args.day_ev) if not args.measure else None   # measure: no day camera (saves rendering)
     q_seg = cam('sensor.camera.semantic_segmentation')
     q_inst = cam('sensor.camera.instance_segmentation')
     q_dep = cam('sensor.camera.depth')
@@ -236,7 +238,8 @@ try:
         lay = img.copy(); rr(lay, x0, y0, x1, y1, AMBER, 2, r)
         cv2.addWeighted(lay, k, img, 1 - k, 0, dst=img)
 
-    if not args.test:
+    frame_rows = []
+    if not args.test and not args.measure:
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
         v_night = cv2.VideoWriter(os.path.join(args.out, 'night_only.mp4'), fourcc, FPS, (W, H))
         v_nc = cv2.VideoWriter(os.path.join(args.out, 'night_confidence.mp4'), fourcc, FPS, (W, H))
@@ -273,8 +276,9 @@ try:
         for w, d, spd in walkers:
             w.apply_control(carla.WalkerControl(direction=d, speed=spd))
         # night tick(s)
-        world.set_weather(NIGHT)
-        for _ in range(args.settle): world.tick()
+        if not args.measure or i == 0:
+            world.set_weather(NIGHT)
+            for _ in range(args.settle if not args.measure else 3): world.tick()
         f_night = world.tick()
         night = to_np(get(q_night, f_night))[:, :, :3].copy()
         seg = to_np(get(q_seg, f_night))[:, :, 2]
@@ -289,19 +293,23 @@ try:
         dep_raw = to_np(dep_img).astype(np.float32)
         depth = (dep_raw[:, :, 2] + dep_raw[:, :, 1] * 256 + dep_raw[:, :, 0] * 65536) / (256 ** 3 - 1) * 1000.0
         # day tick(s), same position
-        world.set_weather(DAY)
-        for _ in range(args.settle): world.tick()
-        f_day = world.tick()
-        day = to_np(get(q_day, f_day))[:, :, :3].copy()
+        day = None
+        if not args.measure:
+            world.set_weather(DAY)
+            for _ in range(args.settle): world.tick()
+            f_day = world.tick()
+            day = to_np(get(q_day, f_day))[:, :, :3].copy()
         # drain day-camera images taken on night ticks and vice versa
-        for q in [q_night, q_day, q_seg, q_inst, q_dep, q_sens] + ([q_tele] if q_tele else []):
+        for q in [x for x in (q_night, q_day, q_seg, q_inst, q_dep, q_sens, q_tele) if x is not None]:
             while not q.empty(): q.get_nowait()
 
-        # day layer on the static scene only
-        keep_night = np.isin(seg, DYNAMIC_TAGS) | (seg == SKY_TAG)
-        a = (~keep_night).astype(np.float32)
-        a = cv2.GaussianBlur(a, (0, 0), 2.0) * args.alpha
-        out = (night.astype(np.float32) * (1 - a[:, :, None]) + day.astype(np.float32) * a[:, :, None]).astype(np.uint8)
+        if day is None: out = night.copy()
+        else:
+            # day layer on the static scene only
+            keep_night = np.isin(seg, DYNAMIC_TAGS) | (seg == SKY_TAG)
+            a = (~keep_night).astype(np.float32)
+            a = cv2.GaussianBlur(a, (0, 0), 2.0) * args.alpha
+            out = (night.astype(np.float32) * (1 - a[:, :, None]) + day.astype(np.float32) * a[:, :, None]).astype(np.uint8)
 
         # camera pose for projections
         # projection with the camera's own pose at the moment of capture (the official CARLA way)
@@ -347,7 +355,7 @@ try:
         tagok = np.isin(inst[:, :, 2], HAZARD_TAGS)
         L = lum(night)
         dbg = out.copy() if args.test else None
-        gt = {}
+        gt, info, kind_of, hits_now, shown_now = {}, {}, {}, {'wide': set(), 'far': set()}, set()
         for act in hazards:
             pid = int(act.id)
             m = (ids == pid) & tagok
@@ -358,12 +366,14 @@ try:
             ys, xs = np.nonzero(m); box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
             if args.test: cv2.rectangle(dbg, box[:2], box[2:], (0, 255, 0), 2)
             gt[pid] = (box, dist)
+            kind_of[pid] = act.type_id.split('.')[0]
             if pid not in seen_view: seen_view[pid] = dict(m=dist, speed_kmh=v * 3.6)
             if dist <= args.detect_range and pid not in seen_gt: seen_gt[pid] = dist
             # eye: clear contrast against the surroundings in the plain night image, for 3 frames in a row
             x0, y0, x1, y1 = box; pad = max(4, (x1 - x0))
             ring = np.zeros_like(m); ring[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] = True; ring &= ~m
             contrast = abs(float(L[m].mean()) - float(L[ring].mean())) if ring.any() else 0.0
+            info[pid] = (int(m.sum()), box[3] - box[1] + 1, round(contrast, 1))
             if contrast > 12 and m.sum() > 30:
                 eye_run[pid] = eye_run.get(pid, 0) + 1
                 if eye_run[pid] == 1: eye_first[pid] = dist
@@ -390,7 +400,7 @@ try:
             for name, group in (('wide', wide), ('far', far)):
                 for pid, (gb, dd) in gt.items():
                     if any(iou(gb, b) > 0.2 or (gb[0] <= (b[0] + b[2]) / 2 <= gb[2] and gb[1] <= (b[1] + b[3]) / 2 <= gb[3]) for b in group):
-                        raw_first.setdefault(name, {}).setdefault(pid, dd)
+                        raw_first.setdefault(name, {}).setdefault(pid, dd); hits_now[name].add(pid)
         else:
             dets = [b for b, _ in gt.values()]
         # tracking: match by centre distance relative to box size (small far-away boxes barely overlap from frame to frame),
@@ -428,8 +438,13 @@ try:
             match = [pid for pid, (gb, _) in gt.items() if iou(gb, t['box']) > 0.2 or
                      (gb[0] <= (t['box'][0] + t['box'][2]) / 2 <= gb[2] and gb[1] <= (t['box'][1] + t['box'][3]) / 2 <= gb[3])]
             for pid in match:
+                shown_now.add(pid)
                 if pid not in seen_frame: seen_frame[pid] = gt[pid][1]
             if not match and t['miss'] == 0: false_tracks.add(t['id'])
+        for pid, (gb, dd) in gt.items():
+            px, bh, ct = info[pid]
+            frame_rows.append([i, round(s_pos, 2), round(v * 3.6, 1), pid, kind_of[pid], round(dd, 2), px, bh, ct,
+                               int(ct > 12 and px > 30), int(pid in hits_now['wide']), int(pid in hits_now['far']), int(pid in shown_now)])
         if args.test:
             uniq = np.unique(ids[np.isin(inst[:, :, 2], PERSON_TAGS)])
             print('hazard actor ids:', [int(h.id) for h in hazards], ' ids seen in instance image:', uniq[:10].tolist(), flush=True)
@@ -440,14 +455,20 @@ try:
             cv2.imwrite(os.path.join(args.out, f'test_{i}_sensor.jpg'), sens)
             if tele is not None: cv2.imwrite(os.path.join(args.out, f'test_{i}_tele.jpg'), tele)
             cv2.imwrite(os.path.join(args.out, f'test_{i}_nc.jpg'), out)
-        else:
+        elif not args.measure:
             v_night.write(night); v_nc.write(out)
             v_sbs.write(np.hstack([cv2.resize(night, (W // 2, H // 2)), cv2.resize(out, (W // 2, H // 2))]))
         if i % 30 == 0: print(f'frame {i}/{n_frames}  ({(i + 1) / (time.time() - t0):.1f} frames/s)', flush=True)
 
-    if not args.test:
+    if not args.test and not args.measure:
         for v in (v_night, v_nc, v_sbs): v.release()
-    res = dict(speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
+    if frame_rows:
+        import gzip, csv
+        with gzip.open(os.path.join(args.out, 'frames.csv.gz'), 'wt', newline='') as fz:
+            wr = csv.writer(fz); wr.writerow(['frame', 'car_m', 'speed_kmh', 'actor', 'kind', 'dist_m', 'px', 'box_h', 'contrast',
+                                              'eye', 'wide_hit', 'far_hit', 'shown'])
+            wr.writerows(frame_rows)
+    res = dict(town=args.town, start=args.start, measure=args.measure, speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
                detector=args.detector if args.detector == 'gt' else f'{args.yolo} on low-light cameras {args.fov:.0f} + {args.tele_fov:.0f} deg (EV {args.sensor_ev}, noise {args.sensor_noise}, conf {args.conf}, {args.confirm} frames)',
                seconds=n_frames / FPS, false_frames=len(false_tracks),
                people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k),
