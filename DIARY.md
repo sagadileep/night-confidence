@@ -582,6 +582,18 @@ Runs are now GitHub-only (save points on ckpt/<run>, results on main), so any Go
 **Next:** run 5 (20 drives on Town07, Town04, Town06, per-frame logs); offline speed sweep with bootstrap error bars; thermal model from
 the measured FLIR "detection vs pixels" curve, checked against Lynred's and JRC's published ranges.
 
+## 18 December 2026: run 5 and the first headline result
+**Done:** first GitHub-only Colab run (20 drives, 3 maps, 98 roadside pedestrians in view): saved after every drive to
+ckpt/run5, finished on main, branch deleted. Offline analysis with a speed sweep and 95% bootstrap error bars over drives.
+**Result:** at 100 km/h (191 m needed) only 38% [21–56] of pedestrians were ever in sight early enough for any sensor;
+a thermal camera modelled from the real FLIR pixel curve reached 35%; the measured low-light camera and the eye 0%.
+At 70 km/h: 67% / 65% / 33% / 0%. Above ~90 km/h the road's shape limits warnings more than the sensor does.
+**What went wrong / what I learned:** "in view" in run 5 meant at least 4 px in the wide camera, so people beyond ~300 m
+did not count (limit under-measured above 110 km/h); the thermal model assumed people inside the lens; error bars wide;
+a start whose road was too short fell back to the same replacement road every time (no duplicates in run 5, fixed for run 6).
+**Decision:** run 6 = 50 drives with ray-cast line of sight and each person's direction; analysis skips duplicate roads.
+**Next:** run 6 on Colab (about 7 hours, 2–3 sessions); then real German rural road geometry from OpenStreetMap.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -595,7 +607,8 @@ the measured FLIR "detection vs pixels" curve, checked against Lynred's and JRC'
 - [ ] Real long-range thermal footage (150–250 m)
 - [ ] Dad's feedback on the progress and experience videos (sent 12 Dec)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
-- [ ] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
+- [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
+- [ ] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [ ] Read the full JRC paper (Donà et al. 2025) and position against it
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h

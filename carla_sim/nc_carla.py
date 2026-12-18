@@ -76,6 +76,7 @@ actors = []
 try:
     # ---------- route along the road ----------
     sps = mp.get_spawn_points()
+    used_start = [args.start % len(sps)]
     start = mp.get_waypoint(sps[args.start % len(sps)].location, project_to_road=True, lane_type=carla.LaneType.Driving)
     step = args.speed / 3.6 / FPS
     n_frames = 3 if args.test else int(args.seconds * FPS)
@@ -90,7 +91,7 @@ try:
         wp = w2
     if len(route) < n_frames + 10 and not args.test:
         best = None
-        for si in range(len(sps)):          # find the start with the longest straight-ish road
+        for si in [(args.start + k) % len(sps) for k in range(len(sps))]:   # nearest usable start after the requested one
             w0 = mp.get_waypoint(sps[si].location, project_to_road=True, lane_type=carla.LaneType.Driving); n = 0
             while n < n_frames + 10:
                 nx = w0.next(step)
@@ -100,7 +101,7 @@ try:
                 w0 = w1; n += 1
             if best is None or n > best[1]: best = (si, n)
             if n >= n_frames + 10: break
-        print('using start', best[0], 'with', best[1], 'frames of road')
+        print('using start', best[0], 'with', best[1], 'frames of road'); used_start[0] = best[0]
         n_frames = min(n_frames, best[1] - 10)
         route, wp = [], mp.get_waypoint(sps[best[0]].location, project_to_road=True, lane_type=carla.LaneType.Driving)
         lanew = []; junc = []
@@ -238,7 +239,19 @@ try:
         lay = img.copy(); rr(lay, x0, y0, x1, y1, AMBER, 2, r)
         cv2.addWeighted(lay, k, img, 1 - k, 0, dst=img)
 
-    frame_rows = []
+    frame_rows, los_rows = [], []
+    has_rays = hasattr(world, 'cast_ray')
+    if not has_rays: print('WARNING: this CARLA has no cast_ray: line of sight is not logged', flush=True)
+    def line_of_sight(cam_loc, P):
+        d = math.sqrt((P.x - cam_loc.x) ** 2 + (P.y - cam_loc.y) ** 2 + (P.z - cam_loc.z) ** 2)
+        if d < 3: return 1
+        k = 2.5 / d                                    # start 2.5 m ahead of the camera: never hits our own car
+        S = carla.Location(cam_loc.x + (P.x - cam_loc.x) * k, cam_loc.y + (P.y - cam_loc.y) * k, cam_loc.z + (P.z - cam_loc.z) * k)
+        for hit in world.cast_ray(S, P):
+            hd = math.sqrt((hit.location.x - cam_loc.x) ** 2 + (hit.location.y - cam_loc.y) ** 2 + (hit.location.z - cam_loc.z) ** 2)
+            if hd < d - 1.0 and 'pedestrian' not in str(hit.label).lower():
+                return 0
+        return 1
     if not args.test and not args.measure:
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
         v_night = cv2.VideoWriter(os.path.join(args.out, 'night_only.mp4'), fourcc, FPS, (W, H))
@@ -441,6 +454,19 @@ try:
                 shown_now.add(pid)
                 if pid not in seen_frame: seen_frame[pid] = gt[pid][1]
             if not match and t['miss'] == 0: false_tracks.add(t['id'])
+        if has_rays:
+            cam_loc = dep_img.transform.location
+            for act in hazards:
+                if not act.type_id.startswith('walker'): continue
+                Lw = act.get_location()
+                q = W2C @ np.array([Lw.x, Lw.y, Lw.z + 0.6, 1.0])     # walker location is about hip height
+                eu = float(math.sqrt(q[0] ** 2 + q[1] ** 2 + q[2] ** 2))
+                if eu > 500 or q[0] < 1: continue
+                bearing = math.degrees(math.atan2(q[1], q[0])); elev = math.degrees(math.atan2(q[2], q[0]))
+                head = line_of_sight(cam_loc, carla.Location(Lw.x, Lw.y, Lw.z + 0.7))
+                torso = line_of_sight(cam_loc, carla.Location(Lw.x, Lw.y, Lw.z + 0.1))
+                los_rows.append([i, round(s_pos, 2), int(act.id), round(float(q[0]), 2), round(eu, 2), round(bearing, 2), round(elev, 2), head, torso])
+            if i == 0 and args.test: print('line-of-sight rays OK:', len(los_rows), 'people checked', flush=True)
         for pid, (gb, dd) in gt.items():
             px, bh, ct = info[pid]
             frame_rows.append([i, round(s_pos, 2), round(v * 3.6, 1), pid, kind_of[pid], round(dd, 2), px, bh, ct,
@@ -462,13 +488,18 @@ try:
 
     if not args.test and not args.measure:
         for v in (v_night, v_nc, v_sbs): v.release()
+    if los_rows and not args.test:
+        import gzip, csv
+        with gzip.open(os.path.join(args.out, 'los.csv.gz'), 'wt', newline='') as fz:
+            wr = csv.writer(fz); wr.writerow(['frame', 'car_m', 'actor', 'depth_m', 'dist_m', 'bearing_deg', 'elev_deg', 'los_head', 'los_torso'])
+            wr.writerows(los_rows)
     if frame_rows:
         import gzip, csv
         with gzip.open(os.path.join(args.out, 'frames.csv.gz'), 'wt', newline='') as fz:
             wr = csv.writer(fz); wr.writerow(['frame', 'car_m', 'speed_kmh', 'actor', 'kind', 'dist_m', 'px', 'box_h', 'contrast',
                                               'eye', 'wide_hit', 'far_hit', 'shown'])
             wr.writerows(frame_rows)
-    res = dict(town=args.town, start=args.start, measure=args.measure, speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
+    res = dict(town=args.town, start=args.start, used_start=used_start[0], measure=args.measure, speed_kmh=args.speed, crossing=cross_kind if not args.test else None, detect_range_m=args.detect_range, day_alpha=args.alpha,
                detector=args.detector if args.detector == 'gt' else f'{args.yolo} on low-light cameras {args.fov:.0f} + {args.tele_fov:.0f} deg (EV {args.sensor_ev}, noise {args.sensor_noise}, conf {args.conf}, {args.confirm} frames)',
                seconds=n_frames / FPS, false_frames=len(false_tracks),
                people={str(k): dict(first_in_camera_view_m=vv['m'], speed_kmh_then=vv['speed_kmh'], first_visible_to_eye_m=seen_eye.get(k),

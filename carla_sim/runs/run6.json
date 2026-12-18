@@ -1,0 +1,463 @@
+{
+ "run": "run6",
+ "purpose": "50 drives on 3 maps with ray-cast line of sight and direction for every person (measure mode, 70 km/h); speed sweep, error bars and the thermal model computed offline with analyze_run.py",
+ "common_args": [
+  "--measure",
+  "--speed",
+  "70",
+  "--seconds",
+  "24"
+ ],
+ "jobs": [
+  {
+   "name": "town07_s0",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "0"
+   ]
+  },
+  {
+   "name": "town07_s4",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "4"
+   ]
+  },
+  {
+   "name": "town07_s8",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "8"
+   ]
+  },
+  {
+   "name": "town07_s12",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "12"
+   ]
+  },
+  {
+   "name": "town07_s16",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "16"
+   ]
+  },
+  {
+   "name": "town07_s20",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "20"
+   ]
+  },
+  {
+   "name": "town07_s24",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "24"
+   ]
+  },
+  {
+   "name": "town07_s28",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "28"
+   ]
+  },
+  {
+   "name": "town07_s32",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "32"
+   ]
+  },
+  {
+   "name": "town07_s36",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "36"
+   ]
+  },
+  {
+   "name": "town07_s40",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "40"
+   ]
+  },
+  {
+   "name": "town07_s44",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "44"
+   ]
+  },
+  {
+   "name": "town07_s48",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "48"
+   ]
+  },
+  {
+   "name": "town07_s52",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "52"
+   ]
+  },
+  {
+   "name": "town07_s56",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "56"
+   ]
+  },
+  {
+   "name": "town07_s60",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "60"
+   ]
+  },
+  {
+   "name": "town07_s64",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "64"
+   ]
+  },
+  {
+   "name": "town07_s68",
+   "args": [
+    "--town",
+    "Town07",
+    "--start",
+    "68"
+   ]
+  },
+  {
+   "name": "town04_s3",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "3"
+   ]
+  },
+  {
+   "name": "town04_s23",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "23"
+   ]
+  },
+  {
+   "name": "town04_s43",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "43"
+   ]
+  },
+  {
+   "name": "town04_s63",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "63"
+   ]
+  },
+  {
+   "name": "town04_s83",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "83"
+   ]
+  },
+  {
+   "name": "town04_s103",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "103"
+   ]
+  },
+  {
+   "name": "town04_s123",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "123"
+   ]
+  },
+  {
+   "name": "town04_s143",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "143"
+   ]
+  },
+  {
+   "name": "town04_s163",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "163"
+   ]
+  },
+  {
+   "name": "town04_s183",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "183"
+   ]
+  },
+  {
+   "name": "town04_s203",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "203"
+   ]
+  },
+  {
+   "name": "town04_s223",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "223"
+   ]
+  },
+  {
+   "name": "town04_s243",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "243"
+   ]
+  },
+  {
+   "name": "town04_s263",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "263"
+   ]
+  },
+  {
+   "name": "town04_s283",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "283"
+   ]
+  },
+  {
+   "name": "town04_s303",
+   "args": [
+    "--town",
+    "Town04",
+    "--start",
+    "303"
+   ]
+  },
+  {
+   "name": "town06_s3",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "3"
+   ]
+  },
+  {
+   "name": "town06_s23",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "23"
+   ]
+  },
+  {
+   "name": "town06_s43",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "43"
+   ]
+  },
+  {
+   "name": "town06_s63",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "63"
+   ]
+  },
+  {
+   "name": "town06_s83",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "83"
+   ]
+  },
+  {
+   "name": "town06_s103",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "103"
+   ]
+  },
+  {
+   "name": "town06_s123",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "123"
+   ]
+  },
+  {
+   "name": "town06_s143",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "143"
+   ]
+  },
+  {
+   "name": "town06_s163",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "163"
+   ]
+  },
+  {
+   "name": "town06_s183",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "183"
+   ]
+  },
+  {
+   "name": "town06_s203",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "203"
+   ]
+  },
+  {
+   "name": "town06_s223",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "223"
+   ]
+  },
+  {
+   "name": "town06_s243",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "243"
+   ]
+  },
+  {
+   "name": "town06_s263",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "263"
+   ]
+  },
+  {
+   "name": "town06_s283",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "283"
+   ]
+  },
+  {
+   "name": "town06_s303",
+   "args": [
+    "--town",
+    "Town06",
+    "--start",
+    "303"
+   ]
+  }
+ ]
+}

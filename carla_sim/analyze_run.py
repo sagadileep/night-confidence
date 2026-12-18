@@ -14,8 +14,8 @@ Warning sources, all from the same per-frame logs (frames.csv.gz):
   thermal   model: per-frame detection chance from the REAL FLIR night-thermal measurement (eval/results/range_pixels.json,
             thermal-trained model, 1280 input) as a function of the person's height in pixels for a given thermal camera,
             only while the person is in line of sight; warning after 3 of 5 frames; frames re-sampled for each speed.
-            The logs have no bearing angle yet, so the person is assumed inside the thermal lens's view: an upper bound
-            for narrow lenses on bends.
+            Run 5 logs have no direction, so there the person is assumed inside the lens's view (an upper bound on bends);
+            from run 6 on, line of sight is ray-cast and the lens's view is checked frame by frame.
 Error bars: 95% bootstrap over drives (people in one drive share a road).
 Censoring: a person already in view at a drive's first frame is left out at speeds whose need exceeds that starting distance.
 """
@@ -26,6 +26,7 @@ REACT, SYS, DECEL = 2.5, 0.3, 3.4
 SPEEDS = list(range(50, 135, 10))
 HERE = os.path.dirname(os.path.abspath(__file__))
 THERMAL = {'thermal 640 px, 24 deg': (640, 24.0), 'thermal 640 px, 12 deg': (640, 12.0)}
+WIDE_HALF = 40.0      # the simulator's 80 deg camera: the line-of-sight limit counts people inside this view
 PERSON_H = 1.7
 
 
@@ -44,9 +45,14 @@ def pixel_curve():
 
 
 def load(run_dir):
-    cases = []
+    cases, seen_roads = [], {}
     for f in sorted(glob.glob(os.path.join(run_dir, '*', 'frames.csv.gz'))):
         job = os.path.basename(os.path.dirname(f))
+        meta = json.load(open(os.path.join(os.path.dirname(f), 'results.json')))
+        road = (meta.get('town'), meta.get('used_start'))
+        if road[1] is not None and road in seen_roads:   # same map and same actual start: the same drive again
+            print(f'skipping {job}: same road as {seen_roads[road]}'); continue
+        seen_roads[road] = job
         rows = {}
         with gzip.open(f, 'rt') as fh:
             for r in csv.DictReader(fh):
@@ -57,6 +63,23 @@ def load(run_dir):
             cases.append(dict(job=job, actor=actor,
                               car=np.array([float(r['car_m']) for r in rs]), dist=np.array([float(r['dist_m']) for r in rs]),
                               eye=np.array([int(r['eye']) for r in rs]), shown=np.array([int(r['shown']) for r in rs])))
+        lf = os.path.join(os.path.dirname(f), 'los.csv.gz')
+        if os.path.exists(lf):                   # run 6+: true line of sight (ray cast) and direction for every person
+            los = {}
+            with gzip.open(lf, 'rt') as fh:
+                for r in csv.DictReader(fh): los.setdefault(r['actor'], []).append(r)
+            byid = {c['actor']: c for c in cases if c['job'] == job}
+            for actor, rs in los.items():
+                rs.sort(key=lambda r: int(r['frame']))
+                L = dict(car=np.array([float(r['car_m']) for r in rs]), dist=np.array([float(r['dist_m']) for r in rs]),
+                         bearing=np.array([float(r['bearing_deg']) for r in rs]),
+                         sight=np.array([int(r['los_head']) or int(r['los_torso']) for r in rs]))
+                if not (L['sight'] & (np.abs(L['bearing']) <= WIDE_HALF)).any(): continue
+                c = byid.get(actor)
+                if c is None:                    # in sight by ray but never big enough for the camera mask: still a case
+                    c = dict(job=job, actor=actor, car=L['car'], dist=L['dist'], eye=np.zeros(len(rs), int), shown=np.zeros(len(rs), int))
+                    cases.append(c)
+                c['los'] = L
     return cases
 
 
@@ -70,7 +93,8 @@ def first_run(flags, dist, k):
 
 def thermal_first(case, v_kmh, w_px, fov, edges, probs, rng, draws):
     """distance of the first 3-of-5 warning, for `draws` random runs, at speed v (frames re-sampled)."""
-    car, dist = case['car'], case['dist']
+    L = case.get('los')
+    car, dist = (L['car'], L['dist']) if L else (case['car'], case['dist'])
     ds = v_kmh / 3.6 / 30.0
     s = np.arange(car[0], car[-1] + 1e-6, ds)
     idx = np.clip(np.searchsorted(car, s), 0, len(car) - 1)
@@ -80,6 +104,7 @@ def thermal_first(case, v_kmh, w_px, fov, edges, probs, rng, draws):
     idx = np.where(better, idx2, idx); gap = np.minimum(gap, np.abs(car[idx2] - s))
     d = dist[idx] - (s - car[idx])                    # small correction for the re-sampled car position
     seen = gap < 1.5                                  # no logged row nearby = not in line of sight
+    if L: seen = seen & (L['sight'][idx] == 1) & (np.abs(L['bearing'][idx]) <= fov / 2)   # ray-cast sight, inside this lens
     f = w_px / (2 * math.tan(math.radians(fov) / 2))
     h = f * PERSON_H / np.maximum(d, 1.0)
     p = probs[np.clip(np.searchsorted(edges, h, side='right') - 1, 0, len(probs) - 1)] * (h >= edges[0]) * seen
@@ -109,10 +134,21 @@ def main():
     # at speeds where that starting distance is not enough, the case is left out (censored), for every source alike
     valid = np.ones((len(cases), len(SPEEDS)), bool)
     for i, c in enumerate(cases):
-        if c['car'][0] < 3:
-            for j, v in enumerate(SPEEDS): valid[i, j] = c['dist'][0] >= need_m(v)
+        L = c.get('los')
+        if L is not None:
+            vis = (L['sight'] == 1) & (np.abs(L['bearing']) <= WIDE_HALF)
+            k0 = int(np.argmax(vis)); first_car, first_d = L['car'][k0], L['dist'][k0]
+        else:
+            first_car, first_d = c['car'][0], c['dist'][0]
+        if first_car < 3:
+            for j, v in enumerate(SPEEDS): valid[i, j] = first_d >= need_m(v)
     for i, c in enumerate(cases):
-        ceil_d, eye_d = c['dist'].max(), first_run(c['eye'], c['dist'], 3)   # on bends depth can grow again: best moment in view
+        if c.get('los'):
+            L = c['los']; vis = (L['sight'] == 1) & (np.abs(L['bearing']) <= WIDE_HALF)
+            ceil_d = L['dist'][vis].max()
+        else:
+            ceil_d = c['dist'].max()                   # run 5: "in view" = at least 4 px in the camera mask
+        eye_d = first_run(c['eye'], c['dist'], 3)
         cam = np.nonzero(c['shown'])[0]; cam_d = c['dist'][cam[0]] if len(cam) else None
         for j, v in enumerate(SPEEDS):
             R = need_m(v)
