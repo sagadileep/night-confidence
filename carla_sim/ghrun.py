@@ -82,11 +82,17 @@ class Run:
             raise Stop(f'STOP: the token can read but not push to {repo}. Needs Contents = Read and write.')
 
     def check_push(self):
-        r = self.git('push', '--dry-run', self.remote, 'HEAD:refs/heads/_push_check_only', check=False, quiet=True)   # a new ref: never a non-fast-forward
-        if r.returncode != 0:
-            raise Stop('STOP: this GitHub token cannot push to the repo. Needs a fine-grained token with '
-                       'Contents = Read and write for sagadileep/night-confidence.')
-        print('GitHub push access OK')
+        err = ''
+        for k in range(6):                     # a connection hiccup is not a token problem: retry before deciding
+            r = self.git('push', '--dry-run', self.remote, 'HEAD:refs/heads/_push_check_only', check=False, quiet=True)   # a new ref: never a non-fast-forward
+            if r.returncode == 0: print('GitHub push access OK'); return
+            err = (r.stderr or '').strip()
+            if any(w in err for w in ('403', '401', 'Authentication failed', 'Permission', 'denied')):
+                raise Stop('STOP: this GitHub token cannot push to the repo. Needs a fine-grained token with '
+                           'Contents = Read and write for sagadileep/night-confidence.')
+            print(f'GitHub connection problem (try {k + 1}/6): {err.splitlines()[-1][:200] if err else "no message"}', flush=True)
+            time.sleep(min(10 * 2 ** k, 120))
+        raise Stop('STOP: cannot reach GitHub right now (connection problem, not the token). Wait a few minutes and Run all again.')
 
     # ---------- state ----------
     def finished(self):
