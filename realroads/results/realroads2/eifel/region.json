@@ -1,0 +1,29 @@
+{
+ "roads": {
+  "edges": 14,
+  "km_all": 19.5,
+  "km_rural": 2.7,
+  "km_dropped_speed": 16.4,
+  "km_dropped_buildings": 0.3,
+  "maxspeed_values": [
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 7.0,
+  "route_km": 19.1
+ },
+ "region": "eifel",
+ "lat": 50.56,
+ "lon": 6.33,
+ "size_km": 8,
+ "utm_km": [
+  306,
+  5600
+ ],
+ "routes": 5,
+ "pedestrians": 143,
+ "buildings": 4679,
+ "median_sight_m": 140.16604614257812,
+ "minutes": 3.8
+}

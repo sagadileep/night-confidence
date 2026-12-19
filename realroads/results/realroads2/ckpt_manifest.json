@@ -1,0 +1,12 @@
+{
+ "run": "realroads2",
+ "saved": "2026-12-19 11:49:11",
+ "note": "bergisches_land",
+ "files": {
+  "batch_log.txt": "8ee48e6a20dbfe2ffe6f73b5b2a59c51e27367cc113524bd01ba1bbf22607f0c",
+  "bergisches_land/cases.npz": "111c43109199a257d4e79e5900a46e026a1c93571db6c108cc1d5da17d06c4a9",
+  "bergisches_land/region.json": "e77fd0ef489b5aad3b748271e473e07e14183416df91c1114e7f5e62f6349a46",
+  "eifel/cases.npz": "8addbb193eb501432d2f0cf98350c65f4fddd9a32895af212cae1d5fc6d90d99",
+  "eifel/region.json": "68543d04e598b5fbc8ce8b99fab59b6e022ba164c649236a9e0aa29b8bbae103"
+ }
+}

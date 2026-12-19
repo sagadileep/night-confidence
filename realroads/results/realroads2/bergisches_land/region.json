@@ -1,0 +1,30 @@
+{
+ "roads": {
+  "edges": 46,
+  "km_all": 20.9,
+  "km_rural": 0.0,
+  "km_dropped_speed": 20.1,
+  "km_dropped_buildings": 0.7,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0"
+  ],
+  "buildings150_median": 45.0,
+  "route_km": 18.7
+ },
+ "region": "bergisches_land",
+ "lat": 51.1,
+ "lon": 7.42,
+ "size_km": 8,
+ "utm_km": [
+  385,
+  5658
+ ],
+ "routes": 8,
+ "pedestrians": 15,
+ "buildings": 7941,
+ "median_sight_m": 104.46063232421875,
+ "minutes": 2.9
+}
