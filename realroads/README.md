@@ -20,3 +20,15 @@ Known limits: summer/winter foliage and parked vehicles are as the laser scan sa
 than about 1 m are missed; the 1 m grid gives about ±5 % on tight bends (see tests).
 
 Run: `realroads_colab.ipynb` in Colab (CPU). Tests: `python realroads/tests/test_los_real.py`, `python realroads/tests/test_region.py`.
+
+## Real crash sites (run `crashes1`, `crashes.py`, `crashes_colab.ipynb`)
+The earlier runs place people evenly along rural roads. This run tests the same line of sight at the places where pedestrians were
+actually hit in darkness: Unfallatlas crashes in NRW 2019-2025 with a pedestrian involved and light condition "darkness", within 20 m
+of an OSM primary/secondary/tertiary road and outside towns (same rule as before), at most 500 sites in a fixed random order.
+The coordinate has no side or direction, so each site is tested from both directions with the person at both road edges.
+Controls: spots 150 m before and after on the same road and direction, so crash spots are compared with their own road.
+Every filter step is counted in `funnel.json`.
+Limits: today's OpenStreetMap is used for crashes back to 2019; the crash coordinate is snapped to the road section by the police
+data, so it can be off by some metres.
+Data: Unfallatlas, Statistische Ämter des Bundes und der Länder (Datenlizenz Deutschland Namensnennung 2.0);
+OpenStreetMap contributors via Geofabrik (ODbL); Geobasis NRW height models (dl-de/zero-2-0).

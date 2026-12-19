@@ -663,6 +663,16 @@ sensitivity case; and airborne data can miss obstacles under trees (Gouda's poin
 **Decision:** Cite both; add an independent second line-of-sight check (Gouda validated theirs within 2%).
 **Next:** Second line-of-sight method on a sample of cases, then start the paper write-up.
 
+## 19 December 2026: Real night crash sites (run crashes1 built)
+**Goal:** Close the biggest weak point: our pedestrians were placed evenly along roads, not where people are really hit.
+**Done:** New code tests the same line of sight at real crash spots from the Unfallatlas (NRW 2019-2025, pedestrian, darkness,
+rural main road, outside towns, up to 500 sites), from both directions and both road edges, with same-road control spots 150 m
+before and after. Tested offline (crest, towns, junctions, resume after a stop). Runs on Colab CPU, saves to GitHub every 25 sites.
+**What went wrong / what I learned:** The crash data has no urban/rural field and no road type, so both come from OpenStreetMap,
+with the same rules as realroads4.
+**Decision:** If the flat vs hilly gap does not hold at real crash sites, we report that and narrow the claim.
+**Next:** Run crashes1, then the second line-of-sight method, then the write-up.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -679,6 +689,7 @@ sensitivity case; and airborne data can miss obstacles under trees (Gouda's poin
 - [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
 - [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [x] Read the full JRC paper (Donà et al. 2025) and Gouda et al. 2021, and position against them
+- [ ] Run crashes1: line of sight at real night pedestrian crash sites
 - [ ] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did)
 - [ ] Limitation: obstacles under trees missing from airborne data; spot check with Street View
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)

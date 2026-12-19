@@ -1,0 +1,16 @@
+{
+ "run": "crashes1",
+ "purpose": "Real night pedestrian crash sites (Unfallatlas, NRW 2019-2025, darkness, pedestrian involved) on rural main roads: same line-of-sight test as realroads4, plus same-road control spots 150 m before/after, and flatter vs hillier by local slope",
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "max_sites": 500,
+ "chunk": 25,
+ "seed": 0
+}
