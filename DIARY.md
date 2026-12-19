@@ -630,6 +630,19 @@ limit, most clearly in hills at 120 km/h (16% vs 24%).
 thin (Bergisches Land 19, Rureifel 40 pedestrians on 1 route), so the per-region bars there are wide; the halves are solid.
 **Next:** thermal model check against Lynred / JRC; write-up draft around the two figures.
 
+## 19 December 2026: thermal model checked against published field tests
+**Done:** compared our detection-vs-pixels curve (real FLIR night data) with JRC (Donà et al. 2025: >80% confidence up to 120 m,
+~15 px at 150 m, so ~19 px for 80%) and Lynred (Jobert et al. 2024: QVGA 90 m, VGA 140 m at 80%, so ~9–12 px for a 37° lens).
+Our curve is more pessimistic (51% at 19 px, 23% at ~12 px). Re-ran the thermal part on all 2,631 real-road pedestrians with
+detectors needing 1.4x (JRC-like) and 2x (Lynred-like) fewer pixels.
+**Result (100 / 120 km/h):** the line-of-sight limit does not depend on the detector (65% / 53%). A single narrow 12° lens stays
+at 55% / 43% whatever the detector: it is limited by its field of view on bends, not by pixels. The wide 1280 px + narrow 640 px
+pair rises from 59% / 42% (our curve) to 64% / 51% (Lynred-like): with a good detector it almost reaches the limit.
+**What I learned:** the "~2,100 px needed" claim only holds for our conservative detector; with a Lynred-class detector about
+half that, i.e. today's 1280 px cameras. The robust sensor message is field of view: one narrow long-range lens misses people
+on bends. Claims in the write-up must follow this.
+**Next:** write-up draft.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

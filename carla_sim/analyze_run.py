@@ -30,7 +30,8 @@ THERMAL = {'thermal 640 px, 24 deg': [(640, 24.0)], 'thermal 640 px, 12 deg': [(
            'thermal 24 + 12 deg (two lenses)': [(640, 24.0), (640, 12.0)],
            'thermal 640 px, 50 deg': [(640, 50.0)], 'thermal 1280 px, 50 deg': [(1280, 50.0)],
            'thermal 1280 px 50 + 640 px 12 deg': [(1280, 50.0), (640, 12.0)]}
-WIDE_HALF = 40.0      # the simulator's 80 deg camera: the line-of-sight limit counts people inside this view
+WIDE_HALF = 40.0
+PX_GAIN = 1.0         # sensitivity: a detector that needs 1/PX_GAIN times the pixels of our measured FLIR curve      # the simulator's 80 deg camera: the line-of-sight limit counts people inside this view
 PERSON_H = 1.7
 
 
@@ -117,7 +118,7 @@ def thermal_first(case, v_kmh, lenses, edges, probs, rng, draws):
     for w_px, fov in lenses:                          # several lenses: detected if any lens detects
         seen = near & (L['sight'][idx] == 1) & (np.abs(L['bearing'][idx]) <= fov / 2) if L else near
         f = w_px / (2 * math.tan(math.radians(fov) / 2))
-        h = f * PERSON_H / np.maximum(d, 1.0)
+        h = PX_GAIN * f * PERSON_H / np.maximum(d, 1.0)
         miss *= 1 - probs[np.clip(np.searchsorted(edges, h, side='right') - 1, 0, len(probs) - 1)] * (h >= edges[0]) * seen
     p = 1 - miss
     hits = rng.random((draws, len(p))) < p[None, :]
@@ -131,13 +132,14 @@ def thermal_first(case, v_kmh, lenses, edges, probs, rng, draws):
     return out
 
 
-def analyze(cases, draws=200, boot=2000, measured=True):
+def analyze(cases, draws=200, boot=2000, measured=True, thermal=None):
     """cases: dicts with job (bootstrap cluster), car, dist and, when measured, eye/shown; optional los. Returns the result dict."""
     edges, probs, curve_name = pixel_curve()
     rng = np.random.default_rng(0)
     jobs = sorted({c['job'] for c in cases}); job_idx = np.array([jobs.index(c['job']) for c in cases])
     # per case, per speed: in-time indicator (thermal: probability over draws)
-    sources = ['ceiling'] + (['eye', 'camera (measured, 70 km/h)'] if measured else []) + list(THERMAL)
+    TH = {k: THERMAL[k] for k in (thermal or THERMAL)}
+    sources = ['ceiling'] + (['eye', 'camera (measured, 70 km/h)'] if measured else []) + list(TH)
     M = {s: np.zeros((len(cases), len(SPEEDS))) for s in sources}
     # a person already in view at the first frame of a drive has an unknown (earlier) first-sight distance:
     # at speeds where that starting distance is not enough, the case is left out (censored), for every source alike
@@ -167,7 +169,7 @@ def analyze(cases, draws=200, boot=2000, measured=True):
             if measured:
                 M['eye'][i, j] = eye_d is not None and eye_d >= R
                 M['camera (measured, 70 km/h)'][i, j] = cam_d is not None and cam_d >= R
-            for name, lenses in THERMAL.items():
+            for name, lenses in TH.items():
                 M[name][i, j] = np.mean(thermal_first(c, v, lenses, edges, probs, rng, draws) >= R)
     res = dict(cases=len(cases), drives=len(jobs), speeds_kmh=SPEEDS, need_m={v: round(need_m(v), 1) for v in SPEEDS},
                thermal_curve=curve_name, sources={})
