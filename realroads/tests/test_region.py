@@ -48,6 +48,13 @@ ground = np.zeros((N, N), np.float32); road = np.array([[200, 1500], [2800, 1500
 corr = RG.corridor_mask([(road + [300000, 5600000], {})], 300, 5600, 3, half=5.0)
 ter = L.Terrain(300000.5, 5603000 - 0.5, ground, np.where(corr, 0, 20).astype(np.float32), corr)
 cases, meta = RG.region_cases(ter, [road + [300000, 5600000]], 'test', spacing=60)
+# a village of 10 buildings at x = 1500-1590 m (3+ buildings within 100 m from about x = 1450 to 1640): pedestrians
+# standing there, or whose 450 m approach passes there, must be left out
+village = np.array([[301500 + k * 10, 5601510] for k in range(10)], float)
+cv, mv = RG.region_cases(ter, [road + [300000, 5600000]], 'test', spacing=60, bxy=village)
+xs = np.array([m['x'] for m in mv])
+check('villages left out (spot and approach)', len(cv) < len(cases) and not ((xs > 1460 + 300000) & (xs < 1630 + 300000 + 450)).any(),
+      f'{len(cases)} pedestrians without village, {len(cv)} with it')
 p = os.path.join(tmp, 'cases.npz'); RG.save_cases(p, cases, meta); back = RG.load_cases(p)
 check('cases round trip', len(back) == len(cases) > 20 and np.allclose(back[3]['los']['dist'], cases[3]['dist'], atol=0.3),
       f'{len(cases)} pedestrians, {os.path.getsize(p) / 1e3:.0f} kB')

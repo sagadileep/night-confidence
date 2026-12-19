@@ -5,9 +5,9 @@
 Data (downloaded here, not stored in the repo):
   DGM1 (ground) and DOM1 (surface incl. trees and buildings), 1 m, Geobasis NRW, Datenlizenz Deutschland Zero 2.0
   OpenStreetMap roads and buildings (ODbL), via osmnx / Overpass
-Roads used: highway = primary / secondary / tertiary outside built-up areas: maxspeed >= 70 if tagged, and at most
-3 buildings within 150 m. Routes follow the road through junctions (smallest turn); pedestrians every ~60 m
-(random jitter, random side) at least 450 m into a route, so the whole approach is on the road.
+Roads used: highway = primary / secondary / tertiary. Routes follow the road through junctions (smallest turn).
+Pedestrians every ~60 m (random jitter, random side) only where their spot AND the whole 450 m approach run through
+open country (at most 2 buildings within 100 m of every point), so villages are left out but rural stretches kept.
 """
 import argparse, json, math, os, re, sys, time, urllib.request
 import numpy as np
@@ -98,14 +98,25 @@ def rural_roads(lat0, lon0, lat1, lon1):
         mid = xy[len(xy) // 2]
         nb = int((np.hypot(bxy[:, 0] - mid[0], bxy[:, 1] - mid[1]) < 150).sum()) if len(bxy) else 0
         rural = (ms is None or ms >= 70) and nb <= 3
-        edges.append((xy, dict(u=u, v=v, highway=str(d.get('highway')), maxspeed=ms, buildings150=nb, rural=rural)))
-    return edges
+        edges.append((xy, dict(u=u, v=v, highway=str(d.get('highway')), maxspeed=ms, buildings150=nb, rural=rural,
+                               length=float(np.hypot(*np.diff(xy, axis=0).T).sum()))))
+    return edges, bxy
 
 
-def build_routes(edges, min_len=APPROACH + 100, max_len=3000.0, max_turn=45.0, seed=0):
+def road_diagnosis(edges):
+    """why roads were kept or dropped, saved with the results so a thin result can be explained later"""
+    km = lambda f: round(sum(a['length'] for _, a in edges if f(a)) / 1000, 1)
+    return dict(edges=len(edges), km_all=km(lambda a: True), km_rural=km(lambda a: a['rural']),
+                km_dropped_speed=km(lambda a: a['maxspeed'] is not None and a['maxspeed'] < 70),
+                km_dropped_buildings=km(lambda a: a['buildings150'] > 3 and not (a['maxspeed'] is not None and a['maxspeed'] < 70)),
+                maxspeed_values=sorted({str(a['maxspeed']) for _, a in edges})[:20],
+                buildings150_median=float(np.median([a['buildings150'] for _, a in edges])) if edges else None)
+
+
+def build_routes(edges, min_len=APPROACH + 100, max_len=3000.0, max_turn=45.0, seed=0, only_rural=True):
     """Chain rural edges into long routes that follow the road (smallest turn at each node), grown in both directions."""
     rng = np.random.default_rng(seed)
-    rural = [i for i, (_, a) in enumerate(edges) if a['rural']]
+    rural = [i for i, (_, a) in enumerate(edges) if a.get('rural', True) or not only_rural]
     at = {}
     for i in rural:
         for end in ('u', 'v'): at.setdefault(edges[i][1][end], []).append(i)
@@ -137,15 +148,26 @@ def build_routes(edges, min_len=APPROACH + 100, max_len=3000.0, max_turn=45.0, s
     return routes
 
 
-def region_cases(ter, routes, region, spacing=60.0, seed=0):
+def open_country(P, bxy, radius=100.0, max_buildings=2):
+    """per route point: True where fewer than 3 buildings lie within 100 m (outside villages)"""
+    if bxy is None or len(bxy) == 0: return np.ones(len(P), bool)
+    from scipy.spatial import cKDTree
+    n = np.array([len(x) for x in cKDTree(bxy).query_ball_point(P, radius)])
+    return n <= max_buildings
+
+
+def region_cases(ter, routes, region, spacing=60.0, seed=0, bxy=None):
+    """pedestrians only where their spot AND the whole approach run through open country, on the height model"""
     rng = np.random.default_rng(seed); cases, meta = [], []
     for ri, poly in enumerate(routes):
         P, G, q = L.resample(poly)
-        if not ter.inside(P[:, 0], P[:, 1]).all(): continue           # whole route on the height model
+        ok = open_country(P, bxy) & ter.inside(P[:, 0], P[:, 1])
+        bad = np.concatenate([[0], np.cumsum(~ok)])                        # bad[k] = not-ok points before index k
         s = APPROACH
         while s < len(P) - 5:
             s_ped = s + rng.uniform(-spacing / 3, spacing / 3)
-            if APPROACH <= s_ped < len(P) - 5:
+            i0, i1 = int(s_ped - APPROACH), int(round(s_ped)) + 1
+            if APPROACH <= s_ped < len(P) - 5 and bad[i1] - bad[max(0, i0)] == 0:
                 side = int(rng.choice([1, -1]))
                 c = L.pedestrian_case(ter, P, G, s_ped, side)
                 cases.append(c); meta.append(dict(region=region, route=ri, side=side, x=float(c['ped_xy'][0]), y=float(c['ped_xy'][1])))
@@ -194,18 +216,19 @@ def main():
     e0, n0 = int(e // 1000) - a.size_km // 2, int(n // 1000) - a.size_km // 2
     lon0, lat0 = to_ll.transform(e0 * 1000, n0 * 1000); lon1, lat1 = to_ll.transform((e0 + a.size_km) * 1000, (n0 + a.size_km) * 1000)
     print(f'{a.name}: UTM km {e0}..{e0 + a.size_km} E, {n0}..{n0 + a.size_km} N', flush=True)
-    edges = rural_roads(lat0, lon0, lat1, lon1)
-    print(f'  roads: {len(edges)} edges, {sum(x[1]["rural"] for x in edges)} rural', flush=True)
+    edges, bxy = rural_roads(lat0, lon0, lat1, lon1)
+    diag = road_diagnosis(edges); print('  roads:', diag, flush=True)
     ground = mosaic('dgm1', e0, n0, a.size_km, a.cache); surface = mosaic('dom1', e0, n0, a.size_km, a.cache)
     print(f'  heights: ground {np.isfinite(ground).mean():.0%} covered, surface {np.isfinite(surface).mean():.0%}', flush=True)
     ter = L.Terrain(e0 * 1000 + 0.5, (n0 + a.size_km) * 1000 - 0.5, ground, surface, corridor_mask(edges, e0, n0, a.size_km))
-    routes = build_routes(edges)
-    cases, meta = region_cases(ter, routes, a.name)
+    routes = build_routes(edges, only_rural=False)          # follow every main road; open country is checked per pedestrian
+    cases, meta = region_cases(ter, routes, a.name, bxy=bxy)
+    diag['route_km'] = round(sum(float(np.hypot(*np.diff(r, axis=0).T).sum()) for r in routes) / 1000, 1)
     os.makedirs(a.out, exist_ok=True)
     save_cases(os.path.join(a.out, 'cases.npz'), cases, meta)
     sd = [L.sight_distance(c) or 0 for c in cases]
-    info = dict(region=a.name, lat=a.lat, lon=a.lon, size_km=a.size_km, utm_km=[e0, n0], routes=len(routes), pedestrians=len(cases),
-                rural_edges=sum(x[1]['rural'] for x in edges), median_sight_m=float(np.median(sd)) if sd else None,
+    info = dict(roads=diag, region=a.name, lat=a.lat, lon=a.lon, size_km=a.size_km, utm_km=[e0, n0], routes=len(routes), pedestrians=len(cases),
+                buildings=int(len(bxy)), median_sight_m=float(np.median(sd)) if sd else None,
                 minutes=round((time.time() - t0) / 60, 1))
     json.dump(info, open(os.path.join(a.out, 'region.json'), 'w'), indent=1)
     print('  done:', info, flush=True)

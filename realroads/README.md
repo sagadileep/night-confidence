@@ -4,9 +4,10 @@ How far ahead can a driver first see a pedestrian standing at the edge of a real
 
 * **Data:** Geobasis NRW 1 m laser height models: DGM1 (ground) and DOM1 (surface incl. trees and buildings),
   Datenlizenz Deutschland Zero 2.0; roads and buildings from OpenStreetMap (ODbL). Downloaded in Colab, not stored here.
-* **Roads:** primary / secondary / tertiary outside built-up areas (maxspeed ≥ 70 if tagged, ≤ 3 buildings within 150 m),
-  chained into routes that follow the road through junctions (turns ≤ 45°).
-* **Pedestrians:** every ~60 m, random side, 3.75 m from the centre line; the car approaches 450 m in the right lane.
+* **Roads:** primary / secondary / tertiary, chained into routes that follow the road through junctions (turns ≤ 45°).
+* **Pedestrians:** every ~60 m, random side, 3.75 m from the centre line, only where their spot and the whole 450 m approach
+  run through open country (≤ 2 OSM buildings within 100 m of every point); the car approaches in the right lane.
+  (Run realroads1 judged whole road pieces by their midpoint instead and kept almost nothing: superseded by realroads2.)
 * **Sight:** eye 1.1 m → head 1.6 m or hip 1.0 m, blocked if the surface rises above the line (0.3 m tolerance,
   3 m skipped at each end). Inside the road corridor (OSM roads ± 5 m) the surface is taken as ground, because the
   laser surface above a road is often the tree canopy over it.
