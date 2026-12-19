@@ -1,0 +1,2794 @@
+{
+"2023_07455": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2937
+},
+"2020_02468": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.85,
+"local_relief_m": 7.7,
+"covered": 1.0
+},
+"2025_11255": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 7.95,
+"local_relief_m": 68.0,
+"covered": 1.0
+},
+"2021_04443": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2375
+},
+"2019_01917": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 23.42,
+"local_relief_m": 174.8,
+"covered": 1.0
+},
+"2025_10163": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 6.36,
+"local_relief_m": 41.3,
+"covered": 1.0
+},
+"2024_08599": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3332
+},
+"2025_09933": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 1.81,
+"local_relief_m": 2.2,
+"covered": 1.0
+},
+"2021_04475": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 12.13,
+"local_relief_m": 100.2,
+"covered": 1.0
+},
+"2022_05282": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 1.57,
+"local_relief_m": 3.4,
+"covered": 1.0
+},
+"2024_08235": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.85,
+"local_relief_m": 5.5,
+"covered": 1.0
+},
+"2019_01904": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2459
+},
+"2020_02105": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2493
+},
+"2022_04837": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2039
+},
+"2024_08209": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1247
+},
+"2023_06397": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1626
+},
+"2023_07831": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.91,
+"local_relief_m": 7.6,
+"covered": 1.0
+},
+"2019_00511": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 8.75,
+"local_relief_m": 54.9,
+"covered": 1.0
+},
+"2019_01856": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.44,
+"local_relief_m": 10.5,
+"covered": 1.0
+},
+"2020_02793": {
+"status": "approach_in_town_or_too_short",
+"route_m": 94
+},
+"2020_02692": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.78,
+"local_relief_m": 4.5,
+"covered": 1.0
+},
+"2025_10601": {
+"status": "approach_in_town_or_too_short",
+"route_m": 68
+},
+"2021_04296": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2022_05086": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1901
+},
+"2024_08698": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1898
+},
+"2019_01845": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2549
+},
+"2021_03822": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2488
+},
+"2023_07688": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.5,
+"local_relief_m": 6.4,
+"covered": 1.0
+},
+"2025_10054": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.4,
+"local_relief_m": 10.1,
+"covered": 1.0
+},
+"2019_01467": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2025_11208": {
+"status": "approach_in_town_or_too_short",
+"route_m": 204
+},
+"2023_07147": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1246
+},
+"2022_05983": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2602
+},
+"2020_03235": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.1,
+"local_relief_m": 15.6,
+"covered": 1.0
+},
+"2023_07919": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 24.45,
+"local_relief_m": 160.6,
+"covered": 1.0
+},
+"2022_04922": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2639
+},
+"2025_09784": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 8.29,
+"local_relief_m": 56.9,
+"covered": 1.0
+},
+"2021_04293": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1588
+},
+"2020_02622": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1566
+},
+"2019_00450": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3301
+},
+"2024_08472": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.83,
+"local_relief_m": 32.6,
+"covered": 1.0
+},
+"2025_10593": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2466
+},
+"2023_06688": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2446
+},
+"2020_02490": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2477
+},
+"2024_08957": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.05,
+"local_relief_m": 17.6,
+"covered": 1.0
+},
+"2023_06552": {
+"status": "approach_in_town_or_too_short",
+"route_m": 770
+},
+"2025_10226": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1432
+},
+"2021_04117": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2449
+},
+"2024_08408": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.21,
+"local_relief_m": 3.5,
+"covered": 1.0
+},
+"2019_01625": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2573
+},
+"2025_11159": {
+"status": "approach_in_town_or_too_short",
+"route_m": 877
+},
+"2019_01149": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2224
+},
+"2024_08225": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.59,
+"local_relief_m": 8.5,
+"covered": 1.0
+},
+"2023_07941": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2475
+},
+"2022_05830": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1518
+},
+"2019_01716": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3055
+},
+"2022_05038": {
+"status": "approach_in_town_or_too_short",
+"route_m": 662
+},
+"2020_03346": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2197
+},
+"2024_09290": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2594
+},
+"2025_10179": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2415
+},
+"2024_09673": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2614
+},
+"2023_07463": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 11.91,
+"local_relief_m": 72.8,
+"covered": 1.0
+},
+"2023_07508": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2670
+},
+"2022_05166": {
+"status": "approach_in_town_or_too_short",
+"route_m": 561
+},
+"2019_01154": {
+"status": "approach_in_town_or_too_short",
+"route_m": 94
+},
+"2025_09846": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2111
+},
+"2024_09724": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2459
+},
+"2021_03449": {
+"status": "approach_in_town_or_too_short",
+"route_m": 990
+},
+"2019_01707": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.6,
+"local_relief_m": 8.1,
+"covered": 1.0
+},
+"2022_05021": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.88,
+"local_relief_m": 11.0,
+"covered": 1.0
+},
+"2019_01660": {
+"status": "approach_in_town_or_too_short",
+"route_m": 460
+},
+"2024_08976": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 8.18,
+"local_relief_m": 63.6,
+"covered": 1.0
+},
+"2020_02607": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2358
+},
+"2019_00557": {
+"status": "approach_in_town_or_too_short",
+"route_m": 693
+},
+"2024_08856": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1509
+},
+"2022_05484": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1854
+},
+"2025_10727": {
+"status": "approach_in_town_or_too_short",
+"route_m": 386
+},
+"2019_01316": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1916
+},
+"2022_04852": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.83,
+"local_relief_m": 7.8,
+"covered": 1.0
+},
+"2021_04003": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2799
+},
+"2022_05728": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2606
+},
+"2024_08693": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.72,
+"local_relief_m": 7.3,
+"covered": 1.0
+},
+"2023_07993": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2822
+},
+"2024_08677": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1274
+},
+"2022_05452": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3212
+},
+"2020_02916": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2448
+},
+"2025_10210": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.43,
+"local_relief_m": 6.9,
+"covered": 1.0
+},
+"2022_05959": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2470
+},
+"2022_05546": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1624
+},
+"2023_06120": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1942
+},
+"2025_10364": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2340
+},
+"2022_05641": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2025_10473": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2415
+},
+"2020_02826": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2833
+},
+"2020_02329": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2678
+},
+"2025_10328": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2448
+},
+"2019_00528": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1673
+},
+"2023_07504": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.23,
+"local_relief_m": 35.2,
+"covered": 1.0
+},
+"2019_00282": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.68,
+"local_relief_m": 9.0,
+"covered": 1.0
+},
+"2019_01287": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1371
+},
+"2019_01909": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2298
+},
+"2019_01876": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2691
+},
+"2019_00033": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2568
+},
+"2020_02166": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.49,
+"local_relief_m": 25.8,
+"covered": 1.0
+},
+"2020_03288": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 21.27,
+"local_relief_m": 142.7,
+"covered": 1.0
+},
+"2019_01143": {
+"status": "approach_in_town_or_too_short",
+"route_m": 64
+},
+"2023_06218": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1556
+},
+"2019_00419": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1811
+},
+"2020_02700": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.23,
+"local_relief_m": 9.2,
+"covered": 1.0
+},
+"2019_00122": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1909
+},
+"2024_09699": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2593
+},
+"2019_01298": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2601
+},
+"2023_06514": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2891
+},
+"2021_04000": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2491
+},
+"2021_04067": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1631
+},
+"2022_05628": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2221
+},
+"2023_07765": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.4,
+"local_relief_m": 3.4,
+"covered": 1.0
+},
+"2021_03529": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.86,
+"local_relief_m": 2.3,
+"covered": 1.0
+},
+"2021_04458": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.21,
+"local_relief_m": 5.9,
+"covered": 1.0
+},
+"2022_04638": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2719
+},
+"2021_04616": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 5.43,
+"local_relief_m": 28.8,
+"covered": 1.0
+},
+"2023_06959": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 17.07,
+"local_relief_m": 78.2,
+"covered": 1.0
+},
+"2023_06290": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.11,
+"local_relief_m": 13.1,
+"covered": 1.0
+},
+"2023_06624": {
+"status": "approach_in_town_or_too_short",
+"route_m": 94
+},
+"2022_05650": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.52,
+"local_relief_m": 14.9,
+"covered": 1.0
+},
+"2019_01941": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1774
+},
+"2020_02411": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1564
+},
+"2019_01473": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2021_04286": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2019_01768": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3415
+},
+"2021_03902": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.02,
+"local_relief_m": 6.7,
+"covered": 1.0
+},
+"2024_09572": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3176
+},
+"2025_11097": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2306
+},
+"2019_00686": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.73,
+"local_relief_m": 8.8,
+"covered": 1.0
+},
+"2024_09265": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 11.91,
+"local_relief_m": 72.8,
+"covered": 1.0
+},
+"2019_01652": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 32.53,
+"local_relief_m": 169.8,
+"covered": 1.0
+},
+"2025_10815": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2475
+},
+"2022_04857": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.62,
+"local_relief_m": 2.4,
+"covered": 1.0
+},
+"2025_10051": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.57,
+"local_relief_m": 11.3,
+"covered": 1.0
+},
+"2024_09308": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2578
+},
+"2022_05097": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2553
+},
+"2025_10510": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2633
+},
+"2024_08458": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.5,
+"local_relief_m": 16.0,
+"covered": 1.0
+},
+"2023_07512": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1398
+},
+"2023_06817": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2921
+},
+"2025_09843": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1470
+},
+"2025_10541": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.0,
+"local_relief_m": 23.3,
+"covered": 1.0
+},
+"2024_09276": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2021_04141": {
+"status": "approach_in_town_or_too_short",
+"route_m": 600
+},
+"2024_09363": {
+"status": "approach_in_town_or_too_short",
+"route_m": 225
+},
+"2024_09482": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.99,
+"local_relief_m": 7.3,
+"covered": 1.0
+},
+"2019_01449": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 6.24,
+"local_relief_m": 37.6,
+"covered": 1.0
+},
+"2022_05261": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2493
+},
+"2019_01498": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2547
+},
+"2019_01144": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.11,
+"local_relief_m": 40.9,
+"covered": 1.0
+},
+"2019_00912": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2465
+},
+"2021_04011": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3124
+},
+"2021_04278": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1787
+},
+"2019_00565": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2563
+},
+"2019_00761": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.93,
+"local_relief_m": 15.0,
+"covered": 1.0
+},
+"2019_01838": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2482
+},
+"2023_07506": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 7.83,
+"local_relief_m": 23.9,
+"covered": 1.0
+},
+"2019_01038": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.16,
+"local_relief_m": 12.5,
+"covered": 1.0
+},
+"2025_10136": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2434
+},
+"2025_10688": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2506
+},
+"2024_08819": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1553
+},
+"2022_04657": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1933
+},
+"2021_03958": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2492
+},
+"2019_00597": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1202
+},
+"2022_05406": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2502
+},
+"2023_06905": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2460
+},
+"2021_04368": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2542
+},
+"2023_06132": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.09,
+"local_relief_m": 17.6,
+"covered": 1.0
+},
+"2023_07022": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2596
+},
+"2023_06934": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2717
+},
+"2020_03077": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.7,
+"local_relief_m": 25.2,
+"covered": 1.0
+},
+"2024_09743": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2420
+},
+"2021_03767": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1573
+},
+"2020_03377": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2506
+},
+"2019_01356": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 7.94,
+"local_relief_m": 41.4,
+"covered": 1.0
+},
+"2024_09299": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 10.62,
+"local_relief_m": 70.3,
+"covered": 1.0
+},
+"2025_10697": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2734
+},
+"2020_02337": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2656
+},
+"2020_02815": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2729
+},
+"2023_06852": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2498
+},
+"2024_08844": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.74,
+"local_relief_m": 27.5,
+"covered": 1.0
+},
+"2024_09697": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.8,
+"local_relief_m": 16.8,
+"covered": 1.0
+},
+"2023_06223": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2464
+},
+"2025_10882": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2021_03388": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.91,
+"local_relief_m": 9.4,
+"covered": 1.0
+},
+"2022_04984": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1962
+},
+"2022_05616": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 6.24,
+"local_relief_m": 37.6,
+"covered": 1.0
+},
+"2019_00705": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2455
+},
+"2019_01172": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2747
+},
+"2020_02852": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1948
+},
+"2023_07540": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 19.65,
+"local_relief_m": 78.7,
+"covered": 1.0
+},
+"2022_05725": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2317
+},
+"2020_03265": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 16.33,
+"local_relief_m": 81.9,
+"covered": 1.0
+},
+"2024_08265": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2513
+},
+"2020_03209": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.77,
+"local_relief_m": 8.7,
+"covered": 1.0
+},
+"2019_01559": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2542
+},
+"2021_04323": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2044
+},
+"2021_03563": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3573
+},
+"2025_10353": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.93,
+"local_relief_m": 15.0,
+"covered": 1.0
+},
+"2023_06124": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 4.31,
+"local_relief_m": 31.2,
+"covered": 1.0
+},
+"2021_04290": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 11.91,
+"local_relief_m": 72.8,
+"covered": 1.0
+},
+"2023_06765": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2424
+},
+"2020_02987": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.35,
+"local_relief_m": 7.2,
+"covered": 1.0
+},
+"2023_06847": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.43,
+"local_relief_m": 19.3,
+"covered": 1.0
+},
+"2025_11052": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.28,
+"local_relief_m": 17.6,
+"covered": 1.0
+},
+"2019_00943": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1248
+},
+"2020_03103": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 29.56,
+"local_relief_m": 150.2,
+"covered": 1.0
+},
+"2019_00168": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1709
+},
+"2021_04095": {
+"status": "approach_in_town_or_too_short",
+"route_m": 224
+},
+"2023_07483": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2022_04656": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1185
+},
+"2020_02991": {
+"status": "approach_in_town_or_too_short",
+"route_m": 12
+},
+"2019_01099": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2501
+},
+"2019_01497": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 11.25,
+"local_relief_m": 68.4,
+"covered": 1.0
+},
+"2021_03604": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2568
+},
+"2025_10063": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1739
+},
+"2022_05621": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2021_04356": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2370
+},
+"2023_06263": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.0,
+"local_relief_m": 25.4,
+"covered": 1.0
+},
+"2023_06828": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.83,
+"local_relief_m": 8.0,
+"covered": 1.0
+},
+"2024_09698": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 8.08,
+"local_relief_m": 62.3,
+"covered": 1.0
+},
+"2025_10137": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2466
+},
+"2024_09189": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2457
+},
+"2025_10370": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2645
+},
+"2020_02513": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2603
+},
+"2022_05011": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.02,
+"local_relief_m": 12.0,
+"covered": 1.0
+},
+"2025_10912": {
+"status": "approach_in_town_or_too_short",
+"route_m": 842
+},
+"2020_02538": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.93,
+"local_relief_m": 15.0,
+"covered": 1.0
+},
+"2024_08887": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 5.41,
+"local_relief_m": 27.9,
+"covered": 1.0
+},
+"2019_01007": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1224
+},
+"2023_06739": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2437
+},
+"2025_10021": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.69,
+"local_relief_m": 10.3,
+"covered": 1.0
+},
+"2023_07805": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 4.99,
+"local_relief_m": 50.8,
+"covered": 1.0
+},
+"2024_09715": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.5,
+"local_relief_m": 8.4,
+"covered": 1.0
+},
+"2021_03634": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.57,
+"local_relief_m": 11.3,
+"covered": 1.0
+},
+"2024_08554": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 8.45,
+"local_relief_m": 22.6,
+"covered": 1.0
+},
+"2022_05088": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2481
+},
+"2025_09928": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.3,
+"local_relief_m": 5.7,
+"covered": 1.0
+},
+"2020_02544": {
+"status": "approach_in_town_or_too_short",
+"route_m": 237
+},
+"2021_04288": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.66,
+"local_relief_m": 11.9,
+"covered": 1.0
+},
+"2022_05652": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.23,
+"local_relief_m": 35.2,
+"covered": 1.0
+},
+"2019_01857": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2229
+},
+"2025_10124": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2731
+},
+"2023_07876": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 8.65,
+"local_relief_m": 31.5,
+"covered": 1.0
+},
+"2023_06718": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.35,
+"local_relief_m": 9.4,
+"covered": 1.0
+},
+"2022_04895": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2436
+},
+"2020_02649": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2769
+},
+"2024_09686": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.0,
+"local_relief_m": 10.1,
+"covered": 1.0
+},
+"2025_10333": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2760
+},
+"2022_05311": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3623
+},
+"2022_05494": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2476
+},
+"2020_02489": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2424
+},
+"2019_00602": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 1.64,
+"local_relief_m": 6.7,
+"covered": 1.0
+},
+"2023_06131": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1745
+},
+"2023_06454": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1574
+},
+"2020_03178": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 8.48,
+"local_relief_m": 70.5,
+"covered": 1.0
+},
+"2019_01639": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 16.76,
+"local_relief_m": 89.6,
+"covered": 1.0
+},
+"2022_05122": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2437
+},
+"2025_09858": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2529
+},
+"2020_02256": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1636
+},
+"2021_04499": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2347
+},
+"2019_00448": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2678
+},
+"2019_01488": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.52,
+"local_relief_m": 14.9,
+"covered": 1.0
+},
+"2025_11064": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 2.29,
+"local_relief_m": 3.7,
+"covered": 1.0
+},
+"2022_05634": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1588
+},
+"2025_11257": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 18.97,
+"local_relief_m": 148.4,
+"covered": 1.0
+},
+"2019_01471": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2022_04964": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1970
+},
+"2019_00124": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.61,
+"local_relief_m": 13.7,
+"covered": 1.0
+},
+"2025_10251": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.64,
+"local_relief_m": 20.6,
+"covered": 1.0
+},
+"2023_06689": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.45,
+"local_relief_m": 5.7,
+"covered": 1.0
+},
+"2023_07804": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2479
+},
+"2022_05026": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2222
+},
+"2023_06958": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1553
+},
+"2022_04845": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2611
+},
+"2023_07505": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1361
+},
+"2021_04207": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.85,
+"local_relief_m": 21.2,
+"covered": 1.0
+},
+"2023_06642": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1284
+},
+"2024_09545": {
+"status": "approach_in_town_or_too_short",
+"route_m": 916
+},
+"2025_10424": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.77,
+"local_relief_m": 19.1,
+"covered": 1.0
+},
+"2020_02998": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 18.14,
+"local_relief_m": 104.8,
+"covered": 1.0
+},
+"2023_07299": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2518
+},
+"2024_08810": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 16.8,
+"covered": 1.0
+},
+"2023_07009": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.23,
+"local_relief_m": 9.2,
+"covered": 1.0
+},
+"2022_04707": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 1.37,
+"local_relief_m": 5.4,
+"covered": 1.0
+},
+"2025_10769": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 3.97,
+"local_relief_m": 65.8,
+"covered": 1.0
+},
+"2024_09050": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1590
+},
+"2025_11133": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.89,
+"local_relief_m": 12.1,
+"covered": 1.0
+},
+"2019_00252": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.11,
+"local_relief_m": 7.9,
+"covered": 1.0
+},
+"2025_10003": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2424
+},
+"2019_00832": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1669
+},
+"2023_06238": {
+"status": "approach_in_town_or_too_short",
+"route_m": 685
+},
+"2020_02310": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2453
+},
+"2021_03603": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 4.38,
+"local_relief_m": 9.5,
+"covered": 1.0
+},
+"2022_05425": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1349
+},
+"2019_01483": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2024_08596": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.49,
+"local_relief_m": 13.5,
+"covered": 1.0
+},
+"2022_05714": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1211
+},
+"2019_00471": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1694
+},
+"2019_01366": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2118
+},
+"2023_07430": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2949
+},
+"2019_00829": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 8.33,
+"local_relief_m": 45.7,
+"covered": 1.0
+},
+"2023_07938": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2454
+},
+"2024_08030": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2428
+},
+"2019_01271": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2448
+},
+"2024_09194": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.46,
+"local_relief_m": 49.2,
+"covered": 1.0
+},
+"2023_06334": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.13,
+"local_relief_m": 4.8,
+"covered": 1.0
+},
+"2023_07194": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.88,
+"local_relief_m": 11.2,
+"covered": 1.0
+},
+"2025_11222": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2428
+},
+"2020_02027": {
+"status": "approach_in_town_or_too_short",
+"route_m": 597
+},
+"2025_10910": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.52,
+"local_relief_m": 14.9,
+"covered": 1.0
+},
+"2019_01494": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.52,
+"local_relief_m": 14.9,
+"covered": 1.0
+},
+"2025_10911": {
+"status": "approach_in_town_or_too_short",
+"route_m": 842
+},
+"2020_03280": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2299
+},
+"2023_06130": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 1.69,
+"local_relief_m": 1.7,
+"covered": 1.0
+},
+"2025_09892": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1015
+},
+"2019_00288": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1041
+},
+"2020_03054": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 10.62,
+"local_relief_m": 70.3,
+"covered": 1.0
+},
+"2019_01445": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1219
+},
+"2019_01732": {
+"status": "approach_in_town_or_too_short",
+"route_m": 828
+},
+"2024_08239": {
+"status": "approach_in_town_or_too_short",
+"route_m": 281
+},
+"2023_06367": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2514
+},
+"2023_06495": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2986
+},
+"2020_02142": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1484
+},
+"2025_10606": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 23.46,
+"local_relief_m": 107.3,
+"covered": 1.0
+},
+"2025_10040": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2644
+},
+"2024_09532": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.41,
+"local_relief_m": 16.0,
+"covered": 1.0
+},
+"2024_09549": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2626
+},
+"2022_04682": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.47,
+"local_relief_m": 13.9,
+"covered": 1.0
+},
+"2021_04580": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2475
+},
+"2022_04901": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.57,
+"local_relief_m": 11.3,
+"covered": 1.0
+},
+"2023_07714": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.14,
+"local_relief_m": 22.8,
+"covered": 1.0
+},
+"2023_06149": {
+"status": "approach_in_town_or_too_short",
+"route_m": 4962
+},
+"2019_00458": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.02,
+"local_relief_m": 6.5,
+"covered": 1.0
+},
+"2021_04276": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 7.47,
+"local_relief_m": 34.3,
+"covered": 1.0
+},
+"2024_08688": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1866
+},
+"2023_07559": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 6.09,
+"local_relief_m": 46.3,
+"covered": 1.0
+},
+"2022_05147": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.93,
+"local_relief_m": 15.0,
+"covered": 1.0
+},
+"2024_08796": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2507
+},
+"2019_00702": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2436
+},
+"2025_10357": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.24,
+"local_relief_m": 12.5,
+"covered": 1.0
+},
+"2025_10703": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2560
+},
+"2024_08964": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 12.01,
+"local_relief_m": 62.5,
+"covered": 1.0
+},
+"2019_01649": {
+"status": "approach_in_town_or_too_short",
+"route_m": 93
+},
+"2023_06698": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 3.72,
+"local_relief_m": 7.2,
+"covered": 1.0
+},
+"2025_09775": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 8.11,
+"local_relief_m": 58.8,
+"covered": 1.0
+},
+"2020_03369": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 19.01,
+"local_relief_m": 133.2,
+"covered": 1.0
+},
+"2023_07451": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 10.55,
+"local_relief_m": 59.8,
+"covered": 1.0
+},
+"2023_07321": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2419
+},
+"2020_02203": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.01,
+"local_relief_m": 6.2,
+"covered": 1.0
+},
+"2024_08774": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2598
+},
+"2022_05668": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.56,
+"local_relief_m": 2.8,
+"covered": 1.0
+},
+"2025_11141": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.38,
+"local_relief_m": 58.4,
+"covered": 1.0
+},
+"2019_01573": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1417
+},
+"2024_08300": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.91,
+"local_relief_m": 7.8,
+"covered": 1.0
+},
+"2024_08173": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1473
+},
+"2024_08247": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2516
+},
+"2023_07546": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 4.75,
+"local_relief_m": 44.3,
+"covered": 1.0
+},
+"2023_07425": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.21,
+"local_relief_m": 14.4,
+"covered": 1.0
+},
+"2025_10183": {
+"status": "ok",
+"directions": 2,
+"window_km": 3,
+"local_slope_pct": 2.98,
+"local_relief_m": 5.0,
+"covered": 1.0
+},
+"2021_04224": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2483
+},
+"2025_11140": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 3.61,
+"local_relief_m": 16.3,
+"covered": 1.0
+},
+"2022_04853": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1245
+},
+"2022_04898": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1940
+},
+"2023_06568": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 6.47,
+"local_relief_m": 10.4,
+"covered": 1.0
+},
+"2022_05159": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1221
+},
+"2025_10785": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 8.38,
+"local_relief_m": 54.7,
+"covered": 1.0
+},
+"2024_09448": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 6.08,
+"local_relief_m": 43.7,
+"covered": 1.0
+},
+"2023_07152": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2077
+},
+"2020_02377": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1683
+},
+"2019_00926": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2472
+},
+"2024_09376": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1250
+},
+"2019_01725": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1518
+},
+"2025_10887": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2653
+},
+"2023_06630": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1996
+},
+"2024_08992": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2545
+},
+"2023_06133": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.44,
+"local_relief_m": 2.8,
+"covered": 1.0
+},
+"2022_05805": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3712
+},
+"2025_10881": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 3.91,
+"local_relief_m": 28.7,
+"covered": 1.0
+},
+"2020_03063": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.13,
+"local_relief_m": 18.6,
+"covered": 1.0
+},
+"2021_03794": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2105
+},
+"2025_10699": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2115
+},
+"2025_10627": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2548
+},
+"2025_10948": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.06,
+"local_relief_m": 3.8,
+"covered": 1.0
+},
+"2024_08491": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 7.2,
+"local_relief_m": 51.1,
+"covered": 1.0
+},
+"2025_10334": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2690
+},
+"2024_09462": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 16.76,
+"local_relief_m": 89.6,
+"covered": 1.0
+},
+"2019_01681": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.22,
+"local_relief_m": 15.8,
+"covered": 1.0
+},
+"2020_02181": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.1,
+"local_relief_m": 9.2,
+"covered": 1.0
+},
+"2020_02606": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2100
+},
+"2019_00137": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1809
+},
+"2019_00525": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1934
+},
+"2024_08396": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2563
+},
+"2022_05241": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2708
+},
+"2025_11041": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3455
+},
+"2023_07454": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 6.24,
+"local_relief_m": 37.6,
+"covered": 1.0
+},
+"2023_06838": {
+"status": "approach_in_town_or_too_short",
+"route_m": 262
+},
+"2021_04428": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 5.64,
+"local_relief_m": 58.9,
+"covered": 1.0
+},
+"2021_04162": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1804
+},
+"2022_05460": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2433
+},
+"2022_04634": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2215
+},
+"2023_06522": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1630
+},
+"2019_01837": {
+"status": "approach_in_town_or_too_short",
+"route_m": 80
+},
+"2022_05801": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2091
+},
+"2019_01690": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 27.52,
+"local_relief_m": 178.2,
+"covered": 1.0
+},
+"2024_08622": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2744
+},
+"2025_10481": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2446
+},
+"2025_11152": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2718
+},
+"2025_10045": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1718
+},
+"2020_02584": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.56,
+"local_relief_m": 10.1,
+"covered": 1.0
+},
+"2023_06659": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1715
+},
+"2024_09222": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.62,
+"local_relief_m": 3.6,
+"covered": 1.0
+},
+"2020_02221": {
+"status": "approach_in_town_or_too_short",
+"route_m": 733
+},
+"2019_00549": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 3.88,
+"local_relief_m": 11.0,
+"covered": 1.0
+},
+"2022_05622": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2025_11127": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 20.73,
+"local_relief_m": 136.1,
+"covered": 1.0
+},
+"2019_01419": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.65,
+"local_relief_m": 48.0,
+"covered": 1.0
+},
+"2024_09105": {
+"status": "approach_in_town_or_too_short",
+"route_m": 386
+},
+"2021_04366": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2542
+},
+"2019_01401": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1490
+},
+"2019_00806": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1114
+},
+"2021_03954": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2874
+},
+"2024_09071": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2459
+},
+"2019_01779": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 3.56,
+"local_relief_m": 31.8,
+"covered": 1.0
+},
+"2021_04497": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 2.93,
+"local_relief_m": 11.1,
+"covered": 1.0
+},
+"2020_02893": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2324
+},
+"2020_03319": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2918
+},
+"2024_08179": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.69,
+"local_relief_m": 9.6,
+"covered": 1.0
+},
+"2022_04801": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 1.17,
+"local_relief_m": 2.0,
+"covered": 1.0
+},
+"2021_04359": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 10.24,
+"local_relief_m": 60.0,
+"covered": 1.0
+},
+"2024_08154": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2782
+},
+"2022_05769": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3803
+},
+"2025_10443": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2495
+},
+"2023_06122": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1093
+},
+"2022_05916": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3049
+},
+"2023_07511": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2634
+},
+"2024_08367": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1436
+},
+"2025_10567": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 15.83,
+"local_relief_m": 69.4,
+"covered": 1.0
+},
+"2019_01656": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2624
+},
+"2021_04321": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 7.59,
+"local_relief_m": 40.5,
+"covered": 1.0
+},
+"2019_00007": {
+"status": "approach_in_town_or_too_short",
+"route_m": 756
+},
+"2022_05148": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.93,
+"local_relief_m": 15.0,
+"covered": 1.0
+},
+"2022_05191": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2254
+},
+"2022_05285": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1643
+},
+"2025_11104": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.69,
+"local_relief_m": 9.9,
+"covered": 1.0
+},
+"2021_04185": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1482
+},
+"2021_04377": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 16.76,
+"local_relief_m": 120.3,
+"covered": 1.0
+},
+"2019_01557": {
+"status": "approach_in_town_or_too_short",
+"route_m": 103
+},
+"2023_07362": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2571
+},
+"2021_04395": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1117
+},
+"2019_00370": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2560
+},
+"2019_00466": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2814
+},
+"2023_06144": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 1.88,
+"local_relief_m": 10.2,
+"covered": 1.0
+},
+"2021_04106": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2425
+},
+"2020_03035": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2021_04220": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.58,
+"local_relief_m": 30.2,
+"covered": 1.0
+},
+"2025_10181": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.75,
+"local_relief_m": 8.3,
+"covered": 1.0
+},
+"2024_08736": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1554
+},
+"2019_00156": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3040
+},
+"2024_08250": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.69,
+"local_relief_m": 4.9,
+"covered": 1.0
+},
+"2019_00878": {
+"status": "ok",
+"directions": 1,
+"window_km": 1,
+"local_slope_pct": 4.02,
+"local_relief_m": 6.7,
+"covered": 1.0
+},
+"2021_03933": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2486
+},
+"2023_07123": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1848
+},
+"2025_10468": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2430
+},
+"2019_01489": {
+"status": "approach_in_town_or_too_short",
+"route_m": 3286
+},
+"2021_04211": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2622
+},
+"2020_02397": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1233
+},
+"2025_10696": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2673
+},
+"2022_05996": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 3.55,
+"local_relief_m": 17.0,
+"covered": 1.0
+},
+"2019_00780": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1221
+},
+"2024_09278": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2020_02709": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1425
+},
+"2023_06801": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1221
+},
+"2024_08071": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 4.14,
+"local_relief_m": 19.8,
+"covered": 1.0
+},
+"2024_08977": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2496
+},
+"2023_07584": {
+"status": "approach_in_town_or_too_short",
+"route_m": 96
+},
+"2020_02832": {
+"status": "approach_in_town_or_too_short",
+"route_m": 1432
+},
+"2020_03038": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2023_07999": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2790
+},
+"2022_05185": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 5.73,
+"local_relief_m": 13.9,
+"covered": 1.0
+},
+"2019_01459": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2019_00542": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2798
+},
+"2024_09431": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2513
+},
+"2022_05081": {
+"status": "approach_in_town_or_too_short",
+"route_m": 624
+},
+"2019_01462": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2025_11142": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 1.69,
+"local_relief_m": 3.9,
+"covered": 1.0
+},
+"2020_03360": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2729
+},
+"2024_08647": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2698
+},
+"2022_05619": {
+"status": "ok",
+"directions": 1,
+"window_km": 2,
+"local_slope_pct": 2.96,
+"local_relief_m": 18.0,
+"covered": 1.0
+},
+"2022_04689": {
+"status": "ok",
+"directions": 2,
+"window_km": 2,
+"local_slope_pct": 2.03,
+"local_relief_m": 2.9,
+"covered": 1.0
+},
+"2019_01249": {
+"status": "approach_in_town_or_too_short",
+"route_m": 193
+},
+"2019_00434": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2650
+},
+"2025_11043": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2464
+},
+"2024_08765": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2460
+},
+"2022_04661": {
+"status": "approach_in_town_or_too_short",
+"route_m": 2470
+}
+}

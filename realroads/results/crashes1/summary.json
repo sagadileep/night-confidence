@@ -1,0 +1,9 @@
+{
+ "run": "crashes1",
+ "sites_planned": 500,
+ "status": {
+  "approach_in_town_or_too_short": 302,
+  "ok": 198
+ },
+ "crash_sites": 198
+}
