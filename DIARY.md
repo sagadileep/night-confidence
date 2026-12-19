@@ -643,6 +643,15 @@ half that, i.e. today's 1280 px cameras. The robust sensor message is field of v
 on bends. Claims in the write-up must follow this.
 **Next:** write-up draft.
 
+## 19 December 2026: literature check
+**Done:** targeted search per claim (LITERATURE.md). Sight distance from LiDAR is an established road-engineering method
+(Castro, Gargoum, El-Basyouny, Gouda and others); AV sensors on curves/crests were studied (Khoury 2019; Gouda et al. 2021,
+ray casting in LiDAR with sensor frustum, "automated speed"); thermal pedestrian detection by Lynred and JRC.
+**What I learned:** our method is not new and "narrow lens misses bends" is known as a principle. Not found anywhere: the
+share of roadside pedestrians warnable in time vs speed on real roads at night, the state-wide terrain comparison
+(78% vs 36% at 100 km/h) from free 1 m data, and the open combination with eye/camera/thermal. Positioning: application study.
+**Next:** write-up with this positioning; read the Gouda 2021 and Donà 2025 full texts before submitting.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
