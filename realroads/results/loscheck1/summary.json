@@ -1,0 +1,63 @@
+{
+ "cases": 716,
+ "sites": 100,
+ "frames_agree_pct": 99.79,
+ "first_sight_mean_abs_diff_pct": 0.41,
+ "first_sight_median_abs_diff_m": 0.0,
+ "never_seen_disagree": 0,
+ "70": {
+  "method_A": {
+   "pct": 89.8,
+   "lo": 86.4,
+   "hi": 93.2
+  },
+  "method_B_exact": {
+   "pct": 89.8,
+   "lo": 85.4,
+   "hi": 92.8
+  },
+  "bound_C_trees_over_road": {
+   "pct": 46.2,
+   "lo": 38.4,
+   "hi": 53.6
+  },
+  "A_vs_B_cases_that_differ": 0
+ },
+ "100": {
+  "method_A": {
+   "pct": 72.9,
+   "lo": 67.0,
+   "hi": 77.9
+  },
+  "method_B_exact": {
+   "pct": 72.6,
+   "lo": 66.0,
+   "hi": 78.3
+  },
+  "bound_C_trees_over_road": {
+   "pct": 32.1,
+   "lo": 25.0,
+   "hi": 39.0
+  },
+  "A_vs_B_cases_that_differ": 2
+ },
+ "120": {
+  "method_A": {
+   "pct": 60.1,
+   "lo": 52.7,
+   "hi": 66.9
+  },
+  "method_B_exact": {
+   "pct": 59.9,
+   "lo": 53.3,
+   "hi": 65.8
+  },
+  "bound_C_trees_over_road": {
+   "pct": 22.8,
+   "lo": 17.1,
+   "hi": 29.1
+  },
+  "A_vs_B_cases_that_differ": 1
+ },
+ "errors": 0
+}
