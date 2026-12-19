@@ -6,8 +6,10 @@ How far ahead can a driver first see a pedestrian standing at the edge of a real
   Datenlizenz Deutschland Zero 2.0; roads and buildings from OpenStreetMap (ODbL). Downloaded in Colab, not stored here.
 * **Roads:** primary / secondary / tertiary, chained into routes that follow the road through junctions (turns ≤ 45°).
 * **Pedestrians:** every ~60 m, random side, 3.75 m from the centre line, only where their spot and the whole 450 m approach
-  run through open country (≤ 2 OSM buildings within 100 m of every point); the car approaches in the right lane.
-  (Run realroads1 judged whole road pieces by their midpoint instead and kept almost nothing: superseded by realroads2.)
+  are outside towns: not in OSM residential / commercial / industrial / retail land (+25 m), like "innerorts" in German
+  traffic law; farmsteads between towns stay rural. The car approaches in the right lane.
+  (realroads1 judged whole road pieces by their midpoint and kept almost nothing; realroads2 called a road "in town" near
+  any 3 buildings and cut most rural roads at farmsteads. Both superseded by realroads3.)
 * **Sight:** eye 1.1 m → head 1.6 m or hip 1.0 m, blocked if the surface rises above the line (0.3 m tolerance,
   3 m skipped at each end). Inside the road corridor (OSM roads ± 5 m) the surface is taken as ground, because the
   laser surface above a road is often the tree canopy over it.

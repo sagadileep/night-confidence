@@ -6,8 +6,10 @@ Data (downloaded here, not stored in the repo):
   DGM1 (ground) and DOM1 (surface incl. trees and buildings), 1 m, Geobasis NRW, Datenlizenz Deutschland Zero 2.0
   OpenStreetMap roads and buildings (ODbL), via osmnx / Overpass
 Roads used: highway = primary / secondary / tertiary. Routes follow the road through junctions (smallest turn).
-Pedestrians every ~60 m (random jitter, random side) only where their spot AND the whole 450 m approach run through
-open country (at most 2 buildings within 100 m of every point), so villages are left out but rural stretches kept.
+Pedestrians every ~60 m (random jitter, random side) only where their spot AND the whole 450 m approach are outside
+towns: not in OpenStreetMap residential / commercial / industrial / retail land (+25 m), as "innerorts" in German
+traffic law. Farmsteads between towns stay rural, as they are legally. (Fallback if that land is not available:
+at most 2 buildings within 100 m.)
 """
 import argparse, json, math, os, re, sys, time, urllib.request
 import numpy as np
@@ -148,20 +150,44 @@ def build_routes(edges, min_len=APPROACH + 100, max_len=3000.0, max_turn=45.0, s
     return routes
 
 
-def open_country(P, bxy, radius=100.0, max_buildings=2):
-    """per route point: True where fewer than 3 buildings lie within 100 m (outside villages)"""
+def open_country(P, bxy=None, builtup=None, radius=100.0, max_buildings=2):
+    """per route point: True outside towns. With `builtup` (a callable on points: inside mapped settlement land, as in
+    German traffic law "innerorts"), that decides; otherwise (fallback) at most 2 buildings within 100 m."""
+    if builtup is not None: return ~builtup(P)
     if bxy is None or len(bxy) == 0: return np.ones(len(P), bool)
     from scipy.spatial import cKDTree
     n = np.array([len(x) for x in cKDTree(bxy).query_ball_point(P, radius)])
     return n <= max_buildings
 
 
-def region_cases(ter, routes, region, spacing=60.0, seed=0, bxy=None):
+def settlement_land(lat0, lon0, lat1, lon1, e0, n0, size_km, margin=25.0):
+    """callable: True where a point lies in OSM residential/commercial/industrial/retail land (+ margin). None if unavailable."""
+    import osmnx as ox
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    tags = {'landuse': ['residential', 'commercial', 'industrial', 'retail']}
+    try:
+        try: F = ox.features_from_bbox(bbox=(lon0, lat0, lon1, lat1), tags=tags)
+        except TypeError: F = ox.features_from_bbox(lat1, lat0, lon1, lon0, tags=tags)
+    except Exception as e:
+        print('  settlement land not available:', e, flush=True); return None, 0.0
+    F = F[F.geometry.geom_type.isin(['Polygon', 'MultiPolygon'])].to_crs('EPSG:25832')
+    W = size_km * 1000
+    if not len(F): return (lambda P: np.zeros(len(P), bool)), 0.0
+    m = rasterize([(g.buffer(margin), 1) for g in F.geometry], out_shape=(W, W),
+                  transform=from_origin(e0 * 1000, (n0 + size_km) * 1000, 1, 1), fill=0, dtype='uint8').astype(bool)
+    def builtup(P):
+        c = np.clip((P[:, 0] - e0 * 1000).astype(int), 0, W - 1); r = np.clip(((n0 + size_km) * 1000 - P[:, 1]).astype(int), 0, W - 1)
+        return m[r, c]
+    return builtup, float(m.mean())
+
+
+def region_cases(ter, routes, region, spacing=60.0, seed=0, bxy=None, builtup=None):
     """pedestrians only where their spot AND the whole approach run through open country, on the height model"""
     rng = np.random.default_rng(seed); cases, meta = [], []
     for ri, poly in enumerate(routes):
         P, G, q = L.resample(poly)
-        ok = open_country(P, bxy) & ter.inside(P[:, 0], P[:, 1])
+        ok = open_country(P, bxy, builtup) & ter.inside(P[:, 0], P[:, 1])
         bad = np.concatenate([[0], np.cumsum(~ok)])                        # bad[k] = not-ok points before index k
         s = APPROACH
         while s < len(P) - 5:
@@ -222,7 +248,9 @@ def main():
     print(f'  heights: ground {np.isfinite(ground).mean():.0%} covered, surface {np.isfinite(surface).mean():.0%}', flush=True)
     ter = L.Terrain(e0 * 1000 + 0.5, (n0 + a.size_km) * 1000 - 0.5, ground, surface, corridor_mask(edges, e0, n0, a.size_km))
     routes = build_routes(edges, only_rural=False)          # follow every main road; open country is checked per pedestrian
-    cases, meta = region_cases(ter, routes, a.name, bxy=bxy)
+    builtup, share = settlement_land(lat0, lon0, lat1, lon1, e0, n0, a.size_km)
+    diag['settlement_share'] = round(share, 3); diag['outside_towns_rule'] = 'OSM settlement land + 25 m' if builtup else '<= 2 buildings within 100 m'
+    cases, meta = region_cases(ter, routes, a.name, bxy=bxy, builtup=builtup)
     diag['route_km'] = round(sum(float(np.hypot(*np.diff(r, axis=0).T).sum()) for r in routes) / 1000, 1)
     os.makedirs(a.out, exist_ok=True)
     save_cases(os.path.join(a.out, 'cases.npz'), cases, meta)

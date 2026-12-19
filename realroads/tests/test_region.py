@@ -55,6 +55,13 @@ cv, mv = RG.region_cases(ter, [road + [300000, 5600000]], 'test', spacing=60, bx
 xs = np.array([m['x'] for m in mv])
 check('villages left out (spot and approach)', len(cv) < len(cases) and not ((xs > 1460 + 300000) & (xs < 1630 + 300000 + 450)).any(),
       f'{len(cases)} pedestrians without village, {len(cv)} with it')
+# settlement-land rule: a town from x = 1450 to 1650 m; a lone farm (3 buildings) elsewhere must NOT cut the road
+town = lambda P: (P[:, 0] > 301450) & (P[:, 0] < 301650)
+farm = np.array([[300900 + k * 8, 5601512] for k in range(3)], float)
+ct, mt = RG.region_cases(ter, [road + [300000, 5600000]], 'test', spacing=60, bxy=farm, builtup=town)
+xt = np.array([m['x'] for m in mt]) - 300000
+check('town rule: town and its approach out, lone farm kept', not ((xt > 1450) & (xt < 2100)).any() and ((xt > 850) & (xt < 1000)).any(),
+      f'{len(ct)} pedestrians; around the farm at x~900: {sorted(int(x) for x in xt if 800 < x < 1100)}')
 p = os.path.join(tmp, 'cases.npz'); RG.save_cases(p, cases, meta); back = RG.load_cases(p)
 check('cases round trip', len(back) == len(cases) > 20 and np.allclose(back[3]['los']['dist'], cases[3]['dist'], atol=0.3),
       f'{len(cases)} pedestrians, {os.path.getsize(p) / 1e3:.0f} kB')
