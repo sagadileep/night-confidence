@@ -1,0 +1,8 @@
+{
+ "run": "loscheck1",
+ "purpose": "Second, independent line-of-sight method (exact cell walk) and a worst-case bound for trees over roads, on 100 random usable crash sites from crashes1",
+ "from_run": "crashes1",
+ "sites": 100,
+ "seed": 1,
+ "chunk": 20
+}

@@ -262,7 +262,7 @@ def prefetch(e0, n0, size, cache, threads=8):
     return len(jobs)
 
 
-def site_cases(osm, c, cache, terrain_fn=None):
+def site_cases(osm, c, cache, terrain_fn=None, ordered=None):
     """cases at one crash (and its controls). Returns (crash_cases, control_cases, info)."""
     rt = route_through(osm, c['x'], c['y'])
     if rt is None: return [], [], dict(status='no_main_road')
@@ -311,6 +311,7 @@ def site_cases(osm, c, cache, terrain_fn=None):
             m = dict(region=('crash_' if kind == 'crash' else 'ctrl_') + c['cid'], route=0, cid=c['cid'], kind=kind, direction=d, side=side,
                      year=c['year'], severity=c['severity'], x=float(k['ped_xy'][0]), y=float(k['ped_xy'][1]), **terr_info)
             (crash if kind == 'crash' else ctrl).append((k, m))
+            if ordered is not None: ordered.append((k, m))          # in the order the sight lines were computed
     return crash, ctrl, dict(status='ok', directions=len({d for d, k, _ in plan if k == 'crash'}), window_km=size, **terr_info)
 
 
