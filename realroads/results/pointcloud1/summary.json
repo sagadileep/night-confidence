@@ -1,0 +1,56 @@
+{
+ "sites": 40,
+ "cases": 106,
+ "70": {
+  "A_canopy_open": {
+   "pct": 85.8,
+   "lo": 77.7,
+   "hi": 93.3
+  },
+  "C_canopy_blocks": {
+   "pct": 46.2,
+   "lo": 34.0,
+   "hi": 58.3
+  },
+  "D_point_cloud": {
+   "pct": 87.7,
+   "lo": 80.0,
+   "hi": 94.2
+  }
+ },
+ "100": {
+  "A_canopy_open": {
+   "pct": 65.1,
+   "lo": 50.9,
+   "hi": 77.9
+  },
+  "C_canopy_blocks": {
+   "pct": 30.2,
+   "lo": 19.0,
+   "hi": 43.1
+  },
+  "D_point_cloud": {
+   "pct": 72.6,
+   "lo": 61.5,
+   "hi": 82.1
+  }
+ },
+ "120": {
+  "A_canopy_open": {
+   "pct": 53.8,
+   "lo": 40.0,
+   "hi": 67.6
+  },
+  "C_canopy_blocks": {
+   "pct": 24.5,
+   "lo": 14.2,
+   "hi": 34.6
+  },
+  "D_point_cloud": {
+   "pct": 63.2,
+   "lo": 51.0,
+   "hi": 75.0
+  }
+ },
+ "errors": 0
+}
