@@ -15,7 +15,8 @@ Warning sources, all from the same per-frame logs (frames.csv.gz):
             thermal-trained model, 1280 input) as a function of the person's height in pixels for a given thermal camera,
             only while the person is in line of sight; warning after 3 of 5 frames; frames re-sampled for each speed.
             Run 5 logs have no direction, so there the person is assumed inside the lens's view (an upper bound on bends);
-            from run 6 on, line of sight is ray-cast and the lens's view is checked frame by frame.
+            from run 6 on, the lens's view is checked frame by frame and "in sight" = rendered by the camera OR reached
+            by a ray (rays alone under-count: invisible collision shapes block many of them).
 Error bars: 95% bootstrap over drives (people in one drive share a road).
 Censoring: a person already in view at a drive's first frame is left out at speeds whose need exceeds that starting distance.
 """
@@ -25,7 +26,10 @@ import numpy as np
 REACT, SYS, DECEL = 2.5, 0.3, 3.4
 SPEEDS = list(range(50, 135, 10))
 HERE = os.path.dirname(os.path.abspath(__file__))
-THERMAL = {'thermal 640 px, 24 deg': (640, 24.0), 'thermal 640 px, 12 deg': (640, 12.0)}
+THERMAL = {'thermal 640 px, 24 deg': [(640, 24.0)], 'thermal 640 px, 12 deg': [(640, 12.0)],
+           'thermal 24 + 12 deg (two lenses)': [(640, 24.0), (640, 12.0)],
+           'thermal 640 px, 50 deg': [(640, 50.0)], 'thermal 1280 px, 50 deg': [(1280, 50.0)],
+           'thermal 1280 px 50 + 640 px 12 deg': [(1280, 50.0), (640, 12.0)]}
 WIDE_HALF = 40.0      # the simulator's 80 deg camera: the line-of-sight limit counts people inside this view
 PERSON_H = 1.7
 
@@ -62,7 +66,8 @@ def load(run_dir):
             rs.sort(key=lambda r: int(r['frame']))
             cases.append(dict(job=job, actor=actor,
                               car=np.array([float(r['car_m']) for r in rs]), dist=np.array([float(r['dist_m']) for r in rs]),
-                              eye=np.array([int(r['eye']) for r in rs]), shown=np.array([int(r['shown']) for r in rs])))
+                              eye=np.array([int(r['eye']) for r in rs]), shown=np.array([int(r['shown']) for r in rs]),
+                              frames=np.array([int(r['frame']) for r in rs])))
         lf = os.path.join(os.path.dirname(f), 'los.csv.gz')
         if os.path.exists(lf):                   # run 6+: true line of sight (ray cast) and direction for every person
             los = {}
@@ -71,9 +76,13 @@ def load(run_dir):
             byid = {c['actor']: c for c in cases if c['job'] == job}
             for actor, rs in los.items():
                 rs.sort(key=lambda r: int(r['frame']))
+                c0 = byid.get(actor)
+                rendered = set(c0['frames'].tolist()) if c0 is not None else set()
+                # in sight = the camera rendered the person (>= 4 px) OR the ray reached them. The ray alone is not
+                # trusted: in run 6 it called 35k rendered moments "blocked" (invisible collision shapes in the maps).
                 L = dict(car=np.array([float(r['car_m']) for r in rs]), dist=np.array([float(r['dist_m']) for r in rs]),
                          bearing=np.array([float(r['bearing_deg']) for r in rs]),
-                         sight=np.array([int(r['los_head']) or int(r['los_torso']) for r in rs]))
+                         sight=np.array([int(int(r['frame']) in rendered or int(r['los_head']) or int(r['los_torso'])) for r in rs]))
                 if not (L['sight'] & (np.abs(L['bearing']) <= WIDE_HALF)).any(): continue
                 c = byid.get(actor)
                 if c is None:                    # in sight by ray but never big enough for the camera mask: still a case
@@ -91,7 +100,7 @@ def first_run(flags, dist, k):
     return None
 
 
-def thermal_first(case, v_kmh, w_px, fov, edges, probs, rng, draws):
+def thermal_first(case, v_kmh, lenses, edges, probs, rng, draws):
     """distance of the first 3-of-5 warning, for `draws` random runs, at speed v (frames re-sampled)."""
     L = case.get('los')
     car, dist = (L['car'], L['dist']) if L else (case['car'], case['dist'])
@@ -103,11 +112,14 @@ def thermal_first(case, v_kmh, w_px, fov, edges, probs, rng, draws):
     better = np.abs(car[idx2] - s) < gap
     idx = np.where(better, idx2, idx); gap = np.minimum(gap, np.abs(car[idx2] - s))
     d = dist[idx] - (s - car[idx])                    # small correction for the re-sampled car position
-    seen = gap < 1.5                                  # no logged row nearby = not in line of sight
-    if L: seen = seen & (L['sight'][idx] == 1) & (np.abs(L['bearing'][idx]) <= fov / 2)   # ray-cast sight, inside this lens
-    f = w_px / (2 * math.tan(math.radians(fov) / 2))
-    h = f * PERSON_H / np.maximum(d, 1.0)
-    p = probs[np.clip(np.searchsorted(edges, h, side='right') - 1, 0, len(probs) - 1)] * (h >= edges[0]) * seen
+    near = gap < 1.5                                  # no logged row nearby = not in line of sight
+    miss = np.ones(len(d))
+    for w_px, fov in lenses:                          # several lenses: detected if any lens detects
+        seen = near & (L['sight'][idx] == 1) & (np.abs(L['bearing'][idx]) <= fov / 2) if L else near
+        f = w_px / (2 * math.tan(math.radians(fov) / 2))
+        h = f * PERSON_H / np.maximum(d, 1.0)
+        miss *= 1 - probs[np.clip(np.searchsorted(edges, h, side='right') - 1, 0, len(probs) - 1)] * (h >= edges[0]) * seen
+    p = 1 - miss
     hits = rng.random((draws, len(p))) < p[None, :]
     out = np.full(draws, -1.0)
     c = np.cumsum(np.pad(hits, ((0, 0), (1, 0))), axis=1)
@@ -155,8 +167,8 @@ def main():
             M['ceiling'][i, j] = ceil_d >= R
             M['eye'][i, j] = eye_d is not None and eye_d >= R
             M['camera (measured, 70 km/h)'][i, j] = cam_d is not None and cam_d >= R
-            for name, (w, fov) in THERMAL.items():
-                M[name][i, j] = np.mean(thermal_first(c, v, w, fov, edges, probs, rng, a.draws) >= R)
+            for name, lenses in THERMAL.items():
+                M[name][i, j] = np.mean(thermal_first(c, v, lenses, edges, probs, rng, a.draws) >= R)
     res = dict(cases=len(cases), drives=len(jobs), speeds_kmh=SPEEDS, need_m={v: round(need_m(v), 1) for v in SPEEDS},
                thermal_curve=curve_name, sources={})
     def rate(m, rows):

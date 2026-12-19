@@ -594,6 +594,19 @@ a start whose road was too short fell back to the same replacement road every ti
 **Decision:** run 6 = 50 drives with ray-cast line of sight and each person's direction; analysis skips duplicate roads.
 **Next:** run 6 on Colab (about 7 hours, 2–3 sessions); then real German rural road geometry from OpenStreetMap.
 
+## 19 December 2026: run 6, 50 drives
+**Done:** 50 drives on 3 maps finished overnight over GitHub save points (one GitHub connection drop mid-run; retries added).
+243 roadside pedestrians in view. Each person's direction logged; line of sight ray-cast every frame.
+**Result (100 km/h, 191 m needed):** line-of-sight limit 36% [26–47] (run 5: 38%, so it replicates); best thermal setup
+(1280 px 50° + 640 px 12°, modelled on the real FLIR curve) 25% [16–34]; single 640 px 12° lens 21%; normal low-light camera 1%;
+eye 0%. At 70 km/h: 67 / 58 / 43 / 28 / 0%. Every thermal miss among people in sight was off to the side (median 29°),
+mostly around bends. To warn 90% of the warnable people at 100 km/h a thermal camera would need about 2,100 px across ±27°
+(20 px on a person at 191 m); the cameras in the published work are 320–640 px wide.
+**What went wrong / what I learned:** the ray test alone is not trustworthy: it called 35k rendered moments "blocked"
+(invisible collision shapes). "In sight" is now rendered OR ray-reached. Results are simulator roads, a model thermal camera
+and a simple eye check, all stated as such.
+**Next:** real road geometry (OpenStreetMap + elevation) for the line-of-sight limit; write-up draft with this figure.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -608,7 +621,7 @@ a start whose road was too short fell back to the same replacement road every ti
 - [ ] Dad's feedback on the progress and experience videos (sent 12 Dec)
 - [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
 - [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
-- [ ] Run 6: 50 drives, ray-cast line of sight, lens direction check
+- [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [ ] Read the full JRC paper (Donà et al. 2025) and position against it
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
