@@ -146,6 +146,7 @@ def analyze(cases, draws=200, boot=2000, measured=True):
         L = c.get('los')
         if L is not None:
             vis = (L['sight'] == 1) & (np.abs(L['bearing']) <= WIDE_HALF)
+            if not vis.any(): continue                 # never in sight: not censored, it simply can never be warned
             k0 = int(np.argmax(vis)); first_car, first_d = L['car'][k0], L['dist'][k0]
         else:
             first_car, first_d = c['car'][0], c['dist'][0]
@@ -154,7 +155,7 @@ def analyze(cases, draws=200, boot=2000, measured=True):
     for i, c in enumerate(cases):
         if c.get('los'):
             L = c['los']; vis = (L['sight'] == 1) & (np.abs(L['bearing']) <= WIDE_HALF)
-            ceil_d = L['dist'][vis].max()
+            ceil_d = L['dist'][vis].max() if vis.any() else -1.0   # never in sight during the whole approach
         else:
             ceil_d = c['dist'].max()                   # run 5: "in view" = at least 4 px in the camera mask
         if measured:
