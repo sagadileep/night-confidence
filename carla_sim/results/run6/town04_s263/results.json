@@ -1,0 +1,69 @@
+{
+ "town": "Town04",
+ "start": 263,
+ "used_start": 263,
+ "measure": true,
+ "speed_kmh": 70.0,
+ "crossing": "person",
+ "detect_range_m": 150.0,
+ "day_alpha": 0.28,
+ "detector": "yolov8s.pt on low-light cameras 80 + 30 deg (EV 9.5, noise 6.0, conf 0.4, 3 frames)",
+ "seconds": 24.0,
+ "false_frames": 0,
+ "people": {
+  "271": {
+   "first_in_camera_view_m": 247.23513793945312,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.933349609375,
+   "wide_camera_first_hit_m": 52.72746276855469,
+   "long_range_camera_first_hit_m": 153.16827392578125,
+   "frame_shown_at_m": 94.86676025390625
+  },
+  "275": {
+   "first_in_camera_view_m": 160.64617919921875,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.76776123046875,
+   "wide_camera_first_hit_m": 9.22453498840332,
+   "long_range_camera_first_hit_m": 40.23528289794922,
+   "frame_shown_at_m": 40.23528289794922
+  },
+  "272": {
+   "first_in_camera_view_m": 187.0933837890625,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.84201049804688,
+   "wide_camera_first_hit_m": 63.325233459472656,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": 54.07769012451172
+  },
+  "276": {
+   "first_in_camera_view_m": 192.69131469726562,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.95599365234375,
+   "wide_camera_first_hit_m": 41.723731994628906,
+   "long_range_camera_first_hit_m": 61.54066467285156,
+   "frame_shown_at_m": 43.07610321044922
+  },
+  "273": {
+   "first_in_camera_view_m": 153.41015625,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.8702392578125,
+   "wide_camera_first_hit_m": 63.70145797729492,
+   "long_range_camera_first_hit_m": 60.49946212768555,
+   "frame_shown_at_m": 59.846107482910156
+  },
+  "274": {
+   "first_in_camera_view_m": 174.80795288085938,
+   "speed_kmh_then": 70.0,
+   "first_visible_to_eye_m": null,
+   "perfect_detector_m": 149.7434539794922,
+   "wide_camera_first_hit_m": null,
+   "long_range_camera_first_hit_m": null,
+   "frame_shown_at_m": null
+  }
+ }
+}
