@@ -1,0 +1,38 @@
+{
+ "terrain": {
+  "relief_m": 165.6,
+  "mean_slope_pct": 18.52,
+  "tree_or_building_share": 0.52
+ },
+ "roads": {
+  "edges": 74,
+  "km_all": 30.2,
+  "km_rural": 6.0,
+  "km_dropped_speed": 14.5,
+  "km_dropped_buildings": 9.6,
+  "maxspeed_values": [
+   "30.0",
+   "50.0",
+   "60.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 35.5,
+  "settlement_share": 0.228,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 28.3
+ },
+ "region": "siegerland",
+ "lat": 50.88,
+ "lon": 8.1,
+ "size_km": 8,
+ "utm_km": [
+  432,
+  5632
+ ],
+ "routes": 12,
+ "pedestrians": 142,
+ "buildings": 16967,
+ "median_sight_m": 171.82067108154297,
+ "minutes": 14.2
+}

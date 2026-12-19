@@ -1,0 +1,40 @@
+{
+ "terrain": {
+  "relief_m": 139.6,
+  "mean_slope_pct": 20.91,
+  "tree_or_building_share": 0.453
+ },
+ "roads": {
+  "edges": 147,
+  "km_all": 66.5,
+  "km_rural": 14.7,
+  "km_dropped_speed": 26.9,
+  "km_dropped_buildings": 24.8,
+  "maxspeed_values": [
+   "100.0",
+   "20.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "80.0",
+   "None"
+  ],
+  "buildings150_median": 47.0,
+  "settlement_share": 0.257,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 62.2
+ },
+ "region": "oberberg",
+ "lat": 50.98,
+ "lon": 7.6,
+ "size_km": 8,
+ "utm_km": [
+  397,
+  5644
+ ],
+ "routes": 27,
+ "pedestrians": 161,
+ "buildings": 15041,
+ "median_sight_m": 108.88017272949219,
+ "minutes": 11.0
+}

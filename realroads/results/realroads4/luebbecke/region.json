@@ -1,0 +1,38 @@
+{
+ "terrain": {
+  "relief_m": 197.7,
+  "mean_slope_pct": 8.29,
+  "tree_or_building_share": 0.263
+ },
+ "roads": {
+  "edges": 98,
+  "km_all": 44.2,
+  "km_rural": 1.9,
+  "km_dropped_speed": 36.7,
+  "km_dropped_buildings": 5.5,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 51.0,
+  "settlement_share": 0.275,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 41.1
+ },
+ "region": "luebbecke",
+ "lat": 52.3,
+ "lon": 8.6,
+ "size_km": 8,
+ "utm_km": [
+  468,
+  5790
+ ],
+ "routes": 16,
+ "pedestrians": 71,
+ "buildings": 15259,
+ "median_sight_m": 218.76145935058594,
+ "minutes": 12.0
+}

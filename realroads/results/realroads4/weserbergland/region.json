@@ -1,0 +1,36 @@
+{
+ "terrain": {
+  "relief_m": 213.3,
+  "mean_slope_pct": 16.35,
+  "tree_or_building_share": 0.409
+ },
+ "roads": {
+  "edges": 29,
+  "km_all": 10.5,
+  "km_rural": 3.0,
+  "km_dropped_speed": 6.7,
+  "km_dropped_buildings": 0.7,
+  "maxspeed_values": [
+   "100.0",
+   "50.0",
+   "70.0"
+  ],
+  "buildings150_median": 44.0,
+  "settlement_share": 0.032,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 10.1
+ },
+ "region": "weserbergland",
+ "lat": 51.75,
+ "lon": 9.3,
+ "size_km": 8,
+ "utm_km": [
+  516,
+  5729
+ ],
+ "routes": 3,
+ "pedestrians": 90,
+ "buildings": 3091,
+ "median_sight_m": 157.8119659423828,
+ "minutes": 9.9
+}

@@ -1,0 +1,38 @@
+{
+ "terrain": {
+  "relief_m": 39.1,
+  "mean_slope_pct": 2.06,
+  "tree_or_building_share": 0.176
+ },
+ "roads": {
+  "edges": 16,
+  "km_all": 8.5,
+  "km_rural": 3.3,
+  "km_dropped_speed": 2.4,
+  "km_dropped_buildings": 2.8,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 9.0,
+  "settlement_share": 0.048,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 8.3
+ },
+ "region": "warendorf",
+ "lat": 51.9,
+ "lon": 8.05,
+ "size_km": 8,
+ "utm_km": [
+  430,
+  5746
+ ],
+ "routes": 3,
+ "pedestrians": 57,
+ "buildings": 4554,
+ "median_sight_m": 281.9638671875,
+ "minutes": 13.6
+}

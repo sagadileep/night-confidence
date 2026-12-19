@@ -1,0 +1,39 @@
+{
+ "terrain": {
+  "relief_m": 216.4,
+  "mean_slope_pct": 13.59,
+  "tree_or_building_share": 0.421
+ },
+ "roads": {
+  "edges": 141,
+  "km_all": 42.1,
+  "km_rural": 21.0,
+  "km_dropped_speed": 11.7,
+  "km_dropped_buildings": 9.4,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "40.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 25.0,
+  "settlement_share": 0.179,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 40.1
+ },
+ "region": "lippe_hills",
+ "lat": 51.9,
+ "lon": 8.9,
+ "size_km": 8,
+ "utm_km": [
+  489,
+  5745
+ ],
+ "routes": 18,
+ "pedestrians": 141,
+ "buildings": 10693,
+ "median_sight_m": 185.14849853515625,
+ "minutes": 12.4
+}

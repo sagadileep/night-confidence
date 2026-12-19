@@ -1,0 +1,40 @@
+{
+ "terrain": {
+  "relief_m": 26.9,
+  "mean_slope_pct": 2.26,
+  "tree_or_building_share": 0.195
+ },
+ "roads": {
+  "edges": 59,
+  "km_all": 63.0,
+  "km_rural": 15.0,
+  "km_dropped_speed": 24.0,
+  "km_dropped_buildings": 24.0,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "60.0",
+   "70.0",
+   "80.0",
+   "None"
+  ],
+  "buildings150_median": 20.0,
+  "settlement_share": 0.138,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 61.8
+ },
+ "region": "kleve",
+ "lat": 51.74,
+ "lon": 6.18,
+ "size_km": 8,
+ "utm_km": [
+  301,
+  5731
+ ],
+ "routes": 23,
+ "pedestrians": 278,
+ "buildings": 15725,
+ "median_sight_m": 435.18409729003906,
+ "minutes": 10.8
+}

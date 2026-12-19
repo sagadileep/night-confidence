@@ -1,0 +1,35 @@
+{
+ "terrain": {
+  "relief_m": 279.1,
+  "mean_slope_pct": 24.58,
+  "tree_or_building_share": 0.534
+ },
+ "roads": {
+  "edges": 6,
+  "km_all": 15.4,
+  "km_rural": 2.8,
+  "km_dropped_speed": 1.4,
+  "km_dropped_buildings": 11.2,
+  "maxspeed_values": [
+   "100.0",
+   "30.0"
+  ],
+  "buildings150_median": 12.5,
+  "settlement_share": 0.062,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 15.4
+ },
+ "region": "brilon",
+ "lat": 51.35,
+ "lon": 8.6,
+ "size_km": 8,
+ "utm_km": [
+  468,
+  5684
+ ],
+ "routes": 4,
+ "pedestrians": 75,
+ "buildings": 3887,
+ "median_sight_m": 178.2377471923828,
+ "minutes": 14.5
+}

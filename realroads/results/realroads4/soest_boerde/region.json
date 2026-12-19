@@ -1,0 +1,38 @@
+{
+ "terrain": {
+  "relief_m": 64.4,
+  "mean_slope_pct": 2.6,
+  "tree_or_building_share": 0.088
+ },
+ "roads": {
+  "edges": 108,
+  "km_all": 56.1,
+  "km_rural": 6.7,
+  "km_dropped_speed": 39.0,
+  "km_dropped_buildings": 10.5,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 62.5,
+  "settlement_share": 0.128,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 52.2
+ },
+ "region": "soest_boerde",
+ "lat": 51.6,
+ "lon": 8.2,
+ "size_km": 8,
+ "utm_km": [
+  440,
+  5712
+ ],
+ "routes": 21,
+ "pedestrians": 344,
+ "buildings": 8948,
+ "median_sight_m": 435.5781555175781,
+ "minutes": 8.1
+}

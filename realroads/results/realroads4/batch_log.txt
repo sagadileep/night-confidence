@@ -1,0 +1,17 @@
+2026-12-19 13:41 borken_west: OK in 15 min
+2026-12-19 13:55 warendorf: OK in 14 min
+2026-12-19 14:03 soest_boerde: OK in 8 min
+2026-12-19 14:23 juelicher_boerde: OK in 19 min
+2026-12-19 14:33 kleve: OK in 11 min
+2026-12-19 14:46 luebbecke: OK in 12 min
+2026-12-19 15:00 siegerland: OK in 14 min
+2026-12-19 15:33 brilon: OK in 15 min
+2026-12-19 15:45 rureifel: OK in 12 min
+2026-12-19 15:57 lippe_hills: OK in 12 min
+2026-12-19 16:08 oberberg: OK in 11 min
+2026-12-19 16:17 eifel: OK in 9 min
+2026-12-19 16:31 bergisches_land: OK in 14 min
+2026-12-19 16:41 sauerland: OK in 10 min
+2026-12-19 16:50 muensterland: OK in 9 min
+2026-12-19 17:00 weserbergland: OK in 10 min
+2026-12-19 17:14 niederrhein: OK in 14 min

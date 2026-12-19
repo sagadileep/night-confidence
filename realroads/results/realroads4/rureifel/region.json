@@ -1,0 +1,38 @@
+{
+ "terrain": {
+  "relief_m": 275.3,
+  "mean_slope_pct": 24.53,
+  "tree_or_building_share": 0.577
+ },
+ "roads": {
+  "edges": 19,
+  "km_all": 9.0,
+  "km_rural": 5.3,
+  "km_dropped_speed": 3.7,
+  "km_dropped_buildings": 0.1,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 63.0,
+  "settlement_share": 0.1,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 8.8
+ },
+ "region": "rureifel",
+ "lat": 50.65,
+ "lon": 6.45,
+ "size_km": 8,
+ "utm_km": [
+  315,
+  5610
+ ],
+ "routes": 3,
+ "pedestrians": 40,
+ "buildings": 7059,
+ "median_sight_m": 84.44178009033203,
+ "minutes": 11.6
+}

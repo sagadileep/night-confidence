@@ -1,0 +1,39 @@
+{
+ "terrain": {
+  "relief_m": 19.9,
+  "mean_slope_pct": 1.58,
+  "tree_or_building_share": 0.22
+ },
+ "roads": {
+  "edges": 44,
+  "km_all": 21.2,
+  "km_rural": 3.6,
+  "km_dropped_speed": 8.5,
+  "km_dropped_buildings": 9.0,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "80.0",
+   "None"
+  ],
+  "buildings150_median": 86.0,
+  "settlement_share": 0.075,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 19.3
+ },
+ "region": "borken_west",
+ "lat": 51.88,
+ "lon": 6.75,
+ "size_km": 8,
+ "utm_km": [
+  341,
+  5746
+ ],
+ "routes": 6,
+ "pedestrians": 145,
+ "buildings": 7504,
+ "median_sight_m": 350.5625305175781,
+ "minutes": 15.3
+}
