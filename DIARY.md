@@ -607,6 +607,19 @@ mostly around bends. To warn 90% of the warnable people at 100 km/h a thermal ca
 and a simple eye check, all stated as such.
 **Next:** real road geometry (OpenStreetMap + elevation) for the line-of-sight limit; write-up draft with this figure.
 
+## 19 December 2026: line of sight on real roads
+**Done:** six rural NRW regions (8 x 8 km each), real main roads from OpenStreetMap, real ground, trees and buildings from
+the state's 1 m laser height models (DGM1/DOM1). 1,003 pedestrians on 137 km of road, outside towns as in traffic law.
+Method tested first on artificial terrain with known answers (straight road, crest, bend through forest, canopy over road).
+**Result (100 km/h):** line-of-sight limit 63% [51–73] over all regions, best thermal setup 55%. By landscape: flat Münsterland
+80%, Niederrhein 68%, Sauerland 56%, Eifel 39%, Weserbergland 37%, Bergisches Land 26% (only 19 pedestrians). At 120 km/h: 49%.
+**What went wrong / what I learned:** the simulator roads were too pessimistic (36% at 100 km/h), so real roads were essential.
+Three rule mistakes before the result was usable: rural judged by one midpoint per road piece (run 1 kept almost nothing),
+"town" = any 3 buildings (run 2 cut roads at every farmstead), and a crash when a pedestrian is never in sight. Final rule:
+outside OSM settlement land (+25 m), like "innerorts". The finding changed: terrain decides; hill country allows about half of
+what flat land allows at the same 100 km/h limit.
+**Next:** more regions per landscape type for tight flat-vs-hilly error bars; check the thermal model against Lynred / JRC.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -619,7 +632,7 @@ and a simple eye check, all stated as such.
 - [x] Warning distance for 100–120 km/h, and pixels needed (shrunk thermal frames)
 - [ ] Real long-range thermal footage (150–250 m)
 - [ ] Dad's feedback on the progress and experience videos (sent 12 Dec)
-- [ ] Map + camera test (OpenStreetMap road shape ahead of the headlights)
+- [x] Real roads: line of sight on NRW laser height models (realroads3)
 - [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
 - [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [ ] Read the full JRC paper (Donà et al. 2025) and position against it
