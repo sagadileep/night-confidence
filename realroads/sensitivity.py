@@ -1,5 +1,5 @@
 """How much do the thermal results depend on the detector? Re-run the thermal part on all real-road pedestrians with
-detectors that need fewer pixels than our measured FLIR curve: 1.4x (about the JRC field result: >80% at ~19 px) and
+detectors that need fewer pixels than our measured FLIR curve: 1.4x (mild) and 2x (about the JRC field result read in full: >80% confidence at ~16 px VGA, ~11 px QVGA and
 2x (about Lynred's: 80% at ~9-12 px).   python realroads/sensitivity.py realroads/results/realroads4"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'carla_sim'))

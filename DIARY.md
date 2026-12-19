@@ -652,6 +652,17 @@ share of roadside pedestrians warnable in time vs speed on real roads at night, 
 (78% vs 36% at 100 km/h) from free 1 m data, and the open combination with eye/camera/thermal. Positioning: application study.
 **Next:** write-up with this positioning; read the Gouda 2021 and Donà 2025 full texts before submitting.
 
+## 19 December 2026: Read the two closest papers in full
+**Goal:** Make sure nobody already published our real-roads result before we write the paper.
+**Done:** Read Gouda et al. 2021 (Automation in Construction) and Donà et al. 2025 (TRR, JRC + Lynred) via RWTH access.
+Gouda: 18 km of two Alberta highways, car-mounted laser scans, 0.38 m object on the lane, AV sensor set, safe speed per spot.
+Donà: standing cars on a flat test site, pedestrian crossing, thermal QVGA/VGA, detection to ~150 m, simulated braking.
+**What went wrong / what I learned:** Neither covers roadside pedestrians, real curves and crests at night, or regions and terrain.
+Our novelty holds. Two corrections: the JRC detector reaches >80% confidence at ~16 px (not ~19), so it is closer to our 2x
+sensitivity case; and airborne data can miss obstacles under trees (Gouda's point), which must go into our limitations.
+**Decision:** Cite both; add an independent second line-of-sight check (Gouda validated theirs within 2%).
+**Next:** Second line-of-sight method on a sample of cases, then start the paper write-up.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -667,7 +678,9 @@ share of roadside pedestrians warnable in time vs speed on real roads at night, 
 - [x] Real roads: line of sight on NRW laser height models (realroads3)
 - [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
 - [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
-- [ ] Read the full JRC paper (Donà et al. 2025) and position against it
+- [x] Read the full JRC paper (Donà et al. 2025) and Gouda et al. 2021, and position against them
+- [ ] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did)
+- [ ] Limitation: obstacles under trees missing from airborne data; spot check with Street View
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
 - [x] Same rule on real thermal driving video (ZUT, Berlin nights): 68% warned, 8.6 false warnings per 10 min
