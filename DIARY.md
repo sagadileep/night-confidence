@@ -688,6 +688,19 @@ The headline "hilly = about twice as bad" describes the steep regions only and m
 100 km/h, so no forward sensor could warn in time there; worse on steeper ground.
 **Next:** Second line-of-sight method, then the write-up.
 
+## 19 December 2026: loscheck1 results (second method + trees over road)
+**Done:** 100 random crash sites, 716 cases, every sight line checked again with an exact cell walk, and once with every tree
+canopy over the road counted as blocking.
+**Results:** Method A vs exact method B: 99.8% of frames agree, first-sight distance differs by 0.4% on average (Gouda et al.
+reported 1.8%); at 100 km/h 72.9% vs 72.6%, 2 of 716 cases flip. The method is solid.
+Worst case (canopy over the road blocks): 100 km/h drops from 73% to 32% [25-39].
+**What went wrong / what I learned:** The method is not the risk; the data is. Airborne laser data cannot see under trees, and
+whether we treat the canopy over the road as open or closed changes the answer by 40 points. Our 5 m corridor may also hide real
+obstacles at the verge (bushes, hedges). The truth is somewhere between 32% and 73%.
+**Decision:** Do not publish a single number until this is narrowed. Options: NRW laser point cloud (sees under trees) on a
+sample, and a Street View check of cases where A and C disagree.
+**Next:** Decide how to narrow the canopy uncertainty.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -705,7 +718,8 @@ The headline "hilly = about twice as bad" describes the steep regions only and m
 - [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [x] Read the full JRC paper (Donà et al. 2025) and Gouda et al. 2021, and position against them
 - [x] Run crashes1: line of sight at real night pedestrian crash sites
-- [ ] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did)
+- [x] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did): 0.4% difference
+- [ ] Narrow the trees-over-road uncertainty (73% vs 32% at 100 km/h): point cloud or Street View check
 - [ ] Limitation: obstacles under trees missing from airborne data; spot check with Street View
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
