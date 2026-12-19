@@ -1,0 +1,92 @@
+{
+ "run": "realroads4",
+ "purpose": "17 rural NRW regions (the 6 of realroads3 again plus 11 new), same method, terrain measured per region from the laser ground model, so flat and hilly landscapes can be compared with tight error bars",
+ "size_km": 8,
+ "regions": [
+  {
+   "name": "borken_west",
+   "lat": 51.88,
+   "lon": 6.75
+  },
+  {
+   "name": "warendorf",
+   "lat": 51.9,
+   "lon": 8.05
+  },
+  {
+   "name": "soest_boerde",
+   "lat": 51.6,
+   "lon": 8.2
+  },
+  {
+   "name": "juelicher_boerde",
+   "lat": 51.0,
+   "lon": 6.42
+  },
+  {
+   "name": "kleve",
+   "lat": 51.74,
+   "lon": 6.18
+  },
+  {
+   "name": "luebbecke",
+   "lat": 52.3,
+   "lon": 8.6
+  },
+  {
+   "name": "siegerland",
+   "lat": 50.88,
+   "lon": 8.1
+  },
+  {
+   "name": "brilon",
+   "lat": 51.35,
+   "lon": 8.6
+  },
+  {
+   "name": "rureifel",
+   "lat": 50.65,
+   "lon": 6.45
+  },
+  {
+   "name": "lippe_hills",
+   "lat": 51.9,
+   "lon": 8.9
+  },
+  {
+   "name": "oberberg",
+   "lat": 50.98,
+   "lon": 7.6
+  },
+  {
+   "name": "eifel",
+   "lat": 50.56,
+   "lon": 6.33
+  },
+  {
+   "name": "bergisches_land",
+   "lat": 51.1,
+   "lon": 7.42
+  },
+  {
+   "name": "sauerland",
+   "lat": 51.17,
+   "lon": 8.3
+  },
+  {
+   "name": "muensterland",
+   "lat": 51.93,
+   "lon": 7.25
+  },
+  {
+   "name": "weserbergland",
+   "lat": 51.75,
+   "lon": 9.3
+  },
+  {
+   "name": "niederrhein",
+   "lat": 51.6,
+   "lon": 6.3
+  }
+ ]
+}

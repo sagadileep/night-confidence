@@ -255,7 +255,12 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     save_cases(os.path.join(a.out, 'cases.npz'), cases, meta)
     sd = [L.sight_distance(c) or 0 for c in cases]
-    info = dict(roads=diag, region=a.name, lat=a.lat, lon=a.lon, size_km=a.size_km, utm_km=[e0, n0], routes=len(routes), pedestrians=len(cases),
+    g = ground[np.isfinite(ground)][::97]                                    # terrain, measured: no hand labels
+    gy, gx = np.gradient(np.nan_to_num(ground[::10, ::10], nan=float(np.nanmedian(ground))), 10.0)
+    terrain = dict(relief_m=round(float(np.percentile(g, 95) - np.percentile(g, 5)), 1),
+                   mean_slope_pct=round(float(np.mean(np.hypot(gx, gy))) * 100, 2),
+                   tree_or_building_share=round(float(np.nanmean((surface - ground) > 3)), 3))
+    info = dict(terrain=terrain, roads=diag, region=a.name, lat=a.lat, lon=a.lon, size_km=a.size_km, utm_km=[e0, n0], routes=len(routes), pedestrians=len(cases),
                 buildings=int(len(bxy)), median_sight_m=float(np.median(sd)) if sd else None,
                 minutes=round((time.time() - t0) / 60, 1))
     json.dump(info, open(os.path.join(a.out, 'region.json'), 'w'), indent=1)
