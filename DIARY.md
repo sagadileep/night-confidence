@@ -673,6 +673,21 @@ with the same rules as realroads4.
 **Decision:** If the flat vs hilly gap does not hold at real crash sites, we report that and narrow the claim.
 **Next:** Run crashes1, then the second line-of-sight method, then the write-up.
 
+## 19 December 2026: crashes1 results (real night pedestrian crash sites)
+**Done:** 11,317 NRW pedestrian crashes in darkness (2019-2025); 898 on rural main roads outside towns; 500 drawn at random;
+198 usable (302 dropped: the approach ran through a town or the road was too short, mostly crashes near town edges).
+**Results at 100 km/h (perfect sensor, line of sight only):** 69% [64-74] of real crash sites could be warned in time
+(17-region estimate with evenly placed people: 65% [59-71]; the two agree). Best thermal pair 63%, single 12 deg lens 60%.
+Crash spots vs 150 m before/after on the same road: -2.6 points [-8.5 to +3.3], so crash spots are NOT more hidden than their road.
+By slope around the site: 82% (0-2%), 71% (2-4%), 64% (4-8%), 67% (8-13.6%), 52% (>13.6%, only 18 sites). Flatter half 76% vs
+hillier half 62%.
+**What went wrong / what I learned:** The terrain effect is real but smaller at crash sites, because most real night pedestrian
+crashes happen in flat-to-moderate land (median local slope 3.7%; only 18 of 198 sites are as steep as our hilly regions).
+The headline "hilly = about twice as bad" describes the steep regions only and must be narrowed. Town-edge crashes are not covered.
+**Decision:** New headline: about 1 in 3 real night pedestrian crash sites on rural main roads are hidden by the road itself at
+100 km/h, so no forward sensor could warn in time there; worse on steeper ground.
+**Next:** Second line-of-sight method, then the write-up.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -689,7 +704,7 @@ with the same rules as realroads4.
 - [x] Run 5: line-of-sight ceiling + speed sweep with error bars (GitHub-only Colab run)
 - [x] Run 6: 50 drives, ray-cast line of sight, lens direction check
 - [x] Read the full JRC paper (Donà et al. 2025) and Gouda et al. 2021, and position against them
-- [ ] Run crashes1: line of sight at real night pedestrian crash sites
+- [x] Run crashes1: line of sight at real night pedestrian crash sites
 - [ ] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did)
 - [ ] Limitation: obstacles under trees missing from airborne data; spot check with Street View
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
