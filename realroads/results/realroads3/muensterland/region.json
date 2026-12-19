@@ -1,0 +1,32 @@
+{
+ "roads": {
+  "edges": 19,
+  "km_all": 33.3,
+  "km_rural": 16.5,
+  "km_dropped_speed": 1.7,
+  "km_dropped_buildings": 15.0,
+  "maxspeed_values": [
+   "100.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 3.0,
+  "settlement_share": 0.07,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 33.2
+ },
+ "region": "muensterland",
+ "lat": 51.93,
+ "lon": 7.25,
+ "size_km": 8,
+ "utm_km": [
+  375,
+  5750
+ ],
+ "routes": 10,
+ "pedestrians": 395,
+ "buildings": 6972,
+ "median_sight_m": 328.81695556640625,
+ "minutes": 8.4
+}

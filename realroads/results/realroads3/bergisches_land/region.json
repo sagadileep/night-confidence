@@ -1,0 +1,32 @@
+{
+ "roads": {
+  "edges": 46,
+  "km_all": 20.9,
+  "km_rural": 0.0,
+  "km_dropped_speed": 15.6,
+  "km_dropped_buildings": 5.3,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0"
+  ],
+  "buildings150_median": 45.0,
+  "settlement_share": 0.172,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 18.7
+ },
+ "region": "bergisches_land",
+ "lat": 51.1,
+ "lon": 7.42,
+ "size_km": 8,
+ "utm_km": [
+  385,
+  5658
+ ],
+ "routes": 8,
+ "pedestrians": 19,
+ "buildings": 7941,
+ "median_sight_m": 107.40451049804688,
+ "minutes": 11.7
+}

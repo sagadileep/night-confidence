@@ -1,0 +1,34 @@
+{
+ "roads": {
+  "edges": 47,
+  "km_all": 32.9,
+  "km_rural": 13.2,
+  "km_dropped_speed": 11.0,
+  "km_dropped_buildings": 8.8,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "80.0",
+   "None"
+  ],
+  "buildings150_median": 14.0,
+  "settlement_share": 0.117,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 30.8
+ },
+ "region": "niederrhein",
+ "lat": 51.6,
+ "lon": 6.3,
+ "size_km": 8,
+ "utm_km": [
+  309,
+  5716
+ ],
+ "routes": 12,
+ "pedestrians": 196,
+ "buildings": 15160,
+ "median_sight_m": 297.80540466308594,
+ "minutes": 13.0
+}

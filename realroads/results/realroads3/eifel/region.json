@@ -1,0 +1,33 @@
+{
+ "roads": {
+  "edges": 14,
+  "km_all": 19.5,
+  "km_rural": 10.2,
+  "km_dropped_speed": 8.3,
+  "km_dropped_buildings": 1.0,
+  "maxspeed_values": [
+   "100.0",
+   "30.0",
+   "50.0",
+   "70.0",
+   "None"
+  ],
+  "buildings150_median": 7.0,
+  "settlement_share": 0.093,
+  "outside_towns_rule": "OSM settlement land + 25 m",
+  "route_km": 19.1
+ },
+ "region": "eifel",
+ "lat": 50.56,
+ "lon": 6.33,
+ "size_km": 8,
+ "utm_km": [
+  306,
+  5600
+ ],
+ "routes": 5,
+ "pedestrians": 159,
+ "buildings": 4679,
+ "median_sight_m": 134.05935668945312,
+ "minutes": 10.1
+}
