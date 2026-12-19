@@ -1,0 +1,8 @@
+{
+ "run": "pointcloud1",
+ "purpose": "Trees over the road measured with the NRW laser point cloud (all returns) on 40 random crash sites from loscheck1: method D between bounds A and C",
+ "from_run": "crashes1",
+ "sample_from": "loscheck1",
+ "sites": 40,
+ "seed": 2
+}
