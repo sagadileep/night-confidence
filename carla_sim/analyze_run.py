@@ -131,16 +131,13 @@ def thermal_first(case, v_kmh, lenses, edges, probs, rng, draws):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('run_dir'); ap.add_argument('--out'); ap.add_argument('--draws', type=int, default=200)
-    ap.add_argument('--boot', type=int, default=2000)
-    a = ap.parse_args()
+def analyze(cases, draws=200, boot=2000, measured=True):
+    """cases: dicts with job (bootstrap cluster), car, dist and, when measured, eye/shown; optional los. Returns the result dict."""
     edges, probs, curve_name = pixel_curve()
-    cases = load(a.run_dir)
     rng = np.random.default_rng(0)
     jobs = sorted({c['job'] for c in cases}); job_idx = np.array([jobs.index(c['job']) for c in cases])
     # per case, per speed: in-time indicator (thermal: probability over draws)
-    sources = ['ceiling', 'eye', 'camera (measured, 70 km/h)'] + list(THERMAL)
+    sources = ['ceiling'] + (['eye', 'camera (measured, 70 km/h)'] if measured else []) + list(THERMAL)
     M = {s: np.zeros((len(cases), len(SPEEDS))) for s in sources}
     # a person already in view at the first frame of a drive has an unknown (earlier) first-sight distance:
     # at speeds where that starting distance is not enough, the case is left out (censored), for every source alike
@@ -160,15 +157,17 @@ def main():
             ceil_d = L['dist'][vis].max()
         else:
             ceil_d = c['dist'].max()                   # run 5: "in view" = at least 4 px in the camera mask
-        eye_d = first_run(c['eye'], c['dist'], 3)
-        cam = np.nonzero(c['shown'])[0]; cam_d = c['dist'][cam[0]] if len(cam) else None
+        if measured:
+            eye_d = first_run(c['eye'], c['dist'], 3)
+            cam = np.nonzero(c['shown'])[0]; cam_d = c['dist'][cam[0]] if len(cam) else None
         for j, v in enumerate(SPEEDS):
             R = need_m(v)
             M['ceiling'][i, j] = ceil_d >= R
-            M['eye'][i, j] = eye_d is not None and eye_d >= R
-            M['camera (measured, 70 km/h)'][i, j] = cam_d is not None and cam_d >= R
+            if measured:
+                M['eye'][i, j] = eye_d is not None and eye_d >= R
+                M['camera (measured, 70 km/h)'][i, j] = cam_d is not None and cam_d >= R
             for name, lenses in THERMAL.items():
-                M[name][i, j] = np.mean(thermal_first(c, v, lenses, edges, probs, rng, a.draws) >= R)
+                M[name][i, j] = np.mean(thermal_first(c, v, lenses, edges, probs, rng, draws) >= R)
     res = dict(cases=len(cases), drives=len(jobs), speeds_kmh=SPEEDS, need_m={v: round(need_m(v), 1) for v in SPEEDS},
                thermal_curve=curve_name, sources={})
     def rate(m, rows):
@@ -176,7 +175,7 @@ def main():
     for s in sources:
         mean = rate(M[s], np.arange(len(cases)))
         boots = []
-        for _ in range(a.boot):
+        for _ in range(boot):
             pick = rng.integers(0, len(jobs), len(jobs))
             rows = np.concatenate([np.nonzero(job_idx == p)[0] for p in pick])
             boots.append(rate(M[s], rows))
@@ -188,13 +187,26 @@ def main():
     res['share_of_ceiling'] = {s: {str(v): (round(100 * (M[s][:, j] * valid[:, j]).sum() / (M['ceiling'][:, j] * valid[:, j]).sum(), 1)
                                             if (M['ceiling'][:, j] * valid[:, j]).sum() else None)
                                    for j, v in enumerate(SPEEDS)} for s in sources if s != 'ceiling'}
-    out = a.out or os.path.join(a.run_dir, 'analysis.json')
-    json.dump(res, open(out, 'w'), indent=1)
-    print(f"{len(cases)} pedestrians in view, {len(jobs)} drives; cases per speed after censoring: {res['cases_per_speed']}")
+    return res
+
+
+def report(res):
+    sources = list(res['sources'])
+    print(f"{res['cases']} pedestrians in view, {res['drives']} drives/routes; cases per speed after censoring: {res['cases_per_speed']}")
     print('speed  need   ' + '  '.join(f'{s[:22]:>22}' for s in sources))
-    for j, v in enumerate(SPEEDS):
+    for v in SPEEDS:
         print(f'{v:4d}  {need_m(v):5.0f}m ' + '  '.join(
             f"{res['sources'][s][str(v)]['pct']:5.1f}% [{res['sources'][s][str(v)]['lo']:4.1f}-{res['sources'][s][str(v)]['hi']:4.1f}]".rjust(22) for s in sources))
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('run_dir'); ap.add_argument('--out'); ap.add_argument('--draws', type=int, default=200)
+    ap.add_argument('--boot', type=int, default=2000)
+    a = ap.parse_args()
+    res = analyze(load(a.run_dir), a.draws, a.boot)
+    out = a.out or os.path.join(a.run_dir, 'analysis.json')
+    json.dump(res, open(out, 'w'), indent=1)
+    report(res)
     print('->', out)
 
 

@@ -1,0 +1,37 @@
+{
+ "run": "realroads1",
+ "purpose": "line of sight to roadside pedestrians on real rural roads in six NRW regions (1 m laser height models incl. trees and buildings, OpenStreetMap roads)",
+ "size_km": 6,
+ "regions": [
+  {
+   "name": "eifel",
+   "lat": 50.56,
+   "lon": 6.33
+  },
+  {
+   "name": "bergisches_land",
+   "lat": 51.1,
+   "lon": 7.42
+  },
+  {
+   "name": "sauerland",
+   "lat": 51.17,
+   "lon": 8.3
+  },
+  {
+   "name": "muensterland",
+   "lat": 51.93,
+   "lon": 7.25
+  },
+  {
+   "name": "weserbergland",
+   "lat": 51.75,
+   "lon": 9.3
+  },
+  {
+   "name": "niederrhein",
+   "lat": 51.6,
+   "lon": 6.3
+  }
+ ]
+}
