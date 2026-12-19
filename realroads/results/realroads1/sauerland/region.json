@@ -1,0 +1,15 @@
+{
+ "region": "sauerland",
+ "lat": 51.17,
+ "lon": 8.3,
+ "size_km": 6,
+ "utm_km": [
+  448,
+  5665
+ ],
+ "routes": 2,
+ "pedestrians": 28,
+ "rural_edges": 2,
+ "median_sight_m": 169.80078887939453,
+ "minutes": 5.4
+}

@@ -1,0 +1,15 @@
+{
+ "region": "niederrhein",
+ "lat": 51.6,
+ "lon": 6.3,
+ "size_km": 6,
+ "utm_km": [
+  310,
+  5717
+ ],
+ "routes": 2,
+ "pedestrians": 86,
+ "rural_edges": 2,
+ "median_sight_m": 234.74578857421875,
+ "minutes": 5.3
+}

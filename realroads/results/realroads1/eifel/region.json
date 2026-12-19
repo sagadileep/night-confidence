@@ -1,0 +1,15 @@
+{
+ "region": "eifel",
+ "lat": 50.56,
+ "lon": 6.33,
+ "size_km": 6,
+ "utm_km": [
+  307,
+  5601
+ ],
+ "routes": 1,
+ "pedestrians": 38,
+ "rural_edges": 1,
+ "median_sight_m": 108.07804870605469,
+ "minutes": 8.8
+}

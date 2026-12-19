@@ -1,0 +1,15 @@
+{
+ "region": "bergisches_land",
+ "lat": 51.1,
+ "lon": 7.42,
+ "size_km": 6,
+ "utm_km": [
+  386,
+  5659
+ ],
+ "routes": 0,
+ "pedestrians": 0,
+ "rural_edges": 0,
+ "median_sight_m": null,
+ "minutes": 4.7
+}

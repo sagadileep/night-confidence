@@ -1,0 +1,15 @@
+{
+ "region": "weserbergland",
+ "lat": 51.75,
+ "lon": 9.3,
+ "size_km": 6,
+ "utm_km": [
+  517,
+  5730
+ ],
+ "routes": 1,
+ "pedestrians": 17,
+ "rural_edges": 4,
+ "median_sight_m": 146.96624755859375,
+ "minutes": 7.2
+}

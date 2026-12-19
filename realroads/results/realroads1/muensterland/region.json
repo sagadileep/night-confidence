@@ -1,0 +1,15 @@
+{
+ "region": "muensterland",
+ "lat": 51.93,
+ "lon": 7.25,
+ "size_km": 6,
+ "utm_km": [
+  376,
+  5751
+ ],
+ "routes": 0,
+ "pedestrians": 0,
+ "rural_edges": 1,
+ "median_sight_m": null,
+ "minutes": 9.8
+}
