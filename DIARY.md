@@ -620,6 +620,16 @@ outside OSM settlement land (+25 m), like "innerorts". The finding changed: terr
 what flat land allows at the same 100 km/h limit.
 **Next:** more regions per landscape type for tight flat-vs-hilly error bars; check the thermal model against Lynred / JRC.
 
+## 19 December 2026: 17 real regions, terrain measured
+**Done:** realroads4: 17 rural NRW regions (8 x 8 km), 2,631 pedestrians on 124 routes. Terrain measured per region from the
+laser ground model (mean slope, relief, tree/building share), no hand labels.
+**Result (100 km/h):** all regions 65% [59–71]; flatter half (slope <= 13.6%) 78% [74–83]; hillier half 36% [28–45].
+Rank correlation slope vs limit over 17 regions: -0.82. At 120 km/h: 67% vs 24%. The best thermal setup stays below the
+limit, most clearly in hills at 120 km/h (16% vs 24%).
+**What went wrong / what I learned:** nothing new broke; the earlier six regions came out the same. Some hilly regions are
+thin (Bergisches Land 19, Rureifel 40 pedestrians on 1 route), so the per-region bars there are wide; the halves are solid.
+**Next:** thermal model check against Lynred / JRC; write-up draft around the two figures.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
