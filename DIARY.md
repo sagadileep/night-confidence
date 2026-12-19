@@ -701,6 +701,14 @@ obstacles at the verge (bushes, hedges). The truth is somewhere between 32% and 
 sample, and a Street View check of cases where A and C disagree.
 **Next:** Decide how to narrow the canopy uncertainty.
 
+## 19 December 2026: pointcloud1 results (trees over the road, measured)
+**Done:** 40 random crash sites, NRW laser point cloud (all returns). At 100 km/h: A (see under every canopy) 65% [51-78],
+D (point cloud) 73% [62-82], C (every canopy blocks) 30% [19-43].
+**What I learned:** Under the crowns over the road the view is mostly open, so the worst case C is ruled out. D is slightly above A
+because leaf-off scans see the ground through forest but rarely hit trunks, so D is optimistic on bends through forest.
+**Decision:** Keep method A as the main number (about 2 in 3 warnable at 100 km/h, 1 in 3 hidden), report C as ruled out and D as
+an upper check. Street View check still to add.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
@@ -719,7 +727,8 @@ sample, and a Street View check of cases where A and C disagree.
 - [x] Read the full JRC paper (Donà et al. 2025) and Gouda et al. 2021, and position against them
 - [x] Run crashes1: line of sight at real night pedestrian crash sites
 - [x] Second, independent line-of-sight check on a sample of real-road cases (as Gouda did): 0.4% difference
-- [ ] Narrow the trees-over-road uncertainty (73% vs 32% at 100 km/h): point cloud or Street View check
+- [x] Narrow the trees-over-road uncertainty: point cloud says the view under road canopy is mostly open (C ruled out)
+- [ ] Street View check of 20 sites
 - [ ] Limitation: obstacles under trees missing from airborne data; spot check with Street View
 - [x] Combine thermal + normal camera; calm alert threshold (about 0.6)
 - [x] Confirm objects over several frames: steady warning rule (3 of 5 frames), simulated approach at 120 km/h
