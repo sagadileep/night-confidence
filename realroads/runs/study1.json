@@ -1,0 +1,16 @@
+{
+ "run": "study1",
+ "purpose": "Full study for the journal paper: all eligible NRW night pedestrian crash sites 2019-2025 (town-edge kept, flagged), legal speed limits and sight-safe speed, case-control against random spots on the same roads, sensor field-of-view and pixel requirements",
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "network_spots": 1500,
+ "seed": 0,
+ "chunk": 50
+}

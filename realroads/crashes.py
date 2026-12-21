@@ -142,10 +142,12 @@ def prepare_osm(work):
 
 class OSM:
     def __init__(self, roads, land):
-        """roads: list of (xy (N,2) metres, highway); land: list of shapely polygons (metres)."""
+        """roads: list of (xy (N,2) metres, highway[, maxspeed tag]); land: list of shapely polygons (metres)."""
         import shapely
         from shapely.geometry import LineString
-        self.roads = [(xy, h) for xy, h in roads if len(xy) >= 2]
+        roads = [(r[0], r[1], r[2] if len(r) > 2 else None) for r in roads if len(r[0]) >= 2]
+        self.roads = [(xy, h) for xy, h, _ in roads]
+        self.maxspeed = [ms for _, _, ms in roads]
         self.lines = [LineString(xy) for xy, _ in self.roads]
         self.road_tree = shapely.STRtree(self.lines)
         self.land = land; self.land_tree = shapely.STRtree(land) if land else None
@@ -165,6 +167,18 @@ class OSM:
         m[np.unique(hit[0])] = True
         return m
 
+    def dist_town(self, x, y):
+        """metres to the nearest settlement area (0 inside)"""
+        from shapely.geometry import Point
+        if self.land_tree is None: return 1e9
+        _, d = self.land_tree.query_nearest(Point(x, y), return_distance=True)
+        return float(d[0]) if len(d) else 1e9
+
+    def nearest_way(self, x, y):
+        from shapely.geometry import Point
+        ids = self.ways_near(x, y, 50)
+        return min(ids, key=lambda i: self.lines[i].distance(Point(x, y))) if ids else None
+
     def ways_near(self, x, y, radius):
         from shapely.geometry import box
         return [int(i) for i in self.road_tree.query(box(x - radius, y - radius, x + radius, y + radius))]
@@ -177,7 +191,8 @@ def load_osm(roads_seq, land_seq):
     roads = []
     for f in _geojsonseq(roads_seq):
         c = np.array(f['geometry']['coordinates'], float)
-        x, y = T.transform(c[:, 0], c[:, 1]); roads.append((np.column_stack([x, y]), (f.get('properties') or {}).get('highway')))
+        x, y = T.transform(c[:, 0], c[:, 1]); pr = f.get('properties') or {}
+        roads.append((np.column_stack([x, y]), pr.get('highway'), pr.get('maxspeed')))
     import shapely
     geoms = []
     for f in _geojsonseq(land_seq):
@@ -262,8 +277,21 @@ def prefetch(e0, n0, size, cache, threads=8):
     return len(jobs)
 
 
-def site_cases(osm, c, cache, terrain_fn=None, ordered=None):
-    """cases at one crash (and its controls). Returns (crash_cases, control_cases, info)."""
+def parse_maxspeed(tag):
+    """OSM maxspeed -> (km/h, imputed). German rural default is 100 km/h; 'none' (no limit) counted as 130."""
+    if tag is None or str(tag).strip() == '': return 100, True
+    t = str(tag).strip().lower().split(';')[0]
+    if t in ('de:rural', 'de:rural:100'): return 100, False
+    if t in ('de:urban', 'de:zone30', 'de:zone:30'): return (50 if 'urban' in t else 30), False
+    if t in ('none', 'de:motorway', 'signals', 'variable'): return 130, True
+    m = re.match(r'(\d+)\s*(mph)?', t)
+    if m: return (round(int(m.group(1)) * 1.609) if m.group(2) else int(m.group(1))), False
+    return 100, True
+
+
+def site_cases(osm, c, cache, terrain_fn=None, ordered=None, town_ok=False, controls=True):
+    """cases at one crash (and its controls). Returns (crash_cases, control_cases, info).
+    town_ok=True: an approach that starts inside a town is kept (flagged approach_in_town) instead of dropped."""
     rt = route_through(osm, c['x'], c['y'])
     if rt is None: return [], [], dict(status='no_main_road')
     route, s_crash = rt
@@ -274,14 +302,16 @@ def site_cases(osm, c, cache, terrain_fn=None, ordered=None):
         Pd, Gd = (P, G) if d == 0 else (P[::-1].copy(), -G[::-1].copy())
         sd = s_crash if d == 0 else (n - 1) - s_crash
         dirs.append((Pd, Gd, sd))
+    in_town = {}
     def usable(Pd, s):
         if not (APPROACH <= s < len(Pd) - 5): return False
         seg = Pd[int(s - APPROACH):int(round(s)) + 1]
-        return not osm.builtup(seg).any()
+        t = bool(osm.builtup(seg).any()); in_town[(id(Pd), round(s, 2))] = t
+        return town_ok or not t
     plan = []                                                        # (direction, kind, s)
     for d, (Pd, Gd, sd) in enumerate(dirs):
         if usable(Pd, sd): plan.append((d, 'crash', sd))
-        for off in CONTROL_OFFSETS:
+        for off in (CONTROL_OFFSETS if controls else ()):
             if usable(Pd, sd + off) and not osm.builtup(Pd[int(round(sd + off)):int(round(sd + off)) + 1]).any(): plan.append((d, 'control', sd + off))
     if not any(k == 'crash' for _, k, _ in plan):
         return [], [], dict(status='approach_in_town_or_too_short', route_m=n)
@@ -303,13 +333,19 @@ def site_cases(osm, c, cache, terrain_fn=None, ordered=None):
         r = ((n0 + size) * 1000 - pts[:, 1]) / 5; cc = (pts[:, 0] - e0 * 1000) / 5   # height data must cover every sight line
         if need[np.clip(r.astype(int), 0, need.shape[0] - 1), np.clip(cc.astype(int), 0, need.shape[1] - 1)].any():
             return [], [], dict(status='outside_height_data', **terr_info)
+    w = osm.nearest_way(c['x'], c['y'])
+    ms, imputed = parse_maxspeed(osm.maxspeed[w] if w is not None else None)
+    site_info = dict(maxspeed_kmh=ms, maxspeed_imputed=imputed, highway=osm.roads[w][1] if w is not None else None,
+                     dist_town_m=round(osm.dist_town(c['x'], c['y']), 1))
+    terr_info = dict(terr_info, **site_info)
     crash, ctrl = [], []
     for d, kind, s in plan:
         Pd, Gd, _ = dirs[d]
         for side in (1, -1):
             k = L.pedestrian_case(ter, Pd, Gd, s, side)
             m = dict(region=('crash_' if kind == 'crash' else 'ctrl_') + c['cid'], route=0, cid=c['cid'], kind=kind, direction=d, side=side,
-                     year=c['year'], severity=c['severity'], x=float(k['ped_xy'][0]), y=float(k['ped_xy'][1]), **terr_info)
+                     year=c['year'], severity=c['severity'], x=float(k['ped_xy'][0]), y=float(k['ped_xy'][1]),
+                     approach_in_town=in_town.get((id(Pd), round(s, 2)), False), **terr_info)
             (crash if kind == 'crash' else ctrl).append((k, m))
             if ordered is not None: ordered.append((k, m))          # in the order the sight lines were computed
     return crash, ctrl, dict(status='ok', directions=len({d for d, k, _ in plan if k == 'crash'}), window_km=size, **terr_info)
@@ -404,7 +440,7 @@ def _prune_cache(cache, max_gb=15.0):
         _, f = fs.pop(0); total -= os.path.getsize(f); os.remove(f)
 
 
-def process(osm, sites, run_dir, cache, chunk=25, on_chunk=None, terrain_fn=None):
+def process(osm, sites, run_dir, cache, chunk=25, on_chunk=None, terrain_fn=None, town_ok=False, controls=True):
     """all sites not yet done, in chunks; after each chunk: chunks/chunk_NNNN.npz + progress.json, then on_chunk(label)."""
     os.makedirs(os.path.join(run_dir, 'chunks'), exist_ok=True)
     prog_path = os.path.join(run_dir, 'progress.json')
@@ -417,7 +453,7 @@ def process(osm, sites, run_dir, cache, chunk=25, on_chunk=None, terrain_fn=None
         part, pairs, status = todo[a:a + chunk], [], {}
         for c in part:
             try:
-                cr, ct, info = site_cases(osm, c, cache, terrain_fn)
+                cr, ct, info = site_cases(osm, c, cache, terrain_fn, town_ok=town_ok, controls=controls)
             except Exception as e:                                   # one bad site must not stop the run; it is counted
                 cr, ct, info = [], [], dict(status='error', error=str(e)[:200])
             pairs += cr + ct; status[c['cid']] = info
