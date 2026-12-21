@@ -99,3 +99,13 @@ Must cite and compare with: Castro, Gargoum/El-Basyouny/Gouda (sight distance, A
   at 6 m/s2 only when the person steps onto the road, which we adopt as second case.
 **Found by this search: a flaw in our own headline.** "Beyond any forward sensor" used a human driver's reaction and comfortable
 braking. With automatic braking the road is the limit at only about 6% of sites at 100 km/h (published reaction and braking values). Claim, title and draft changed.
+
+## 6. Is a "safe night speed map" new? (22 December 2026) No.
+- **V-ISA** (Hazoor, Lioi, Bassani 2021, TRR, doi:10.1177/03611981211008885; Hazoor et al. 2022, AAP; Politecnico di Torino): in-car system
+  that sets a real-time safe speed from available sight distance and stopping distance. Tested with drivers in a driving simulator, on curves
+  with limited sight. Abstracts and excerpts only, NOT read in full: priority.
+- Safe speed from map curvature: common in patents and products (TomTom ADAS map). Patent application US 2021/0197818: speed limit from the
+  range of vision seen by a camera. DE102020003073B3: map data used to detect a crest the car cannot see over.
+- Gouda et al. 2021: maximum safe speed for automated cars from sight distance on 18 km of road.
+**Decision:** do not present the map or the sight-safe speed as our invention. Not found so far: a test of such a speed rule at real night
+pedestrian crash sites, with its cost in travel time. That would be a test of an existing idea, credited to its authors.
