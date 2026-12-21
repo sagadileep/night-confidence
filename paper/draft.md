@@ -31,7 +31,9 @@ height models and OpenStreetMap. From this we derive:
 1. the share of crash sites where *any* forward sensor could warn in time, by speed and at the legal speed limit;
 2. a *sight-safe speed* per site, the highest speed at which a warning in time is physically possible, compared with the limit;
 3. whether hidden spots carry higher crash odds than random spots on the same kind of road (case-control);
-4. the field of view and resolution a forward sensor needs to reach this physical ceiling.
+4. the field of view and resolution a forward sensor needs to reach this physical ceiling;
+5. a three-way split of crash sites by what could have prevented them: hidden by the road (only lower speed or changes to the road
+   help), limited by headlights (a night sensor such as thermal, radar or lidar could have warned), or visible in headlights.
 
 The method is checked with an independent second line-of-sight algorithm, with the full laser point cloud under the trees, and
 with Street View ratings.
@@ -88,7 +90,13 @@ Odds ratios refer to road length, not to pedestrian exposure (see limitations).
 Bearing of each warnable person when the car is at stopping distance; field of view covering 80/90/95% of them; horizontal pixels
 so a 1.7 m person is 16 px (JRC VGA, >80% confidence) or 11 px tall at that distance.
 
-### 3.7 Validation
+### 3.7 Road, headlights or sensor?
+For a headlight reach H, a site is *road-hidden* if first sight < stopping need, *light-limited* if the road allows a warning in
+time but H does not, and *headlights enough* otherwise. H is swept (40, 60, 80 m for low beam, 150 m for high beam) because
+real reach depends on beam, clothing and driver; high beams are rarely used (3.1% of night distance overall, 25.4% on empty rural
+roads; Mefford et al., UMTRI 2006; 18% of isolated vehicles observed, Reagan et al., IIHS 2016).
+
+### 3.8 Validation
 - Second algorithm: exact traversal of every 1 m cell crossed (no sampling step) on 100 sites: 99.8% of frames agree, first-sight
   distance differs by 0.4% on average, 2 of 716 cases change at 100 km/h (loscheck1).
 - Trees over the road: worst case (all canopy blocks) 30-32% vs 65-73% warnable at 100 km/h; the laser point cloud (all returns)

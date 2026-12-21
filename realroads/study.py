@@ -148,3 +148,31 @@ def report(res):
     q = res['sensor_requirement_100kmh']
     for k, v in q['cover'].items():
         print(f"  sensor at 100 km/h to cover {k} of warnable people: {v['fov_deg']} deg, {v['h_pixels_16px']} px wide (16 px rule) / {v['h_pixels_11px']} px (11 px)")
+
+
+# ---------------------------------------------------------------- who could have prevented it? (post-processing, no new run)
+def decompose(run_dir, reaches=(40, 60, 80, 150), speeds=(70, 100, 120)):
+    """Split crash sites by what limits a warning in time, for a headlight reach H (m):
+       road-hidden:   first sight < stopping need       -> no vehicle sensor can help; only speed or the road itself
+       light-limited: road allows it, headlights do not -> a night sensor (thermal / radar / lidar) could have warned
+       light-enough:  headlights alone reach the stopping need (driver could see in time, if attentive)
+    H is swept because real reach depends on beam, clothing and the driver: low beam and dark clothing are often tens of metres,
+    high beam reaches further but is rarely used (UMTRI: 3.1% of night distance; 25.4% on empty rural roads)."""
+    rows = [r for r in per_site(run_dir) if r['crash']]
+    out = {}
+    for v in list(speeds) + ['legal_limit']:
+        out[str(v)] = {}
+        for H in reaches:
+            hid = lit = ok = 0.0
+            for r in rows:
+                R = need_m(r['speed'] if v == 'legal_limit' else v)
+                for d in r['first']:
+                    w = 1.0 / len(r['first'])
+                    if d < R: hid += w
+                    elif min(d, H) < R: lit += w
+                    else: ok += w
+            n = max(1, len(rows))
+            out[str(v)][f'H{H}'] = dict(road_hidden_pct=round(100 * hid / n, 1), sensor_opportunity_pct=round(100 * lit / n, 1),
+                                        headlights_enough_pct=round(100 * ok / n, 1))
+    json.dump(out, open(os.path.join(run_dir, 'decompose.json'), 'w'), indent=1)
+    return out
