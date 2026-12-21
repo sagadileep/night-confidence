@@ -35,6 +35,10 @@ def test():
     assert res['crash_sites'] == 21 and res['network_spots'] >= 20
     assert res['warnable']['all_crash_sites']['100']['pct'] < res['warnable']['network_spots']['100']['pct']
     assert res['sensor_requirement_100kmh']['cover']['90pct']['fov_deg'] is not None
+    w = S.who_brakes(d)['crash']
+    assert abs(w['driver_warned_design']['100']['need_m'] - 191.3) < 0.3
+    assert w['driver_warned_design']['100']['pct'] == res['warnable']['all_crash_sites']['100']['pct']
+    assert w['driver_warned_design']['100']['pct'] <= w['driver_warned_hard']['100']['pct'] <= w['automatic_dry']['100']['pct']
     print('ALL STUDY TESTS PASSED')
 
 

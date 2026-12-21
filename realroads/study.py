@@ -176,3 +176,26 @@ def decompose(run_dir, reaches=(40, 60, 80, 150), speeds=(70, 100, 120)):
                                         headlights_enough_pct=round(100 * ok / n, 1))
     json.dump(out, open(os.path.join(run_dir, 'decompose.json'), 'w'), indent=1)
     return out
+
+
+# ---------------------------------------------------------------- who brakes? (post-processing, no new run)
+BRAKING = {'driver_warned_design': (2.8, 3.4), 'driver_warned_hard': (1.8, 6.0), 'automatic_wet': (0.5, 5.0), 'automatic_dry': (0.5, 8.0)}
+
+
+def stop_m(v_kmh, t, a):
+    v = v_kmh / 3.6
+    return v * t + v * v / (2 * a)
+
+
+def who_brakes(run_dir, speeds=(70, 100, 120)):
+    """share of sites where the person comes into sight before the stopping distance, for a warned driver and for a car that
+    brakes itself. (reaction s, deceleration m/s2) are assumptions; the automatic rows are an upper bound, because a real system
+    must also detect the person and decide that the person will be in its path. A person at the road edge is no reason to brake."""
+    rows = per_site(run_dir); out = {}
+    for name, grp in (('crash', [r for r in rows if r['crash']]), ('network', [r for r in rows if not r['crash']])):
+        out[name] = {}
+        for m, (t, a) in BRAKING.items():
+            out[name][m] = {str(v): dict(need_m=round(stop_m(v, t, a), 1), **_share(grp, lambda r, d, v=v: d >= stop_m(v, t, a))) for v in speeds}
+            out[name][m]['legal_limit'] = _share(grp, lambda r, d: d >= stop_m(r['speed'], t, a))
+    json.dump(out, open(os.path.join(run_dir, 'who_brakes.json'), 'w'), indent=1)
+    return out

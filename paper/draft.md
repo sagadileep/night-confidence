@@ -1,4 +1,7 @@
-# Hidden by the road: how many night-time pedestrian crashes on rural roads lie beyond the reach of any forward sensor?
+# Warn the driver or brake the car? What rural roads allow at real night-time pedestrian crash sites
+
+> **Claim changed on 22 Dec 2026.** The first title said that about 1 in 3 crash sites are beyond *any* forward sensor. That is only
+> true for a system that WARNS a driver (2.8 s, 3.4 m/s2). For a car that brakes itself the road is rarely the limit. See 4.0.
 
 *Working draft for Accident Analysis & Prevention. Results marked [study1] are filled in when run study1 is finished.*
 
@@ -18,9 +21,13 @@ roads at night equipped and unequipped vehicles showed no difference in crash ri
 most systems that perform well by day perform poorly in the dark (IIHS, 2022). Work on better night sensing, such as thermal
 cameras (Donà et al., 2025), is tested on flat test tracks with open sight.
 
-**The gap.** All sensor work asks how far a sensor can *detect* a person. None asks how far the *road* lets any forward sensor see
-at the places where pedestrians are actually hit. On a rural road, crests, bends, trees and buildings can hide a person until the
-car is closer than its stopping distance. Then no detector, however good, can warn in time. Sight-distance research measures the
+**The gap.** Sensor work asks how far a sensor can *detect* a person. The best-known estimate of what ideal sensors could prevent
+(Combs et al., 2019: nearly 5,000 US pedestrian deaths) treats 63 dart-outs from behind obstructions as unavoidable and leaves out
+stopping distance; curves, hills and vegetation do not appear. An early field study measured daytime sight distance at 95 rural
+pedestrian crash sites in New Mexico (Hall 1981, cited in FHWA-SA-04-008): 85% had at least 1,000 ft (305 m). We found no study that
+measures, for a whole region, how far the *road* lets a car see at the places where pedestrians are hit at night. On a rural road, crests, bends, trees and buildings can hide a person until the
+car is closer than its stopping distance. Then no detector, however good, can warn a driver in time; whether the car itself could still
+stop depends on how fast it reacts and how hard it brakes. Sight-distance research measures the
 road with laser data (Castro et al.; Gargoum et al.; Gouda et al., 2021) and has linked sight distance to crash frequency at
 intersections (Yang & Zhou, 2024) and curves, but not to pedestrian crashes at night and not as a limit for vehicle sensors.
 
@@ -28,7 +35,8 @@ intersections (Yang & Zhou, 2024) and curves, but not to pedestrian crashes at n
 2019-2025, how early a person standing at that spot could first be seen from an approaching car, using free 1 m airborne laser
 height models and OpenStreetMap. From this we derive:
 
-1. the share of crash sites where *any* forward sensor could warn in time, by speed and at the legal speed limit;
+1. the share of crash sites where the road allows (a) a warned driver and (b) a car that brakes itself to stop in time, by speed and at
+   the legal speed limit;
 2. a *sight-safe speed* per site, the highest speed at which a warning in time is physically possible, compared with the limit;
 3. whether hidden spots carry higher crash odds than random spots on the same kind of road (case-control);
 4. the field of view and resolution a forward sensor needs to reach this physical ceiling;
@@ -103,7 +111,31 @@ roads; Mefford et al., UMTRI 2006; 18% of isolated vehicles observed, Reagan et 
   on 40 sites gives 73% [62-82]: the view under road canopy is mostly open (pointcloud1).
 - Street View ratings: [to do, one rater twice, two weeks apart].
 
+### 3.9 Who brakes?
+| Case | Reaction | Deceleration | Need at 100 km/h |
+|---|---|---|---|
+| Driver warned, design values | 2.8 s | 3.4 m/s2 | 191 m |
+| Driver warned, brakes hard | 1.8 s | 6.0 m/s2 | 114 m |
+| Automatic, wet road | 0.5 s | 5.0 m/s2 | 91 m |
+| Automatic, dry road | 0.5 s | 8.0 m/s2 | 62 m |
+
+These are assumptions to be sourced and swept. The automatic rows are an upper bound: the system must also detect the person and
+predict that the person will be in its path, which a person standing at the edge does not show.
+
 ## 4. Results [study1]
+### 4.0 First answer from crashes1 (198 sites; to be replaced by study1)
+Sites where the person comes into sight early enough (perfect sensor), 95% interval over sites:
+
+| | 70 km/h | 100 km/h | 120 km/h |
+|---|---|---|---|
+| Driver warned, design values | 89% [85-92] | 67% [61-73] | 54% [47-60] |
+| Driver warned, brakes hard | 96% [94-98] | 88% [84-91] | 78% [73-83] |
+| Automatic, wet road | 99% [97-100] | 92% [89-95] | 83% [79-87] |
+| Automatic, dry road | 100% [99-100] | 97% [95-99] | 94% [91-96] |
+
+(Per-site shares without the censoring step of the main analysis, which gives 69% for the first row at 100 km/h.)
+44% of our sites have at least 305 m of sight, against 85% in Hall's New Mexico sample (daytime, other landscape, other target height).
+
 - Table 1: funnel.  Table 2: warnable share by speed and at the legal limit (all, open country, town edge, control spots).
 - Figure 1: share warnable vs speed, crash sites vs control spots.  Figure 2: sight-safe speed vs legal limit per site.
 - Table 3: case-control odds ratios.  Figure 3: sensor field of view and pixels needed.
@@ -111,7 +143,10 @@ roads; Mefford et al., UMTRI 2006; 18% of isolated vehicles observed, Reagan et 
   (-2.6 points [-8.5, +3.3]); 82% on flat ground (0-2% slope) down to 52% on steep ground (>13.6%).
 
 ## 5. Discussion (to write)
-Policy: night speed limits where the sight-safe speed is below the limit. Industry: sensor field of view and range requirements.
+Main point: at rural speeds the road leaves too little sight for *warning* at about 1 in 3 sites, but enough for *automatic braking* at more
+than 9 in 10. EU type approval for AEBS (UN R152) is aimed at urban driving, and the US rule asks for pedestrian AEB only below 73 km/h.
+Policy: night speed limits where the sight-safe speed is below the limit. German law already asks drivers to be able to stop within the
+visible distance (StVO section 3(1)), so the sight-safe speed has a legal counterpart. Industry: sensor field of view and range requirements.
 Test protocols: night tests on flat tracks overstate what sensors can achieve on real rural roads.
 
 ## 6. Limitations
@@ -119,7 +154,9 @@ Test protocols: night tests on flat tracks overstate what sensors can achieve on
 - Static scene: no glare, weather, moving people or driver behaviour; the result is what the road allows, not what happened.
 - Airborne data: obstacles under trees partly unseen (checked with the point cloud on 40 sites); leaf-off flights.
 - Today's OpenStreetMap for crashes back to 2019; crash coordinates are approximate.
-- One German state, rural main roads only.
+- One German state so far, rural main roads only.
+- The sight-safe speed is not a new concept (Gouda 2021; Megat-Johari et al. 2023, maximum speed from available sight distance);
+  new is its use at night pedestrian crash sites.
 
 ## AI use statement
 AI assistance (Anthropic Claude) was used for code, literature search and drafting. All results come from the published code and
@@ -134,4 +171,10 @@ data and were checked by the author.
 - Gouda, M. et al. (2021). Automated assessment of infrastructure preparedness for autonomous vehicles. Autom. Constr. 129, 103820.
 - Yang, F. (2024). A GIS and LiDAR-based method for automated sight distance measurement and quantitative safety assessment. Auburn.
 - Moudon, A.V. et al. (2008). The risk of a pedestrian collision occurrence: a case-control study, King County, WA.
+- Combs, T.S. et al. (2019). Automated vehicles and pedestrian safety. Am J Prev Med. doi:10.1016/j.amepre.2018.06.024
+- Hall (1981), pedestrian crash sites in New Mexico, as cited in FHWA-SA-04-008 (2004). [get the original]
+- Megat-Johari, M.-U. et al. (2023/24). Safety evaluation of available stopping sight distance using LiDAR. doi:10.2139/ssrn.4710642
+- Graubohm, R. et al. (2023). Occlusions in urban environments and AV speed decisions. ITSC. doi:10.1109/ITSC57777.2023.10422457
+- Utriainen, R. (2020). Potential impacts of automated vehicles on pedestrian safety. doi:10.1080/15472450.2020.1845671 [read in full]
+- Liu, Gargoum, Sayed (2026). Vehicle automation and highway design, 3D reliability. AAP. doi:10.1016/j.aap.2026.108444 [read in full]
 - Sanders, R. et al. (2022). [check exact reference via NCHRP report].

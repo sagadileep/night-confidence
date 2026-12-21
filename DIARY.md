@@ -716,6 +716,13 @@ an upper check. Street View check still to add.
 **Open:** Niedersachsen's surface-model list address is inferred from the ground-model one and is only proven when the run starts.
 **Next:** Run study_TH, then study_SN and study_NI; read study1 (NRW) when finished.
 
+## 22 December 2026: Wide literature search, and our headline was too strong
+**Done:** Searched six directions in English and German; read three key sources; recomputed crashes1 for four braking cases.
+**What went wrong / what I learned:** "1 in 3 sites hidden from any sensor" holds only when a DRIVER is warned. A car that brakes itself
+needs 62-91 m at 100 km/h instead of 191 m, and the road allows that at 92-97% of the sites.
+**Decision:** New question for the paper: warn the driver or brake the car? No post with the old claim.
+**Next:** Read Liu 2026, Utriainen 2020 and Hall 1981 in full; run who_brakes() on study1.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
