@@ -112,28 +112,38 @@ roads; Mefford et al., UMTRI 2006; 18% of isolated vehicles observed, Reagan et 
 - Street View ratings: [to do, one rater twice, two weeks apart].
 
 ### 3.9 Who brakes?
-| Case | Reaction | Deceleration | Need at 100 km/h |
-|---|---|---|---|
-| Driver warned, design values | 2.8 s | 3.4 m/s2 | 191 m |
-| Driver warned, brakes hard | 1.8 s | 6.0 m/s2 | 114 m |
-| Automatic, wet road | 0.5 s | 5.0 m/s2 | 91 m |
-| Automatic, dry road | 0.5 s | 8.0 m/s2 | 62 m |
+Stopping distance is drawn from published distributions (lognormal reaction time, normal deceleration), as in reliability studies of
+sight distance (Liu et al., 2026). Outcome: probability that the car can stop if it reacts as soon as the road shows the person.
 
-These are assumptions to be sourced and swept. The automatic rows are an upper bound: the system must also detect the person and
-predict that the person will be in its path, which a person standing at the edge does not show.
+| Case | Reaction | Deceleration | Source |
+|---|---|---|---|
+| Driver, design values | 2.5 + 0.3 s | 3.4 m/s2 | AASHTO; 0.3 s warning delay (ours) |
+| Typical driver | 1.5 +- 0.4 s | 4.2 +- 0.6 m/s2 | Lerner 1995, Fambro 1997, via Liu 2026 |
+| Partly automated car | 1.8 +- 0.9 s | 4.8 +- 1.6 m/s2 | Liu 2026 |
+| Automatic braking | 0.7 +- 0.5 s | 6.0 m/s2 | Liu 2026; Utriainen 2020 |
+
+Second case: the car reacts only once the person steps onto the road (rule of Utriainen, 2020; walking speed 1.2 m/s). Lane 3.5 m, car
+1.8 m wide and centred: a person from the near edge is in the car's path after 0.7 s, from the far edge after 3.6 s.
 
 ## 4. Results [study1]
 ### 4.0 First answer from crashes1 (198 sites; to be replaced by study1)
-Sites where the person comes into sight early enough (perfect sensor), 95% interval over sites:
+Probability that the car can stop, perfect sensor, 95% interval over sites:
 
-| | 70 km/h | 100 km/h | 120 km/h |
+| Reacts when the road shows the person | 70 km/h | 100 km/h | 120 km/h |
 |---|---|---|---|
-| Driver warned, design values | 89% [85-92] | 67% [61-73] | 54% [47-60] |
-| Driver warned, brakes hard | 96% [94-98] | 88% [84-91] | 78% [73-83] |
-| Automatic, wet road | 99% [97-100] | 92% [89-95] | 83% [79-87] |
-| Automatic, dry road | 100% [99-100] | 97% [95-99] | 94% [91-96] |
+| Driver, design values | 89% [85-92] | 67% [61-73] | 54% [47-60] |
+| Typical driver | 95% [93-97] | 82% [77-86] | 70% [65-75] |
+| Partly automated car | 94% [91-96] | 80% [77-84] | 69% [64-73] |
+| Automatic braking | 99% [98-100] | 94% [91-96] | 87% [83-90] |
 
-(Per-site shares without the censoring step of the main analysis, which gives 69% for the first row at 100 km/h.)
+| Automatic braking, reacts only when the person steps out | 50 km/h | 70 km/h | 100 km/h |
+|---|---|---|---|
+| from the far edge | 99% | 97% [96-97] | 86% [83-88] |
+| from the near edge | 0% | 0% | 0% |
+
+So three different limits: the ROAD limits a warned driver, hardly limits automatic braking, and for a person stepping out from the
+near edge neither road nor sensor is the limit but knowing the INTENTION early. Unclear yet: which case the real crashes were
+(the Unfallatlas does not say from which side the person came).
 44% of our sites have at least 305 m of sight, against 85% in Hall's New Mexico sample (daytime, other landscape, other target height).
 
 - Table 1: funnel.  Table 2: warnable share by speed and at the legal limit (all, open country, town edge, control spots).
@@ -175,6 +185,6 @@ data and were checked by the author.
 - Hall (1981), pedestrian crash sites in New Mexico, as cited in FHWA-SA-04-008 (2004). [get the original]
 - Megat-Johari, M.-U. et al. (2023/24). Safety evaluation of available stopping sight distance using LiDAR. doi:10.2139/ssrn.4710642
 - Graubohm, R. et al. (2023). Occlusions in urban environments and AV speed decisions. ITSC. doi:10.1109/ITSC57777.2023.10422457
-- Utriainen, R. (2020). Potential impacts of automated vehicles on pedestrian safety. doi:10.1080/15472450.2020.1845671 [read in full]
-- Liu, Gargoum, Sayed (2026). Vehicle automation and highway design, 3D reliability. AAP. doi:10.1016/j.aap.2026.108444 [read in full]
+- Utriainen, R. (2020). Potential impacts of automated vehicles on pedestrian safety. doi:10.1080/15472450.2020.1845671
+- Liu, Gargoum, Sayed (2026). Vehicle automation and highway design, 3D reliability. AAP 229, 108444. doi:10.1016/j.aap.2026.108444
 - Sanders, R. et al. (2022). [check exact reference via NCHRP report].

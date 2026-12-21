@@ -89,7 +89,13 @@ Must cite and compare with: Castro, Gargoum/El-Basyouny/Gouda (sight distance, A
   curves, hills, vegetation not mentioned. Our work fills exactly this hole.
 - **Megat-Johari et al. 2023** (Utah, 274 miles): crashes rise as sight distance falls; no pedestrian or night analysis.
 - **Graubohm et al. 2023**: speed limit from occlusion, urban parked cars, simulation only.
-- **Liu, Gargoum, Sayed 2026** (AAP): 308 curves, automation vs highway design. NOT read in full (publisher blocks access): priority.
-- **Utriainen 2020** (Finland, 40 fatal crashes, AV scenarios). NOT read in full: priority.
+- **Liu, Gargoum, Sayed 2026** (AAP 229, 108444; read in full): 30 km of one mountain road in British Columbia, 308 curves, posted
+  50-70 km/h, car-mounted laser, target 0.6 m (standard object). Human, partly and fully automated cars compared by the probability that
+  sight distance is too short. Automation lowers risk only if the car brakes hard: 95th percentile of that probability 1.0 with
+  comfortable braking (2.3 m/s2), 0.52 at 3.4, 0.24 at 4.0. NO pedestrians, night, crash sites or crash data. Same journal as our target:
+  their "who brakes and how hard" idea must be credited; our step is real night pedestrian crash sites, a whole state, 100 km/h roads.
+- **Utriainen 2020** (read in full): all 40 fatal car-pedestrian crashes in Finland 2014-2016, investigated in depth; 28% (limited
+  automation) to 73% (full) avoidable; 11 in the dark. Sight distance used only in 4 cases, taken from crash files, no road model. Brakes
+  at 6 m/s2 only when the person steps onto the road, which we adopt as second case.
 **Found by this search: a flaw in our own headline.** "Beyond any forward sensor" used a human driver's reaction and comfortable
-braking. With automatic braking the road is the limit at only 3-8% of sites at 100 km/h. Claim, title and draft changed.
+braking. With automatic braking the road is the limit at only about 6% of sites at 100 km/h (published reaction and braking values). Claim, title and draft changed.

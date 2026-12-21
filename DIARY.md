@@ -723,6 +723,14 @@ needs 62-91 m at 100 km/h instead of 191 m, and the road allows that at 92-97% o
 **Decision:** New question for the paper: warn the driver or brake the car? No post with the old claim.
 **Next:** Read Liu 2026, Utriainen 2020 and Hall 1981 in full; run who_brakes() on study1.
 
+## 22 December 2026: Liu 2026 and Utriainen 2020 read in full
+**Done:** Replaced our guessed reaction and braking values by published ones; added the case where the car reacts only when the person steps
+onto the road.
+**Learned:** Novelty holds: neither paper has night pedestrian crash sites. Three limits, not one: the road limits a warned driver (67-82%
+at 100 km/h), hardly limits automatic braking (94%), and nobody can stop for a person stepping out from the near edge (0.7 s) unless the
+intention is known earlier.
+**Next:** Same tables from study1 (NRW, all sites) when it is finished.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

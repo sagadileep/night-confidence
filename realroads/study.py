@@ -179,23 +179,34 @@ def decompose(run_dir, reaches=(40, 60, 80, 150), speeds=(70, 100, 120)):
 
 
 # ---------------------------------------------------------------- who brakes? (post-processing, no new run)
-BRAKING = {'driver_warned_design': (2.8, 3.4), 'driver_warned_hard': (1.8, 6.0), 'automatic_wet': (0.5, 5.0), 'automatic_dry': (0.5, 8.0)}
+BRAKING = {   # (reaction mean, sd [s]; deceleration mean, sd [m/s2])
+    'driver_design': (2.8, 0, 3.4, 0),                 # design values + 0.3 s warning delay
+    'driver_typical': (1.5, 0.4, 4.2, 0.6),            # Lerner 1995, Fambro 1997, as used by Liu et al. 2026
+    'assisted': (1.8, 0.9, 4.8, 1.6),                  # partly automated, Liu et al. 2026
+    'automatic': (0.7, 0.5, 6.0, 0),                   # system reaction Liu et al. 2026; AEB deceleration Utriainen 2020
+    'automatic_weak': (0.7, 0.5, 4.0, 0)}              # emergency value tested by Liu et al. 2026
+LANE, CAR_W, WALK = 3.5, 1.8, 1.2                      # m, m, m/s (walking speed Utriainen 2020)
 
 
-def stop_m(v_kmh, t, a):
-    v = v_kmh / 3.6
-    return v * t + v * v / (2 * a)
+def stop_sample(v_kmh, model, n=4000, seed=0):
+    """sorted stopping distances (m): lognormal reaction time, normal deceleration (as in reliability studies of sight distance)"""
+    tm, ts, am, asd = BRAKING[model]; rng = np.random.default_rng(seed); v = v_kmh / 3.6
+    if ts:
+        s2 = math.log(1 + (ts / tm) ** 2); t = rng.lognormal(math.log(tm) - s2 / 2, math.sqrt(s2), n)
+    else: t = np.full(n, tm)
+    a = np.clip(rng.normal(am, asd, n), 1.5, None) if asd else np.full(n, am)
+    return np.sort(v * t + v * v / (2 * a))
 
 
 def who_brakes(run_dir, speeds=(70, 100, 120)):
-    """share of sites where the person comes into sight before the stopping distance, for a warned driver and for a car that
-    brakes itself. (reaction s, deceleration m/s2) are assumptions; the automatic rows are an upper bound, because a real system
-    must also detect the person and decide that the person will be in its path. A person at the road edge is no reason to brake."""
+    """probability that the car can stop before the person, if it reacts as soon as the road shows the person (perfect sensor)"""
     rows = per_site(run_dir); out = {}
+    p = lambda need, d: float(np.searchsorted(need, max(d, 0), side='right')) / len(need)
     for name, grp in (('crash', [r for r in rows if r['crash']]), ('network', [r for r in rows if not r['crash']])):
         out[name] = {}
-        for m, (t, a) in BRAKING.items():
-            out[name][m] = {str(v): dict(need_m=round(stop_m(v, t, a), 1), **_share(grp, lambda r, d, v=v: d >= stop_m(v, t, a))) for v in speeds}
-            out[name][m]['legal_limit'] = _share(grp, lambda r, d: d >= stop_m(r['speed'], t, a))
+        for m in BRAKING:
+            need = {v: stop_sample(v, m) for v in set(speeds) | {r['speed'] for r in grp}}
+            out[name][m] = {str(v): dict(median_need_m=round(float(np.median(need[v])), 1), **_share(grp, lambda r, d, v=v: p(need[v], d))) for v in speeds}
+            out[name][m]['legal_limit'] = _share(grp, lambda r, d: p(need[r['speed']], d))
     json.dump(out, open(os.path.join(run_dir, 'who_brakes.json'), 'w'), indent=1)
     return out
