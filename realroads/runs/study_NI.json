@@ -1,0 +1,17 @@
+{
+ "run": "study_NI",
+ "state": "NI",
+ "purpose": "study1 repeated in another state with the same method",
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "network_spots": 1500,
+ "seed": 0,
+ "chunk": 50
+}

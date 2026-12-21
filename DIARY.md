@@ -709,6 +709,13 @@ because leaf-off scans see the ground through forest but rarely hit trunks, so D
 **Decision:** Keep method A as the main number (about 2 in 3 warnable at 100 km/h, 1 in 3 hidden), report C as ruled out and D as
 an upper check. Street View check still to add.
 
+## 22 December 2026: Three more states ready (Thüringen, Sachsen, Niedersachsen)
+**Goal:** Test whether the NRW result holds elsewhere in Germany.
+**Done:** Download addresses for 1 m ground and surface models found for all three states; one notebook for all of them
+(realroads/study_states_colab.ipynb). A self-test on 8 real road tiles runs before each long run and stops if the data looks wrong.
+**Open:** Niedersachsen's surface-model list address is inferred from the ground-model one and is only proven when the run starts.
+**Next:** Run study_TH, then study_SN and study_NI; read study1 (NRW) when finished.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
