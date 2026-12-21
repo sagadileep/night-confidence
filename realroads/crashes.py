@@ -25,6 +25,17 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import los_real as L
 import region as RG
+import states as ST
+
+STATE = ST.get('NW')          # which German state is analysed; change with set_state('SN') etc.
+
+
+def set_state(code):
+    global STATE
+    STATE = ST.get(code)
+    if not ST.ready(STATE):
+        raise RuntimeError(f"STOP: the height-data download addresses for {STATE['name']} are not filled in yet (states.py).")
+    return STATE
 
 APPROACH = RG.APPROACH
 ATLAS_PAGES = ['https://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/index.json',
@@ -71,6 +82,15 @@ def _rows_from_zip(path):
     for r in rd: yield {k.strip().upper(): (v or '').strip() for k, v in r.items() if k}
 
 
+_TR = {}
+def _to_state(x, y):
+    """Unfallatlas coordinates (EPSG:25832) -> the state's own coordinate system"""
+    from pyproj import Transformer
+    k = STATE['epsg']
+    if k not in _TR: _TR[k] = Transformer.from_crs('EPSG:25832', f'EPSG:{k}', always_xy=True)
+    return _TR[k].transform(x, y)
+
+
 def _num(s):
     try: return float(str(s).replace(',', '.'))
     except ValueError: return None
@@ -82,7 +102,7 @@ def load_crashes(paths, years):
     for p in paths:
         for i, r in enumerate(_rows_from_zip(p)):
             funnel['all_rows'] += 1
-            if r.get('ULAND', '').lstrip('0') != '5': continue
+            if r.get('ULAND', '').lstrip('0') != STATE['uland']: continue
             funnel['nrw'] += 1
             if r.get('ISTFUSS', '0') != '1': continue
             funnel['nrw_pedestrian'] += 1
@@ -92,7 +112,8 @@ def load_crashes(paths, years):
             yr = int(_num(r.get('UJAHR')) or 0)
             if yr not in years: continue
             funnel['nrw_pedestrian_dark'] += 1
-            if not x or not y or not (2.5e5 < x < 5.5e5 and 5.55e6 < y < 5.85e6): funnel['bad_coordinates'] += 1; continue
+            if not x or not y or not (1.5e5 < x < 9.5e5 and 5.2e6 < y < 6.2e6): funnel['bad_coordinates'] += 1; continue
+            if STATE['epsg'] != 25832: x, y = _to_state(x, y)
             out.append(dict(cid=f'{yr}_{os.path.basename(p)[:20]}_{i}', year=yr, x=x, y=y, severity=r.get('UKATEGORIE'),
                             kind=r.get('UART'), type=r.get('UTYP1'), hour=r.get('USTUNDE'), month=r.get('UMONAT')))
     seen, uniq = set(), []                       # the same crash can appear twice if two files overlap
@@ -131,7 +152,7 @@ def _geojsonseq(path):
 def prepare_osm(work):
     """NRW extract -> main road lines and settlement polygons, both in EPSG:25832 (osmium-tool must be installed)."""
     os.makedirs(work, exist_ok=True)
-    pbf = _download(GEOFABRIK, os.path.join(work, 'nrw.osm.pbf'))
+    pbf = _download(STATE['osm_url'], os.path.join(work, f"{STATE['code'].lower()}.osm.pbf"))
     run = lambda *a: subprocess.run(['osmium', *a, '--overwrite'], check=True, capture_output=True)
     run('tags-filter', pbf, 'w/highway=primary,secondary,tertiary', '-o', f'{work}/roads.pbf')
     run('export', f'{work}/roads.pbf', '-f', 'geojsonseq', '--geometry-types=linestring', '-o', f'{work}/roads.seq')
@@ -187,7 +208,7 @@ class OSM:
 def load_osm(roads_seq, land_seq):
     from pyproj import Transformer
     from shapely.geometry import shape
-    T = Transformer.from_crs('EPSG:4326', 'EPSG:25832', always_xy=True)
+    T = Transformer.from_crs('EPSG:4326', f"EPSG:{STATE['epsg']}", always_xy=True)
     roads = []
     for f in _geojsonseq(roads_seq):
         c = np.array(f['geometry']['coordinates'], float)
@@ -319,8 +340,11 @@ def site_cases(osm, c, cache, terrain_fn=None, ordered=None, town_ok=False, cont
     e0, n0, size = _window(pts)
     if terrain_fn is not None: ter, terr_info = terrain_fn(e0, n0, size, route)
     else:
-        prefetch(e0, n0, size, cache)
-        ground = RG.mosaic('dgm1', e0, n0, size, cache); surface = RG.mosaic('dom1', e0, n0, size, cache)
+        if STATE.get('nrw'):
+            prefetch(e0, n0, size, cache)
+            ground = RG.mosaic('dgm1', e0, n0, size, cache); surface = RG.mosaic('dom1', e0, n0, size, cache)
+        else:
+            ground = ST.mosaic(STATE, 'dgm1', e0, n0, size, cache); surface = ST.mosaic(STATE, 'dom1', e0, n0, size, cache)
         ids = osm.ways_near(c['x'], c['y'], 2500)
         edges = [(osm.roads[i][0], {}) for i in ids]
         ter = L.Terrain(e0 * 1000 + 0.5, (n0 + size) * 1000 - 0.5, ground, surface, RG.corridor_mask(edges, e0, n0, size))

@@ -39,7 +39,7 @@ def network_spots(osm, n, seed=0, min_town_m=C.TOWN_MARGIN):
         tries += 1
         i = int(rng.choice(len(lens), p=p)); pt = osm.lines[i].interpolate(rng.random() * lens[i])
         P = np.array([[pt.x, pt.y]])
-        if osm.builtup(P)[0] or not (2.5e5 < pt.x < 5.5e5 and 5.55e6 < pt.y < 5.85e6): continue
+        if osm.builtup(P)[0]: continue
         out.append(dict(cid=f'net_{len(out):05d}', year=0, x=float(pt.x), y=float(pt.y), severity=None))
     return out
 

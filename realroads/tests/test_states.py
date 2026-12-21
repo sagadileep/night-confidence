@@ -1,0 +1,59 @@
+"""Multi-state: 2 km GeoTIFF tiles, XYZ zips, UTM 33 crash coordinates, state crash filter.
+    python realroads/tests/test_states.py
+"""
+import io, os, sys, tempfile, zipfile
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, os.path.join(HERE, '..', '..', 'carla_sim'))
+import states as ST, crashes as C
+import test_crashes as T
+
+
+def test_mosaic():
+    import rasterio
+    from rasterio.transform import from_origin
+    d = tempfile.mkdtemp(); src = os.path.join(d, 'src'); os.makedirs(src)
+    # Sachsen-like: 2 km GeoTIFF tiles; height = x/1000 + y/10000 so every cell is checkable
+    for ek in (400, 402):
+        for nk in (5650, 5652):
+            x = ek * 1000 + np.arange(2000) + 0.5; y = (nk + 2) * 1000 - np.arange(2000) - 0.5
+            z = (x[None, :] / 1000 + y[:, None] / 10000).astype(np.float32)
+            with rasterio.open(os.path.join(src, f'dgm1_33_{ek}_{nk}_2_sn.tif'), 'w', driver='GTiff', height=2000, width=2000, count=1,
+                               dtype='float32', crs='EPSG:25833', transform=from_origin(ek * 1000, (nk + 2) * 1000, 1, 1)) as f:
+                f.write(z, 1)
+    s = dict(ST.get('SN'), dgm1='file://' + src + '/dgm1_{zone}_{e}_{n}_2_sn.tif', dom1='file://' + src + '/dgm1_{zone}_{e}_{n}_2_sn.tif')
+    A = ST.mosaic(s, 'dgm1', 401, 5651, 2, os.path.join(d, 'cache'))
+    xs = 401000 + np.arange(2000) + 0.5; ys = 5653000 - np.arange(2000) - 0.5
+    assert np.allclose(A, xs[None, :] / 1000 + ys[:, None] / 10000, atol=1e-3), 'GeoTIFF mosaic misplaced'
+    # XYZ zip, 1 km tiles, points at cell centres
+    s2 = dict(ST.get('TH'), fmt='xyz', tile_km=1)
+    for ek in (400, 401):
+        for nk in (5650, 5651):
+            xx, yy = np.meshgrid(ek * 1000 + np.arange(1000) + 0.5, nk * 1000 + np.arange(1000) + 0.5)
+            txt = '\n'.join(f'{a} {b} {a / 1000 + b / 10000:.4f}' for a, b in zip(xx.ravel()[::1], yy.ravel()[::1]))
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w') as z: z.writestr('t.xyz', txt)
+            open(os.path.join(src, f'dgm1_{ek}_{nk}.zip'), 'wb').write(buf.getvalue())
+    s2['dgm1'] = s2['dom1'] = 'file://' + src + '/dgm1_{e}_{n}.zip'
+    B = ST.mosaic(s2, 'dgm1', 400, 5650, 2, os.path.join(d, 'c2'))
+    xs = 400000 + np.arange(2000) + 0.5; ys = 5652000 - np.arange(2000) - 0.5
+    assert np.allclose(B, xs[None, :] / 1000 + ys[:, None] / 10000, atol=1e-3), 'XYZ mosaic misplaced'
+    print('state mosaics OK (2 km GeoTIFF in UTM 33, 1 km XYZ zip)')
+
+
+def test_crash_filter():
+    d = tempfile.mkdtemp(); p = os.path.join(d, 'a.zip')
+    T.atlas_zip(p, [('14', 2023, 2, 1, 800000.0, 5650000.0), ('05', 2023, 2, 1, 400000.0, 5650000.0)])
+    C.STATE = ST.get('SN')
+    cs, f = C.load_crashes([p], {2023})
+    from pyproj import Transformer
+    x, y = Transformer.from_crs('EPSG:25832', 'EPSG:25833', always_xy=True).transform(800000.0, 5650000.0)
+    assert len(cs) == 1 and abs(cs[0]['x'] - x) < 0.01 and abs(cs[0]['y'] - y) < 0.01, cs
+    C.STATE = ST.get('NW')
+    try: C.set_state('NI'); raise AssertionError('should stop: addresses missing')
+    except RuntimeError as e: assert 'not filled in' in str(e)
+    C.STATE = ST.get('NW')
+    print('state crash filter + UTM 33 transform OK; unready state stops clearly')
+
+
+if __name__ == '__main__':
+    test_mosaic(); test_crash_filter(); print('ALL STATE TESTS PASSED')
