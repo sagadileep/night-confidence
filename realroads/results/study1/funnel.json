@@ -1,0 +1,13 @@
+{
+ "all_rows": 1812256,
+ "nrw": 390092,
+ "nrw_pedestrian": 43722,
+ "nrw_pedestrian_dark": 11317,
+ "bad_coordinates": 0,
+ "duplicates_removed": 3,
+ "on_main_road_20m": 8376,
+ "on_main_road_outside_towns": 898,
+ "sites_planned": 898,
+ "max_sites": 1000000,
+ "network_spots": 1500
+}

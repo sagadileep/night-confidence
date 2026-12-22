@@ -1,0 +1,9 @@
+{
+ "run": "study1",
+ "sites": 2398,
+ "status": {
+  "ok": 2311,
+  "approach_in_town_or_too_short": 82,
+  "outside_height_data": 5
+ }
+}
