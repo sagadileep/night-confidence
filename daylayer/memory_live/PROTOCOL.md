@@ -4,7 +4,7 @@
 on drives it has never seen?
 
 **Data.** All 103 PandaSet drives. Every second drive (sorted by number) is an **exam** drive, the others are **practice** drives.
-Drive 063 was used to build the San Francisco film, so it is moved to practice. 52 practice, 51 exam drives.
+Drive 063 was used to build the San Francisco film, so it is moved to practice. 53 practice, 50 exam drives.
 The exam half was used once before, for the test with simulated camera noise (daylayer/memory_test); no detector had been run on it.
 
 **What the system gets.** The front camera picture and the laser points. People are found by YOLO11l-seg, with the settings of the film. Labels are used only for scoring.

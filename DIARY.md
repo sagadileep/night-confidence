@@ -834,6 +834,14 @@ All were inside the marked area. One drive only, and the distance setting was ch
 **Rule changed for this film only:** Dileep allowed San Francisco pictures on GitHub, with credit and with heads and plates blurred.
 **Still weak:** bent lamp posts, smeared trees and parking area, one short street, not live, eyes simulated.
 
+## 22 December 2026: memory test on all drives, rules first
+**Dileep:** San Francisco film rated 61 %.
+**Set up:** a test of the memory with a real detector on all 103 PandaSet drives. 53 practice drives, 50 exam drives that stay sealed until the memory is final.
+The rules and the pass mark are saved before the run: daylayer/memory_live/PROTOCOL.md. Colab notebook: memlive_colab.ipynb.
+**Already learned:** on the film street the simple rule "he keeps walking straight on" (0.21 m after 1 s) beats our memory (0.45 m). On one practice drive in daylight
+(45 people) they are equal: 0.40 m and 0.42 m, last seen place 0.85 m. So beating the last place is not enough; the memory must also hold against "straight on".
+On that drive 38 of 54 people who left the picture nearby were remembered at all; 16 were missed.
+
 ## Next steps
 
 **Now**
