@@ -821,12 +821,25 @@ rendering, each with its status. New drawings for the system, the four alert ste
 their own documents. Outdated limits and next steps are replaced.
 **Left out on purpose:** Oxford pictures (dataset withdrawn) and new pictures from other datasets.
 
+## 22 December 2026: San Francisco, the first public film of the full idea
+**Done:** a 39 s film with everything together on one real street: day view, night brightness, temporary memory, colours and eye guidance.
+The street comes from five daytime cameras (about 7 pm), the people and cars from the same evening (about 10 pm). Laser distances make the street much cleaner than before.
+**Checked against the truth:** people found by a detector in the front camera only. 1 s after losing them the memory is typically 0.45 m off (10 people), keeping the last place 1.33 m.
+All were inside the marked area. One drive only, and the distance setting was changed after looking at this drive.
+**What went wrong on the way:**
+- The stored positions of the daytime cameras were up to about half a metre off. Found because laser points of a lamp post did not sit on the post.
+- The white car beside us was missing from the day view. The detector could not recognise it so close; a smaller picture solved it.
+- A first memory result ("34 cm after 1.5 s") was wrong: the dataset's label had ended and my check kept using the last position. Fixed by joining the two labels of one person and never extending a label.
+- The memory still assumed rough stereo distances and was worse than keeping the last place (2.14 m against 1.39 m). With the laser's real accuracy it is better.
+**Rule changed for this film only:** Dileep allowed San Francisco pictures on GitHub, with credit and with heads and plates blurred.
+**Still weak:** bent lamp posts, smeared trees and parking area, one short street, not live, eyes simulated.
+
 ## Next steps
 
 **Now**
-- [ ] Public demo on PandaSet: day view, night comfort, improved memory and gaze cue on one San Francisco street
+- [x] Public demo on PandaSet: day view, night comfort, improved memory and gaze cue on one San Francisco street
 - [ ] Put the improved memory into the viewer
-- [ ] Test the memory with a real detector and with more cyclists
+- [ ] Test the memory with the detector on many unseen drives, and with more cyclists
 - [ ] Dark country road with a thermal camera
 - [ ] Real-time speed
 - [ ] Real eye tracker, then a study with drivers

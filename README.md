@@ -6,9 +6,11 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 `Status: research prototype, runs offline, not for use on the road` · [Project diary](DIARY.md) · [Literature review](LITERATURE.md)
 
-![What the driver sees: missed, seen, lost by the camera, no conflict possible](docs/figures/driver_view.svg)
+[![San Francisco at night, then the same street through Night Confidence](docs/san_francisco.gif)](Night_Confidence_San_Francisco.mp4)
 
-*Drawing of the concept, not a recording.*
+*A real street in San Francisco. First tonight's cameras, then Night Confidence: the street as it looked by day, with tonight's people and cars in it. Dashed figures are people the front camera has already lost.*
+
+**[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
 
 ## The problem
 
@@ -16,11 +18,15 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 ## The approach
 
+![What the driver sees: missed, seen, lost by the camera, no conflict possible](docs/figures/driver_view.svg)
+
+*Drawing of the idea.*
+
 | Module | What it does | Status |
 |---|---|---|
-| **Day-view synthesis** | Takes daytime photos of the same road and warps them to what the driver would see right now. Tonight's real people and vehicles stay on top. | Works offline on one recorded street |
+| **Day-view synthesis** | Takes daytime photos of the same road and warps them to what the driver would see right now. Tonight's real people and vehicles stay on top. | Works offline on two recorded streets |
 | **Hazard perception** | Finds, outlines and tracks people, cyclists, vehicles and animals. | Measured on public datasets |
-| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline, tested on 41 people |
+| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline, tested on labelled people and once with a live detector |
 | **Time-to-conflict colours** | Yellow, then red, like a parking sensor. Each driver chooses when yellow and red start; red has a fixed safety minimum. | Works offline |
 | **Gaze-aware alerts** | If the driver has not looked at a hazard, a cue guides the eyes there. Once it is seen, the alert goes quiet, but only if the danger has not grown. | Logic works, eyes are simulated |
 | **Night-comfort rendering** | Dims and warms the day view, so it does not dazzle eyes that are used to the dark. | Works, not measured on a real display |
@@ -33,8 +39,9 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- A public demo of the full system on the open PandaSet recordings from San Francisco. The same streets were driven in daylight and again after dark, and five matching pairs are found.
-- Moving the improved hazard memory into the viewer, which still uses the first version.
+- Testing the memory with the detector on many drives it has never seen
+- Cleaner posts, trees and pavement at the sides of the day view
+- More streets: four more San Francisco streets were driven by day and by night
 
 **Next**
 
@@ -54,6 +61,8 @@ Every step, including the ones that failed, is in the [project diary](DIARY.md).
 Two seconds after the camera loses someone, the improved memory still has the person inside its marked area in **95%** of cases (first version: 49%), and its best guess is off by 1.6 m (first version: 2.9 m).
 
 For people who are walking it beats simply keeping the last seen place (1.7 m against 2.3 m). For people who stand still, keeping the last place is still better (0.8 m against 1.3 m), and over everyone together too (1.1 m). The marked area is also large, about 42 m². Positions came from the dataset's labels with simulated camera noise, not from a live detector. Method: [daylayer/memory_test](daylayer/memory_test/README.md).
+
+**With a real detector (the San Francisco film):** one second after the front camera lost them, 10 people were remembered with a typical error of **0.45 m**; keeping the last seen place gives 1.33 m. Distances came from the car's laser scanner. This is one drive, and one setting was changed after looking at it, so it is a first sign and not a proof. Details: [daylayer/v8](daylayer/v8/README.md).
 
 ### Seeing people and animals in the dark
 
@@ -85,7 +94,7 @@ So at many of these places, light was the shorter limit, not the shape of the ro
 ## Limits
 
 - Nothing here runs live in a car. All views are calculated afterwards from recordings.
-- The day view has been built for one street so far. Pictures at the sides can look blurred or smeared.
+- The day view has been built for two streets so far. Posts, trees and pavement at the sides can look bent or smeared.
 - The day view is made from old photos. New road works or a fallen tree would not be in it, so tonight's camera must always win.
 - The memory is a guess. It was hardly tested on cyclists, and only one person in the test came within 2 m of the car.
 - The eye-tracking times are our own assumptions. Looking at someone does not always mean noticing them.
@@ -130,7 +139,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 | Folder | Content |
 |---|---|
-| [daylayer/](daylayer/README.md) | Day view, driver's-eye view, hazard memory, gaze cue (v2 to v7) and the memory test |
+| [daylayer/](daylayer/README.md) | Day view, driver's-eye view, hazard memory, gaze cue (v2 to v8) and the memory test |
 | [eval/](eval/RESULTS.md) | Detection tests with methods, tables and error ranges |
 | [realroads/](realroads/README.md) | How far one can see at real crash sites |
 | [carla_sim/](carla_sim/README.md) | Driving simulation |
@@ -139,7 +148,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 ## Data and credits
 
-- **Memory test:** PandaSet by Scale AI and Hesai, CC BY 4.0 plus its dataset terms.
+- **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
 - **Detection tests:** BDD100K, Teledyne FLIR ADAS, KAIST and ZUT; sources are in the [eval](eval/RESULTS.md) documents.
-- **Day view:** developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here and the public demo moves to PandaSet.
+- **Day view:** first developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here.
 - **Demo footage:** "Taxis driving through the streets at night" and "Times Square during a rainy night" from [Mixkit](https://mixkit.co), Mixkit License.
