@@ -97,17 +97,41 @@ def build(root, out, flir_items=(), flir_dir='', step=STEP, drives=None):
     print('pictures', len(A), 'dry,', len(Bx), 'with rain and faded;', dict(c), flush=True); return dict(c)
 
 
+PART = 45_000_000            # GitHub refuses files over 100 MB; the training state is about 112 MB
+
+
+def cut(src, keep, arm):
+    """the training state in pieces, so that GitHub takes it"""
+    d = open(src, 'rb').read(); n = -(-len(d) // PART)
+    for k in range(n): open(os.path.join(keep, f'{arm}_last.part{k}of{n}'), 'wb').write(d[k * PART:(k + 1) * PART])
+    for f in glob.glob(os.path.join(keep, f'{arm}_last*')):
+        if not f.endswith(f'of{n}'): os.remove(f)
+
+
+def join(keep, arm, dst):
+    P = sorted(glob.glob(os.path.join(keep, f'{arm}_last.part*')))
+    if not P: return False
+    n = int(P[0].rsplit('of', 1)[1])
+    if len(P) != n: raise RuntimeError(f'STOP: save point of {arm} is incomplete ({len(P)} of {n} pieces). Not starting over.')
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, 'wb') as o:
+        for p in P: o.write(open(p, 'rb').read())
+    return True
+
+
 def train(arm, data, keep, save, rounds=ROUNDS, size=SIZE, batch=16, device=0, every=2):
-    """keep: folder that is saved to GitHub. Continues from keep/<arm>_last.pt if it is there."""
+    """keep: folder that is saved to GitHub. Continues from this Colab session if it is still there, else from GitHub."""
     from ultralytics import YOLO
-    done, last = os.path.join(keep, f'{arm}.pt'), os.path.join(keep, f'{arm}_last.pt')
+    done, last = os.path.join(keep, f'{arm}.pt'), os.path.join(os.path.abspath('runs_rain'), arm, 'weights', 'last.pt')
     if os.path.exists(done): print(arm, 'already trained'); return done
     def cb(t):
         e = t.epoch + 1
-        if e % every == 0 and e < t.epochs: shutil.copy(t.last, last); save(f'{arm} round {e}')
-    if os.path.exists(last):
-        w = os.path.join('runs_rain', arm, 'weights'); os.makedirs(w, exist_ok=True); shutil.copy(last, os.path.join(w, 'last.pt'))
-        m = YOLO(os.path.join(w, 'last.pt')); m.add_callback('on_model_save', cb); m.train(resume=True)
+        if e % every == 0 and e < t.epochs:
+            cut(str(t.last), keep, arm)
+            try: save(f'{arm} round {e}')
+            except Exception as x: print(f'NOT SAVED to GitHub after round {e}: {x}. Training goes on and tries again after {every} rounds. Keep this tab open.', flush=True)
+    if os.path.exists(last) or join(keep, arm, last):
+        print(f'{arm}: continuing the training that was started'); m = YOLO(last); m.add_callback('on_model_save', cb); m.train(resume=True)
     else:
         m = YOLO('yolov8s.pt'); m.add_callback('on_model_save', cb)
         m.train(data=os.path.join(data, arm + '.yaml'), epochs=rounds, imgsz=size, batch=batch, device=device, cos_lr=True, close_mosaic=4, patience=0, seed=1,
@@ -115,7 +139,7 @@ def train(arm, data, keep, save, rounds=ROUNDS, size=SIZE, batch=16, device=0, e
     f = str(m.trainer.last)
     from ultralytics.utils.torch_utils import strip_optimizer
     shutil.copy(f, done); strip_optimizer(done)
-    if os.path.exists(last): os.remove(last)
+    for p in glob.glob(os.path.join(keep, f'{arm}_last*')): os.remove(p)
     shutil.copy(os.path.join(os.path.dirname(os.path.dirname(f)), 'results.csv'), os.path.join(keep, f'{arm}_rounds.csv')); save(f'{arm} finished'); return done
 
 
