@@ -1,0 +1,217 @@
+{
+ "crash_sites": 80,
+ "network_spots": 741,
+ "warnable": {
+  "all_crash_sites": {
+   "70": {
+    "pct": 91.9,
+    "lo": 87.2,
+    "hi": 95.9,
+    "sites": 80
+   },
+   "100": {
+    "pct": 74.7,
+    "lo": 66.6,
+    "hi": 81.9,
+    "sites": 80
+   },
+   "120": {
+    "pct": 59.4,
+    "lo": 50.9,
+    "hi": 67.5,
+    "sites": 80
+   },
+   "legal_limit": {
+    "pct": 86.9,
+    "lo": 80.9,
+    "hi": 91.9,
+    "sites": 80
+   }
+  },
+  "open_country": {
+   "70": {
+    "pct": 99.2,
+    "lo": 97.5,
+    "hi": 100.0,
+    "sites": 30
+   },
+   "100": {
+    "pct": 85.0,
+    "lo": 73.3,
+    "hi": 95.0,
+    "sites": 30
+   },
+   "120": {
+    "pct": 74.2,
+    "lo": 62.5,
+    "hi": 85.0,
+    "sites": 30
+   },
+   "legal_limit": {
+    "pct": 88.3,
+    "lo": 78.3,
+    "hi": 96.7,
+    "sites": 30
+   }
+  },
+  "town_edge": {
+   "70": {
+    "pct": 87.5,
+    "lo": 80.5,
+    "hi": 94.0,
+    "sites": 50
+   },
+   "100": {
+    "pct": 68.5,
+    "lo": 58.0,
+    "hi": 78.5,
+    "sites": 50
+   },
+   "120": {
+    "pct": 50.5,
+    "lo": 39.5,
+    "hi": 61.5,
+    "sites": 50
+   },
+   "legal_limit": {
+    "pct": 86.0,
+    "lo": 78.5,
+    "hi": 92.0,
+    "sites": 50
+   }
+  },
+  "network_spots": {
+   "70": {
+    "pct": 83.6,
+    "lo": 81.6,
+    "hi": 85.5,
+    "sites": 741
+   },
+   "100": {
+    "pct": 62.5,
+    "lo": 59.7,
+    "hi": 65.1,
+    "sites": 741
+   },
+   "120": {
+    "pct": 47.9,
+    "lo": 45.0,
+    "hi": 50.6,
+    "sites": 741
+   },
+   "legal_limit": {
+    "pct": 67.2,
+    "lo": 64.5,
+    "hi": 69.9,
+    "sites": 741
+   }
+  }
+ },
+ "sight_safe_speed": {
+  "median_kmh": 136.1,
+  "p25_kmh": 100.7,
+  "p75_kmh": 156.7,
+  "share_limit_above_sight_safe_pct": 15.0,
+  "share_limit_above_by_20_pct": 2.5,
+  "speed_limit_imputed_pct": 23.8,
+  "limits": {
+   "30.0": 2,
+   "50.0": 21,
+   "60.0": 2,
+   "70.0": 7,
+   "80.0": 1,
+   "100.0": 47
+  }
+ },
+ "case_control": {
+  "hidden_at_limit": {
+   "odds_ratio": 0.235,
+   "lo": 0.086,
+   "hi": 0.643,
+   "p": 0.0048
+  },
+  "log_dist_town": {
+   "odds_ratio": 0.571,
+   "lo": 0.438,
+   "hi": 0.743,
+   "p": 0.0
+  },
+  "slope_pct": {
+   "odds_ratio": 0.968,
+   "lo": 0.927,
+   "hi": 1.012,
+   "p": 0.1537
+  },
+  "primary": {
+   "odds_ratio": 1.779,
+   "lo": 0.849,
+   "hi": 3.727,
+   "p": 0.1271
+  },
+  "secondary": {
+   "odds_ratio": 1.998,
+   "lo": 1.122,
+   "hi": 3.557,
+   "p": 0.0188
+  },
+  "limit_per_10kmh": {
+   "odds_ratio": 0.846,
+   "lo": 0.732,
+   "hi": 0.977,
+   "p": 0.0229
+  },
+  "n": 821
+ },
+ "by_distance_to_town": [
+  {
+   "band_m": "0-100",
+   "crash_sites": 37,
+   "network_spots": 131,
+   "crash_hidden_at_limit": 17.6,
+   "network_hidden_at_limit": 37.0
+  },
+  {
+   "band_m": "100-300",
+   "crash_sites": 20,
+   "network_spots": 209,
+   "crash_hidden_at_limit": 5.0,
+   "network_hidden_at_limit": 32.1
+  },
+  {
+   "band_m": "300-1000",
+   "crash_sites": 21,
+   "network_spots": 335,
+   "crash_hidden_at_limit": 14.3,
+   "network_hidden_at_limit": 30.2
+  },
+  {
+   "band_m": "1000-more",
+   "crash_sites": 2,
+   "network_spots": 66,
+   "crash_hidden_at_limit": 0.0,
+   "network_hidden_at_limit": 39.4
+  }
+ ],
+ "sensor_requirement_100kmh": {
+  "stopping_distance_m": 191.2,
+  "warnable_cases": 219,
+  "cover": {
+   "80pct": {
+    "fov_deg": 13.5,
+    "h_pixels_16px": 423,
+    "h_pixels_11px": 291
+   },
+   "90pct": {
+    "fov_deg": 23.7,
+    "h_pixels_16px": 744,
+    "h_pixels_11px": 512
+   },
+   "95pct": {
+    "fov_deg": 37.2,
+    "h_pixels_16px": 1169,
+    "h_pixels_11px": 804
+   }
+  },
+  "note": "field of view = twice the bearing that covers that share of warnable people at stopping distance; pixels = horizontal pixels so a 1.7 m person is 16 (JRC VGA) or 11 (QVGA) px tall there"
+ }
+}
