@@ -771,6 +771,16 @@ edges; the cyclist and the parked motorbike disappear once they leave the front 
 **Related:** Tesla Reality View (FSD v15, November 2026) shows a live AI-generated view from a virtual camera; owners report missed and invented objects.
 **Next:** remember people after they leave the picture, then count misses against hand-made labels.
 
+## 22 December 2026: day view version 4, the driver's eyes and a temporary memory
+**Dileep's idea:** like our GitHub runs, keep a temporary save while something is going on and delete it when it is finished. Here: remember a hazard until
+it is no hazard. Colours like a parking sensor, and every driver chooses when they start.
+**Done:** a view about 156 degrees wide around the driver's head, made from front-camera photos taken a little earlier. Real pictures while the camera sees
+something, a see-through ghost or a plain drawn car when it no longer does. For every moment: how soon could car and cyclist reach the same spot if he swerved?
+At the normal setting (yellow 5 s, red 3 s) he turns red at about 8 s, becomes memory at about 14 s and is deleted at about 21.6 s. Red cannot be set below 2.5 s.
+**Limits:** where the cyclist is after the camera loses him is a guess and cannot be checked with this recording. One cyclist, one street, offline.
+The swerve and speed limits in the calculation are my assumptions. Danger colours cover people only, not cars. Car edges still break up near the picture border.
+**Next:** a recording with side cameras, so the guess can be checked against the truth.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
