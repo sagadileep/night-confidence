@@ -135,8 +135,8 @@ def inpic(dr,f,p,mar=0):
     c=dr.R[f].T@(p-dr.C[f])
     return bool(c[2]>1 and mar<=dr.K[0]*c[0]/c[2]+dr.K[2]<W-mar)
 gap=lambda d,h:float(np.hypot(max(0,REAR-d@h,d@h-FRONT),max(0,abs(d@np.array([h[1],-h[0]]))-HALF)))
-def evaluate(dr,DET,lum,seq):
-    T=dr.T;pos,lab=people(dr);tr=tracks(dr,DET);seenby={};ev=[];un=0
+def evaluate(dr,DET,lum,seq,follow=None,ppl=None):
+    T=dr.T;pos,lab=ppl or people(dr);tr=(follow or tracks)(dr,DET);seenby={};ev=[];un=0
     for i,t in enumerate(tr):
         sc={u:np.median([np.linalg.norm(np.array(DET[f][k]['p'][:2])-q[f][:2]) if f in q else 9. for f,k in t['obs']]) for u,q in pos.items()};t['u']=min(sc,key=sc.get) if sc else None
         if t['u'] is None or sc[t['u']]>1.2:t['u']=None;un+=1;continue
@@ -173,12 +173,12 @@ def evaluate(dr,DET,lum,seq):
                 cov.append(dict(seq=seq,person=u[:8],label=lab[u],dist=round(float(np.linalg.norm(q[b][:2]-dr.C[b,:2])),1),remembered=any(t['u']==u and -.2<=T[b]-T[t['obs'][-1][0]]<=1. for t in tr)))
     return dict(seq=seq,lum=round(lum,1),night=lum<60,frames=dr.n,labelled=len(pos),tracks=len(tr),unmatched=un,events=ev,coverage=cov)
 # ---------- numbers
-def summary(res,B=2000,seed=1):
+def summary(res,B=2000,seed=1,also=lambda r,e:True):
     rg=np.random.default_rng(seed);out={}
     for grp,keep in(('main: left the picture',lambda x:x['left']),('still in the picture but not found',lambda x:not x['left']),('all',lambda x:True)):
         out[grp]={}
         for h in map(str,HZ):
-            R=[(r['seq'],e['h'][h]) for r in res for e in r['events'] if h in e['h'] and keep(e['h'][h])]
+            R=[(r['seq'],e['h'][h]) for r in res for e in r['events'] if h in e['h'] and e['n']>=4 and keep(e['h'][h]) and also(r,e)]
             if len(R)<5:out[grp][h]=dict(n=len(R));continue
             sq=np.array([a for a,_ in R]);u=np.unique(sq);ix=[np.flatnonzero(sq==a) for a in u];X={k:np.array([b[k] for _,b in R],float) for k in('mem','last','straight','stereo','inside','inside_stereo','area')}
             f=lambda i:np.array([np.median(X['mem'][i]),np.median(X['last'][i]),np.median(X['straight'][i]),np.median(X['stereo'][i]),X['inside'][i].mean(),X['inside_stereo'][i].mean(),np.median(X['mem'][i]-X['last'][i]),np.median(X['mem'][i]-X['straight'][i]),np.percentile(X['mem'][i],90),np.percentile(X['last'][i],90),np.median(X['area'][i])])
@@ -207,11 +207,11 @@ def run_all(todo,out,root,model,device=None,on_drive=lambda s:None,keep=False):
             print(f"{i+1}/{len(todo)} drive {s}: {'dark' if lum<60 else 'day '} {say} | {time.time()-t:.0f} s",flush=True)
             if not keep and os.path.realpath(d).startswith(os.path.realpath(root)+os.sep):shutil.rmtree(d)
             on_drive(s)
-def score(out,root,which):
+def score(out,root,which,follow=None):
     """compare with the true positions; needs only labels and camera positions, not the pictures"""
     res=[]
     for s in which:
-        r=json.load(open(f'{out}/drives/{s}.json'));res.append(evaluate(Drive(f'{root}/pandaset/{s}'),r['detections'],r['lum'],s))
+        r=json.load(open(f'{out}/drives/{s}.json'));res.append(evaluate(Drive(f'{root}/pandaset/{s}'),r['detections'],r['lum'],s,follow))
     return res
 def fetch_labels(seqs,root):
     import remotezip

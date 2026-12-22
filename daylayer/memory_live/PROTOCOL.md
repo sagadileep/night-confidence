@@ -32,3 +32,8 @@ people deleted from memory who were within 2 m of the car afterwards; tracks tha
 
 **Known limits before we start.** One dataset, two regions in California, 8 s per drive. Few cyclists. Labels are made by people and can be wrong by some centimetres.
 People from one drive are not independent, and a few drives hold most of the people; that is why whole drives are resampled.
+
+## Added before the exam (22 December 2026): the final memory
+`memory3.py`, settings in the line `P3`. Chosen on the 53 practice drives. About 35 settings were compared; most gave nearly the same accuracy.
+The main number still counts only people with at least 4 sightings. The new memory already remembers people after 2 sightings; those count in "remembered at all".
+The exam is run once with `python exam.py exam ROOT`. The film's memory is scored on the same drives for comparison.
