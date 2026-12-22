@@ -790,6 +790,20 @@ had the front one. By time, our cyclist falls into part 4: 2015-09-01-21-44-08_m
 **Still weak:** blurred side walls, a few leftover scraps, car shapes are generic so pictures stretch on them.
 Night Confidence stays an independent project, not affiliated with any car maker.
 
+## 22 December 2026: night brightness, a withdrawn dataset, and the first real test of the memory
+**Brightness (Dileep's point):** full daylight in front of the eyes at night is too much. New start setting "night comfort": 17 % of the light of the old day view and
+less than the night camera picture itself, walls and sky dimmed most, warmer colours, cyclist brighter than the street. Adjustable. Numbers are relative to
+the screen's white; real brightness depends on the display and was not measured.
+**Correction:** Oxford withdrew the RobotCar dataset on 22 October 2026, reason not stated. I had recommended registering there without noticing. Until Oxford
+answers, our Oxford pictures stay private and are not used for a paper or a pitch.
+**Memory test:** PandaSet, people labelled all around the car, memory gets only what a front camera would see (with simulated noise).
+- First memory, 102 people, 103 drives: bad. 2 s after losing them it was 3.0 m off, worse than keeping the last place (1.6 m). It was built around one cyclist.
+- Improved memory (no assumed direction, notices standing people, area grows with doubt), settings chosen on half the drives, then the other half once:
+  2 s after, 41 people: 1.6 m off instead of 2.9 m; person truly inside the marked area 95 % [92-100] instead of 49 % [29-57].
+- Walking people: 1.7 m, last place 2.3 m. Standing people: 1.3 m, last place 0.8 m, so for them simply keeping the place is still better.
+- Nobody within 2 m of the car was deleted, but only 1 person in the test half came that close, so this says little about safety.
+**Limits:** marked area is large (about 42 m2 after 2 s), almost no cyclists, no detector run. The viewer still uses the first memory.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

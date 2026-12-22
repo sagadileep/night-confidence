@@ -118,7 +118,7 @@ pedestrian crash sites, with its cost in travel time. That would be a test of an
 - **Not found in two searches:** a measurement of how often real road users vanish from such a view, or a hazard-detection test with drivers.
 
 ## 8. Data to check the memory (22 December 2026)
-- **Oxford RobotCar, full version:** same night drive with side and rear 180 degree cameras; non-commercial academic licence, registration needed. First choice.
-- **PandaSet:** six cameras, day and night, labelled objects, licence that allows commercial use. Second choice, for more people and for anything shown to a company.
+- **Oxford RobotCar, full version:** same night drive with side and rear 180 degree cameras. WITHDRAWN by Oxford on 22 October 2026, reason not stated: do not use further without asking them.
+- **PandaSet:** six cameras, day and night, labelled objects, licence that allows commercial use. Now first choice.
 - **Ithaca365:** same 15 km route 40 times, day and night, but front cameras only according to the MARS paper.
 - **US8164543B2:** full-windscreen head-up display that lays a thermal image over a pedestrian the driver cannot see. Prior art for showing hidden people.
