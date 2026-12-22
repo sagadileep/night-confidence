@@ -761,6 +761,16 @@ The 198-site sample had been more optimistic (67 % and 94 % at 100 km/h); these 
 Crash places were less hidden than random spots here (odds ratio 0.24 [0.09-0.64], only 80 sites); NRW showed no difference.
 The road study is closed as background for the day view. No more states needed. Day view v2 rated about 45 % of the goal by Dileep.
 
+## 22 December 2026: day view version 3, seen from above and behind the car
+**Done:** a 29 s film: dark street, then daylight, then the camera rises out of the car. Street from real daytime photos, people and bikes cut from
+tonight's camera, 29 parked cars measured with the stereo camera and drawn as plain 3D cars. Code: daylayer/v3.
+**Check:** of 255 clear car sightings by the detector, 254 overlap a drawn car. This compares the view with the detector, not with the truth.
+**What went wrong:** the first render hid the cyclist behind a drawn car for about two seconds. People are now always drawn last, on top.
+**Limits:** offline; car positions are refined with later frames; every car has the same shape and faces the same way; smeared walls and kerbs at the
+edges; the cyclist and the parked motorbike disappear once they leave the front camera's picture, although they are still beside the car.
+**Related:** Tesla Reality View (FSD v15, November 2026) shows a live AI-generated view from a virtual camera; owners report missed and invented objects.
+**Next:** remember people after they leave the picture, then count misses against hand-made labels.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
