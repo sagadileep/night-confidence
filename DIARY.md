@@ -849,6 +849,13 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 **Not solved:** in the dark only 6 of 24 people nearby were remembered (by day 83 of 112), and only 3 of the 105 scored people were in the dark. The memory is good; seeing people at night is the bottleneck.
 **Next:** thermal camera, because our own test found 93 % of nearby pedestrians at night with it, against 61 % with the normal camera.
 
+## 22 December 2026 (night): the thermal camera joins the day view
+- **Why:** the memory passed its exam, but in the dark there was often nobody to remember.
+- **Film:** a dark road in Seoul. Normal camera: the two people found in 0 of 83 pictures. Thermal: 68 of 83, from about 65 m. The day view shows them standing on the pavement. Private film, because the recordings carry no clear permission to publish.
+- **Fair count on 10 other night drives, 377 people:** normal camera 37 %, brightened 44 %, thermal 63 %. Between 30 and 60 m: 24, 34 and 68 %.
+- **Weak:** rain (0 % and 4 %), and close by thermal did not help. Few drives, wide ranges.
+- **Found on the way:** the thermal camera is tilted about 3 degrees and the calibration file does not list it. One "night" drive was really a sunny day under a bridge; it was removed and this is written in the rules file.
+
 ## Next steps
 
 **Now**
@@ -857,7 +864,9 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [x] Test the memory with the detector on many unseen drives (passed)
 - [ ] Test it with more people in the dark and more cyclists
 - [ ] Use the final memory in the film and the viewer
-- [ ] Dark country road with a thermal camera
+- [x] Dark road with a thermal camera (day view version 9)
+- [ ] Teach the thermal detector rain, then count again on drives not used so far
+- [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed
 - [ ] Real eye tracker, then a study with drivers
 

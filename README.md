@@ -64,7 +64,8 @@ We tested this like an exam. The memory was improved on 53 practice drives, then
 - **One second after losing a person, the guess is typically 0.22 m off.** Keeping the last seen place gives 1.07 m (105 people).
 - All 105 people were inside the marked area, which is about 4 m² large.
 - A simple rule, "he keeps walking straight on", is just as close (0.23 m). What the memory adds is the marked area and a clear rule for when to forget.
-- **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why a thermal camera comes next.
+- **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why the thermal camera was added next.
+- **Thermal camera added (22 December).** On a dark road in Seoul the normal camera found two people in 0 of 83 pictures, the thermal camera in 68, from about 65 m. On ten other night drives it found 63% of people up to 60 m, the normal camera 37%. In rain both fail ([v9](daylayer/v9/README.md)).
 
 Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/README.md). Earlier test with simulated camera noise: [daylayer/memory_test](daylayer/memory_test/README.md).
 
@@ -76,6 +77,7 @@ Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/READ
 | Does a thermal camera help? Nearby pedestrians at night, camera against trained thermal | 61% | **93%** | [THERMAL](eval/THERMAL.md) |
 | How far? Pedestrians at 40 to 60 m, camera against trained thermal | 3% | **82%** | [DISTANCE](eval/DISTANCE.md) |
 | Does it work on a thermal camera it never saw? Darkest scenes, trained on one against two cameras | 43% | **80%** | [MULTICAM](eval/MULTICAM.md) |
+| Ten other night drives, people 30 to 60 m away, camera against our thermal detector | 24% | **68%** | [v9](daylayer/v9/README.md) |
 
 ![Pedestrians found at night by distance](docs/eval_distance_night.png)
 
@@ -143,7 +145,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 | Folder | Content |
 |---|---|
-| [daylayer/](daylayer/README.md) | Day view, driver's-eye view, hazard memory, gaze cue (v2 to v8) and the memory test |
+| [daylayer/](daylayer/README.md) | Day view, driver's-eye view, hazard memory, gaze cue (v2 to v9) and the memory test |
 | [eval/](eval/RESULTS.md) | Detection tests with methods, tables and error ranges |
 | [realroads/](realroads/README.md) | How far one can see at real crash sites |
 | [carla_sim/](carla_sim/README.md) | Driving simulation |
