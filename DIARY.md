@@ -755,6 +755,12 @@ So the basic idea is not new.
 **Meaning:** seeing beyond the headlights matters more than the shape of the road. That supports the night-view idea, but does not prove it saves lives.
 The 198-site sample had been more optimistic (67 % and 94 % at 100 km/h); these full numbers replace it.
 
+## 22 December 2026: Thuringia confirms NRW, road study closed
+80 usable crash sites and 741 random spots. At the legal limit the road leaves a cautious warned driver enough distance in 86.9 % [80.9-91.9] of cases
+(NRW 87.4 %), automatic braking 97.5 % (NRW 97.4 %). Road open but 60 m headlights too short: 85.0 % (NRW 83.6 %); with 80 m: 60.0 % (NRW 32.0 %).
+Crash places were less hidden than random spots here (odds ratio 0.24 [0.09-0.64], only 80 sites); NRW showed no difference.
+The road study is closed as background for the day view. No more states needed. Day view v2 rated about 45 % of the goal by Dileep.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

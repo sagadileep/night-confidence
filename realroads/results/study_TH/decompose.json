@@ -1,0 +1,90 @@
+{
+ "70": {
+  "H40": {
+   "road_hidden_pct": 8.1,
+   "sensor_opportunity_pct": 91.9,
+   "headlights_enough_pct": 0.0
+  },
+  "H60": {
+   "road_hidden_pct": 8.1,
+   "sensor_opportunity_pct": 91.9,
+   "headlights_enough_pct": 0.0
+  },
+  "H80": {
+   "road_hidden_pct": 8.1,
+   "sensor_opportunity_pct": 91.9,
+   "headlights_enough_pct": 0.0
+  },
+  "H150": {
+   "road_hidden_pct": 8.1,
+   "sensor_opportunity_pct": 0.0,
+   "headlights_enough_pct": 91.9
+  }
+ },
+ "100": {
+  "H40": {
+   "road_hidden_pct": 25.3,
+   "sensor_opportunity_pct": 74.7,
+   "headlights_enough_pct": 0.0
+  },
+  "H60": {
+   "road_hidden_pct": 25.3,
+   "sensor_opportunity_pct": 74.7,
+   "headlights_enough_pct": 0.0
+  },
+  "H80": {
+   "road_hidden_pct": 25.3,
+   "sensor_opportunity_pct": 74.7,
+   "headlights_enough_pct": 0.0
+  },
+  "H150": {
+   "road_hidden_pct": 25.3,
+   "sensor_opportunity_pct": 74.7,
+   "headlights_enough_pct": 0.0
+  }
+ },
+ "120": {
+  "H40": {
+   "road_hidden_pct": 40.6,
+   "sensor_opportunity_pct": 59.4,
+   "headlights_enough_pct": 0.0
+  },
+  "H60": {
+   "road_hidden_pct": 40.6,
+   "sensor_opportunity_pct": 59.4,
+   "headlights_enough_pct": 0.0
+  },
+  "H80": {
+   "road_hidden_pct": 40.6,
+   "sensor_opportunity_pct": 59.4,
+   "headlights_enough_pct": 0.0
+  },
+  "H150": {
+   "road_hidden_pct": 40.6,
+   "sensor_opportunity_pct": 59.4,
+   "headlights_enough_pct": 0.0
+  }
+ },
+ "legal_limit": {
+  "H40": {
+   "road_hidden_pct": 13.1,
+   "sensor_opportunity_pct": 85.0,
+   "headlights_enough_pct": 1.9
+  },
+  "H60": {
+   "road_hidden_pct": 13.1,
+   "sensor_opportunity_pct": 85.0,
+   "headlights_enough_pct": 1.9
+  },
+  "H80": {
+   "road_hidden_pct": 13.1,
+   "sensor_opportunity_pct": 60.0,
+   "headlights_enough_pct": 26.9
+  },
+  "H150": {
+   "road_hidden_pct": 13.1,
+   "sensor_opportunity_pct": 48.4,
+   "headlights_enough_pct": 38.4
+  }
+ }
+}
