@@ -122,3 +122,9 @@ pedestrian crash sites, with its cost in travel time. That would be a test of an
 - **PandaSet:** six cameras, day and night, labelled objects, licence that allows commercial use. Now first choice.
 - **Ithaca365:** same 15 km route 40 times, day and night, but front cameras only according to the MARS paper.
 - **US8164543B2:** full-windscreen head-up display that lays a thermal image over a pedestrian the driver cannot see. Prior art for showing hidden people.
+
+## 9. Eye tracking for warnings (22 December 2026, search results and abstracts, not read in full)
+- **Dorr, Pomarjanschi, Barth, Martinetz (Luebeck):** warnings only when the driver has not looked at the pedestrian; driving simulator, 11 vs 9 people in the first paper;
+  fewer accidents, eyes on the pedestrian sooner (0.375 s vs 0.487 s mean in the later paper).
+- **US10336323B2, US9505413, DE102022213147A1:** warnings lowered, repeated or brought forward depending on gaze. Freedom to use not checked.
+- **Looked but failed to see:** Herslund and Joergensen 2003 and later work: a look does not prove awareness.

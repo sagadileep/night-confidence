@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Confidence eye view</title>
+<meta name="claude:search" content="A drive through a dark street shown as daylight from the driver's eyes. Drag to turn your head, follow the cyclist, switch back to the night camera, use the pointer as the driver's eyes so alerts only show for what was missed, dim the day view, and choose when the outline turns yellow and red. When the camera loses the cyclist he stays as a see-through memory. Also known as night driving view, VR driving aid demo.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#1d1d1c;--ink:#f3f1ec;--soft:#b5b1a8;--line:#3a3936;--y:#ffd21f;--r:#ff3a2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:18px;font-weight:600}
+button{font:500 16px/1 inherit;font-family:inherit;color:var(--ink);background:#2a2927;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#121212;border-color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#view{position:relative;width:100%;height:min(56.25vw,72vh);min-height:300px;background:#000;touch-action:pan-y pinch-zoom;cursor:grab;overflow:hidden}
+#view:active{cursor:grabbing}#view canvas{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;left:16px;bottom:14px;right:16px;font-weight:500;font-size:17px;text-shadow:0 1px 3px #000,0 0 12px #000;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;pointer-events:none}
+</style>
+<main>
+<div id="view" tabindex="0" role="img" aria-label="Eye view of the street. Drag, or use the left and right arrow keys, to turn your head."><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="wait">Loading the drive</div><div id="say" aria-live="off"></div></div>
+<style>
+#bar{display:block;width:100%;height:44px;border:0;padding:0;background:none;cursor:pointer;touch-action:none}
+.wrap{max-width:1240px;margin:auto;padding:16px 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.set{display:grid;gap:14px}label{display:grid;gap:4px}label b{font-weight:500}
+input[type=range]{width:100%;height:32px;margin:0;font-size:16px}
+#lum{accent-color:#f3f1ec}#yel{accent-color:var(--y)}#red{accent-color:var(--r)}
+.soft{color:var(--soft)}h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 14px}
+.key{height:14px;border-radius:7px;margin:2px 0}
+</style>
+<div class="wrap">
+<canvas id="bar" role="slider" tabindex="0" aria-label="Position in the drive" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+<div class="row" style="margin-top:8px">
+<button id="play">Pause</button><button id="eyes" aria-pressed="true">Eye tracking</button><button id="follow" aria-pressed="false">Follow the cyclist</button><button id="ahead" aria-pressed="false">Look ahead</button><button id="night" aria-pressed="false">Night camera</button></div>
+<p class="soft" id="eh" style="margin-top:12px"></p>
+<div class="cols"><section class="set" aria-labelledby="t">
+<h1 id="t">Set it for your eyes</h1>
+<label for="lum" id="lb"><span><b>Brightness of the day view:</b> <output id="lo"></output></span><input id="lum" type="range" min="0" max="100" step="1"></label>
+<p class="soft" id="ln">Night comfort is the start setting: no more light than the night camera picture itself. Walls and sky are dimmed most, colours are warmer, and the cyclist stays brighter than the street.</p>
+<h2 style="margin-top:14px">When should it warn you?</h2>
+<div class="row" id="pre"></div>
+<div class="key" id="key"></div>
+<label for="yel"><span><b>Yellow starts at</b> <output id="yo"></output></span><input id="yel" type="range" min="3" max="8" step="0.1"></label>
+<label for="red"><span><b>Red from</b> <output id="ro"></output></span><input id="red" type="range" min="2.5" max="5" step="0.1"></label>
+<p class="soft">The seconds are how soon the car and the cyclist could reach the same spot if he swerved. Red can't go below 2.5 seconds, because at this speed (about 25 km/h) a typical driver needs about 2.3 seconds to stop.</p>
+</section><section class="set">
+<h2>What you're looking at</h2>
+<p>The street comes from daytime photos of the same road. The cyclist and the cars ahead come from the night camera.</p>
+<p>With eye tracking on, it checks what the driver has looked at. If he misses the cyclist, a coloured arc beside his eyes points the way. After 0.3 seconds of looking it goes quiet, but only if the danger hasn't grown. It comes back after 3 seconds without a look. If the car is too close to stop in time, it never goes fully quiet.</p>
+<p>A see-through cyclist is memory: the camera has lost him, so his place is a guess. He's removed once he can't reach the car any more. Parked cars keep the last real picture the camera took of them, laid over a simple 3D shape.</p>
+<p class="soft">Recorded drive, processed afterwards. Not live and not a driving aid. Data: Oxford RobotCar dataset, CC BY-NC-SA 4.0.</p>
+</section></div></div></main>
+<video id="v" muted loop playsinline preload="auto" style="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0"></video>
+<script>
+{
+const $=i=>document.getElementById(i),v=$('v'),view=$('view'),gl=$('gl').getContext('webgl',{alpha:false}),ov=$('ov'),g=ov.getContext('2d'),bar=$('bar');
+const HALF=78*Math.PI/180,UP=.46,DN=.52,FPS=30,PRE=[['Careful',7,4],['Normal',5,3],['Late',3.6,2.5]];
+let B=.12,vel=0,at0=0,J=[],W=1,H=1,yaw=0,target=0,mode='eyes',night=0,fr=0,Y=5,R=3,hx=.8,hy=.47;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const col=T=>T==null||T>Y?null:T<=R?[255,58,43]:(q=>[255,Math.round(210+(58-210)*q),Math.round(31+12*q)])((Y-T)/(Y-R)*.75);
+const css=c=>c?`rgb(${c})`:'rgba(255,255,255,.85)';
+// picture: a wide strip around the head, looked at through a flat window
+let tex,U={};
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,night,lum,glow;uniform vec4 sp;uniform vec2 h;uniform vec4 s;
+ void main(){float x=q.x*h.x,y=.03-q.y*h.y;float th=atan(x)+yaw,r=sqrt(1.+x*x),e=y/r;
+ vec3 day=texture2D(t,vec2(clamp((th+${HALF.toFixed(5)})/${(2*HALF).toFixed(5)},.002,.998),clamp((e+${UP})/${UP+DN},.003,.997)*s.x)).rgb;
+ vec2 n=vec2(tan(clamp(th,-1.2,1.2))*491.522+322.07,491.522*e/max(cos(th),.05)+246.94);float in_=step(2.,n.x)*step(n.x,638.)*step(1.,n.y)*step(n.y,382.)*step(abs(th),1.1);
+ vec3 ni=texture2D(t,vec2(n.x*s.y,s.x+n.y*s.z)).rgb*in_;
+ vec3 c=pow(day,vec3(2.2));float L=dot(c,vec3(.2126,.7152,.0722));
+ // comfort: compress the bright walls and sky, then dim; at full brightness nothing changes
+ vec3 dim=c*(1.55/(L+.55))*vec3(1.,.95,.86);float full=smoothstep(.55,1.,lum);vec2 dd=(vec2(th,e)-sp.xy)/sp.zw;float near=sp.z>0.?1.-smoothstep(.75,1.5,length(dd)):0.;
+ vec3 out_=mix(dim*lum*(1.+near*2.2*glow),c,full);gl_FragColor=vec4(mix(pow(min(out_,1.),vec3(1./2.2)),ni,night),1.);}`));
+ gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ for(const n of['yaw','night','h','s','lum','sp','glow'])U[n]=gl.getUniformLocation(p,n);
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+}else $('wait').textContent='This browser can\'t show the 3D view.';
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=view.clientWidth;H=view.clientHeight;for(const c of[$('gl'),ov]){c.width=W*d;c.height=H*d}g.setTransform(d,0,0,d,0,0);hx=Math.min(hy*W/H,1.05);gl&&gl.viewport(0,0,W*d,H*d);bar.width=bar.clientWidth*d;bar.height=44*d;drawBar()};
+const max=()=>Math.max(.12,HALF-Math.atan(hx));
+const at=(th,e)=>{const a=th-yaw;if(Math.abs(a)>1.35)return null;const x=Math.tan(a),y=e*Math.sqrt(1+x*x);return[(x/hx+1)*W/2,((y-.03)/hyy()+1)*H/2]};
+const hyy=()=>hx*H/W;
+function drawBar(){const c=bar.getContext('2d'),w=bar.width,h=bar.height,n=J.length;if(!n)return;c.clearRect(0,0,w,h);const y=h*.32,k=h*.36;
+ for(let x=0;x<w;x++){const p=J[Math.min(n-1,Math.floor(x/w*n))].p.find(p=>p.id===0);c.fillStyle=p?(col(p.T)?css(col(p.T)):'#8c887f'):'#34332f';c.fillRect(x,y,1,k);if(p&&p.m){c.fillStyle='rgba(18,18,18,.62)';if(Math.floor(x/(h*.09))%2)c.fillRect(x,y,1,k)}}
+ c.fillStyle='#fff';c.fillRect(fr/n*w-h*.04,h*.12,h*.08,h*.76);bar.setAttribute('aria-valuenow',Math.round(fr/n*100))}
+// ---- eyes: what has the driver really looked at? ----
+let own=0,gx=0,gy=.02,headTo=0,E={},lastTv=0,scr={to:null,hold:0,phase:'road',t:0};
+const eyeReset=()=>{E={};gx=0;gy=.02;headTo=0;scr={phase:'road',t:0}};
+const look=e=>{const b=view.getBoundingClientRect(),x=((e.clientX-b.left)/b.width*2-1)*hx,y=.03+((e.clientY-b.top)/b.height*2-1)*hyy();if(!own){own=1;press()}gx=Math.atan(x)+yaw;gy=y/Math.sqrt(1+x*x)};
+const box=p=>p.pts.reduce((m,q)=>[Math.min(m[0],q[0]),Math.max(m[1],q[0]),Math.min(m[2],q[1]),Math.max(m[3],q[1])],[9,-9,9,-9]);
+const STOP=2.3,FIX=.3,KEEP=3,M=.055;   // s to stop, s of looking that counts, s a look stays valid, about 3 degrees of margin
+function eyeStep(dt){const tv=fr/FPS;if(tv<lastTv-.2)eyeReset();lastTv=tv;const f=J[fr];if(!f)return;
+ for(const p of f.p){const s=E[p.id]||(E[p.id]={dwell:0,seen:-9,Ts:9,calm:0,un:0,found:null});if(!p.pts)continue;const b=box(p),T=p.T??9,on=gx>b[0]-M&&gx<b[1]+M&&gy>b[2]-M&&gy<b[3]+M,warn=!!col(p.T);
+  s.dwell=on?s.dwell+dt:Math.max(0,s.dwell-dt*2);
+  if(s.dwell>=FIX){if(warn&&s.un>0)s.found=s.un;s.seen=tv;s.Ts=T}
+  // calm only when he was looked at recently AND the danger has not grown since AND the car could still stop
+  const known=tv-s.seen<KEEP&&T>s.Ts-1&&!(p.m&&s.seen<tv-1.5),goal=!warn?1:known?(T<=STOP?.55:1):0;
+  s.calm+=(goal-s.calm)*Math.min(1,dt*(goal>s.calm?3:7));s.un=warn&&!known?s.un+dt:0;s.b=b;s.warn=warn}
+ for(const k in E)if(!f.p.some(p=>p.id==k))delete E[k];
+ if(own){const x=(gx-yaw)/Math.atan(hx);if(Math.abs(x)>.72)headTo=clamp(headTo+Math.sign(x)*dt*.55,-max(),max());else if(Math.abs(x)<.45)headTo+=(0-headTo)*dt*.12}
+ else{ // simulated driver: road, side street, then follows the alert
+  scr.t+=dt;const s=E[0],p=f.p.find(p=>p.id===0&&p.pts);let g=[.02,.02];
+  if(scr.phase==='road'){const q=tv%5;g=q<2.4?[.0,.02]:q<3.9?[.42,-.02]:[.12,.03];if(s&&s.warn&&s.un>.75&&p){scr={phase:'to',t:0}}}
+  else if(p){g=[(s.b[0]+s.b[1])/2,(s.b[2]+s.b[3])/2];if(scr.t>1.15)scr={phase:'road',t:0}}else scr={phase:'road',t:0};
+  const k=Math.min(1,dt*11);gx+=(g[0]-gx)*k;gy+=(g[1]-gy)*k;headTo+=((Math.abs(g[0])>.45?g[0]*.8:0)-headTo)*Math.min(1,dt*2.2);headTo=clamp(headTo,-max(),max())}}
+function eyeDraw(){const q=at(gx,gy);if(!q)return;const[x,y]=q,now=performance.now()/1000,tm=window.ncT??now;
+ g.save();g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.75)';g.beginPath();g.arc(x,y,13,0,7);g.stroke();
+ for(const k in E){const s=E[k];if(!s.warn||!s.b)continue;const p=J[fr].p.find(p=>p.id==k),a=1-s.calm;if(a<.04)continue;const th=(s.b[0]+s.b[1])/2,e=(s.b[2]+s.b[3])/2,o=at(th,e),dir=o?Math.atan2(o[1]-y,o[0]-x):(th<yaw?Math.PI:0),d=o?Math.hypot(o[0]-x,o[1]-y):999,c=css(col(p.T)),grow=Math.min(1,s.un/1.2);
+  if(d<60)continue;
+  // an arc beside the eyes, on the side where he is, then arrows running towards him
+  g.globalAlpha=a*(.55+.45*grow);g.strokeStyle=c;g.lineCap='round';g.lineWidth=5+5*grow;g.shadowColor=c;g.shadowBlur=16;const r=34+10*Math.sin(tm*7)*grow;g.beginPath();g.arc(x,y,r,dir-.62,dir+.62);g.stroke();
+  const n=Math.min(6,Math.floor((d-70)/46));for(let i=0;i<n;i++){const u=((i/n)+tm*.9)%1,z=62+u*(Math.min(d,900)-100),X=x+Math.cos(dir)*z,Y0=y+Math.sin(dir)*z;if(X<8||X>W-8)continue;g.globalAlpha=a*grow*Math.sin(u*Math.PI)*.95;g.lineWidth=4;g.beginPath();g.moveTo(X-Math.cos(dir-.6)*13,Y0-Math.sin(dir-.6)*13);g.lineTo(X,Y0);g.lineTo(X-Math.cos(dir+.6)*13,Y0-Math.sin(dir+.6)*13);g.stroke()}
+  g.shadowBlur=0}
+ g.restore()}
+const calmOf=p=>mode==='eyes'&&E[p.id]?E[p.id].calm:0;
+function overlay(){g.clearRect(0,0,W,H);const f=J[fr];if(!f)return;let s='';
+ for(const p of f.p){const c=col(p.T),hot=c&&p.T<=R;
+  if(p.pts){const q=p.pts.map(a=>at(a[0],a[1]));if(q.every(Boolean)){g.beginPath();q.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.lineJoin='round';
+   g.setLineDash(p.ghost>.5?[9,6]:[]);g.shadowColor=css(c);g.shadowBlur=c?18:0;const k=calmOf(p);g.globalAlpha=1-.45*k;g.shadowBlur*=1-k;g.lineWidth=(hot?5:c?3.5:1.5)*(1-.55*k);g.strokeStyle=css(c);g.stroke();g.globalAlpha=1;if(hot){g.globalAlpha=.22*(1-k);g.fillStyle=css(c);g.fill();g.globalAlpha=1}g.shadowBlur=0;g.setLineDash([]);
+   const x=q.reduce((m,a)=>m+a[0],0)/q.length,y=Math.min(...q.map(a=>a[1]))-12;if(p.T!=null&&x>-40&&x<W+40&&k<.97){g.globalAlpha=1-k;g.font='600 18px Barlow,Arial';g.textAlign='center';const t=p.T.toFixed(1)+' s',w=g.measureText(t).width+16,X=clamp(x,w/2+6,W-w/2-6),Yy=Math.max(26,y);g.fillStyle=c?css(c):'rgba(20,20,20,.75)';g.beginPath();g.rect(X-w/2,Yy-20,w,26);g.fill();g.fillStyle=c?'#111':'#fff';g.fillText(t,X,Yy);g.globalAlpha=1}}}
+  if(p.id===0)s=p.m?`Memory: camera last saw the cyclist ${p.lost.toFixed(0)} s ago`+(p.T==null?'':`, could still meet in ${p.T.toFixed(1)} s`):hot?'Slow down: cyclist close ahead':c?'Cyclist ahead':'Cyclist seen, no warning needed'}
+ if(!f.p.some(p=>p.id===0)&&J.slice(0,fr).some(q=>q.p.some(p=>p.id===0)))s='Cyclist can\'t reach the car any more: memory deleted';
+ if(mode==='eyes'){const q=E[0],p=f.p.find(p=>p.id===0);if(q&&p&&q.warn){const sd=q.b?((q.b[0]+q.b[1])/2-gx):0,w=Math.abs(sd)<.12?'ahead':sd<0?'left':'right';s=q.calm<.35?(q.un>.15?`Look ${w}: cyclist`+(p.m?' (from memory)':''):s):(p.T<=STOP?'Seen, but still close: slow down':'You have seen him'+(q.found?`, ${q.found.toFixed(1)} s after the alert`:''))}eyeDraw()}
+ $('say').textContent=s;const c0=f.p.find(p=>p.id===0);target=mode==='eyes'?headTo:mode==='follow'&&c0?clamp(c0.th*(Math.abs(c0.th)>.22?1:.3),-max(),max()):mode==='free'?target:0}
+let was=performance.now();function tick(){const nw=performance.now(),dt=Math.min(.1,(nw-was)/1000);was=nw;if(mode==='eyes'&&!window.ncT&&!v.paused&&J.length)eyeStep(dt);if(v.readyState>=2&&gl){$('wait').hidden=true;$('wait').style.display='none';gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);
+  if(!v.requestVideoFrameCallback)fr=Math.min(J.length-1,Math.floor(v.currentTime*FPS+.01));
+  if(mode==='eyes'){vel+=(target-yaw)*.01-vel*.2;yaw+=vel}else if(mode==='free'){yaw+=(target-yaw)*.35;vel=0}else{vel+=(target-yaw)*.012-vel*.2;yaw+=vel}yaw=clamp(yaw,-max(),max());gl.uniform1f(U.yaw,yaw);gl.uniform1f(U.night,night);gl.uniform1f(U.lum,B);gl.uniform1f(U.glow,mode==='eyes'&&E[0]?1-.75*E[0].calm:1);const p0=J[fr]?.p.find(p=>p.id===0&&p.pts);if(p0){let a=9,b=-9,c=9,d=-9;for(const q of p0.pts){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1])}gl.uniform4f(U.sp,(a+b)/2,(c+d)/2,(b-a)*.75+.01,(d-c)*.65+.01)}else gl.uniform4f(U.sp,0,0,0,0);gl.uniform2f(U.h,hx,hyy());const vh=v.videoHeight,vw=v.videoWidth;gl.uniform4f(U.s,(vh-384)/vh,1/vw,1/vh,0);gl.drawArrays(gl.TRIANGLES,0,3);overlay();drawBar()}
+ requestAnimationFrame(tick)}
+window.ncFrame=async(n,shot)=>{window.ncT=n/FPS;v.pause();v.currentTime=(n+.5)/FPS;await new Promise(k=>v.onseeked=k);fr=n;eyeStep(1/FPS);await new Promise(k=>requestAnimationFrame(()=>requestAnimationFrame(k)))};
+const vf=(n,m)=>{if(!window.ncT)fr=clamp(Math.round(m.mediaTime*FPS),0,Math.max(0,J.length-1));v.requestVideoFrameCallback(vf)};v.requestVideoFrameCallback&&v.requestVideoFrameCallback(vf);
+const press=()=>{$('eyes').setAttribute('aria-pressed',mode==='eyes');$('eh').textContent=mode==='eyes'?(own?'The white ring is where you look: move the mouse or hold a finger on the picture. Look at the edge to turn your head.':'The white ring is where the driver looks. These eyes are simulated. Move over the picture to take over with yours.'):'';$('follow').setAttribute('aria-pressed',mode==='follow');$('ahead').setAttribute('aria-pressed',mode==='ahead');$('night').setAttribute('aria-pressed',!!night)};
+$('eyes').onclick=()=>{mode='eyes';own=0;eyeReset();press()};$('follow').onclick=()=>{mode='follow';press()};$('ahead').onclick=()=>{mode='ahead';target=0;press()};$('night').onclick=()=>{night=night?0:1;press()};
+const play=()=>{v.play().catch(()=>{});};$('play').onclick=()=>v.paused?play():v.pause();v.onplay=()=>$('play').textContent='Pause';v.onpause=()=>$('play').textContent='Play';
+let dx=null;view.onpointerdown=e=>{if(mode==='eyes'){look(e);return}dx=[e.clientX,yaw];view.setPointerCapture(e.pointerId)};view.onpointermove=e=>{if(mode==='eyes'){look(e);return}if(!dx)return;if(Math.abs(e.clientX-dx[0])>4&&mode!=='free'){mode='free';press()}if(mode==='free')target=clamp(dx[1]-(e.clientX-dx[0])/W*2*Math.atan(hx),-max(),max())};view.onpointerup=view.onpointercancel=()=>dx=null;
+view.onkeydown=e=>{const d={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(d){e.preventDefault();mode='free';target=clamp(target+d,-max(),max());press()}};
+const seek=e=>{const b=bar.getBoundingClientRect();if(v.duration)v.currentTime=clamp((e.clientX-b.left)/b.width,0,.995)*v.duration};let sk=0;bar.onpointerdown=e=>{sk=1;bar.setPointerCapture(e.pointerId);seek(e)};bar.onpointermove=e=>sk&&seek(e);bar.onpointerup=()=>sk=0;
+bar.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();v.currentTime=clamp(v.currentTime+d,0,v.duration-.1)}};
+$('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+function show(){$('yel').value=Y;$('red').value=R;$('yo').textContent=Y.toFixed(1)+' s';$('ro').textContent=R.toFixed(1)+' s';const z=x=>(100-x/8*100).toFixed(1)+'%';$('key').style.background=`linear-gradient(90deg,#8c887f ${z(Y)},#ffd21f ${z(Y)},#ff6028 ${z(R)},#ff3a2b ${z(R)})`;for(const b of $('pre').children){const p=PRE[b.dataset.i];b.setAttribute('aria-pressed',p[1]===Y&&p[2]===R)}drawBar()}
+$('pre').onclick=e=>{const p=PRE[e.target.dataset?.i];if(p){[,Y,R]=p;show()}};
+const lumOf=x=>.04*Math.pow(25,x/100),posOf=b=>Math.round(100*Math.log(b/.04)/Math.log(25));const showB=()=>{$('lum').value=posOf(B);$('lo').textContent=B<.07?'very dark road':B<.17?'night comfort':B<.4?'dusk':B<.75?'bright':'full daylight'};$('lum').oninput=e=>{B=lumOf(+e.target.value);showB()};
+$('yel').oninput=e=>{Y=+e.target.value;R=Math.max(2.5,Math.min(R,Y-.5));show()};$('red').oninput=e=>{R=+e.target.value;Y=Math.max(Y,+(R+.5).toFixed(1));show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({Y,R,B,mode,night,t:v.currentTime}));const start=d=>{if(d&&d.Y){Y=d.Y;R=d.R;mode=d.mode;B=d.B||B;night=d.night;at0=d.t||0}show();showB();press()};hot?.ready?hot.ready(start):start(hot?.data??{});
+new ResizeObserver(size).observe(view);size();
+const load=async()=>{J=await(await fetch('eye.json')).json();const r=await fetch('eye.mp4');if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;$('wait').textContent=`Loading the drive: ${(n/1e6).toFixed(0)} of about 30 MB`}
+ v.src=URL.createObjectURL(new Blob(c,{type:r.headers.get('content-type')||'video/mp4'}));await new Promise((k,x)=>{v.onloadeddata=k;v.onerror=x});if(at0)v.currentTime=at0;show();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play();else $('play').textContent='Play';tick()};
+load().catch(()=>$('wait').textContent='The drive could not be loaded. Reload the page.');
+}
+</script></body></html>

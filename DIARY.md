@@ -804,6 +804,17 @@ answers, our Oxford pictures stay private and are not used for a paper or a pitc
 - Nobody within 2 m of the car was deleted, but only 1 person in the test half came that close, so this says little about safety.
 **Limits:** marked area is large (about 42 m2 after 2 s), almost no cyclists, no detector run. The viewer still uses the first memory.
 
+## 22 December 2026: eye tracking, and the same streets by day and by night
+**Dileep's idea:** track where the driver looks; if he misses a hazard, guide his eyes there; once he has seen it and the system is sure people are safe, calm down.
+**Done:** in the viewer the pointer plays the driver's eyes (or a simulated driver does). An arc beside the eyes and arrows point to what was missed. After 0.3 s of
+looking the alert goes quiet, only if the danger has not grown. It returns after 3 s without a look, when the danger grows, or when someone turns into memory.
+When the car could not stop in time it never goes fully quiet. No real eye tracker yet. The 0.3 s, 3 s and 3 degrees are my assumptions.
+**Why not just "he looked, so it is fine":** drivers can look at someone and still not notice him ("looked but failed to see").
+**Not new on its own:** gaze guidance was tested in a driving simulator in Luebeck around 2010-2012 (fewer collisions, small groups); patents such as
+DE102022213147A1, US10336323B2 and US9505413 change or time warnings by gaze. Not found in these searches: gaze combined with a day view and a memory of people the car itself lost.
+**Found:** PandaSet drove the same San Francisco streets around 19:00 (daylight) and again around 22:00 on 10 May 2019. Best pairs night/day: 070/032, 072/039, 063/012,
+067/027, 073/041. Pictures are 1920x1080, licence CC BY 4.0. This replaces the withdrawn Oxford data for the demo.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
