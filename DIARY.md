@@ -781,6 +781,15 @@ At the normal setting (yellow 5 s, red 3 s) he turns red at about 8 s, becomes m
 The swerve and speed limits in the calculation are my assumptions. Danger colours cover people only, not cars. Car edges still break up near the picture border.
 **Next:** a recording with side cameras, so the guess can be checked against the truth.
 
+## 22 December 2026: version 5, smooth transitions, and a way to check the memory
+**Done:** cars no longer break up or turn into drawings when they leave the camera. The last full picture of each car is laid on its measured 3D shape and
+stays there. The cyclist fades from live to memory before the camera loses him completely. Colours warn at once but calm down slowly. Softer head turn.
+**Found:** the full Oxford RobotCar dataset has the same drive (2015-09-01-21-44-08) with left, right and rear cameras (180 degree lenses). Our small copy only
+had the front one. By time, our cyclist falls into part 4: 2015-09-01-21-44-08_mono_left_04.tar (2.53 GB). Needs a registration by Dileep.
+**Test planned:** give the memory only the front camera, then compare its guess with where the left camera really saw him.
+**Still weak:** blurred side walls, a few leftover scraps, car shapes are generic so pictures stretch on them.
+Night Confidence stays an independent project, not affiliated with any car maker.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

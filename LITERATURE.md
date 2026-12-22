@@ -116,3 +116,9 @@ pedestrian crash sites, with its cost in travel time. That would be a test of an
 - **Daydriex** (Applied Sciences 2021, 11(5), 2013): GAN night-to-day translation with street view hints; 30 people rated how natural it looked,
   not whether they saw hazards. Says old cars can faintly appear; how well real objects are kept was not measured.
 - **Not found in two searches:** a measurement of how often real road users vanish from such a view, or a hazard-detection test with drivers.
+
+## 8. Data to check the memory (22 December 2026)
+- **Oxford RobotCar, full version:** same night drive with side and rear 180 degree cameras; non-commercial academic licence, registration needed. First choice.
+- **PandaSet:** six cameras, day and night, labelled objects, licence that allows commercial use. Second choice, for more people and for anything shown to a company.
+- **Ithaca365:** same 15 km route 40 times, day and night, but front cameras only according to the MARS paper.
+- **US8164543B2:** full-windscreen head-up display that lays a thermal image over a pedestrian the driver cannot see. Prior art for showing hidden people.

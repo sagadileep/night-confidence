@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Confidence eye view</title>
+<meta name="claude:search" content="A drive through a dark street shown as daylight from the driver's eyes. Drag to turn your head, follow the cyclist, switch back to the night camera, and choose when the outline turns yellow and red. When the camera loses the cyclist he stays as a see-through memory. Also known as night driving view, VR driving aid demo.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--panel:#1d1d1c;--ink:#f3f1ec;--soft:#b5b1a8;--line:#3a3936;--y:#ffd21f;--r:#ff3a2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:18px;font-weight:600}
+button{font:500 16px/1 inherit;font-family:inherit;color:var(--ink);background:#2a2927;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#121212;border-color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#view{position:relative;width:100%;height:min(56.25vw,72vh);min-height:300px;background:#000;touch-action:pan-y;cursor:grab;overflow:hidden}
+#view:active{cursor:grabbing}#view canvas{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;left:16px;bottom:14px;right:16px;font-weight:500;font-size:17px;text-shadow:0 1px 3px #000,0 0 12px #000;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;pointer-events:none}
+</style>
+<main>
+<div id="view" tabindex="0" role="img" aria-label="Eye view of the street. Drag, or use the left and right arrow keys, to turn your head."><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="wait">Loading the drive</div><div id="say" aria-live="off"></div></div>
+<style>
+#bar{display:block;width:100%;height:44px;border:0;padding:0;background:none;cursor:pointer;touch-action:none}
+.wrap{max-width:1240px;margin:auto;padding:16px 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.set{display:grid;gap:14px}label{display:grid;gap:4px}label b{font-weight:500}
+input[type=range]{width:100%;height:32px;margin:0;font-size:16px}
+#yel{accent-color:var(--y)}#red{accent-color:var(--r)}
+.soft{color:var(--soft)}h1{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 14px}
+.key{height:14px;border-radius:7px;margin:2px 0}
+</style>
+<div class="wrap">
+<canvas id="bar" role="slider" tabindex="0" aria-label="Position in the drive" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+<div class="row" style="margin-top:8px">
+<button id="play">Pause</button><button id="follow" aria-pressed="true">Follow the cyclist</button><button id="ahead" aria-pressed="false">Look ahead</button><button id="night" aria-pressed="false">Night camera</button></div>
+<div class="cols"><section class="set" aria-labelledby="t">
+<h1 id="t">When should it warn you?</h1>
+<div class="row" id="pre"></div>
+<div class="key" id="key"></div>
+<label for="yel"><span><b>Yellow starts at</b> <output id="yo"></output></span><input id="yel" type="range" min="3" max="8" step="0.1"></label>
+<label for="red"><span><b>Red from</b> <output id="ro"></output></span><input id="red" type="range" min="2.5" max="5" step="0.1"></label>
+<p class="soft">The seconds are how soon the car and the cyclist could reach the same spot if he swerved. Red can't go below 2.5 seconds, because at this speed (about 25 km/h) a typical driver needs about 2.3 seconds to stop.</p>
+</section><section class="set">
+<h2>What you're looking at</h2>
+<p>The street comes from daytime photos of the same road. The cyclist and the cars ahead come from the night camera.</p>
+<p>A see-through cyclist is memory: the camera has lost him, so his place is a guess. He's removed once he can't reach the car any more. Parked cars keep the last real picture the camera took of them, laid over a simple 3D shape.</p>
+<p class="soft">Recorded drive, processed afterwards. Not live and not a driving aid. Data: Oxford RobotCar dataset, CC BY-NC-SA 4.0.</p>
+</section></div></div></main>
+<video id="v" muted loop playsinline preload="auto" style="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0"></video>
+<script>
+{
+const $=i=>document.getElementById(i),v=$('v'),view=$('view'),gl=$('gl').getContext('webgl',{alpha:false}),ov=$('ov'),g=ov.getContext('2d'),bar=$('bar');
+const HALF=78*Math.PI/180,UP=.46,DN=.52,FPS=30,PRE=[['Careful',7,4],['Normal',5,3],['Late',3.6,2.5]];
+let vel=0,at0=0,J=[],W=1,H=1,yaw=0,target=0,mode='follow',night=0,fr=0,Y=5,R=3,hx=.8,hy=.47;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const col=T=>T==null||T>Y?null:T<=R?[255,58,43]:(q=>[255,Math.round(210+(58-210)*q),Math.round(31+12*q)])((Y-T)/(Y-R)*.75);
+const css=c=>c?`rgb(${c})`:'rgba(255,255,255,.85)';
+// picture: a wide strip around the head, looked at through a flat window
+let tex,U={};
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 q;void main(){q=a;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,night;uniform vec2 h;uniform vec4 s;
+ void main(){float x=q.x*h.x,y=.03-q.y*h.y;float th=atan(x)+yaw,r=sqrt(1.+x*x),e=y/r;
+ vec3 day=texture2D(t,vec2(clamp((th+${HALF.toFixed(5)})/${(2*HALF).toFixed(5)},.002,.998),clamp((e+${UP})/${UP+DN},.003,.997)*s.x)).rgb;
+ vec2 n=vec2(tan(clamp(th,-1.2,1.2))*491.522+322.07,491.522*e/max(cos(th),.05)+246.94);float in_=step(2.,n.x)*step(n.x,638.)*step(1.,n.y)*step(n.y,382.)*step(abs(th),1.1);
+ vec3 ni=texture2D(t,vec2(n.x*s.y,s.x+n.y*s.z)).rgb*in_;
+ gl_FragColor=vec4(mix(day,ni,night),1.);}`));
+ gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ for(const n of['yaw','night','h','s'])U[n]=gl.getUniformLocation(p,n);
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);for(const[k,x]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+}else $('wait').textContent='This browser can\'t show the 3D view.';
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=view.clientWidth;H=view.clientHeight;for(const c of[$('gl'),ov]){c.width=W*d;c.height=H*d}g.setTransform(d,0,0,d,0,0);hx=Math.min(hy*W/H,1.05);gl&&gl.viewport(0,0,W*d,H*d);bar.width=bar.clientWidth*d;bar.height=44*d;drawBar()};
+const max=()=>Math.max(.12,HALF-Math.atan(hx));
+const at=(th,e)=>{const a=th-yaw;if(Math.abs(a)>1.35)return null;const x=Math.tan(a),y=e*Math.sqrt(1+x*x);return[(x/hx+1)*W/2,((y-.03)/hyy()+1)*H/2]};
+const hyy=()=>hx*H/W;
+function drawBar(){const c=bar.getContext('2d'),w=bar.width,h=bar.height,n=J.length;if(!n)return;c.clearRect(0,0,w,h);const y=h*.32,k=h*.36;
+ for(let x=0;x<w;x++){const p=J[Math.min(n-1,Math.floor(x/w*n))].p.find(p=>p.id===0);c.fillStyle=p?(col(p.T)?css(col(p.T)):'#8c887f'):'#34332f';c.fillRect(x,y,1,k);if(p&&p.m){c.fillStyle='rgba(18,18,18,.62)';if(Math.floor(x/(h*.09))%2)c.fillRect(x,y,1,k)}}
+ c.fillStyle='#fff';c.fillRect(fr/n*w-h*.04,h*.12,h*.08,h*.76);bar.setAttribute('aria-valuenow',Math.round(fr/n*100))}
+function overlay(){g.clearRect(0,0,W,H);const f=J[fr];if(!f)return;let s='';
+ for(const p of f.p){const c=col(p.T),hot=c&&p.T<=R;
+  if(p.pts){const q=p.pts.map(a=>at(a[0],a[1]));if(q.every(Boolean)){g.beginPath();q.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.lineJoin='round';
+   g.setLineDash(p.ghost>.5?[9,6]:[]);g.shadowColor=css(c);g.shadowBlur=c?18:0;g.lineWidth=hot?5:c?3.5:1.5;g.strokeStyle=css(c);g.stroke();if(hot){g.globalAlpha=.22;g.fillStyle=css(c);g.fill();g.globalAlpha=1}g.shadowBlur=0;g.setLineDash([]);
+   const x=q.reduce((m,a)=>m+a[0],0)/q.length,y=Math.min(...q.map(a=>a[1]))-12;if(p.T!=null&&x>-40&&x<W+40){g.font='600 18px Barlow,Arial';g.textAlign='center';const t=p.T.toFixed(1)+' s',w=g.measureText(t).width+16,X=clamp(x,w/2+6,W-w/2-6),Yy=Math.max(26,y);g.fillStyle=c?css(c):'rgba(20,20,20,.75)';g.beginPath();g.rect(X-w/2,Yy-20,w,26);g.fill();g.fillStyle=c?'#111':'#fff';g.fillText(t,X,Yy)}}}
+  if(p.id===0)s=p.m?`Memory: camera last saw the cyclist ${p.lost.toFixed(0)} s ago`+(p.T==null?'':`, could still meet in ${p.T.toFixed(1)} s`):hot?'Slow down: cyclist close ahead':c?'Cyclist ahead':'Cyclist seen, no warning needed'}
+ if(!f.p.some(p=>p.id===0)&&J.slice(0,fr).some(q=>q.p.some(p=>p.id===0)))s='Cyclist can\'t reach the car any more: memory deleted';
+ $('say').textContent=s;const c0=f.p.find(p=>p.id===0);target=mode==='follow'&&c0?clamp(c0.th*(Math.abs(c0.th)>.22?1:.3),-max(),max()):mode==='free'?target:0}
+function tick(){if(v.readyState>=2&&gl){$('wait').hidden=true;$('wait').style.display='none';gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);
+  if(!v.requestVideoFrameCallback)fr=Math.min(J.length-1,Math.floor(v.currentTime*FPS+.01));
+  if(mode==='free'){yaw+=(target-yaw)*.35;vel=0}else{vel+=(target-yaw)*.012-vel*.2;yaw+=vel}yaw=clamp(yaw,-max(),max());gl.uniform1f(U.yaw,yaw);gl.uniform1f(U.night,night);gl.uniform2f(U.h,hx,hyy());const vh=v.videoHeight,vw=v.videoWidth;gl.uniform4f(U.s,(vh-384)/vh,1/vw,1/vh,0);gl.drawArrays(gl.TRIANGLES,0,3);overlay();drawBar()}
+ requestAnimationFrame(tick)}
+const vf=(n,m)=>{fr=clamp(Math.round(m.mediaTime*FPS),0,Math.max(0,J.length-1));v.requestVideoFrameCallback(vf)};v.requestVideoFrameCallback&&v.requestVideoFrameCallback(vf);
+const press=()=>{$('follow').setAttribute('aria-pressed',mode==='follow');$('ahead').setAttribute('aria-pressed',mode==='ahead');$('night').setAttribute('aria-pressed',!!night)};
+$('follow').onclick=()=>{mode='follow';press()};$('ahead').onclick=()=>{mode='ahead';target=0;press()};$('night').onclick=()=>{night=night?0:1;press()};
+const play=()=>{v.play().catch(()=>{});};$('play').onclick=()=>v.paused?play():v.pause();v.onplay=()=>$('play').textContent='Pause';v.onpause=()=>$('play').textContent='Play';
+let dx=null;view.onpointerdown=e=>{dx=[e.clientX,yaw];view.setPointerCapture(e.pointerId)};view.onpointermove=e=>{if(!dx)return;if(Math.abs(e.clientX-dx[0])>4&&mode!=='free'){mode='free';press()}if(mode==='free')target=clamp(dx[1]-(e.clientX-dx[0])/W*2*Math.atan(hx),-max(),max())};view.onpointerup=view.onpointercancel=()=>dx=null;
+view.onkeydown=e=>{const d={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(d){e.preventDefault();mode='free';target=clamp(target+d,-max(),max());press()}};
+const seek=e=>{const b=bar.getBoundingClientRect();if(v.duration)v.currentTime=clamp((e.clientX-b.left)/b.width,0,.995)*v.duration};let sk=0;bar.onpointerdown=e=>{sk=1;bar.setPointerCapture(e.pointerId);seek(e)};bar.onpointermove=e=>sk&&seek(e);bar.onpointerup=()=>sk=0;
+bar.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();v.currentTime=clamp(v.currentTime+d,0,v.duration-.1)}};
+$('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+function show(){$('yel').value=Y;$('red').value=R;$('yo').textContent=Y.toFixed(1)+' s';$('ro').textContent=R.toFixed(1)+' s';const z=x=>(100-x/8*100).toFixed(1)+'%';$('key').style.background=`linear-gradient(90deg,#8c887f ${z(Y)},#ffd21f ${z(Y)},#ff6028 ${z(R)},#ff3a2b ${z(R)})`;for(const b of $('pre').children){const p=PRE[b.dataset.i];b.setAttribute('aria-pressed',p[1]===Y&&p[2]===R)}drawBar()}
+$('pre').onclick=e=>{const p=PRE[e.target.dataset?.i];if(p){[,Y,R]=p;show()}};
+$('yel').oninput=e=>{Y=+e.target.value;R=Math.max(2.5,Math.min(R,Y-.5));show()};$('red').oninput=e=>{R=+e.target.value;Y=Math.max(Y,+(R+.5).toFixed(1));show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({Y,R,mode,night,t:v.currentTime}));const start=d=>{if(d&&d.Y){Y=d.Y;R=d.R;mode=d.mode;night=d.night;at0=d.t||0}show();press()};hot?.ready?hot.ready(start):start(hot?.data??{});
+new ResizeObserver(size).observe(view);size();
+const load=async()=>{J=await(await fetch('eye.json')).json();const r=await fetch('eye.mp4');if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;$('wait').textContent=`Loading the drive: ${(n/1e6).toFixed(0)} of about 30 MB`}
+ v.src=URL.createObjectURL(new Blob(c,{type:r.headers.get('content-type')||'video/mp4'}));await new Promise((k,x)=>{v.onloadeddata=k;v.onerror=x});if(at0)v.currentTime=at0;show();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play();else $('play').textContent='Play';tick()};
+load().catch(()=>$('wait').textContent='The drive could not be loaded. Reload the page.');
+}
+</script></body></html>
