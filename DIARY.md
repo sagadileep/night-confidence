@@ -731,6 +731,20 @@ at 100 km/h), hardly limits automatic braking (94%), and nobody can stop for a p
 intention is known earlier.
 **Next:** Same tables from study1 (NRW, all sites) when it is finished.
 
+## 22 December 2026: back to the original idea, day view version 2
+**Why:** the road study had drifted away from the idea this project started with: night driving that looks like day.
+**Done:** new day view on the Oxford drive (32 s). The street comes from daytime photos of the same street; cars, bikes and people come from
+tonight's camera. Clean depth (Depth Anything V2 fitted to stereo) instead of holes, the morning's cars removed (LaMa), full daylight instead
+of a 42 % blend, people moved along their own motion between frames. Code: daylayer/v2.
+**What went wrong / what I learned:** the detector lost a cyclist in single frames, and in a day view a missed person *vanishes*. Now everything
+seen is remembered for up to three frames, using past frames only. In 9 of 52 frames with someone in memory, the detector alone had mostly lost them.
+**Limits:** one street, recorded and processed offline (not live), lit city street, some smearing beside parked cars, invented pavement where the
+morning's cars stood, not tested with drivers.
+**Prior work found today:** Honda patent JP7966376B2 (filed March 2025, published December 2026) claims projecting a daytime recording of the
+same scenery at night; Daydriex (Applied Sciences 2021) turns night frames into day with street view hints and asked 30 people how natural it looked.
+So the basic idea is not new.
+**Next:** make sure nobody can vanish from the day view, and measure it.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images

@@ -109,3 +109,10 @@ braking. With automatic braking the road is the limit at only about 6% of sites 
 - Gouda et al. 2021: maximum safe speed for automated cars from sight distance on 18 km of road.
 **Decision:** do not present the map or the sight-safe speed as our invention. Not found so far: a test of such a speed rule at real night
 pedestrian crash sites, with its cost in travel time. That would be a test of an existing idea, credited to its authors.
+
+## 7. Day view at night (22 December 2026)
+- **Honda, JP7966376B2** (filed 21 March 2025, published 15 December 2026; read through a patent database page, not the full original): projects scenery
+  recorded at another time; claim 3 is a daytime recording shown at night. The page does not mention moving objects or precise alignment.
+- **Daydriex** (Applied Sciences 2021, 11(5), 2013): GAN night-to-day translation with street view hints; 30 people rated how natural it looked,
+  not whether they saw hazards. Says old cars can faintly appear; how well real objects are kept was not measured.
+- **Not found in two searches:** a measurement of how often real road users vanish from such a view, or a hazard-detection test with drivers.
