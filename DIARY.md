@@ -865,7 +865,9 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [ ] Test it with more people in the dark and more cyclists
 - [ ] Use the final memory in the film and the viewer
 - [x] Dark road with a thermal camera (day view version 9)
-- [ ] Teach the thermal detector rain, then count again on drives not used so far
+- [ ] Teach the thermal detector rain (run rain1 is ready: daylayer/thermal_rain), then count again
+- [ ] Radar in the rain
+- [ ] Busier dark road and a sharper picture in the thermal film (film rated 66 %)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed
 - [ ] Real eye tracker, then a study with drivers

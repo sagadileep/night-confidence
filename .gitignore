@@ -3,3 +3,4 @@ __pycache__/
 output*.mp4
 .venv/
 weights/
+!daylayer/thermal_rain/results/**/B.pt
