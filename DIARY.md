@@ -815,8 +815,23 @@ DE102022213147A1, US10336323B2 and US9505413 change or time warnings by gaze. No
 **Found:** PandaSet drove the same San Francisco streets around 19:00 (daylight) and again around 22:00 on 10 May 2019. Best pairs night/day: 070/032, 072/039, 063/012,
 067/027, 073/041. Pictures are 1920x1080, licence CC BY 4.0. This replaces the withdrawn Oxford data for the demo.
 
+## 22 December 2026: new GitHub front page
+**Done:** the front page now describes the project as it is today: day view, temporary hazard memory, time-to-conflict colours, gaze-aware alerts and night-comfort
+rendering, each with its status. New drawings for the system, the four alert steps and the progress, and a chart of the memory test. Older results are shorter and link to
+their own documents. Outdated limits and next steps are replaced.
+**Left out on purpose:** Oxford pictures (dataset withdrawn) and new pictures from other datasets.
+
 ## Next steps
 
+**Now**
+- [ ] Public demo on PandaSet: day view, night comfort, improved memory and gaze cue on one San Francisco street
+- [ ] Put the improved memory into the viewer
+- [ ] Test the memory with a real detector and with more cyclists
+- [ ] Dark country road with a thermal camera
+- [ ] Real-time speed
+- [ ] Real eye tracker, then a study with drivers
+
+**Earlier list**
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
 - [x] Train on day + night images together and check day performance
 - [x] Runway-style road-edge lights in the prototype, near range (road-area model + edge fitting)
