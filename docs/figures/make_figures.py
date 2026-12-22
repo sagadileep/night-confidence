@@ -41,12 +41,12 @@ b=T(36,50,'What the driver sees',24,w=600)+T(1164,49,'White ring: where the driv
 b+=scene(36,76,'1. Missed',('Alert grows and guides','the eyes to the cyclist'),(82,118,1.0,AMB,0),(186,96),AMB)+scene(324,76,'2. Seen',('Alert goes quiet if the','danger has not grown'),(82,118,1.0,'#c9a25a',0),(82,96))+scene(612,76,'3. Lost by the camera',('He stays as a ghost and','the cue comes back'),(30,140,1.5,AMB,1),(150,96),AMB)+scene(900,76,'4. No conflict possible',('He can no longer reach the','car: the memory is deleted'),None,(138,94))
 save('driver_view',1200,360,b,'Four steps: hazard missed and cue shown, hazard seen and cue quiet, hazard lost by the camera and kept as a ghost, memory deleted')
 # 3 progress
-b=T(36,50,'Progress',24,w=600);ms=[('Nov 2026','Concept and','first prototype','d'),('9 to 12 Dec','Perception: night,','thermal, animals','d'),('13 to 22 Dec','Simulation and','road-sight study','d'),('22 Dec','San Francisco film:','the full idea','d'),('Now','Test on many','unseen drives','n'),('Next','Real time and','driver study','p')]
+b=T(36,50,'Progress',24,w=600);ms=[('Nov 2026','Concept and','first prototype','d'),('9 to 12 Dec','Perception: night,','thermal, animals','d'),('13 to 22 Dec','Simulation and','road-sight study','d'),('22 Dec','San Francisco film,','memory exam passed','d'),('Now','Finding people','in the dark','n'),('Next','Real time and','driver study','p')]
 b+=f'<path d="M100 118H{100+4*200}" stroke="{BLUE}" stroke-width="4"/><path d="M{100+4*200} 118H1100" stroke="{LINE}" stroke-width="4" stroke-dasharray="8 7"/>'
 for i,(d,p,q,k) in enumerate(ms):
     x=100+i*200;b+=(f'<circle cx="{x}" cy="118" r="13" fill="{BLUE}"/><path d="M{x-6} 118L{x-1.5} 123L{x+6} 113" fill="none" stroke="#fff" stroke-width="2.6"/>' if k=='d' else f'<circle cx="{x}" cy="118" r="13" fill="{BG}" stroke="{BLUE if k=="n" else SOFT}" stroke-width="4"/>'+(f'<circle cx="{x}" cy="118" r="5" fill="{BLUE}"/>' if k=='n' else ''))
     b+=T(x,164,d,16,w=600,a='middle')+T(x,190,p,15,SOFT,a='middle')+T(x,211,q,15,SOFT,a='middle')
-save('progress',1200,240,b,'Progress: concept, perception, simulation and road study, all done; the San Francisco film shows the full idea; tests on many unseen drives are in work; real time and a driver study come next')
+save('progress',1200,240,b,'Progress: concept, perception, simulation and road study, all done; the San Francisco film shows the full idea; the memory passed a test on 50 unseen drives; finding people in the dark is in work; real time and a driver study come next')
 # 4 chart
 if len(sys.argv)>1:
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt

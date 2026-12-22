@@ -842,12 +842,21 @@ The rules and the pass mark are saved before the run: daylayer/memory_live/PROTO
 (45 people) they are equal: 0.40 m and 0.42 m, last seen place 0.85 m. So beating the last place is not enough; the memory must also hold against "straight on".
 On that drive 38 of 54 people who left the picture nearby were remembered at all; 16 were missed.
 
+## 22 December 2026 (evening): the memory passed its exam
+**Run:** memlive1 on Colab found the people in all 103 drives. The last step stopped because the download site blocked too many requests; it needed only labels, so it was finished here. Nothing was lost.
+**Practice (53 drives):** the film memory was 0.37 m off after 1 s. It braked people too much and mixed up neighbours. New version: 0.23 m, 121 instead of 104 of 145 people remembered.
+**Exam (50 sealed drives, once, after everything was saved):** 0.22 m, last seen place 1.07 m, "straight on" 0.23 m, all 105 people inside the marked area. All three pass marks reached.
+**Not solved:** in the dark only 6 of 24 people nearby were remembered (by day 83 of 112), and only 3 of the 105 scored people were in the dark. The memory is good; seeing people at night is the bottleneck.
+**Next:** thermal camera, because our own test found 93 % of nearby pedestrians at night with it, against 61 % with the normal camera.
+
 ## Next steps
 
 **Now**
 - [x] Public demo on PandaSet: day view, night comfort, improved memory and gaze cue on one San Francisco street
 - [ ] Put the improved memory into the viewer
-- [ ] Test the memory with the detector on many unseen drives, and with more cyclists
+- [x] Test the memory with the detector on many unseen drives (passed)
+- [ ] Test it with more people in the dark and more cyclists
+- [ ] Use the final memory in the film and the viewer
 - [ ] Dark country road with a thermal camera
 - [ ] Real-time speed
 - [ ] Real eye tracker, then a study with drivers

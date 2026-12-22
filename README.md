@@ -26,7 +26,7 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 |---|---|---|
 | **Day-view synthesis** | Takes daytime photos of the same road and warps them to what the driver would see right now. Tonight's real people and vehicles stay on top. | Works offline on two recorded streets |
 | **Hazard perception** | Finds, outlines and tracks people, cyclists, vehicles and animals. | Measured on public datasets |
-| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline, tested on labelled people and once with a live detector |
+| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline, passed a test on 50 unseen drives; weak in the dark |
 | **Time-to-conflict colours** | Yellow, then red, like a parking sensor. Each driver chooses when yellow and red start; red has a fixed safety minimum. | Works offline |
 | **Gaze-aware alerts** | If the driver has not looked at a hazard, a cue guides the eyes there. Once it is seen, the alert goes quiet, but only if the danger has not grown. | Logic works, eyes are simulated |
 | **Night-comfort rendering** | Dims and warms the day view, so it does not dazzle eyes that are used to the dark. | Works, not measured on a real display |
@@ -39,13 +39,14 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- Testing the memory with the detector on many drives it has never seen
+- Finding people in the dark earlier, with a thermal camera, so the memory has somebody to remember
+- Telling people apart who walk in groups
 - Cleaner posts, trees and pavement at the sides of the day view
 - More streets: four more San Francisco streets were driven by day and by night
 
 **Next**
 
-- A dark country road with a thermal camera
+- A full film on a dark country road
 - Real-time speed
 - A real eye tracker
 - A study with drivers
@@ -56,13 +57,16 @@ Every step, including the ones that failed, is in the [project diary](DIARY.md).
 
 ### Hazard memory: where is the person after the camera loses them?
 
-![Memory test: position error and hit rate over time](docs/figures/memory_test.png)
+![Exam: position error over time, and people remembered by day and in the dark](docs/figures/memory_exam.png)
 
-Two seconds after the camera loses someone, the improved memory still has the person inside its marked area in **95%** of cases (first version: 49%), and its best guess is off by 1.6 m (first version: 2.9 m).
+We tested this like an exam. The memory was improved on 53 practice drives, then fixed, and only then scored once on **50 drives it had never seen**. The rules were saved before.
 
-For people who are walking it beats simply keeping the last seen place (1.7 m against 2.3 m). For people who stand still, keeping the last place is still better (0.8 m against 1.3 m), and over everyone together too (1.1 m). The marked area is also large, about 42 m². Positions came from the dataset's labels with simulated camera noise, not from a live detector. Method: [daylayer/memory_test](daylayer/memory_test/README.md).
+- **One second after losing a person, the guess is typically 0.22 m off.** Keeping the last seen place gives 1.07 m (105 people).
+- All 105 people were inside the marked area, which is about 4 m² large.
+- A simple rule, "he keeps walking straight on", is just as close (0.23 m). What the memory adds is the marked area and a clear rule for when to forget.
+- **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why a thermal camera comes next.
 
-**With a real detector (the San Francisco film):** one second after the front camera lost them, 10 people were remembered with a typical error of **0.45 m**; keeping the last seen place gives 1.33 m. Distances came from the car's laser scanner. This is one drive, and one setting was changed after looking at it, so it is a first sign and not a proof. Details: [daylayer/v8](daylayer/v8/README.md).
+Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/README.md). Earlier test with simulated camera noise: [daylayer/memory_test](daylayer/memory_test/README.md).
 
 ### Seeing people and animals in the dark
 
@@ -96,7 +100,7 @@ So at many of these places, light was the shorter limit, not the shape of the ro
 - Nothing here runs live in a car. All views are calculated afterwards from recordings.
 - The day view has been built for two streets so far. Posts, trees and pavement at the sides can look bent or smeared.
 - The day view is made from old photos. New road works or a fallen tree would not be in it, so tonight's camera must always win.
-- The memory is a guess. It was hardly tested on cyclists, and only one person in the test came within 2 m of the car.
+- The memory is a guess. It was hardly tested on cyclists or in the dark, and only one person in the exam came within 2 m of the car.
 - The eye-tracking times are our own assumptions. Looking at someone does not always mean noticing them.
 - No drivers have tested it. We cannot say yet that it makes driving safer.
 

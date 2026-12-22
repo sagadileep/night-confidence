@@ -225,4 +225,4 @@ def fetch_labels(seqs,root):
                 b=L.z.read(n);os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'wb').write(b);return
             except Exception as e:L.__dict__.pop('z',None);err=e;time.sleep(min(2**k,20))
         raise RuntimeError(f'cannot download {n}: {err}')
-    with cf.ThreadPoolExecutor(12) as x:list(x.map(g,want))
+    with cf.ThreadPoolExecutor(3) as x:list(x.map(g,want))      # few at a time: the site blocks too many requests
