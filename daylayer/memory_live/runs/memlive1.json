@@ -1,0 +1,6 @@
+{
+ "run": "memlive1",
+ "purpose": "Find people in the front camera of all PandaSet drives, for the memory test with a real detector (PROTOCOL.md)",
+ "model": "yolo11l-seg.pt",
+ "ultralytics": "8.3+"
+}
