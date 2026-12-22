@@ -745,6 +745,16 @@ same scenery at night; Daydriex (Applied Sciences 2021) turns night frames into 
 So the basic idea is not new.
 **Next:** make sure nobody can vanish from the day view, and measure it.
 
+## 22 December 2026 (morning): study1 finished, all of NRW
+845 usable night pedestrian crash sites and 1,466 random spots on the same kind of roads.
+- **At the legal speed limit** the road itself gives a cautious warned driver enough distance in 87.4 % [85.7-89.0] of cases, automatic braking 97.4 %.
+- **At 100 km/h** it is 58.4 % and 89.9 % (typical braking driver 75.2 %).
+- **Headlights are the shorter limit:** with a 60 m headlight reach, in 83.6 % of cases at the legal limit the road is open far enough but the
+  headlights are not. At 80 m reach that drops to 32.0 %, so the result depends strongly on headlight reach.
+- **Crash places are not more hidden than other places:** odds ratio 0.86 [0.58-1.29], p = 0.47. Hidden bends and crests do not explain where these crashes happen.
+**Meaning:** seeing beyond the headlights matters more than the shape of the road. That supports the night-view idea, but does not prove it saves lives.
+The 198-site sample had been more optimistic (67 % and 94 % at 100 km/h); these full numbers replace it.
+
 ## Next steps
 
 - [x] Run the night training in Colab and compare before/after on the same 2,000 images
