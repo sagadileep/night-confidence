@@ -856,6 +856,11 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Weak:** rain (0 % and 4 %), and close by thermal did not help. Few drives, wide ranges.
 - **Found on the way:** the thermal camera is tilted about 3 degrees and the calibration file does not list it. One "night" drive was really a sunny day under a bridge; it was removed and this is written in the rules file.
 
+## 23 December 2026: rain learned, and a street with many people
+- **Rain run:** night rain 4 % before, 64 % after training with rain. The control without rain found 0 %. On dry nights the new detector alone is worse (54 % against 73 %), so old and new work together: rain 60 %, dry 72 %, all 71 %. Together was decided after seeing the result. Three rain drives only.
+- **Mistake on the way:** the save file was 112 MB and GitHub takes at most 100. It is now saved in pieces. The small test before had no such limit.
+- **Film:** thermal film rated 66 % (blurry, too few people). New one: bus stop and crossing, up to six people, sharper day pictures, a real 2-second gap covered by the memory.
+
 ## Next steps
 
 **Now**
@@ -865,9 +870,11 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [ ] Test it with more people in the dark and more cyclists
 - [ ] Use the final memory in the film and the viewer
 - [x] Dark road with a thermal camera (day view version 9)
-- [ ] Teach the thermal detector rain (run rain1 is ready: daylayer/thermal_rain), then count again
+- [x] Teach the thermal detector rain (run rain1)
+- [ ] Count again on night drives not used so far, more rain above all
+- [ ] One detector that is good in rain and dry (continue from the old one), so two are not needed
 - [ ] Radar in the rain
-- [ ] Busier dark road and a sharper picture in the thermal film (film rated 66 %)
+- [x] Busier dark road and a sharper picture (day view version 10)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed
 - [ ] Real eye tracker, then a study with drivers
