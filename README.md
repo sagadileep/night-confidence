@@ -6,6 +6,12 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 `Status: research prototype, runs offline, not for use on the road` · [Project diary](DIARY.md) · [Literature review](LITERATURE.md)
 
+[![Everything on one screen: the driver's view in the middle, every sensor around it](docs/cockpit.gif)](Night_Confidence_Cockpit.mp4)
+
+*The whole system on one screen, on real night recordings. In the middle what the driver sees, around it each sensor with its readings: normal camera, thermal camera, radar, memory, danger colour, driver's eyes (simulated) and wipers (simulated).*
+
+**[Watch the whole system (77 s)](Night_Confidence_Cockpit.mp4)** · [What is real and what is simulated](daylayer/cockpit/README.md)
+
 [![Rain at night: the joined system finds a person the normal camera hardly shows, and remembers them beside the car](docs/joined.gif)](Night_Confidence_Joined.mp4)
 
 *Everything joined, on a real recording from Korea. Thermal camera, normal camera, radar and memory work as one system. The person crossing in the rain is hardly visible in the normal camera.*
@@ -57,7 +63,7 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- More night drives as tests: other cars, other cities, more people
+- More night drives as tests: other cars, other cities, more people ([what we found](docs/NEXT_CAR.md))
 - Wet snow and dirt on the cameras, where the system still fails: a [camera shield with a small wiper](docs/CAMERA_SHIELD.md) (design idea)
 - Memory: fewer wrong places, better for people who walk
 
