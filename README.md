@@ -12,6 +12,12 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 **[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
 
+[![Rain at night: the thermal camera finds a cyclist, the radar finds the car behind the headlights](docs/rain_and_radar.gif)](Night_Confidence_Rain_and_Radar.mp4)
+
+*Night rain in Hamilton, Canada. The headlights of an oncoming car blind the normal camera. The thermal camera finds the cyclist from about 50 m, the radar hears the hidden car from 105 m and measures its speed.*
+
+**[Watch the rain film (58 s)](Night_Confidence_Rain_and_Radar.mp4)** · [How it was made and measured](daylayer/v11/README.md)
+
 ## The problem
 
 At night a driver sees about as far as the headlights reach. A normal camera struggles too: in our tests the same detector found 77% of nearby pedestrians by day and 58% at night. And a front camera forgets a person as soon as they leave its picture, even when they are still right beside the car.
@@ -155,6 +161,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 ## Data and credits
 
+- **Rain and radar film:** CMHT Autonomous Dataset, McMaster University (Zhang et al. 2025), CC0. Pictures are modified; number plates are blurred.
 - **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
 - **Detection tests:** BDD100K, Teledyne FLIR ADAS, KAIST and ZUT; sources are in the [eval](eval/RESULTS.md) documents.
 - **Day view:** first developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here.

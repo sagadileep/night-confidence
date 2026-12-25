@@ -871,6 +871,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Run rain2 finished:** the single detector finds 62 % in rain and 68 % on dry nights. Below our limit of 70 % dry, so it is **not** used. The pair stays (rain 60 %, dry 76 %, all 74 %).
 - **Test repaired:** 38 "false alarms" were real people without a label. Taken out for every detector alike.
 - **Hamilton people test:** no result, only one person is labelled correctly.
+- **Rain and radar film is on GitHub.** Every scene checked: plates blurred, no face can be recognised, licence CC0.
+- **Started: one joined system** (thermal, camera, radar, memory). Rules fixed before the first result: [daylayer/joined/RULES.md](daylayer/joined/RULES.md).
 
 ## Next steps
 
