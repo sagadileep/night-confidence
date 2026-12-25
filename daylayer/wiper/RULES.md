@@ -12,3 +12,15 @@
 - **Counted only in the pictures where a wiper moves:** share of labelled people the system knows (a) without a wiper, (b) with wiper and without memory, (c) with wiper and memory. Known means: an alarm, or for (c) also a remembered place, whose box overlaps the person by 0.3. Wiper start 0 s and 1 s, both counted.
 - **Passed** if with the blade, both wipers together, (c) is at most 5 points below (a), with at most 5 more false boxes in 100 pictures. Everything is reported.
 - **Not tested:** how well a real wiper cleans, streaks, vibration, and the gain from clean glass. The recorded drops stay in the pictures.
+
+---
+# Changed before any result was seen (25 December 2026, 19:05): Dileep's handover
+The first run was stopped before it was looked at. New idea by Dileep: the wipers take turns, and while one eye is wiped the open eye becomes the main eye. This replaces the comparison above.
+
+- **Version 1, together:** both wipers at the same moment, with memory. The bad example.
+- **Version 2, taking turns:** one second apart, with memory, nothing else changed.
+- **Version 3, handover:** taking turns, and where the blade covers a sensor, the system switches to weights in which this sensor does not count and the others count more. While the camera is wiped: thermal, radar, memory. While the thermal camera is wiped: normal camera, radar, memory. Afterwards back to normal.
+- The handover weights and their alarm limits are **learned on the ten old drives** by covering one sensor there, never on the drive being judged, at 1 false alarm in 10 pictures. No hand tuning on results.
+- Every version with the blade and with the harder "fully covered 0.3 s".
+- **Passed** if version 3 with the blade is at most 3 points below "no wiper", not worse than version 2, and has at most 5 more false boxes in 100 pictures than "no wiper". "No compromise" may only be said if that holds.
+- Also reported alone: the moments when the thermal camera is wiped, and the rain drives. These are the hard ones.
