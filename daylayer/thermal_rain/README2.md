@@ -1,5 +1,7 @@
 # One detector for rain and dry? Result of run rain2 (25 December 2026)
 
+> **Correction, 25 December 2026:** 35 of the 377 people on these ten drives are not in the thermal picture, 25 of them in no camera picture. They were counted as missed, so the percentages here are too low for every detector. Corrected numbers: [joined/README.md](../joined/README.md).
+
 Rules, written before each step: [RULES2.md](RULES2.md). Same ten night drives, 377 labelled people, 1 false alarm in 10 pictures.
 
 **The test was repaired first.** Many "false alarms" were real people without a label. The false alarms of all detectors were pooled, shuffled and judged without showing which detector they came from: 38 of 240 were clearly people and no longer count as false, for every detector alike ([unlabelled_people.json](unlabelled_people.json)). The judge was the AI assistant, not a second human.

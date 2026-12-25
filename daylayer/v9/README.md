@@ -12,6 +12,8 @@ Two people stand beside the road. The film made from it is not in this repositor
 This is one chosen road. The fair count is below.
 
 ## The fair count: 10 other night drives, 377 labelled people (DSERT-RoLL)
+> **Correction, 25 December 2026:** 35 of the 377 people on these ten drives are not in the thermal picture, 25 of them in no camera picture. They were counted as missed, so the percentages here are too low for every detector. Corrected numbers: [joined/README.md](../joined/README.md).
+
 Each detector may give the same number of false alarms, 1 in 10 pictures. Ranges in brackets: 95 %, resampling whole drives.
 
 | | People | Normal camera | Brightened | Thermal | Both together |

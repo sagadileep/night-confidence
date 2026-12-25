@@ -12,6 +12,12 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 **[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
 
+[![Rain at night: the joined system finds a person the normal camera hardly shows, and remembers them beside the car](docs/joined.gif)](Night_Confidence_Joined.mp4)
+
+*Everything joined, on a real recording from Korea. Thermal camera, normal camera, radar and memory work as one system. The person crossing in the rain is hardly visible in the normal camera.*
+
+**[Watch the joined film (48 s)](Night_Confidence_Joined.mp4)** · [How it was measured](daylayer/joined/README.md)
+
 [![Rain at night: the thermal camera finds a cyclist, the radar finds the car behind the headlights](docs/rain_and_radar.gif)](Night_Confidence_Rain_and_Radar.mp4)
 
 *Night rain in Hamilton, Canada. The headlights of an oncoming car blind the normal camera. The thermal camera finds the cyclist from about 50 m, the radar hears the hidden car from 105 m and measures its speed.*
@@ -73,6 +79,7 @@ We tested this like an exam. The memory was improved on 53 practice drives, then
 - **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why the thermal camera was added next.
 - **Thermal camera added (22 December).** On a dark road in Seoul the normal camera found two people in 0 of 83 pictures, the thermal camera in 68, from about 65 m. On ten other night drives it found 63% of people up to 60 m, the normal camera 37%. In rain both failed at first ([v9](daylayer/v9/README.md)).
 - **Rain learned (23 December).** After training with rain, the thermal camera finds 60% of people in night rain (before: 4%) and still 76% on dry nights (as before; test repaired on 25 December, see [details](daylayer/thermal_rain/README2.md)), with the old and the new detector together. Only three rain drives, so this needs new ones ([rain](daylayer/thermal_rain/README.md)).
+- **Everything joined (25 December).** Thermal camera, normal camera, radar and memory together find 86% of people on ten night drives, the best part alone 81%. In rain 80% (only 45 labelled moments), the normal camera 0%. On the way we found an error in our own test: some counted people were in no thermal picture, so the older numbers on these drives were too low. [Details](daylayer/joined/README.md).
 
 Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/README.md). Earlier test with simulated camera noise: [daylayer/memory_test](daylayer/memory_test/README.md).
 
@@ -161,6 +168,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 ## Data and credits
 
+- **Joined film and the ten-drive tests:** DSERT-RoLL (Jeong et al.), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures are modified.
 - **Rain and radar film:** CMHT Autonomous Dataset, McMaster University (Zhang et al. 2025), CC0. Pictures are modified; number plates are blurred.
 - **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
 - **Detection tests:** BDD100K, Teledyne FLIR ADAS, KAIST and ZUT; sources are in the [eval](eval/RESULTS.md) documents.

@@ -873,6 +873,10 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Hamilton people test:** no result, only one person is labelled correctly.
 - **Rain and radar film is on GitHub.** Every scene checked: plates blurred, no face can be recognised, licence CC0.
 - **Started: one joined system** (thermal, camera, radar, memory). Rules fixed before the first result: [daylayer/joined/RULES.md](daylayer/joined/RULES.md).
+- **Joined system tested, passed:** thermal, normal camera, radar and memory together find 86 % of people (rain 80 %, dry 87 %), the best part alone 81 % (73 %, 82 %), same false alarms. Radar and memory help, the normal camera brought nothing extra. The gain could still partly be luck (range about 0 to 12 points).
+- **Error found in our own test:** 35 of 377 people were not in the thermal picture and were counted as missed. Corrected, old pages marked.
+- **Memory beside the car:** right place in 20 of 35 moments; false memories cut from 246 to 61 (the first version had 24 of 35).
+- **Joined film made** from a rain drive and a dry drive (CC BY 4.0), on GitHub.
 
 ## Next steps
 
@@ -888,7 +892,9 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [x] One detector for rain and dry: tried (rain2), missed the limit, the pair stays
 - [x] Exam on the Hamilton night rain: no result, too few correct labels
 - [x] Radar in the rain (version 11)
-- [ ] Radar: count false alarms, then join it with thermal and memory
+- [x] Join radar, thermal, normal camera and memory (daylayer/joined)
+- [ ] Memory: fewer false memories, better distance for people who walk
+- [ ] Exam of the joined system on night drives never used before
 - [x] Busier dark road and a sharper picture (day view version 10)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed

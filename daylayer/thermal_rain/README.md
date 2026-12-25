@@ -1,5 +1,7 @@
 # Teaching the thermal detector rain: result of run rain1 (23 December 2026)
 
+> **Correction, 25 December 2026:** 35 of the 377 people on these ten drives are not in the thermal picture, 25 of them in no camera picture. They were counted as missed, so the percentages here are too low for every detector. Corrected numbers: [joined/README.md](../joined/README.md).
+
 Ten night drives, 377 labelled people up to 60 m, 1 false alarm in 10 pictures for every row. Rules written before the run: [RULES.md](RULES.md).
 
 | | Rain (55 people) | Dry (322) | All (377) | 30 to 60 m (201) |
