@@ -4,14 +4,14 @@ import sys, os, json, time, pickle, numpy as np, concurrent.futures as cf; from 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-lg = Q.lg
+lg = Q.lg; NAMES = ('old', 'rain')                        # thermal detectors; join3.py adds the taught one
 
 
 def candidates(A, G, k):
     G = Geometry(G.f, G.mid, G.v0, G.roll, G.k, G.turn).moment(A.vs(k)); im = A.thermal(k).astype(np.float32); R = A.radar(k); D = {n: A.D[n][k] for n in A.D}; p = lambda a: float(a.mean()) if a.size else 0.; s = lambda a: float(a.std()) if a.size else 0.
     rgb = cv2.imread(os.path.join(A.root, 'cam_stereo_left_lut', k + '.png'), cv2.IMREAD_REDUCED_GRAYSCALE_4).astype(np.float32); T = np.array([G.body_th(np.array([x, y, .3])) for x, y, *_ in R]).reshape(-1, 3); sd = float(np.log(im[125:375].std() + 1)); car = [[q, b] for q, c, *b in D['cam'] if c > 1 and q >= .3]
     H_ = []                                              # thermal finds of both detectors
-    for q, n, b in sorted([(q, n, b) for n in ('old', 'rain') for q, c, *b in D[n] if q >= .03], reverse=True):
+    for q, n, b in sorted([(q, n, b) for n in NAMES for q, c, *b in D[n] if q >= .03], reverse=True):
         m = next((c for c in H_ if iou(b, c['b']) > .5), None)
         if m: m[n] = max(m.get(n, 0), q)
         else: H_.append({'b': b, n: q})
@@ -38,9 +38,10 @@ def candidates(A, G, k):
 
 
 def feat(c, use):
-    a, b = lg(c.get('old', 0)), lg(c.get('rain', 0)); t = float('old' in c or 'rain' in c); f = [a, b, max(a, b), t, a * (c['sd'] - 3), b * (c['sd'] - 3), np.log(c['z']), max(a, b) * (np.log(c['z']) - 3.4), c['tall'], c['heat'] * t, np.log((c['b'][2] - c['b'][0]) / max(c['b'][3] - c['b'][1], 1)), c['edge']]
+    a, b = lg(c.get('old', 0)), lg(c.get('rain', 0)); t = float(any(n in c for n in NAMES)); w = lg(c.get('new', 0)) if 'new' in NAMES else -99.; f = [a, b, max(a, b, w), t, a * (c['sd'] - 3), b * (c['sd'] - 3), np.log(c['z']), max(a, b, w) * (np.log(c['z']) - 3.4), c['tall'], c['heat'] * t, np.log((c['b'][2] - c['b'][0]) / max(c['b'][3] - c['b'][1], 1)), c['edge']]
+    if 'new' in NAMES: f += [w, w * (c['sd'] - 3)]
     if 'cam' in use: k = lg(c.get('cam', 0)); f += [k, float('cam' in c), c['incar'], c['both'], k * (np.log(c['z']) - 3.4), max(k, 0), c['beside'] * (1 - c['both'])]
-    if 'light' in use: d = 3.5 - c['light']; k = lg(c.get('cam', 0)); f += [d, c['rough'], d * k, d * max(a, b), c['rough'] * k, c['all']]
+    if 'light' in use: d = 3.5 - c['light']; k = lg(c.get('cam', 0)); f += [d, c['rough'], d * k, d * max(a, b, w), c['rough'] * k, c['all']]
     if 'radar' in use: f += [np.log1p(c['nr']), np.log1p(c['nm']), c['pw'], float(c['nm'] > 0)]
     return f
 

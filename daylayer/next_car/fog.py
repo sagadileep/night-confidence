@@ -40,7 +40,7 @@ class Data:
                 for l in open(os.path.join(lists, q + '.txt')).read().split(): s.when.setdefault(l.replace(',', '_'), w)
         T = {f.split('.')[0]: f for f in os.listdir(os.path.join(root, 'fir_axis'))}; lr = {k[:19] for k, w in s.when.items() if w == 'learn'}; s.T = T
         s.keys = sorted(k for k, w in s.when.items() if k in T and (w == 'learn' or k[:19] not in lr))
-        s.D = {n: dict(json.loads(l) for l in open(os.path.join(found, n + '.jsonl')) if l.endswith('\n')) for n in ('old', 'rain', 'cam') if os.path.exists(os.path.join(found, n + '.jsonl'))}
+        s.D = {n: dict(json.loads(l) for l in open(os.path.join(found, n + '.jsonl')) if l.endswith('\n')) for n in ('old', 'rain', 'cam', 'new') if os.path.exists(os.path.join(found, n + '.jsonl'))}
     def thermal(s, k): return cv2.imread(os.path.join(s.root, 'fir_axis', s.T[k]), 0)
     def vs(s, k):                                        # speed x steering wheel, 0 if not recorded
         n = [f'filtered_relevant_can_data/can_body_{d}/{k}.json' for d in ('basic', 'chassis')]
