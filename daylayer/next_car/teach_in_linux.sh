@@ -9,6 +9,8 @@ main() {
   if [ ! -f "$E/ok" ]; then
     echo "Installing the teaching tools, about 3 GB, only the first time ..."
     export DEBIAN_FRONTEND=noninteractive
+    # new Ubuntu keeps /tmp in memory, too small for these files: use the disk instead
+    export TMPDIR=/root/nc_tmp; mkdir -p "$TMPDIR"; df -h /tmp "$TMPDIR" | cat
     apt-get update -qq && apt-get install -y -qq python3-venv libgl1 >/dev/null || return 1
     apt-get install -y -qq libglib2.0-0t64 >/dev/null 2>&1 || apt-get install -y -qq libglib2.0-0 >/dev/null || return 1
     python3 -m venv "$E" && "$E/bin/pip" install --disable-pip-version-check --progress-bar off torch==2.9.1 torchvision==0.24.1 ultralytics==8.4.256 || return 1
