@@ -861,6 +861,14 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Mistake on the way:** the save file was 112 MB and GitHub takes at most 100. It is now saved in pieces. The small test before had no such limit.
 - **Film:** thermal film rated 66 % (blurry, too few people). New one: bus stop and crossing, up to six people, sharper day pictures, a real 2-second gap covered by the memory.
 
+## 25 December 2026: rain, headlights and radar
+- Crossing film rated **70 %** (45, 50, 61, 66, 70).
+- **New recordings:** Hamilton, Canada, night rain, with radar, free to use and show (CC0).
+- **Film:** a cyclist lost in headlight glare: thermal finds him from about 50 m, the normal camera steadily only from about 18 m. Radar follows the oncoming car from 105 m.
+- **Radar in rain:** 95 % of labelled cars up to 40 m (luck 30 %, dry 98 %), speed typically 0.6 km/h off.
+- **Weak:** one chosen street, few labelled people, radar false alarms not counted, no day picture of this street.
+- **Run rain2** (one detector for rain and dry) started.
+
 ## Next steps
 
 **Now**
@@ -874,7 +882,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [ ] Count again on night drives not used so far, more rain above all
 - [ ] One detector that is good in rain and dry (run rain2 is ready: daylayer/thermal_rain)
 - [ ] Exam on the Hamilton night rain (new country, new car; laser, radar, thermal; CC0, may be shown)
-- [ ] Radar in the rain
+- [x] Radar in the rain (version 11)
+- [ ] Radar: count false alarms, then join it with thermal and memory
 - [x] Busier dark road and a sharper picture (day view version 10)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed
