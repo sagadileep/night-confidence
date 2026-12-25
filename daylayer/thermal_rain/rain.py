@@ -119,7 +119,7 @@ def join(keep, arm, dst):
     return True
 
 
-def train(arm, data, keep, save, rounds=ROUNDS, size=SIZE, batch=16, device=0, every=2):
+def train(arm, data, keep, save, rounds=ROUNDS, size=SIZE, batch=16, device=0, every=2, start='yolov8s.pt', more=None):
     """keep: folder that is saved to GitHub. Continues from this Colab session if it is still there, else from GitHub."""
     from ultralytics import YOLO
     done, last = os.path.join(keep, f'{arm}.pt'), os.path.join(os.path.abspath('runs_rain'), arm, 'weights', 'last.pt')
@@ -133,14 +133,21 @@ def train(arm, data, keep, save, rounds=ROUNDS, size=SIZE, batch=16, device=0, e
     if os.path.exists(last) or join(keep, arm, last):
         print(f'{arm}: continuing the training that was started'); m = YOLO(last); m.add_callback('on_model_save', cb); m.train(resume=True)
     else:
-        m = YOLO('yolov8s.pt'); m.add_callback('on_model_save', cb)
+        m = YOLO(start); m.add_callback('on_model_save', cb)
         m.train(data=os.path.join(data, arm + '.yaml'), epochs=rounds, imgsz=size, batch=batch, device=device, cos_lr=True, close_mosaic=4, patience=0, seed=1,
-                hsv_h=0, hsv_s=0, hsv_v=.3, project=os.path.abspath('runs_rain'), name=arm, exist_ok=True, workers=2, plots=False)
+                hsv_h=0, hsv_s=0, hsv_v=.3, project=os.path.abspath('runs_rain'), name=arm, exist_ok=True, workers=2, plots=False, **(more or {}))
     f = str(m.trainer.last)
     from ultralytics.utils.torch_utils import strip_optimizer
     shutil.copy(f, done); strip_optimizer(done)
     for p in glob.glob(os.path.join(keep, f'{arm}_last*')): os.remove(p)
     shutil.copy(os.path.join(os.path.dirname(os.path.dirname(f)), 'results.csv'), os.path.join(keep, f'{arm}_rounds.csv')); save(f'{arm} finished'); return done
+
+
+def one(data):
+    """arm C: same pictures as B, but it keeps the 80 names of the old detector (0 person, 1 bicycle, 2 car), so nothing it knows is thrown away"""
+    from ultralytics import YOLO
+    n = YOLO(os.path.join(HERE, 'start.pt')).names; y = open(os.path.join(data, 'B.yaml')).read(); y = y[:y.index('names:')] + f'names: {[n[k] for k in range(len(n))]}\n'
+    open(os.path.join(data, 'C.yaml'), 'w').write(y)
 
 
 def detect(weights, root, step=3, device=0):

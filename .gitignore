@@ -4,3 +4,5 @@ output*.mp4
 .venv/
 weights/
 !daylayer/thermal_rain/results/**/B.pt
+!daylayer/thermal_rain/start.pt
+!daylayer/thermal_rain/results/**/C.pt

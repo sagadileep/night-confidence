@@ -872,7 +872,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [x] Dark road with a thermal camera (day view version 9)
 - [x] Teach the thermal detector rain (run rain1)
 - [ ] Count again on night drives not used so far, more rain above all
-- [ ] One detector that is good in rain and dry (continue from the old one), so two are not needed
+- [ ] One detector that is good in rain and dry (run rain2 is ready: daylayer/thermal_rain)
+- [ ] Exam on the Hamilton night rain (new country, new car; laser, radar, thermal; CC0, may be shown)
 - [ ] Radar in the rain
 - [x] Busier dark road and a sharper picture (day view version 10)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
