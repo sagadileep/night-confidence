@@ -40,3 +40,7 @@ Detectors still frozen. Only the few weights that join the sensors are learned o
 - One try. Errors in our own code may be repaired; if a result was already seen, both results are reported.
 
 **Not tested here:** memory, tracking and warning time, because these are single pictures.
+
+## Added before any detector ran on these pictures
+- Our own counting program was first tried on made-up data with a known answer. It showed that the thermal pair could fall to 0 % by ties (many finds with exactly the same strength), which would have let test 1 pass for free. Repaired: at equal strength the stronger single find comes first.
+- "Best thermal pair" in test 2 means the better of two: as set up on the Korean drives, or set up again on the learning part of this car.
