@@ -884,6 +884,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Dileep's handover tested:** wipers take turns, the open eye takes over. Virtual wiper on 16 night drives: 77 % of people known while a wiper moves, 79 % without wiper, 74 % if both are wiped together. False boxes the same (9.6 and 9.5 in 100 pictures). First count failed on false boxes, then repaired. Taking turns brings most; the handover helps mainly when the thermal camera is completely covered. [daylayer/wiper](daylayer/wiper/README.md). Film made.
 - **Film "the whole system on one screen"** (Dileep's idea): driver's view in the middle, seven windows with real readings around it, rain, snow and dry night. Shown distance checked against the labels: typically 0.2 to 0.6 m off. A distance bug in the display was found and fixed by this check. [daylayer/cockpit](daylayer/cockpit/README.md)
 - **Another car:** best match is "Seeing Through Fog" (Ulm, northern Europe) with thermal, radar and labelled people. Needs a registration by Dileep. [docs/NEXT_CAR.md](docs/NEXT_CAR.md)
+- **Fast-car film** on the same screen, 25 to 70 km/h: stop line, every vehicle with distance and speed, first sight. Vehicle speed typically 0.4 to 2.1 km/h off, person distance 1.7 to 2.5 m, first second rough. Three errors found by checking and corrected (own speed in snow, people too tall in the heat picture, distance at speed).
+- **Access to "Seeing Through Fog"** received by Dileep. Program written that fetches only the night pictures out of 580 GB: [daylayer/next_car](daylayer/next_car/README.md).
 
 ## Next steps
 
@@ -903,7 +905,7 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [ ] Memory: fewer false memories, better distance for people who walk
 - [x] Exam of the joined system on night drives never used before (passed)
 - [ ] Night exam with another car and another city (Seeing Through Fog, waiting for access)
-- [ ] Test the steadier memory of the one-screen film on all drives
+- [ ] Test the steadier memory of the one-screen film on all drives, with the corrected distances
 - [x] Camera shield: virtual wiper with handover tested
 - [ ] Handover only when the thermal camera is wiped, then count on new drives
 - [x] Busier dark road and a sharper picture (day view version 10)

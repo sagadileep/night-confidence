@@ -1,0 +1,149 @@
+{
+ "Heavy rain": {
+  "person_seen": [
+   1.9,
+   15.6,
+   26
+  ],
+  "person_remembered": [
+   0.1,
+   0.3,
+   3
+  ],
+  "vehicle_distance": [
+   1.6,
+   1.9,
+   78
+  ],
+  "vehicle_speed_km_h": [
+   0.4,
+   0.7,
+   78
+  ],
+  "first": {
+   "1": {
+    "picture": 43,
+    "shown": 51,
+    "label": null,
+    "camera": null,
+    "km_h": 58,
+    "stop": 42
+   }
+  }
+ },
+ "Dry night, fast road": {
+  "person_seen": [
+   1.6,
+   4.1,
+   35
+  ],
+  "person_remembered": null,
+  "vehicle_distance": [
+   2.0,
+   2.2,
+   73
+  ],
+  "vehicle_speed_km_h": [
+   1.4,
+   2.2,
+   73
+  ],
+  "first": {
+   "3": {
+    "picture": 51,
+    "shown": 16,
+    "label": 18,
+    "camera": null,
+    "km_h": 68,
+    "stop": 45
+   },
+   "5": {
+    "picture": 88,
+    "shown": 85,
+    "label": 49,
+    "camera": null,
+    "km_h": 69,
+    "stop": 46
+   }
+  }
+ },
+ "Heavy snow, fast road": {
+  "person_seen": null,
+  "person_remembered": null,
+  "vehicle_distance": [
+   2.0,
+   5.5,
+   342
+  ],
+  "vehicle_speed_km_h": [
+   2.1,
+   5.5,
+   334
+  ],
+  "first": {}
+ },
+ "Light rain": {
+  "person_seen": [
+   2.5,
+   9.6,
+   31
+  ],
+  "person_remembered": [
+   1.6,
+   1.7,
+   10
+  ],
+  "vehicle_distance": [
+   1.4,
+   1.8,
+   176
+  ],
+  "vehicle_speed_km_h": [
+   0.4,
+   1.4,
+   163
+  ],
+  "first": {
+   "1": {
+    "picture": 33,
+    "shown": 45,
+    "label": 32,
+    "camera": null,
+    "km_h": 25,
+    "stop": 12
+   },
+   "3": {
+    "picture": 48,
+    "shown": 74,
+    "label": null,
+    "camera": null,
+    "km_h": 28,
+    "stop": 14
+   },
+   "5": {
+    "picture": 57,
+    "shown": 61,
+    "label": null,
+    "camera": null,
+    "km_h": 29,
+    "stop": 15
+   },
+   "7": {
+    "picture": 58,
+    "shown": 63,
+    "label": null,
+    "camera": null,
+    "km_h": 29,
+    "stop": 15
+   },
+   "8": {
+    "picture": 108,
+    "shown": 49,
+    "label": null,
+    "camera": null,
+    "km_h": 37,
+    "stop": 20
+   }
+  }
+ }
+}

@@ -10,7 +10,11 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 *The whole system on one screen, on real night recordings. In the middle what the driver sees, around it each sensor with its readings: normal camera, thermal camera, radar, memory, danger colour, driver's eyes (simulated) and wipers (simulated).*
 
-**[Watch the whole system (77 s)](Night_Confidence_Cockpit.mp4)** · [What is real and what is simulated](daylayer/cockpit/README.md)
+**[Watch the whole system (77 s)](Night_Confidence_Cockpit.mp4)** · **[The same at up to 70 km/h (76 s)](Night_Confidence_Cockpit_Fast.mp4)** · [What is real and what is simulated](daylayer/cockpit/README.md)
+
+[![At speed in heavy snow: both cameras almost blind, the radar still has every vehicle](docs/cockpit_fast.gif)](Night_Confidence_Cockpit_Fast.mp4)
+
+*60 km/h in heavy snow. Both cameras are almost blind, the radar still gives every vehicle with distance and speed. White line: here we would stand if we braked now.*
 
 [![Rain at night: the joined system finds a person the normal camera hardly shows, and remembers them beside the car](docs/joined.gif)](Night_Confidence_Joined.mp4)
 
