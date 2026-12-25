@@ -12,3 +12,6 @@ Wanted: night, thermal camera, radar, labelled people, another car and another p
 **Choice: Seeing Through Fog.** It is the only one found with thermal camera, radar and labelled people from another car.
 
 Limits: mostly single pictures, not drives, so finding people can be tested, memory hardly. Its pictures may not appear on this page or in our films, only our numbers.
+
+
+**Done:** access received, tested on 25 December 2026. [Result](../daylayer/next_car/RESULT.md)

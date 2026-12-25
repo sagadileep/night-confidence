@@ -67,7 +67,8 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- More night drives as tests: other cars, other cities, more people ([what we found](docs/NEXT_CAR.md))
+- Teach the thermal detectors other thermal cameras: on [another car](daylayer/next_car/RESULT.md) they still find too few people
+- The repaired joining on all earlier night drives
 - Wet snow and dirt on the cameras, where the system still fails: a [camera shield with a small wiper](docs/CAMERA_SHIELD.md) (design idea)
 - Memory: fewer wrong places, better for people who walk
 
@@ -90,6 +91,16 @@ Every step, including the ones that failed, is in the [project diary](DIARY.md).
 | **Everything joined** | **66%** | **3** |
 
 Rules published before, alarm limits fixed before, one try. With equally many false alarms for all it is 70% against 55%. Only 11 different people, all snow drives from one night. [All numbers and limits](daylayer/joined/NIGHT_EXAM.md)
+
+### Another car, another country: 4,437 night moments with fog and snow
+
+| People found, 1 false alarm in 10 pictures | Clear | Light fog | Dense fog | Snow | All |
+|---|---|---|---|---|---|
+| Normal camera alone | 67% | 70% | 82% | 81% | 75% |
+| Everything joined, first try | 64% | 63% | 70% | 75% | 70% |
+| **Everything joined, repaired** | **78%** | **76%** | **85%** | **86%** | **81%** |
+
+The first try failed: people close together were melted into one. The repaired version passed, but the test had been counted once before, so this is weaker proof. On this car nearly all of the gain comes from judging the camera's finds better, not from the thermal camera. [All numbers and limits](daylayer/next_car/RESULT.md)
 
 ### Rain and dry nights: ten drives
 

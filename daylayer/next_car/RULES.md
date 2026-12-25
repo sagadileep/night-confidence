@@ -64,3 +64,5 @@ Measuring the lens on the learning part showed that thermal and normal camera do
 
 **Rules for the second test, written before its result:** version "everything" (both thermal detectors, normal camera, light, radar), weights from the learning part, one try on the test part. Same pass marks as test 2: at least 3 points better than the normal camera alone, and in no weather more than 1 point worse. In addition by place (city, outside) and for the darkest pictures (darkest third, limit from the learning part).
 **This is weaker proof than a first try:** the test part had been counted once before. Nothing was chosen with it, but the repair was made because of its result.
+
+**Result of the second test:** passed, 81.4 % against 75.0 %. Control added after seeing it: the same without the thermal camera, 81.0 %. [All numbers](RESULT.md)

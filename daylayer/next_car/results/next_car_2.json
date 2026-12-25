@@ -1,0 +1,417 @@
+{
+ "normal camera alone": {
+  "all": [
+   75.0,
+   5286
+  ],
+  "0-15 m": [
+   87.4,
+   446
+  ],
+  "15-30 m": [
+   83.5,
+   1289
+  ],
+  "30-60 m": [
+   70.3,
+   3551
+  ],
+  "clear": [
+   66.6,
+   2109
+  ],
+  "light fog": [
+   69.9,
+   618
+  ],
+  "dense fog": [
+   81.7,
+   230
+  ],
+  "snow": [
+   80.8,
+   2329
+  ],
+  "city": [
+   71.3,
+   4657
+  ],
+  "outside the city": [
+   83.8,
+   629
+  ],
+  "darkest pictures": [
+   66.6,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   68.3,
+   0.048
+  ]
+ },
+ "thermal only": {
+  "all": [
+   48.4,
+   5286
+  ],
+  "0-15 m": [
+   34.1,
+   446
+  ],
+  "15-30 m": [
+   56.7,
+   1289
+  ],
+  "30-60 m": [
+   47.3,
+   3551
+  ],
+  "clear": [
+   44.1,
+   2109
+  ],
+  "light fog": [
+   43.4,
+   618
+  ],
+  "dense fog": [
+   68.3,
+   230
+  ],
+  "snow": [
+   51.4,
+   2329
+  ],
+  "city": [
+   43.6,
+   4657
+  ],
+  "outside the city": [
+   66.5,
+   629
+  ],
+  "darkest pictures": [
+   47.7,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   37.0,
+   0.056
+  ]
+ },
+ "+ camera": {
+  "all": [
+   81.4,
+   5286
+  ],
+  "0-15 m": [
+   83.9,
+   446
+  ],
+  "15-30 m": [
+   86.0,
+   1289
+  ],
+  "30-60 m": [
+   79.5,
+   3551
+  ],
+  "clear": [
+   77.5,
+   2109
+  ],
+  "light fog": [
+   77.7,
+   618
+  ],
+  "dense fog": [
+   86.5,
+   230
+  ],
+  "snow": [
+   85.2,
+   2329
+  ],
+  "city": [
+   79.0,
+   4657
+  ],
+  "outside the city": [
+   88.1,
+   629
+  ],
+  "darkest pictures": [
+   77.8,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   73.9,
+   0.037
+  ]
+ },
+ "+ camera + radar": {
+  "all": [
+   81.4,
+   5286
+  ],
+  "0-15 m": [
+   85.4,
+   446
+  ],
+  "15-30 m": [
+   85.7,
+   1289
+  ],
+  "30-60 m": [
+   79.3,
+   3551
+  ],
+  "clear": [
+   77.5,
+   2109
+  ],
+  "light fog": [
+   76.4,
+   618
+  ],
+  "dense fog": [
+   87.0,
+   230
+  ],
+  "snow": [
+   85.1,
+   2329
+  ],
+  "city": [
+   79.0,
+   4657
+  ],
+  "outside the city": [
+   88.9,
+   629
+  ],
+  "darkest pictures": [
+   76.9,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   74.3,
+   0.037
+  ]
+ },
+ "+ camera + light": {
+  "all": [
+   81.8,
+   5286
+  ],
+  "0-15 m": [
+   84.1,
+   446
+  ],
+  "15-30 m": [
+   86.2,
+   1289
+  ],
+  "30-60 m": [
+   79.9,
+   3551
+  ],
+  "clear": [
+   78.6,
+   2109
+  ],
+  "light fog": [
+   75.7,
+   618
+  ],
+  "dense fog": [
+   83.0,
+   230
+  ],
+  "snow": [
+   86.3,
+   2329
+  ],
+  "city": [
+   80.0,
+   4657
+  ],
+  "outside the city": [
+   84.4,
+   629
+  ],
+  "darkest pictures": [
+   77.9,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   74.7,
+   0.037
+  ]
+ },
+ "everything": {
+  "all": [
+   81.4,
+   5286
+  ],
+  "0-15 m": [
+   84.8,
+   446
+  ],
+  "15-30 m": [
+   86.4,
+   1289
+  ],
+  "30-60 m": [
+   79.2,
+   3551
+  ],
+  "clear": [
+   78.3,
+   2109
+  ],
+  "light fog": [
+   75.6,
+   618
+  ],
+  "dense fog": [
+   85.2,
+   230
+  ],
+  "snow": [
+   85.8,
+   2329
+  ],
+  "city": [
+   79.6,
+   4657
+  ],
+  "outside the city": [
+   85.7,
+   629
+  ],
+  "darkest pictures": [
+   76.7,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   74.7,
+   0.039
+  ]
+ },
+ "without camera": {
+  "all": [
+   47.7,
+   5286
+  ],
+  "0-15 m": [
+   42.2,
+   446
+  ],
+  "15-30 m": [
+   57.2,
+   1289
+  ],
+  "30-60 m": [
+   44.9,
+   3551
+  ],
+  "clear": [
+   44.4,
+   2109
+  ],
+  "light fog": [
+   41.4,
+   618
+  ],
+  "dense fog": [
+   74.8,
+   230
+  ],
+  "snow": [
+   50.7,
+   2329
+  ],
+  "city": [
+   42.8,
+   4657
+  ],
+  "outside the city": [
+   67.9,
+   629
+  ],
+  "darkest pictures": [
+   47.1,
+   815
+  ],
+  "real car: people found, false alarms per picture": [
+   34.6,
+   0.046
+  ]
+ },
+ "found by luck": {
+  "everything": [
+   7.7,
+   5158
+  ],
+  "normal camera alone": [
+   6.7,
+   5158
+  ]
+ },
+ "gain": {
+  "everything minus normal camera alone": [
+   6.4,
+   [
+    4.6,
+    8.5
+   ]
+  ],
+  "everything minus thermal only": [
+   33.0,
+   [
+    30.2,
+    35.9
+   ]
+  ],
+  "everything minus + camera": [
+   0.0,
+   [
+    -1.2,
+    1.0
+   ]
+  ],
+  "+ camera + light minus + camera": [
+   0.4,
+   [
+    -0.8,
+    1.2
+   ]
+  ],
+  "+ camera + radar minus + camera": [
+   0.0,
+   [
+    -0.7,
+    0.4
+   ]
+  ]
+ },
+ "passed": {
+  "3 points better": true,
+  "no weather more than 1 point worse": {
+   "clear": true,
+   "light fog": true,
+   "dense fog": true,
+   "snow": true
+  }
+ },
+ "pictures": {
+  "clear": 1265,
+  "light fog": 417,
+  "dense fog": 315,
+  "snow": 2440,
+  "city": 2841,
+  "outside the city": 1596,
+  "darkest pictures": 731
+ }
+}

@@ -887,6 +887,9 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Fast-car film** on the same screen, 25 to 70 km/h: stop line, every vehicle with distance and speed, first sight. Vehicle speed typically 0.4 to 2.1 km/h off, person distance 1.7 to 2.5 m, first second rough. Three errors found by checking and corrected (own speed in snow, people too tall in the heat picture, distance at speed).
 - **Access to "Seeing Through Fog"** received by Dileep. Program written that fetches only the night pictures out of 580 GB: [daylayer/next_car](daylayer/next_car/README.md).
 
+- **Test on another car** ("Seeing Through Fog", northern Europe, 4,437 night moments, 5,286 people). Nothing learned: joined 51%, thermal pair 40%, passed. Set up for this car: joined 70%, normal camera alone 75%, **failed**. Reason: people close together were melted into one find. Repaired on the learning part: **81% against 75%, passed**, in every weather. Control without the thermal camera: 81.0%, so here the thermal camera adds almost nothing. [All numbers](daylayer/next_car/RESULT.md)
+- Found on the way: the two cameras of this car are not in step. Corrected from speed and steering, same allowance for every method, luck check added.
+
 ## Next steps
 
 **Now**

@@ -1,0 +1,693 @@
+{
+ "one thermal detector (old)": {
+  "all": [
+   42.4,
+   5286
+  ],
+  "people_0_15": [
+   31.4,
+   446
+  ],
+  "people_15_30": [
+   49.1,
+   1289
+  ],
+  "people_30_60": [
+   41.3,
+   3551
+  ],
+  "not_covered": [
+   50.1,
+   3652
+  ],
+  "limit": 0.691,
+  "clear": [
+   40.8,
+   2109
+  ],
+  "clear same limit": [
+   46.8,
+   2109,
+   0.172
+  ],
+  "light fog": [
+   38.8,
+   618
+  ],
+  "light fog same limit": [
+   40.1,
+   618,
+   0.108
+  ],
+  "dense fog": [
+   36.1,
+   230
+  ],
+  "dense fog same limit": [
+   33.5,
+   230,
+   0.016
+  ],
+  "snow": [
+   43.5,
+   2329
+  ],
+  "snow same limit": [
+   39.8,
+   2329,
+   0.072
+  ],
+  "limit from learning part": [
+   30.9,
+   5286,
+   0.045
+  ]
+ },
+ "one thermal detector (rain)": {
+  "all": [
+   37.7,
+   5286
+  ],
+  "people_0_15": [
+   29.8,
+   446
+  ],
+  "people_15_30": [
+   42.3,
+   1289
+  ],
+  "people_30_60": [
+   37.0,
+   3551
+  ],
+  "not_covered": [
+   44.9,
+   3652
+  ],
+  "limit": 0.469,
+  "clear": [
+   35.4,
+   2109
+  ],
+  "clear same limit": [
+   42.7,
+   2109,
+   0.182
+  ],
+  "light fog": [
+   33.3,
+   618
+  ],
+  "light fog same limit": [
+   34.3,
+   618,
+   0.106
+  ],
+  "dense fog": [
+   35.7,
+   230
+  ],
+  "dense fog same limit": [
+   32.6,
+   230,
+   0.019
+  ],
+  "snow": [
+   40.3,
+   2329
+  ],
+  "snow same limit": [
+   34.5,
+   2329,
+   0.067
+  ],
+  "limit from learning part": [
+   27.4,
+   5286,
+   0.046
+  ]
+ },
+ "normal camera alone": {
+  "all": [
+   75.0,
+   5286
+  ],
+  "people_0_15": [
+   87.4,
+   446
+  ],
+  "people_15_30": [
+   83.5,
+   1289
+  ],
+  "people_30_60": [
+   70.3,
+   3551
+  ],
+  "not_covered": [
+   87.0,
+   3652
+  ],
+  "limit": 0.271,
+  "clear": [
+   66.6,
+   2109
+  ],
+  "clear same limit": [
+   71.2,
+   2109,
+   0.145
+  ],
+  "light fog": [
+   69.9,
+   618
+  ],
+  "light fog same limit": [
+   72.5,
+   618,
+   0.132
+  ],
+  "dense fog": [
+   81.7,
+   230
+  ],
+  "dense fog same limit": [
+   76.1,
+   230,
+   0.035
+  ],
+  "snow": [
+   80.8,
+   2329
+  ],
+  "snow same limit": [
+   79.0,
+   2329,
+   0.08
+  ],
+  "limit from learning part": [
+   68.3,
+   5286,
+   0.048
+  ]
+ },
+ "thermal pair, frozen": {
+  "all": [
+   39.6,
+   5286
+  ],
+  "people_0_15": [
+   32.7,
+   446
+  ],
+  "people_15_30": [
+   44.5,
+   1289
+  ],
+  "people_30_60": [
+   38.7,
+   3551
+  ],
+  "not_covered": [
+   47.3,
+   3652
+  ],
+  "limit": 0.989,
+  "clear": [
+   37.8,
+   2109
+  ],
+  "clear same limit": [
+   43.8,
+   2109,
+   0.175
+  ],
+  "light fog": [
+   36.1,
+   618
+  ],
+  "light fog same limit": [
+   37.2,
+   618,
+   0.113
+  ],
+  "dense fog": [
+   37.8,
+   230
+  ],
+  "dense fog same limit": [
+   33.9,
+   230,
+   0.016
+  ],
+  "snow": [
+   41.8,
+   2329
+  ],
+  "snow same limit": [
+   37.1,
+   2329,
+   0.069
+  ],
+  "limit from learning part": [
+   30.6,
+   5286,
+   0.046
+  ]
+ },
+ "thermal pair, this car": {
+  "all": [
+   41.3,
+   5286
+  ],
+  "people_0_15": [
+   32.3,
+   446
+  ],
+  "people_15_30": [
+   47.6,
+   1289
+  ],
+  "people_30_60": [
+   40.2,
+   3551
+  ],
+  "not_covered": [
+   48.9,
+   3652
+  ],
+  "limit": 0.3907,
+  "clear": [
+   37.8,
+   2109
+  ],
+  "clear same limit": [
+   45.4,
+   2109,
+   0.178
+  ],
+  "light fog": [
+   35.6,
+   618
+  ],
+  "light fog same limit": [
+   40.0,
+   618,
+   0.101
+  ],
+  "dense fog": [
+   37.8,
+   230
+  ],
+  "dense fog same limit": [
+   33.9,
+   230,
+   0.019
+  ],
+  "snow": [
+   43.5,
+   2329
+  ],
+  "snow same limit": [
+   38.7,
+   2329,
+   0.069
+  ],
+  "limit from learning part": [
+   29.5,
+   5286,
+   0.048
+  ]
+ },
+ "TEST 1 joined, frozen": {
+  "all": [
+   51.0,
+   5286
+  ],
+  "people_0_15": [
+   44.8,
+   446
+  ],
+  "people_15_30": [
+   55.0,
+   1289
+  ],
+  "people_30_60": [
+   50.4,
+   3551
+  ],
+  "not_covered": [
+   58.2,
+   3652
+  ],
+  "limit": 0.9259,
+  "clear": [
+   50.4,
+   2109
+  ],
+  "clear same limit": [
+   56.3,
+   2109,
+   0.207
+  ],
+  "light fog": [
+   49.0,
+   618
+  ],
+  "light fog same limit": [
+   47.4,
+   618,
+   0.089
+  ],
+  "dense fog": [
+   52.6,
+   230
+  ],
+  "dense fog same limit": [
+   37.0,
+   230,
+   0.044
+  ],
+  "snow": [
+   56.1,
+   2329
+  ],
+  "snow same limit": [
+   48.6,
+   2329,
+   0.053
+  ],
+  "limit from learning part": [
+   46.1,
+   5286,
+   0.054
+  ]
+ },
+ "TEST 2 joined, this car": {
+  "all": [
+   69.7,
+   5286
+  ],
+  "people_0_15": [
+   77.6,
+   446
+  ],
+  "people_15_30": [
+   76.2,
+   1289
+  ],
+  "people_30_60": [
+   66.3,
+   3551
+  ],
+  "not_covered": [
+   79.3,
+   3652
+  ],
+  "limit": 0.7362,
+  "clear": [
+   63.7,
+   2109
+  ],
+  "clear same limit": [
+   69.2,
+   2109,
+   0.167
+  ],
+  "light fog": [
+   63.4,
+   618
+  ],
+  "light fog same limit": [
+   63.6,
+   618,
+   0.103
+  ],
+  "dense fog": [
+   70.4,
+   230
+  ],
+  "dense fog same limit": [
+   63.9,
+   230,
+   0.044
+  ],
+  "snow": [
+   74.7,
+   2329
+  ],
+  "snow same limit": [
+   72.3,
+   2329,
+   0.072
+  ],
+  "limit from learning part": [
+   63.8,
+   5286,
+   0.054
+  ]
+ },
+ "this car, without radar": {
+  "all": [
+   70.3,
+   5286
+  ],
+  "people_0_15": [
+   76.2,
+   446
+  ],
+  "people_15_30": [
+   75.9,
+   1289
+  ],
+  "people_30_60": [
+   67.5,
+   3551
+  ],
+  "not_covered": [
+   79.8,
+   3652
+  ],
+  "limit": 0.7201,
+  "clear": [
+   66.0,
+   2109
+  ],
+  "clear same limit": [
+   69.7,
+   2109,
+   0.159
+  ],
+  "light fog": [
+   66.0,
+   618
+  ],
+  "light fog same limit": [
+   65.7,
+   618,
+   0.091
+  ],
+  "dense fog": [
+   70.0,
+   230
+  ],
+  "dense fog same limit": [
+   64.3,
+   230,
+   0.057
+  ],
+  "snow": [
+   75.1,
+   2329
+  ],
+  "snow same limit": [
+   72.7,
+   2329,
+   0.076
+  ],
+  "limit from learning part": [
+   64.1,
+   5286,
+   0.048
+  ]
+ },
+ "this car, without normal camera": {
+  "all": [
+   45.5,
+   5286
+  ],
+  "people_0_15": [
+   53.6,
+   446
+  ],
+  "people_15_30": [
+   52.9,
+   1289
+  ],
+  "people_30_60": [
+   41.8,
+   3551
+  ],
+  "not_covered": [
+   51.6,
+   3652
+  ],
+  "limit": 0.7937,
+  "clear": [
+   44.1,
+   2109
+  ],
+  "clear same limit": [
+   52.4,
+   2109,
+   0.161
+  ],
+  "light fog": [
+   40.8,
+   618
+  ],
+  "light fog same limit": [
+   42.4,
+   618,
+   0.118
+  ],
+  "dense fog": [
+   53.0,
+   230
+  ],
+  "dense fog same limit": [
+   37.4,
+   230,
+   0.025
+  ],
+  "snow": [
+   48.3,
+   2329
+  ],
+  "snow same limit": [
+   40.9,
+   2329,
+   0.075
+  ],
+  "limit from learning part": [
+   34.2,
+   5286,
+   0.047
+  ]
+ },
+ "this car, thermal only": {
+  "all": [
+   46.6,
+   5286
+  ],
+  "people_0_15": [
+   46.6,
+   446
+  ],
+  "people_15_30": [
+   53.0,
+   1289
+  ],
+  "people_30_60": [
+   44.3,
+   3551
+  ],
+  "not_covered": [
+   52.8,
+   3652
+  ],
+  "limit": 0.7816,
+  "clear": [
+   46.4,
+   2109
+  ],
+  "clear same limit": [
+   52.7,
+   2109,
+   0.165
+  ],
+  "light fog": [
+   41.9,
+   618
+  ],
+  "light fog same limit": [
+   45.6,
+   618,
+   0.12
+  ],
+  "dense fog": [
+   45.7,
+   230
+  ],
+  "dense fog same limit": [
+   34.3,
+   230,
+   0.022
+  ],
+  "snow": [
+   48.1,
+   2329
+  ],
+  "snow same limit": [
+   42.6,
+   2329,
+   0.073
+  ],
+  "limit from learning part": [
+   32.5,
+   5286,
+   0.049
+  ]
+ },
+ "gain": {
+  "TEST 1 joined, frozen minus thermal pair, frozen": [
+   11.4,
+   [
+    9.9,
+    13.1
+   ]
+  ],
+  "TEST 2 joined, this car minus normal camera alone": [
+   -5.3,
+   [
+    -7.1,
+    -3.1
+   ]
+  ],
+  "TEST 2 joined, this car minus this car, without radar": [
+   -0.6,
+   [
+    -1.3,
+    0.3
+   ]
+  ]
+ },
+ "found by luck": {
+  "normal camera alone": [
+   6.7,
+   5158
+  ],
+  "thermal pair, this car": [
+   4.4,
+   5158
+  ],
+  "TEST 1 joined, frozen": [
+   5.4,
+   5158
+  ],
+  "TEST 2 joined, this car": [
+   7.1,
+   5158
+  ]
+ },
+ "passed": {
+  "test 1": true,
+  "test 2 rule 1": false,
+  "test 2 rule 2": {
+   "clear": false,
+   "light fog": false,
+   "dense fog": false,
+   "snow": false
+  }
+ }
+}
