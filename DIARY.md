@@ -890,6 +890,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Test on another car** ("Seeing Through Fog", northern Europe, 4,437 night moments, 5,286 people). Nothing learned: joined 51%, thermal pair 40%, passed. Set up for this car: joined 70%, normal camera alone 75%, **failed**. Reason: people close together were melted into one find. Repaired on the learning part: **81% against 75%, passed**, in every weather. Control without the thermal camera: 81.0%, so here the thermal camera adds almost nothing. [All numbers](daylayer/next_car/RESULT.md)
 - Found on the way: the two cameras of this car are not in step. Corrected from speed and steering, same allowance for every method, luck check added.
 
+- **Taught the thermal detector the other car's camera: failed by our rules** (26 December). Thermal alone 42% instead of 45%, everything 80% instead of 81%. On kept-back pictures it finds the same people with half the false alarms, but many of the rest are real people counted as wrong, because the two cameras of that car are not in step. Not taken into the system, no more tuning on this dataset. [Details](daylayer/next_car/RESULT.md)
+
 ## Next steps
 
 **Now**

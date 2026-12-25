@@ -40,3 +40,31 @@ Likely reasons, not proven:
 Data: M. Bijelic, T. Gruber, F. Mannan, F. Kraus, W. Ritter, K. Dietmayer, F. Heide, "Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather", CVPR 2020.
 
 Code: `finds.py` (detectors), `geometry.py` (lens), `count.py` (first test), `join2.py` (second version). Numbers: [results](results/).
+
+---
+# Teaching the thermal detector this camera: failed (26 December 2026)
+
+Rules: [RULES_TEACH.md](RULES_TEACH.md), written before. 926 clear-night pictures, 28 minutes on Dileep's laptop. 1 false alarm in 10 pictures:
+
+| People found | All | Clear | Light fog | Dense fog | Snow |
+|---|---|---|---|---|---|
+| Thermal alone, before | 45% | 42% | 41% | 76% | 49% |
+| Thermal alone, taught | 42% | 33% | 40% | 74% | 49% |
+| Everything, before | **81%** | 76% | 77% | 88% | 86% |
+| Everything, taught | 80% | 74% | 73% | 88% | 85% |
+| Control, no thermal camera at all | 82% | 77% | 80% | 86% | 85% |
+
+**All three pass marks were missed** (at least 10 points more alone, everything better, no weather worse by more than 1 point). The taught detector is not taken into the system. The weights here come from the smaller kept-back part, so the numbers differ a little from the table above.
+
+## Why (looked at on the kept-back learning pictures, 417 pictures, 587 people)
+| At detector strength 0.5 | People found | False alarms |
+|---|---|---|
+| Before | 346 | 215 |
+| Taught | 341 | **107** |
+
+So the teaching did change something: about the same people with **half the false alarms**. But the test allows only about 42 false alarms in these 417 pictures. Of the 107 that are left, 37 stand next to a labelled person, only further to the side than the test allows, and in 4 more the normal camera sees a person too. They are probably real people, counted as wrong because the two cameras are not in step. They use up nearly the whole allowance, so the taught detector cannot show more in this test.
+
+**What this means**
+- By the published rules it failed, and that stays. The explanation was found afterwards and is not a second result.
+- With these two cameras out of step, this dataset cannot judge a thermal camera precisely. We stop tuning here instead of bending the test.
+- On this car, with mostly lit streets and a good normal camera, the thermal camera does not add people to the system.

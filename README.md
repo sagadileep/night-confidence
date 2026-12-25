@@ -67,8 +67,8 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- Teach the thermal detectors other thermal cameras: on [another car](daylayer/next_car/RESULT.md) they still find too few people
 - The repaired joining on all earlier night drives
+- Thermal cameras of other makes: teaching the detector [another car's camera](daylayer/next_car/RESULT.md) halved its false alarms but failed our test
 - Wet snow and dirt on the cameras, where the system still fails: a [camera shield with a small wiper](docs/CAMERA_SHIELD.md) (design idea)
 - Memory: fewer wrong places, better for people who walk
 

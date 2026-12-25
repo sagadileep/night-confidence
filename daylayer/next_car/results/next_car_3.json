@@ -1,0 +1,369 @@
+{
+ "normal camera alone": {
+  "all": [
+   75.0,
+   5286
+  ],
+  "0-15 m": [
+   87.4,
+   446
+  ],
+  "15-30 m": [
+   83.5,
+   1289
+  ],
+  "30-60 m": [
+   70.3,
+   3551
+  ],
+  "clear": [
+   66.6,
+   2109
+  ],
+  "light fog": [
+   69.9,
+   618
+  ],
+  "dense fog": [
+   81.7,
+   230
+  ],
+  "snow": [
+   80.8,
+   2329
+  ],
+  "city": [
+   71.3,
+   4657
+  ],
+  "outside the city": [
+   83.8,
+   629
+  ],
+  "darkest pictures": [
+   67.6,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   68.2,
+   0.047
+  ]
+ },
+ "thermal only, before": {
+  "all": [
+   45.4,
+   5286
+  ],
+  "0-15 m": [
+   28.5,
+   446
+  ],
+  "15-30 m": [
+   53.1,
+   1289
+  ],
+  "30-60 m": [
+   44.7,
+   3551
+  ],
+  "clear": [
+   41.8,
+   2109
+  ],
+  "light fog": [
+   41.4,
+   618
+  ],
+  "dense fog": [
+   75.7,
+   230
+  ],
+  "snow": [
+   48.6,
+   2329
+  ],
+  "city": [
+   41.0,
+   4657
+  ],
+  "outside the city": [
+   66.6,
+   629
+  ],
+  "darkest pictures": [
+   49.3,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   36.3,
+   0.056
+  ],
+  "on the kept-back learning pictures": [
+   41.4,
+   587
+  ]
+ },
+ "thermal only, taught": {
+  "all": [
+   42.4,
+   5286
+  ],
+  "0-15 m": [
+   14.3,
+   446
+  ],
+  "15-30 m": [
+   42.6,
+   1289
+  ],
+  "30-60 m": [
+   45.9,
+   3551
+  ],
+  "clear": [
+   33.0,
+   2109
+  ],
+  "light fog": [
+   40.1,
+   618
+  ],
+  "dense fog": [
+   73.5,
+   230
+  ],
+  "snow": [
+   49.3,
+   2329
+  ],
+  "city": [
+   36.4,
+   4657
+  ],
+  "outside the city": [
+   70.7,
+   629
+  ],
+  "darkest pictures": [
+   41.4,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   32.7,
+   0.059
+  ],
+  "on the kept-back learning pictures": [
+   40.0,
+   587
+  ]
+ },
+ "control, no thermal": {
+  "all": [
+   81.8,
+   5286
+  ],
+  "0-15 m": [
+   87.0,
+   446
+  ],
+  "15-30 m": [
+   86.7,
+   1289
+  ],
+  "30-60 m": [
+   79.4,
+   3551
+  ],
+  "clear": [
+   76.7,
+   2109
+  ],
+  "light fog": [
+   80.4,
+   618
+  ],
+  "dense fog": [
+   86.1,
+   230
+  ],
+  "snow": [
+   84.8,
+   2329
+  ],
+  "city": [
+   78.6,
+   4657
+  ],
+  "outside the city": [
+   88.4,
+   629
+  ],
+  "darkest pictures": [
+   76.8,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   74.4,
+   0.054
+  ],
+  "on the kept-back learning pictures": [
+   71.9,
+   587
+  ]
+ },
+ "everything, before": {
+  "all": [
+   81.4,
+   5286
+  ],
+  "0-15 m": [
+   82.1,
+   446
+  ],
+  "15-30 m": [
+   85.9,
+   1289
+  ],
+  "30-60 m": [
+   79.7,
+   3551
+  ],
+  "clear": [
+   76.2,
+   2109
+  ],
+  "light fog": [
+   77.0,
+   618
+  ],
+  "dense fog": [
+   88.3,
+   230
+  ],
+  "snow": [
+   85.5,
+   2329
+  ],
+  "city": [
+   78.5,
+   4657
+  ],
+  "outside the city": [
+   87.1,
+   629
+  ],
+  "darkest pictures": [
+   77.4,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   74.3,
+   0.045
+  ],
+  "on the kept-back learning pictures": [
+   73.1,
+   587
+  ]
+ },
+ "everything, taught": {
+  "all": [
+   80.3,
+   5286
+  ],
+  "0-15 m": [
+   78.3,
+   446
+  ],
+  "15-30 m": [
+   84.7,
+   1289
+  ],
+  "30-60 m": [
+   78.9,
+   3551
+  ],
+  "clear": [
+   74.4,
+   2109
+  ],
+  "light fog": [
+   72.5,
+   618
+  ],
+  "dense fog": [
+   87.8,
+   230
+  ],
+  "snow": [
+   85.3,
+   2329
+  ],
+  "city": [
+   77.0,
+   4657
+  ],
+  "outside the city": [
+   87.3,
+   629
+  ],
+  "darkest pictures": [
+   75.8,
+   749
+  ],
+  "real car: people found, false alarms per picture": [
+   75.8,
+   0.06
+  ],
+  "on the kept-back learning pictures": [
+   75.8,
+   587
+  ]
+ },
+ "found by luck": {
+  "thermal only, before": 5.1,
+  "thermal only, taught": 4.7,
+  "control, no thermal": 7.5,
+  "everything, before": 7.8,
+  "everything, taught": 7.7
+ },
+ "gain": {
+  "thermal only, taught minus thermal only, before": [
+   -3.0,
+   [
+    -5.0,
+    -0.8
+   ]
+  ],
+  "everything, taught minus everything, before": [
+   -1.1,
+   [
+    -1.8,
+    -0.4
+   ]
+  ],
+  "everything, taught minus control, no thermal": [
+   -1.5,
+   [
+    -3.1,
+    0.2
+   ]
+  ],
+  "everything, taught minus normal camera alone": [
+   5.3,
+   [
+    3.3,
+    7.2
+   ]
+  ]
+ },
+ "passed": {
+  "1 thermal alone at least 10 points more": false,
+  "2 everything better, not by chance": false,
+  "3 no weather more than 1 point worse": {
+   "clear": false,
+   "light fog": false,
+   "dense fog": true,
+   "snow": true
+  }
+ }
+}

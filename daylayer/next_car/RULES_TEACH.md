@@ -19,3 +19,5 @@ Compared are two versions with the same joining (`join2.py`, "everything"), the 
 Also reported: control without any thermal find (what does the thermal camera add now?), distances, city and outside, darkest pictures, fixed alarm limit, luck check.
 
 **Known weakness:** this test part has been counted before (three times). Nothing is chosen with it here, but it is no longer fresh. Whether the new detector also helps on the Korean drives is a separate test.
+
+**Result:** failed. [Numbers and reason](RESULT.md)
