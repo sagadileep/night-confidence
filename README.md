@@ -1,16 +1,10 @@
 # Night Confidence
 
-**A driver-assistance research prototype that shows the night road as it looks by day, and remembers the people the camera can no longer see.**
+**A driver-assistance research prototype for driving at night. It gives the driver a clear view of the dark road, finds people the eye and the camera miss, and remembers them when they are out of sight.**
 
 Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Independent project, not affiliated with any car maker
 
 `Status: research prototype, runs offline, not for use on the road` · [Project diary](DIARY.md) · [Literature review](LITERATURE.md)
-
-[![San Francisco at night, then the same street through Night Confidence](docs/san_francisco.gif)](Night_Confidence_San_Francisco.mp4)
-
-*A real street in San Francisco. First tonight's cameras, then Night Confidence: the street as it looked by day, with tonight's people and cars in it. Dashed figures are people the front camera has already lost.*
-
-**[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
 
 [![Rain at night: the joined system finds a person the normal camera hardly shows, and remembers them beside the car](docs/joined.gif)](Night_Confidence_Joined.mp4)
 
@@ -18,15 +12,27 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 **[Watch the joined film (48 s)](Night_Confidence_Joined.mp4)** · [How it was measured](daylayer/joined/README.md)
 
+[![Night snow: two people beside the lane, found by heat](docs/snow.gif)](Night_Confidence_Snow.mp4)
+
+*Snow at night, weather the system was never trained on. Two people stand beside the lane, almost lost behind drops on the glass.*
+
+**[Watch the snow film (45 s)](Night_Confidence_Snow.mp4)** · [The exam behind it](daylayer/joined/NIGHT_EXAM.md)
+
 [![Rain at night: the thermal camera finds a cyclist, the radar finds the car behind the headlights](docs/rain_and_radar.gif)](Night_Confidence_Rain_and_Radar.mp4)
 
 *Night rain in Hamilton, Canada. The headlights of an oncoming car blind the normal camera. The thermal camera finds the cyclist from about 50 m, the radar hears the hidden car from 105 m and measures its speed.*
 
 **[Watch the rain film (58 s)](Night_Confidence_Rain_and_Radar.mp4)** · [How it was made and measured](daylayer/v11/README.md)
 
+[![San Francisco at night, then the clear night view](docs/san_francisco.gif)](Night_Confidence_San_Francisco.mp4)
+
+*The clear night view on a street in San Francisco. First tonight's cameras, then what the driver would see, with tonight's people and cars in it. Dashed figures are people the front camera has already lost.*
+
+**[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
+
 ## The problem
 
-At night a driver sees about as far as the headlights reach. A normal camera struggles too: in our tests the same detector found 77% of nearby pedestrians by day and 58% at night. And a front camera forgets a person as soon as they leave its picture, even when they are still right beside the car.
+At night a driver sees about as far as the headlights reach. A normal camera struggles too: on ten night drives it found 42% of the people, and none in the rain. And a front camera forgets a person as soon as they leave its picture, even when they are still right beside the car.
 
 ## The approach
 
@@ -36,12 +42,12 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 | Module | What it does | Status |
 |---|---|---|
-| **Day-view synthesis** | Takes daytime photos of the same road and warps them to what the driver would see right now. Tonight's real people and vehicles stay on top. | Works offline on two recorded streets |
-| **Hazard perception** | Finds, outlines and tracks people, cyclists, vehicles and animals. | Measured on public datasets |
-| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline, passed a test on 50 unseen drives; weak in the dark |
+| **Clear night view** | Makes the dark road visible from the driver's seat, with earlier pictures of the same road or by brightening tonight's picture. Tonight's real people and vehicles stay on top. | Works offline on recorded streets |
+| **Hazard perception** | Thermal camera, normal camera and radar together find people, cyclists and vehicles in the dark, in rain and in snow. | Passed an exam on 32 unseen night drives |
+| **Temporary hazard memory** | Keeps a person as a "ghost" after the camera loses them, and deletes them once they can no longer reach the car. | Works offline; beside the car it had the right place in 20 of 35 night moments |
 | **Time-to-conflict colours** | Yellow, then red, like a parking sensor. Each driver chooses when yellow and red start; red has a fixed safety minimum. | Works offline |
 | **Gaze-aware alerts** | If the driver has not looked at a hazard, a cue guides the eyes there. Once it is seen, the alert goes quiet, but only if the danger has not grown. | Logic works, eyes are simulated |
-| **Night-comfort rendering** | Dims and warms the day view, so it does not dazzle eyes that are used to the dark. | Works, not measured on a real display |
+| **Night-comfort rendering** | Dims and warms the picture, so it does not dazzle eyes that are used to the dark. | Works, not measured on a real display |
 
 ![System architecture](docs/figures/architecture.svg)
 
@@ -51,37 +57,44 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- Finding people in the dark earlier, with a thermal camera, so the memory has somebody to remember
-- Telling people apart who walk in groups
-- Cleaner posts, trees and pavement at the sides of the day view
-- More streets: four more San Francisco streets were driven by day and by night
+- More night drives as tests: other cars, other cities, more people
+- Wet snow and dirt on the cameras, where the system still fails
+- Memory: fewer wrong places, better for people who walk
 
 **Next**
 
-- A full film on a dark country road
 - Real-time speed
 - A real eye tracker
-- A study with drivers
+- A study with drivers at night
 
 Every step, including the ones that failed, is in the [project diary](DIARY.md).
 
-## Results so far
+## Results at night
 
-### Hazard memory: where is the person after the camera loses them?
+### The night exam: 32 drives the system had never seen
 
-![Exam: position error over time, and people remembered by day and in the dark](docs/figures/memory_exam.png)
+| | People found in snow | False alarms per 100 pictures |
+|---|---|---|
+| Normal camera alone | 40% | 2 |
+| Both thermal detectors | 48% | 3 |
+| **Everything joined** | **66%** | **3** |
 
-We tested this like an exam. The memory was improved on 53 practice drives, then fixed, and only then scored once on **50 drives it had never seen**. The rules were saved before.
+Rules published before, alarm limits fixed before, one try. With equally many false alarms for all it is 70% against 55%. Only 11 different people, all snow drives from one night. [All numbers and limits](daylayer/joined/NIGHT_EXAM.md)
 
-- **One second after losing a person, the guess is typically 0.22 m off.** Keeping the last seen place gives 1.07 m (105 people).
-- All 105 people were inside the marked area, which is about 4 m² large.
-- A simple rule, "he keeps walking straight on", is just as close (0.23 m). What the memory adds is the marked area and a clear rule for when to forget.
-- **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why the thermal camera was added next.
-- **Thermal camera added (22 December).** On a dark road in Seoul the normal camera found two people in 0 of 83 pictures, the thermal camera in 68, from about 65 m. On ten other night drives it found 63% of people up to 60 m, the normal camera 37%. In rain both failed at first ([v9](daylayer/v9/README.md)).
-- **Rain learned (23 December).** After training with rain, the thermal camera finds 60% of people in night rain (before: 4%) and still 76% on dry nights (as before; test repaired on 25 December, see [details](daylayer/thermal_rain/README2.md)), with the old and the new detector together. Only three rain drives, so this needs new ones ([rain](daylayer/thermal_rain/README.md)).
-- **Everything joined (25 December).** Thermal camera, normal camera, radar and memory together find 86% of people on ten night drives, the best part alone 81%. In rain 80% (only 45 labelled moments), the normal camera 0%. On the way we found an error in our own test: some counted people were in no thermal picture, so the older numbers on these drives were too low. [Details](daylayer/joined/README.md).
+### Rain and dry nights: ten drives
 
-Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/README.md). Earlier test with simulated camera noise: [daylayer/memory_test](daylayer/memory_test/README.md).
+| People found, 1 false alarm in 10 pictures | Rain | Dry | All |
+|---|---|---|---|
+| Normal camera alone | 0% | 48% | 42% |
+| Both thermal detectors | 73% | 82% | 81% |
+| **Everything joined** | **80%** | **87%** | **86%** |
+
+These drives were used while building the system, and rain is only 45 labelled moments. [Details](daylayer/joined/README.md)
+
+### Memory: people beside the car that no camera sees
+
+- On the ten night drives the memory had the right place in **20 of 35 moments**, 14 of them outside both cameras. It also kept 61 places in 449 pictures where no person is labelled.
+- An earlier version on other drives remembered only 6 of 24 people in the dark, because the camera had not seen them in the first place. This is why the thermal camera and the radar were added. [Details](daylayer/memory_live/README.md)
 
 ### Seeing people and animals in the dark
 
@@ -91,7 +104,7 @@ Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/READ
 | Does a thermal camera help? Nearby pedestrians at night, camera against trained thermal | 61% | **93%** | [THERMAL](eval/THERMAL.md) |
 | How far? Pedestrians at 40 to 60 m, camera against trained thermal | 3% | **82%** | [DISTANCE](eval/DISTANCE.md) |
 | Does it work on a thermal camera it never saw? Darkest scenes, trained on one against two cameras | 43% | **80%** | [MULTICAM](eval/MULTICAM.md) |
-| Ten other night drives, people 30 to 60 m away, camera against our thermal detector | 24% | **68%** | [v9](daylayer/v9/README.md) |
+| Ten night drives, people 30 to 60 m away, normal camera against everything joined | 26% | **82%** | [JOINED](daylayer/joined/README.md) |
 
 ![Pedestrians found at night by distance](docs/eval_distance_night.png)
 
@@ -114,15 +127,14 @@ So at many of these places, light was the shorter limit, not the shape of the ro
 ## Limits
 
 - Nothing here runs live in a car. All views are calculated afterwards from recordings.
-- The day view has been built for two streets so far. Posts, trees and pavement at the sides can look bent or smeared.
-- The day view is made from old photos. New road works or a fallen tree would not be in it, so tonight's camera must always win.
-- The memory is a guess. It was hardly tested on cyclists or in the dark, and only one person in the exam came within 2 m of the car.
+- The clear view with earlier pictures has been built for a few streets. These pictures are taken in daylight. New road works or a fallen tree would not be in them, so tonight's camera must always win. Things at the sides can look bent or smeared.
+- The memory is a guess. It was tested on few people in the dark and hardly on cyclists.
 - The eye-tracking times are our own assumptions. Looking at someone does not always mean noticing them.
 - No drivers have tested it. We cannot say yet that it makes driving safer.
 
 ## What already exists
 
-Showing daytime recordings at night, gaze-based warnings and thermal night vision all exist in patents, research or products. We do not claim them as ours. In our searches so far we have not found a system that combines a day view, a memory of people the car has lost, and the driver's gaze. Sources: [LITERATURE.md](LITERATURE.md), sections 7 to 9.
+Showing daytime recordings at night, gaze-based warnings and thermal night vision all exist in patents, research or products. We do not claim them as ours. In our searches so far we have not found a system that combines a clear view made from daytime pictures, a memory of people the car has lost, and the driver's gaze. Sources: [LITERATURE.md](LITERATURE.md), sections 7 to 9.
 
 ## The first prototype (November 2026)
 
@@ -159,7 +171,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 | Folder | Content |
 |---|---|
-| [daylayer/](daylayer/README.md) | Day view, driver's-eye view, hazard memory, gaze cue (v2 to v10) and the memory test |
+| [daylayer/](daylayer/README.md) | Clear night view, joined sensors, night exam, hazard memory, gaze cue |
 | [eval/](eval/RESULTS.md) | Detection tests with methods, tables and error ranges |
 | [realroads/](realroads/README.md) | How far one can see at real crash sites |
 | [carla_sim/](carla_sim/README.md) | Driving simulation |
@@ -168,9 +180,9 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 ## Data and credits
 
-- **Joined film and the ten-drive tests:** DSERT-RoLL (Jeong et al.), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures are modified.
+- **Joined film, snow film, ten-drive tests and night exam:** DSERT-RoLL (Jeong et al.), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures are modified.
 - **Rain and radar film:** CMHT Autonomous Dataset, McMaster University (Zhang et al. 2025), CC0. Pictures are modified; number plates are blurred.
 - **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
 - **Detection tests:** BDD100K, Teledyne FLIR ADAS, KAIST and ZUT; sources are in the [eval](eval/RESULTS.md) documents.
-- **Day view:** first developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here.
+- **Clear view:** first developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here.
 - **Demo footage:** "Taxis driving through the streets at night" and "Times Square during a rainy night" from [Mixkit](https://mixkit.co), Mixkit License.

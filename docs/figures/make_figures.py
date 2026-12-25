@@ -13,16 +13,16 @@ def dot(x,y,k):return (f'<circle cx="{x}" cy="{y}" r="6" fill="{ST[k][1]}"/>' if
 b=T(36,50,'System architecture',24,w=600)
 for i,k in enumerate('wsp'):x=690+i*150;b+=dot(x,43,k)+T(x+14,49,ST[k][0],15,SOFT)
 for x,s in((36,'Inputs'),(376,'Processing'),(896,'Driver display')):b+=T(x,94,s,15,SOFT,600)
-ins=[('Front camera, tonight','w'),('Daytime photos of road','w'),('Vehicle position','w'),('Thermal camera','p'),('Eye tracker','s')]
-for i,(s,k) in enumerate(ins):y=112+i*82;b+=B(36,y,250,58)+dot(58,y+29,k)+T(76,y+35,s,16)
-pr=[('Day-view synthesis','Nearest day photo, warped to the current view',112,'w'),('Perception','Detect, outline and track people and vehicles',212,'w'),('Hazard memory','Keeps people the camera has lost',312,'w'),('Attention model','Has the driver looked at this hazard?',440,'s')]
+ins=[('Front camera, tonight','w'),('Earlier pictures of the road','w'),('Vehicle position','w'),('Thermal camera','w'),('Radar','w'),('Eye tracker','s')]
+for i,(s,k) in enumerate(ins):y=112+i*70;b+=B(36,y,250,54)+dot(58,y+27,k)+T(76,y+33,s,16)
+pr=[('Clear night view','The dark road made visible for the driver',112,'w'),('Perception','Thermal, camera and radar find people and cars',212,'w'),('Hazard memory','Keeps people the camera has lost',312,'w'),('Attention model','Has the driver looked at this hazard?',440,'s')]
 for s,d,y,k in pr:b+=B(376,y,400,76)+dot(398,y+28,k)+T(416,y+34,s,18,w=600)+T(416,y+58,d,14.5,SOFT)
 b+=B(896,112,268,404,CARD)+T(918,150,'Rendering',18,w=600)
-for i,(s,d) in enumerate((('Day view','dimmed for night vision'),('Risk colours','time to conflict'),('Ghost outline','from memory, not live'),('Gaze cue','only for what was missed'))):y=192+i*70;b+=T(918,y,s,16,w=600)+T(918,y+22,d,14.5,SOFT)
+for i,(s,d) in enumerate((('Clear view','dimmed for night eyes'),('Risk colours','time to conflict'),('Ghost outline','from memory, not live'),('Gaze cue','only for what was missed'))):y=192+i*70;b+=T(918,y,s,16,w=600)+T(918,y+22,d,14.5,SOFT)
 b+=T(918,488,'Glasses, windscreen or screen',14.5,SOFT)
-b+=ar('M286 141H330V240H376')+ar('M286 223H352V150H376')+ar('M286 305H352V164H376')+ar('M286 387H330V256H376')+ar('M286 469H376')
+b+=ar('M286 139H318V232H376')+ar('M286 209H352V142H376')+ar('M286 279H362V162H376')+ar('M286 349H330V250H376')+ar('M286 419H346V268H376')+ar('M286 489H376')
 b+=ar('M576 288V312')+ar('M576 388V440')+T(588,420,'risk',14.5,SOFT)+ar('M776 150H896')+ar('M776 250H896')+ar('M776 350H896')+ar('M776 478H896')
-save('architecture',1200,560,b,'System architecture: tonight\'s camera, daytime photos, position and gaze feed day-view synthesis, perception, hazard memory and an attention model, which drive the display')
+save('architecture',1200,560,b,'System architecture: tonight\'s camera, thermal camera, radar, earlier pictures, position and gaze feed a clear night view, perception, hazard memory and an attention model, which drive the display')
 # 2 storyboard
 def scene(x,y,t1,t2,cyc,eye,cue=None,fov=True):
     w,h=264,190;s=f'<g transform="translate({x} {y})"><clipPath id="c{x}"><rect width="{w}" height="{h}" rx="10"/></clipPath><g clip-path="url(#c{x})"><rect width="{w}" height="{h}" fill="#2b3442"/><rect y="86" width="{w}" height="110" fill="#4a4b50"/><path d="M0 0V136L112 88V44z" fill="#6d6458"/><path d="M276 0V136L164 88V44z" fill="#655c51"/><path d="M0 136L112 88H118L26 190H0zM276 136L164 88H158L250 190H276z" fill="#5b5a58"/><path d="M138 100V108M138 122V136M138 154V178" stroke="#d8d5cb" stroke-width="4"/>'
@@ -41,12 +41,12 @@ b=T(36,50,'What the driver sees',24,w=600)+T(1164,49,'White ring: where the driv
 b+=scene(36,76,'1. Missed',('Alert grows and guides','the eyes to the cyclist'),(82,118,1.0,AMB,0),(186,96),AMB)+scene(324,76,'2. Seen',('Alert goes quiet if the','danger has not grown'),(82,118,1.0,'#c9a25a',0),(82,96))+scene(612,76,'3. Lost by the camera',('He stays as a ghost and','the cue comes back'),(30,140,1.5,AMB,1),(150,96),AMB)+scene(900,76,'4. No conflict possible',('He can no longer reach the','car: the memory is deleted'),None,(138,94))
 save('driver_view',1200,360,b,'Four steps: hazard missed and cue shown, hazard seen and cue quiet, hazard lost by the camera and kept as a ghost, memory deleted')
 # 3 progress
-b=T(36,50,'Progress',24,w=600);ms=[('Nov 2026','Concept and','first prototype','d'),('9 to 12 Dec','Perception: night,','thermal, animals','d'),('13 to 22 Dec','Simulation and','road-sight study','d'),('22 Dec','San Francisco film,','memory exam passed','d'),('Now','Finding people','in the dark','n'),('Next','Real time and','driver study','p')]
+b=T(36,50,'Progress',24,w=600);ms=[('Nov 2026','Concept and','first prototype','d'),('9 to 12 Dec','Perception: night,','thermal, animals','d'),('13 to 22 Dec','Simulation and','road-sight study','d'),('22 to 25 Dec','Night films, rain,','all sensors joined','d'),('Now','More tests','on new nights','n'),('Next','Real time and','driver study','p')]
 b+=f'<path d="M100 118H{100+4*200}" stroke="{BLUE}" stroke-width="4"/><path d="M{100+4*200} 118H1100" stroke="{LINE}" stroke-width="4" stroke-dasharray="8 7"/>'
 for i,(d,p,q,k) in enumerate(ms):
     x=100+i*200;b+=(f'<circle cx="{x}" cy="118" r="13" fill="{BLUE}"/><path d="M{x-6} 118L{x-1.5} 123L{x+6} 113" fill="none" stroke="#fff" stroke-width="2.6"/>' if k=='d' else f'<circle cx="{x}" cy="118" r="13" fill="{BG}" stroke="{BLUE if k=="n" else SOFT}" stroke-width="4"/>'+(f'<circle cx="{x}" cy="118" r="5" fill="{BLUE}"/>' if k=='n' else ''))
     b+=T(x,164,d,16,w=600,a='middle')+T(x,190,p,15,SOFT,a='middle')+T(x,211,q,15,SOFT,a='middle')
-save('progress',1200,240,b,'Progress: concept, perception, simulation and road study, all done; the San Francisco film shows the full idea; the memory passed a test on 50 unseen drives; finding people in the dark is in work; real time and a driver study come next')
+save('progress',1200,240,b,'Progress: concept, perception, simulation and road study, all done; night films, rain and all sensors joined are done; more tests on new night drives are in work; real time and a driver study come next')
 # 4 chart
 if len(sys.argv)>1:
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt

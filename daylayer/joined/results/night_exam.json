@@ -1,0 +1,438 @@
+{
+ "normal camera": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.484,
+  "bands": {
+   "0-15": [
+    0.63,
+    52
+   ],
+   "15-30": [
+    0.51,
+    117
+   ],
+   "30-60": [
+    0.28,
+    54
+   ]
+  },
+  "limit_snow": 0.071,
+  "fixed_limit": 0.207,
+  "snow_found_fixed": 0.395,
+  "false_per_picture_fixed": 0.017,
+  "by_weather": {
+   "snow": 0.018,
+   "rain": 0.018,
+   "dry": 0.014
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    2,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    13,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    6,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    2,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    10,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    75,
+    117
+   ]
+  }
+ },
+ "old thermal": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.466,
+  "bands": {
+   "0-15": [
+    0.75,
+    52
+   ],
+   "15-30": [
+    0.47,
+    117
+   ],
+   "30-60": [
+    0.19,
+    54
+   ]
+  },
+  "limit_snow": 0.054,
+  "fixed_limit": 0.165,
+  "snow_found_fixed": 0.426,
+  "false_per_picture_fixed": 0.03,
+  "by_weather": {
+   "snow": 0.027,
+   "rain": 0.006,
+   "dry": 0.054
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    17,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    3,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    0,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    3,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    0,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    81,
+    117
+   ]
+  }
+ },
+ "rain thermal": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.561,
+  "bands": {
+   "0-15": [
+    0.73,
+    52
+   ],
+   "15-30": [
+    0.61,
+    117
+   ],
+   "30-60": [
+    0.3,
+    54
+   ]
+  },
+  "limit_snow": 0.03,
+  "fixed_limit": 0.046,
+  "snow_found_fixed": 0.525,
+  "false_per_picture_fixed": 0.078,
+  "by_weather": {
+   "snow": 0.044,
+   "rain": 0.207,
+   "dry": 0.014
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    16,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    3,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    1,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    5,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    93,
+    117
+   ]
+  }
+ },
+ "both thermal": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.552,
+  "bands": {
+   "0-15": [
+    0.77,
+    52
+   ],
+   "15-30": [
+    0.57,
+    117
+   ],
+   "30-60": [
+    0.3,
+    54
+   ]
+  },
+  "limit_snow": 0.355,
+  "fixed_limit": 0.6951219512195121,
+  "snow_found_fixed": 0.48,
+  "false_per_picture_fixed": 0.034,
+  "by_weather": {
+   "snow": 0.013,
+   "rain": 0.096,
+   "dry": 0.011
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    18,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    3,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    1,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    5,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    89,
+    117
+   ]
+  }
+ },
+ "JOINED": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.7,
+  "bands": {
+   "0-15": [
+    0.81,
+    52
+   ],
+   "15-30": [
+    0.77,
+    117
+   ],
+   "30-60": [
+    0.44,
+    54
+   ]
+  },
+  "limit_snow": 0.17,
+  "fixed_limit": 0.486055842303094,
+  "snow_found_fixed": 0.659,
+  "false_per_picture_fixed": 0.029,
+  "by_weather": {
+   "snow": 0.018,
+   "rain": 0.039,
+   "dry": 0.035
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    17,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    13,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    6,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    14,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    99,
+    117
+   ]
+  }
+ },
+ "joined without radar": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.695,
+  "bands": {
+   "0-15": [
+    0.79,
+    52
+   ],
+   "15-30": [
+    0.75,
+    117
+   ],
+   "30-60": [
+    0.48,
+    54
+   ]
+  },
+  "limit_snow": 0.198,
+  "fixed_limit": 0.5449790230944407,
+  "snow_found_fixed": 0.614,
+  "false_per_picture_fixed": 0.024,
+  "by_weather": {
+   "snow": 0.011,
+   "rain": 0.033,
+   "dry": 0.035
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    17,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    13,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    7,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    15,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    96,
+    117
+   ]
+  }
+ },
+ "joined without memory": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.677,
+  "bands": {
+   "0-15": [
+    0.81,
+    52
+   ],
+   "15-30": [
+    0.72,
+    117
+   ],
+   "30-60": [
+    0.46,
+    54
+   ]
+  },
+  "limit_snow": 0.198,
+  "fixed_limit": 0.5489098390845372,
+  "snow_found_fixed": 0.596,
+  "false_per_picture_fixed": 0.024,
+  "by_weather": {
+   "snow": 0.015,
+   "rain": 0.039,
+   "dry": 0.024
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    18,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    13,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    6,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    13,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    94,
+    117
+   ]
+  }
+ },
+ "joined without camera": {
+  "snow_people": 223,
+  "snow_found_equal_false_alarms": 0.677,
+  "bands": {
+   "0-15": [
+    0.79,
+    52
+   ],
+   "15-30": [
+    0.76,
+    117
+   ],
+   "30-60": [
+    0.39,
+    54
+   ]
+  },
+  "limit_snow": 0.202,
+  "fixed_limit": 0.47496429958302566,
+  "snow_found_fixed": 0.547,
+  "false_per_picture_fixed": 0.025,
+  "by_weather": {
+   "snow": 0.015,
+   "rain": 0.027,
+   "dry": 0.038
+  },
+  "pictures": 1251,
+  "drives": {
+   "Light_Snow/2025_02_12_04_41_57": [
+    17,
+    20
+   ],
+   "Light_Snow/2025_02_12_04_42_55": [
+    12,
+    18
+   ],
+   "Light_Snow/2025_02_12_04_45_00": [
+    4,
+    15
+   ],
+   "Light_Snow/2025_02_12_04_55_40": [
+    7,
+    10
+   ],
+   "Light_Snow/2025_02_12_04_56_25": [
+    13,
+    43
+   ],
+   "Light_Snow/2025_02_12_05_13_16": [
+    98,
+    117
+   ]
+  }
+ },
+ "gain_range_90": [
+  0.078,
+  0.299
+ ]
+}

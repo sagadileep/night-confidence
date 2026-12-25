@@ -4,7 +4,7 @@ OUT = sys.argv[3]; ST = [float(v) for v in sys.argv[4:]]
 from PIL import Image, ImageDraw, ImageFont
 import joined as J; from joined import *; from memory import Memory
 J.WIDE = True; CA = '/tmp/film_data2.pkl'; SC = [('Light_Rain/2025_07_16_20_56_54', 0, 66, 3), ('Clear/2025_06_27_02_37_22', 52, 134, 6)]      # drive, first, last picture, output pictures per recorded one (3 = real speed)
-SC[0] = (SC[0][0], 0, 66, 6)
+SC[0] = (SC[0][0], 0, 66, 6); ON = [10, 52]
 
 
 def data():
@@ -68,7 +68,7 @@ def raw(n, k, e):
         im = cv2.resize(cv2.imread(os.path.join(ROOT, DR[n].F[k]['sensor']['rgb_left_path'])), (MW, MH), interpolation=cv2.INTER_AREA); CACHE[(n, k, e)] = enhance(im) if e else im
     return CACHE[(n, k, e)]
 def heat(n, k): return cv2.imread(os.path.join(ROOT, DR[n].F[k]['sensor']['thermal_left_path']), 0)
-DIS = cv2.DISOpticalFlow_create(1); FL = {}
+SPEED = 'half speed'; DIS = cv2.DISOpticalFlow_create(1); FL = {}
 def between(A, B, a, key):
     if a < .01: return A.copy()
     if key not in FL:
@@ -78,7 +78,7 @@ def between(A, B, a, key):
 
 
 def scene(q, t, i, N, CP):
-    n = SC[q][0]; d = DR[n]; k = int(t); a = t - k; k2 = min(k + 1, d.n - 1); A, B = DATA[n][k], DATA[n][k2]; im = np.full((1080, 1920, 3), BG, np.uint8); on = np.clip((t - (10 if q == 0 else 52)) / 1.5, 0, 1); night = q == 0 and t < 10
+    n = SC[q][0]; d = DR[n]; k = int(t); a = t - k; k2 = min(k + 1, d.n - 1); A, B = DATA[n][k], DATA[n][k2]; im = np.full((1080, 1920, 3), BG, np.uint8); on = np.clip((t - ON[q]) / 1.5, 0, 1)
     m = between(raw(n, k, False), raw(n, k2, False), a, (n, k, 0)) if on < 1 else None
     if on > 0:
         e = between(raw(n, k, True), raw(n, k2, True), a, (n, k, 1)); x = int(MW * on)
@@ -136,12 +136,13 @@ def scene(q, t, i, N, CP):
             b = np.array(v[1]) * RW / 480 - np.array([0, 70, 0, 70]) * RW / 480; x0, y0, x1, y1 = [int(round(z)) for z in b]; x0, x1, y0, y1 = max(x0, 0), min(x1, RW - 1), max(y0, 0), min(y1, th.shape[0] - 1)
             if x1 - x0 > 2 and y1 > y0: cv2.rectangle(im, (RX + x0 - 2, ty + y0 - 2), (RX + x1 + 2, ty + y1 + 2), (0, 200, 255), 2, 16)
     w, g = (245, 243, 238), (165, 165, 165); cp = [c for c in CP if t >= c[0]][-1]; yy = MY + MH
-    text(im, [(MX + 2, 44, 'The normal camera' if on == 0 else 'What the driver would see', font(32, 'SemiBold'), w, 'lm'), (MX + MW, 46, 'half speed', font(22, 'Regular'), g, 'rm'), (RX, 58, 'From above: radar dots, people, memory', font(20), g, 'lm'), (RX, ty - 18, 'Thermal camera', font(20), g, 'lm'), (MX + 2, yy + 38, cp[1], font(32, 'SemiBold'), w, 'lm'), (MX + 2, yy + 78, cp[2], font(24, 'Regular'), g, 'lm'),
+    text(im, [(MX + 2, 44, 'The normal camera' if on == 0 else 'What the driver would see', font(32, 'SemiBold'), w, 'lm'), (MX + MW, 46, SPEED, font(22, 'Regular'), g, 'rm'), (RX, 58, 'From above: radar dots, people, memory', font(20), g, 'lm'), (RX, ty - 18, 'Thermal camera', font(20), g, 'lm'), (MX + 2, yy + 38, cp[1], font(32, 'SemiBold'), w, 'lm'), (MX + 2, yy + 78, cp[2], font(24, 'Regular'), g, 'lm'),
               (RX + 14, by + bh - 20, 'ring = remembered', font(18, 'Regular'), (255, 170, 0), 'lm'), (RX + bw - 12, int(oy - 20 * sc), '20 m', font(16, 'Regular'), g, 'rm')])
     f = min(1, i / 8, (N - 1 - i) / 8); return im if f >= 1 else cv2.addWeighted(im, f, np.full_like(im, BG), 1 - f, 0)
 
 
-if __name__ == '__main__':
+def main(pictures, data):
+    global DR, DATA
     DR = {n: Drive(n) for n in [s[0] for s in SC]}; DATA = data(); seq = []
     for p in pictures():
         if p[0] == 'card': seq += [('card', p[1], i, p[2]) for i in range(p[2])]
@@ -158,3 +159,6 @@ if __name__ == '__main__':
             key = (id(p[1]), 1) if p[0] == 'card' and 12 <= p[2] <= p[3] - 11 else None
             f = last[1] if key and key == last[0] else draw(p); last = (key, f); w.stdin.write(f[..., ::-1].tobytes())
         w.stdin.close(); assert w.wait() == 0; os.replace(OUT + '.part.mp4', OUT)
+
+
+if __name__ == '__main__': main(pictures, data)
