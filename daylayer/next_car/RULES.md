@@ -50,3 +50,17 @@ Measuring the lens on the learning part showed that thermal and normal camera do
 - **Turning** is corrected from the recorded speed and steering angle, with one number measured on the learning part.
 - **To the side, a find may be up to 1.2 degrees off** (about 0.6 m at 30 m), then the overlap must be at least 0.3 as before. Up and down nothing is allowed. The same 1.2 degrees apply to **every** method, also to the normal camera alone, and to joining a camera find with a thermal find.
 - **Luck check:** the same finds are compared with the labels of another picture. This shows how many people would be "found" by accident with this allowance.
+
+## First result, and a second version (25 December 2026, 23:00)
+**First result on the test part:** test 1 passed (nothing learned: joined 51.0 %, thermal pair 39.6 %). **Test 2 failed:** normal camera alone 75.0 %, joined 69.7 %.
+
+**Reason, found on the learning part only:** people standing close together were melted into one find when joining. The camera had 1,851 people one by one, after joining 1,581 were left.
+
+**Second version (`join2.py`), developed on the learning part only:**
+- One camera find belongs to at most one thermal find. Everybody stays an own find.
+- New for the weights: how light and how rich in detail the normal picture is at that place. So the trust can move from one camera to the other.
+- Each find is judged in the picture it was seen in (normal camera or thermal), with the same allowed error to the side.
+- On the learning part, recordings held back: camera alone 66.1 %, everything together 73.4 %.
+
+**Rules for the second test, written before its result:** version "everything" (both thermal detectors, normal camera, light, radar), weights from the learning part, one try on the test part. Same pass marks as test 2: at least 3 points better than the normal camera alone, and in no weather more than 1 point worse. In addition by place (city, outside) and for the darkest pictures (darkest third, limit from the learning part).
+**This is weaker proof than a first try:** the test part had been counted once before. Nothing was chosen with it, but the repair was made because of its result.
