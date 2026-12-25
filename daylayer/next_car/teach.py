@@ -63,7 +63,7 @@ def train(d, start, out, name, rounds):
     else:
         for b in ((2,) if SMALL else (6, 4, 2)):
             try:
-                m = YOLO(start); m.train(data=y, epochs=rounds, imgsz=SIZE, batch=b, device='cpu' if SMALL else 0, cos_lr=True, close_mosaic=4, patience=0, seed=1, hsv_h=0, hsv_s=0, hsv_v=.3, project=run, name=name, exist_ok=True, workers=0 if SMALL else 2, plots=False, val=False); break
+                m = YOLO(start); m.train(data=y, epochs=rounds, imgsz=SIZE, batch=b, device='cpu' if SMALL else 0, cos_lr=True, close_mosaic=4, patience=0, seed=1, hsv_h=0, hsv_s=0, hsv_v=.3, project=run, name=name, exist_ok=True, workers=0 if SMALL else 2, cache=False if SMALL else 'ram', plots=False, val=False); break
             except RuntimeError as e:
                 if 'out of memory' not in str(e).lower() or b == 2: raise
                 print('card memory is too small for', b, 'pictures at once, trying fewer', flush=True); shutil.rmtree(os.path.join(run, name), ignore_errors=True); torch.cuda.empty_cache()
