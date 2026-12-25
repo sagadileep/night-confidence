@@ -1,0 +1,362 @@
+{
+ "blade 1 together": {
+  "all": {
+   "people": 694,
+   "pictures": 841,
+   "no_wiper": 79.0,
+   "alarms_only": 73.5,
+   "with_memory_places": 75.9,
+   "false_no_wiper": 9.5,
+   "false_wiper": 19.7
+  },
+  "snow": {
+   "people": 276,
+   "pictures": 298,
+   "no_wiper": 67.0,
+   "alarms_only": 61.2,
+   "with_memory_places": 63.0,
+   "false_no_wiper": 2.0,
+   "false_wiper": 12.4
+  },
+  "rain": {
+   "people": 56,
+   "pictures": 171,
+   "no_wiper": 78.6,
+   "alarms_only": 67.9,
+   "with_memory_places": 85.7,
+   "false_no_wiper": 11.1,
+   "false_wiper": 18.1
+  },
+  "dry": {
+   "people": 362,
+   "pictures": 372,
+   "no_wiper": 88.1,
+   "alarms_only": 83.7,
+   "with_memory_places": 84.3,
+   "false_no_wiper": 14.8,
+   "false_wiper": 26.3
+  },
+  "difference_range_90": [
+   -6.7,
+   -0.4
+  ]
+ },
+ "blade 2 taking turns": {
+  "all": {
+   "people": 1388,
+   "pictures": 1682,
+   "no_wiper": 79.0,
+   "alarms_only": 76.2,
+   "with_memory_places": 78.3,
+   "false_no_wiper": 9.5,
+   "false_wiper": 22.5
+  },
+  "snow": {
+   "people": 552,
+   "pictures": 596,
+   "no_wiper": 67.0,
+   "alarms_only": 63.9,
+   "with_memory_places": 65.2,
+   "false_no_wiper": 2.0,
+   "false_wiper": 15.3
+  },
+  "rain": {
+   "people": 112,
+   "pictures": 342,
+   "no_wiper": 78.6,
+   "alarms_only": 72.3,
+   "with_memory_places": 81.2,
+   "false_no_wiper": 11.1,
+   "false_wiper": 21.1
+  },
+  "dry": {
+   "people": 724,
+   "pictures": 744,
+   "no_wiper": 88.1,
+   "alarms_only": 86.2,
+   "with_memory_places": 87.8,
+   "false_no_wiper": 14.8,
+   "false_wiper": 29.0
+  },
+  "thermal wiped": {
+   "people": 694,
+   "pictures": 841,
+   "no_wiper": 79.0,
+   "alarms_only": 74.6,
+   "with_memory_places": 77.5,
+   "false_no_wiper": 9.5,
+   "false_wiper": 22.1
+  },
+  "camera wiped": {
+   "people": 694,
+   "pictures": 841,
+   "no_wiper": 79.0,
+   "alarms_only": 77.8,
+   "with_memory_places": 79.1,
+   "false_no_wiper": 9.5,
+   "false_wiper": 22.9
+  },
+  "thermal wiped in rain": {
+   "people": 56,
+   "pictures": 171,
+   "no_wiper": 78.6,
+   "alarms_only": 67.9,
+   "with_memory_places": 82.1,
+   "false_no_wiper": 11.1,
+   "false_wiper": 22.2
+  },
+  "difference_range_90": [
+   -3.0,
+   1.3
+  ]
+ },
+ "blade 3 handover": {
+  "all": {
+   "people": 1388,
+   "pictures": 1682,
+   "no_wiper": 79.0,
+   "alarms_only": 76.6,
+   "with_memory_places": 78.3,
+   "false_no_wiper": 9.5,
+   "false_wiper": 21.9
+  },
+  "snow": {
+   "people": 552,
+   "pictures": 596,
+   "no_wiper": 67.0,
+   "alarms_only": 64.3,
+   "with_memory_places": 65.4,
+   "false_no_wiper": 2.0,
+   "false_wiper": 14.9
+  },
+  "rain": {
+   "people": 112,
+   "pictures": 342,
+   "no_wiper": 78.6,
+   "alarms_only": 73.2,
+   "with_memory_places": 81.2,
+   "false_no_wiper": 11.1,
+   "false_wiper": 20.2
+  },
+  "dry": {
+   "people": 724,
+   "pictures": 744,
+   "no_wiper": 88.1,
+   "alarms_only": 86.5,
+   "with_memory_places": 87.7,
+   "false_no_wiper": 14.8,
+   "false_wiper": 28.4
+  },
+  "thermal wiped": {
+   "people": 694,
+   "pictures": 841,
+   "no_wiper": 79.0,
+   "alarms_only": 76.2,
+   "with_memory_places": 78.5,
+   "false_no_wiper": 9.5,
+   "false_wiper": 22.7
+  },
+  "camera wiped": {
+   "people": 694,
+   "pictures": 841,
+   "no_wiper": 79.0,
+   "alarms_only": 76.9,
+   "with_memory_places": 78.1,
+   "false_no_wiper": 9.5,
+   "false_wiper": 21.2
+  },
+  "thermal wiped in rain": {
+   "people": 56,
+   "pictures": 171,
+   "no_wiper": 78.6,
+   "alarms_only": 69.6,
+   "with_memory_places": 82.1,
+   "false_no_wiper": 11.1,
+   "false_wiper": 22.2
+  },
+  "difference_range_90": [
+   -3.1,
+   1.3
+  ]
+ },
+ "full 1 together": {
+  "all": {
+   "people": 524,
+   "pictures": 632,
+   "no_wiper": 79.0,
+   "alarms_only": 56.7,
+   "with_memory_places": 62.6,
+   "false_no_wiper": 9.3,
+   "false_wiper": 18.7
+  },
+  "snow": {
+   "people": 209,
+   "pictures": 224,
+   "no_wiper": 67.5,
+   "alarms_only": 44.5,
+   "with_memory_places": 48.8,
+   "false_no_wiper": 1.8,
+   "false_wiper": 12.5
+  },
+  "rain": {
+   "people": 43,
+   "pictures": 129,
+   "no_wiper": 76.7,
+   "alarms_only": 30.2,
+   "with_memory_places": 62.8,
+   "false_no_wiper": 12.4,
+   "false_wiper": 17.1
+  },
+  "dry": {
+   "people": 272,
+   "pictures": 279,
+   "no_wiper": 88.2,
+   "alarms_only": 70.2,
+   "with_memory_places": 73.2,
+   "false_no_wiper": 14.0,
+   "false_wiper": 24.4
+  },
+  "difference_range_90": [
+   -21.8,
+   -12.0
+  ]
+ },
+ "full 2 taking turns": {
+  "all": {
+   "people": 1048,
+   "pictures": 1264,
+   "no_wiper": 79.0,
+   "alarms_only": 70.7,
+   "with_memory_places": 74.5,
+   "false_no_wiper": 9.3,
+   "false_wiper": 19.4
+  },
+  "snow": {
+   "people": 418,
+   "pictures": 448,
+   "no_wiper": 67.5,
+   "alarms_only": 61.0,
+   "with_memory_places": 64.6,
+   "false_no_wiper": 1.8,
+   "false_wiper": 13.2
+  },
+  "rain": {
+   "people": 86,
+   "pictures": 258,
+   "no_wiper": 76.7,
+   "alarms_only": 55.8,
+   "with_memory_places": 73.3,
+   "false_no_wiper": 12.4,
+   "false_wiper": 17.4
+  },
+  "dry": {
+   "people": 544,
+   "pictures": 558,
+   "no_wiper": 88.2,
+   "alarms_only": 80.5,
+   "with_memory_places": 82.4,
+   "false_no_wiper": 14.0,
+   "false_wiper": 25.3
+  },
+  "thermal wiped": {
+   "people": 524,
+   "pictures": 632,
+   "no_wiper": 79.0,
+   "alarms_only": 65.1,
+   "with_memory_places": 70.8,
+   "false_no_wiper": 9.3,
+   "false_wiper": 19.5
+  },
+  "camera wiped": {
+   "people": 524,
+   "pictures": 632,
+   "no_wiper": 79.0,
+   "alarms_only": 76.3,
+   "with_memory_places": 78.2,
+   "false_no_wiper": 9.3,
+   "false_wiper": 19.3
+  },
+  "thermal wiped in rain": {
+   "people": 43,
+   "pictures": 129,
+   "no_wiper": 76.7,
+   "alarms_only": 34.9,
+   "with_memory_places": 62.8,
+   "false_no_wiper": 12.4,
+   "false_wiper": 17.1
+  },
+  "difference_range_90": [
+   -8.0,
+   -2.3
+  ]
+ },
+ "full 3 handover": {
+  "all": {
+   "people": 1048,
+   "pictures": 1264,
+   "no_wiper": 79.0,
+   "alarms_only": 73.1,
+   "with_memory_places": 75.7,
+   "false_no_wiper": 9.3,
+   "false_wiper": 20.0
+  },
+  "snow": {
+   "people": 418,
+   "pictures": 448,
+   "no_wiper": 67.5,
+   "alarms_only": 63.2,
+   "with_memory_places": 65.1,
+   "false_no_wiper": 1.8,
+   "false_wiper": 11.8
+  },
+  "rain": {
+   "people": 86,
+   "pictures": 258,
+   "no_wiper": 76.7,
+   "alarms_only": 61.6,
+   "with_memory_places": 74.4,
+   "false_no_wiper": 12.4,
+   "false_wiper": 17.8
+  },
+  "dry": {
+   "people": 544,
+   "pictures": 558,
+   "no_wiper": 88.2,
+   "alarms_only": 82.5,
+   "with_memory_places": 84.0,
+   "false_no_wiper": 14.0,
+   "false_wiper": 27.6
+  },
+  "thermal wiped": {
+   "people": 524,
+   "pictures": 632,
+   "no_wiper": 79.0,
+   "alarms_only": 71.4,
+   "with_memory_places": 74.4,
+   "false_no_wiper": 9.3,
+   "false_wiper": 20.7
+  },
+  "camera wiped": {
+   "people": 524,
+   "pictures": 632,
+   "no_wiper": 79.0,
+   "alarms_only": 74.8,
+   "with_memory_places": 76.9,
+   "false_no_wiper": 9.3,
+   "false_wiper": 19.3
+  },
+  "thermal wiped in rain": {
+   "people": 43,
+   "pictures": 129,
+   "no_wiper": 76.7,
+   "alarms_only": 46.5,
+   "with_memory_places": 65.1,
+   "false_no_wiper": 12.4,
+   "false_wiper": 17.8
+  },
+  "difference_range_90": [
+   -7.1,
+   -1.0
+  ]
+ }
+}

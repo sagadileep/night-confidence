@@ -68,7 +68,7 @@ def raw(n, k, e):
         im = cv2.resize(cv2.imread(os.path.join(ROOT, DR[n].F[k]['sensor']['rgb_left_path'])), (MW, MH), interpolation=cv2.INTER_AREA); CACHE[(n, k, e)] = enhance(im) if e else im
     return CACHE[(n, k, e)]
 def heat(n, k): return cv2.imread(os.path.join(ROOT, DR[n].F[k]['sensor']['thermal_left_path']), 0)
-SPEED = 'half speed'; DIS = cv2.DISOpticalFlow_create(1); FL = {}
+SPEED = 'half speed'; HOOK = None; DIS = cv2.DISOpticalFlow_create(1); FL = {}
 def between(A, B, a, key):
     if a < .01: return A.copy()
     if key not in FL:
@@ -85,6 +85,7 @@ def scene(q, t, i, N, CP):
         if on < 1: m[:, :x] = e[:, :x]; m[:, max(x - 2, 0):x + 1] = 255
         else: m = e
     ego = max((A['ego'] + B['ego']) / 2, .5); L = []; pl = {p[0]: p for p in A['places']}; p2 = {p[0]: p for p in B['places']}; bb = {v[0]: v[1] for v in B['vis']}; shown = set(); hv = heat(n, k if a < .5 else k2)
+    if HOOK: m, hv = HOOK('pictures', q, t, m, hv)
     def cambox(b):
         z = d.Kt[1, 1] * PH / (b[3] - b[1]); X = d.lift((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, z); c = d.Lc[:3, :3] @ X + d.Lc[:3, 3]; f = d.Kc[0, 0] / c[2] * z / d.Kt[0, 0]; u, v = c[0] / c[2] * d.Kc[0, 0] + d.Kc[0, 2], c[1] / c[2] * d.Kc[1, 1] + d.Kc[1, 2]; w, h = (b[2] - b[0]) * f / 2, (b[3] - b[1]) * f / 2; return np.array([u - w, v - h, u + w, v + h]) * S
     cv2.setNumThreads(2)
@@ -99,7 +100,11 @@ def scene(q, t, i, N, CP):
             if h.size and h.shape[1] > 3 and h.shape[0] > 5:
                 w, hh = max(int(h.shape[1] / (bt[2] - bt[0]) * (cx1 - cx0)), 3), max(int(h.shape[0] / (bt[3] - bt[1]) * (cy1 - cy0)), 6); g = cv2.GaussianBlur(cv2.resize(h, (w, hh), interpolation=cv2.INTER_CUBIC).astype(np.float32), (0, 0), 1.2); lo, hi = np.percentile(g, [45, 97]); M = np.clip((g - lo - .35 * (hi - lo)) / (.4 * (hi - lo) + 1), 0, 1); ox, oy = int((cx0 + cx1) / 2 - w / 2), int((cy0 + cy1) / 2 - hh / 2); X0, Y0, X1, Y1 = max(ox, 0), max(oy, 0), min(ox + w, MW), min(oy + hh, MH)
                 if X1 > X0 and Y1 > Y0: M = M[Y0 - oy:Y1 - oy, X0 - ox:X1 - ox, None] * .72; m[Y0:Y1, X0:X1] = (m[Y0:Y1, X0:X1] * (1 - M) + np.float32(cc) * M).astype(np.uint8)
-            cv2.rectangle(m, (cx0 - 5, cy0 - 5), (cx1 + 5, cy1 + 5), cc, 2, 16); L.append(((cx0 + cx1) / 2 + MX, cy0 - 46 + MY, f'{dist:.0f} m', cc))
+            if s != 0: cv2.rectangle(m, (cx0 - 5, cy0 - 5), (cx1 + 5, cy1 + 5), cc, 2, 16)
+            else:                                             # only remembered at this moment
+                for z in range(cx0 - 5, cx1 + 5, 12): cv2.line(m, (z, cy0 - 5), (min(z + 6, cx1 + 5), cy0 - 5), cc, 3); cv2.line(m, (z, cy1 + 5), (min(z + 6, cx1 + 5), cy1 + 5), cc, 3)
+                for z in range(cy0 - 5, cy1 + 5, 12): cv2.line(m, (cx0 - 5, z), (cx0 - 5, min(z + 6, cy1 + 5)), cc, 3); cv2.line(m, (cx1 + 5, z), (cx1 + 5, min(z + 6, cy1 + 5)), cc, 3)
+            L.append(((cx0 + cx1) / 2 + MX, cy0 - 46 + MY, f'{dist:.0f} m', cc))
     im[MY:MY + MH, MX:MX + MW] = m; gho = []
     if on > 0:
         for id_, X, age, nn in A['places']:
@@ -138,6 +143,7 @@ def scene(q, t, i, N, CP):
     w, g = (245, 243, 238), (165, 165, 165); cp = [c for c in CP if t >= c[0]][-1]; yy = MY + MH
     text(im, [(MX + 2, 44, 'The normal camera' if on == 0 else 'What the driver would see', font(32, 'SemiBold'), w, 'lm'), (MX + MW, 46, SPEED, font(22, 'Regular'), g, 'rm'), (RX, 58, 'From above: radar dots, people, memory', font(20), g, 'lm'), (RX, ty - 18, 'Thermal camera', font(20), g, 'lm'), (MX + 2, yy + 38, cp[1], font(32, 'SemiBold'), w, 'lm'), (MX + 2, yy + 78, cp[2], font(24, 'Regular'), g, 'lm'),
               (RX + 14, by + bh - 20, 'ring = remembered', font(18, 'Regular'), (255, 170, 0), 'lm'), (RX + bw - 12, int(oy - 20 * sc), '20 m', font(16, 'Regular'), g, 'rm')])
+    if HOOK: HOOK('panel', q, t, im, None)
     f = min(1, i / 8, (N - 1 - i) / 8); return im if f >= 1 else cv2.addWeighted(im, f, np.full_like(im, BG), 1 - f, 0)
 
 

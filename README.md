@@ -96,6 +96,10 @@ These drives were used while building the system, and rain is only 45 labelled m
 - On the ten night drives the memory had the right place in **20 of 35 moments**, 14 of them outside both cameras. It also kept 61 places in 449 pictures where no person is labelled.
 - An earlier version on other drives remembered only 6 of 24 people in the dark, because the camera had not seen them in the first place. This is why the thermal camera and the radar were added. [Details](daylayer/memory_live/README.md)
 
+### Wipers for the cameras: one eye is always open
+
+Small wipers keep the camera windows clear and take turns. While one camera is wiped, the open sensors and the memory take over. With a virtual wiper on 16 real night drives the system still knows **77%** of the people while a wiper moves, 79% without a wiper, with the same number of false boxes. If both are wiped at once it is 74%. The first count failed because of false boxes and was repaired. No real wiper has been built. **[Film (43 s)](Night_Confidence_Wiper.mp4)** · [Details](daylayer/wiper/README.md)
+
 ### Seeing people and animals in the dark
 
 | Question | Before | After | Details |

@@ -881,6 +881,7 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Night exam passed:** 32 night drives never used before (15 snow, 9 rain, 8 dry), rules published first, one try. In snow the joined system finds 70 %, both thermal detectors 55 % (equal false alarms). With the limit fixed before: 66 against 48 %, 3 false alarms in 100 pictures. Weak: only 11 people, all snow from one night, fails with wet snow on both cameras (14 of 43).
 - **Snow film made** and on GitHub, with a scene where it fails.
 - **Dileep's idea: a camera shield.** Water-repellent window plus a small wiper, instead of accepting dirty cameras. The thermal camera needs its own window (germanium), because normal glass blocks heat. Design and sources: [docs/CAMERA_SHIELD.md](docs/CAMERA_SHIELD.md).
+- **Dileep's handover tested:** wipers take turns, the open eye takes over. Virtual wiper on 16 night drives: 77 % of people known while a wiper moves, 79 % without wiper, 74 % if both are wiped together. False boxes the same (9.6 and 9.5 in 100 pictures). First count failed on false boxes, then repaired. Taking turns brings most; the handover helps mainly when the thermal camera is completely covered. [daylayer/wiper](daylayer/wiper/README.md). Film made.
 
 ## Next steps
 
@@ -900,7 +901,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [ ] Memory: fewer false memories, better distance for people who walk
 - [x] Exam of the joined system on night drives never used before (passed)
 - [ ] Night exam with another car and another city
-- [ ] Camera shield: test a virtual wiper on the recorded night pictures, does memory bridge it?
+- [x] Camera shield: virtual wiper with handover tested
+- [ ] Handover only when the thermal camera is wiped, then count on new drives
 - [x] Busier dark road and a sharper picture (day view version 10)
 - [ ] Ask the STheReO authors whether pictures may be shown publicly
 - [ ] Real-time speed

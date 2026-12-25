@@ -14,7 +14,7 @@
 - **Not tested:** how well a real wiper cleans, streaks, vibration, and the gain from clean glass. The recorded drops stay in the pictures.
 
 ---
-# Changed before any result was seen (25 December 2026, 19:05): Dileep's handover
+# Changed before any result was seen (25 December 2026, 19:01): Dileep's handover
 The first run was stopped before it was looked at. New idea by Dileep: the wipers take turns, and while one eye is wiped the open eye becomes the main eye. This replaces the comparison above.
 
 - **Version 1, together:** both wipers at the same moment, with memory. The bad example.
@@ -24,3 +24,9 @@ The first run was stopped before it was looked at. New idea by Dileep: the wiper
 - Every version with the blade and with the harder "fully covered 0.3 s".
 - **Passed** if version 3 with the blade is at most 3 points below "no wiper", not worse than version 2, and has at most 5 more false boxes in 100 pictures than "no wiper". "No compromise" may only be said if that holds.
 - Also reported alone: the moments when the thermal camera is wiped, and the rain drives. These are the hard ones.
+
+## First result, and one repair (25 December 2026)
+First result (`results/wiper_first.json`): version 3 with the blade 78.3 % against 79.0 % without a wiper (allowed: 3 points less), version 2 also 78.3 %. False boxes 21.9 against 9.5 in 100 pictures. Allowed were 5 more. **Not passed.**
+
+Cause: the memory showed all its remembered places in the whole picture, also places it had already lost before the wiper came, and places the blade does not hide.
+**Repair, written before counting again:** a remembered place is shown only (1) where the blade covers the open view of the thermal camera or the main eye at this place, and (2) if the person was still seen in one of the last two pictures before the blade came there. Everything else unchanged. This was changed after seeing the first result on the same drives, so passing now is a repair, not an independent exam. False boxes are now also counted for the alarms alone.

@@ -17,7 +17,7 @@ A shield in front of the cameras that water does not stay on, and a small wiper 
 
 **The thermal camera needs its own window.** Normal glass blocks heat radiation. Germanium lets it through; it is expensive.
 
-**The wiper blade is no obstacle.** It crosses the picture for a fraction of a second. The hazard memory is made for this: it keeps people in place while a camera cannot see them. This still has to be tested.
+**The wiper blade is no obstacle.** It crosses the picture for a fraction of a second. The hazard memory is made for this: it keeps people in place while a camera cannot see them. A first test with a virtual wiper is linked below.
 
 ## What already exists
 Wipers, air jets, spinning covers, water-repellent layers and heated windows for car sensors are known, so the parts are not our invention:
@@ -30,5 +30,5 @@ Wipers, air jets, spinning covers, water-repellent layers and heated windows for
 
 What we would add is the link with the memory, which covers the moment of wiping. We have not searched thoroughly whether this exists.
 
-## Next
-- Let a virtual wiper cross the recorded night pictures and measure whether memory keeps the people.
+## First test
+A virtual wiper on real night recordings, with the two cameras taking turns: [daylayer/wiper](../daylayer/wiper/README.md).
