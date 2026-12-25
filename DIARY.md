@@ -868,6 +868,9 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - **Radar in rain:** 95 % of labelled cars up to 40 m (luck 30 %, dry 98 %), speed typically 0.6 km/h off.
 - **Weak:** one chosen street, few labelled people, radar false alarms not counted, no day picture of this street.
 - **Run rain2** (one detector for rain and dry) started.
+- **Run rain2 finished:** the single detector finds 62 % in rain and 68 % on dry nights. Below our limit of 70 % dry, so it is **not** used. The pair stays (rain 60 %, dry 76 %, all 74 %).
+- **Test repaired:** 38 "false alarms" were real people without a label. Taken out for every detector alike.
+- **Hamilton people test:** no result, only one person is labelled correctly.
 
 ## Next steps
 
@@ -880,8 +883,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 - [x] Dark road with a thermal camera (day view version 9)
 - [x] Teach the thermal detector rain (run rain1)
 - [ ] Count again on night drives not used so far, more rain above all
-- [ ] One detector that is good in rain and dry (run rain2 is ready: daylayer/thermal_rain)
-- [ ] Exam on the Hamilton night rain (new country, new car; laser, radar, thermal; CC0, may be shown)
+- [x] One detector for rain and dry: tried (rain2), missed the limit, the pair stays
+- [x] Exam on the Hamilton night rain: no result, too few correct labels
 - [x] Radar in the rain (version 11)
 - [ ] Radar: count false alarms, then join it with thermal and memory
 - [x] Busier dark road and a sharper picture (day view version 10)

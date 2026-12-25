@@ -66,7 +66,7 @@ We tested this like an exam. The memory was improved on 53 practice drives, then
 - A simple rule, "he keeps walking straight on", is just as close (0.23 m). What the memory adds is the marked area and a clear rule for when to forget.
 - **The weak point is seeing people in the first place.** By day 83 of 112 people nearby were remembered, in the dark only 6 of 24. Only 3 of the 105 people above were in the dark. This is why the thermal camera was added next.
 - **Thermal camera added (22 December).** On a dark road in Seoul the normal camera found two people in 0 of 83 pictures, the thermal camera in 68, from about 65 m. On ten other night drives it found 63% of people up to 60 m, the normal camera 37%. In rain both failed at first ([v9](daylayer/v9/README.md)).
-- **Rain learned (23 December).** After training with rain, the thermal camera finds 60% of people in night rain (before: 4%) and still 72% on dry nights (before: 73%), with the old and the new detector together. Only three rain drives, so this needs new ones ([rain](daylayer/thermal_rain/README.md)).
+- **Rain learned (23 December).** After training with rain, the thermal camera finds 60% of people in night rain (before: 4%) and still 76% on dry nights (as before; test repaired on 25 December, see [details](daylayer/thermal_rain/README2.md)), with the old and the new detector together. Only three rain drives, so this needs new ones ([rain](daylayer/thermal_rain/README.md)).
 
 Method, limits and all numbers: [daylayer/memory_live](daylayer/memory_live/README.md). Earlier test with simulated camera noise: [daylayer/memory_test](daylayer/memory_test/README.md).
 
