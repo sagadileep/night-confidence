@@ -58,7 +58,7 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 **In work now**
 
 - More night drives as tests: other cars, other cities, more people
-- Wet snow and dirt on the cameras, where the system still fails
+- Wet snow and dirt on the cameras, where the system still fails: a [camera shield with a small wiper](docs/CAMERA_SHIELD.md) (design idea)
 - Memory: fewer wrong places, better for people who walk
 
 **Next**

@@ -47,6 +47,18 @@ for i,(d,p,q,k) in enumerate(ms):
     x=100+i*200;b+=(f'<circle cx="{x}" cy="118" r="13" fill="{BLUE}"/><path d="M{x-6} 118L{x-1.5} 123L{x+6} 113" fill="none" stroke="#fff" stroke-width="2.6"/>' if k=='d' else f'<circle cx="{x}" cy="118" r="13" fill="{BG}" stroke="{BLUE if k=="n" else SOFT}" stroke-width="4"/>'+(f'<circle cx="{x}" cy="118" r="5" fill="{BLUE}"/>' if k=='n' else ''))
     b+=T(x,164,d,16,w=600,a='middle')+T(x,190,p,15,SOFT,a='middle')+T(x,211,q,15,SOFT,a='middle')
 save('progress',1200,240,b,'Progress: concept, perception, simulation and road study, all done; night films, rain and all sensors joined are done; more tests on new night drives are in work; real time and a driver study come next')
+# 3b camera shield
+b=T(36,50,'Camera shield: the glass stays clear in rain and snow',24,w=600)+T(1164,49,'Design idea, not built yet',15,SOFT,a='end')
+b+=T(36,92,'From the front',15,SOFT,600)+B(36,108,520,250,CARD,LINE,26)
+for cx,n,f,m in((176,'Normal camera','#33475c','clear glass'),(416,'Thermal camera','#5b5148','germanium')):
+    b+=f'<circle cx="{cx}" cy="222" r="78" fill="{f}" stroke="{SOFT}" stroke-width="2"/><circle cx="{cx}" cy="222" r="34" fill="#0d0f13" stroke="{LINE}" stroke-width="2"/><circle cx="{cx-11}" cy="211" r="8" fill="#fff" fill-opacity=".25"/>'
+    b+=f'<circle cx="{cx}" cy="222" r="70" fill="none" stroke="{ORANGE}" stroke-width="2.5" stroke-dasharray="3 6"/>'+T(cx,328,n,16,w=600,a='middle')+T(cx,348,m,14.5,SOFT,a='middle')
+    b+=f'<path d="M{cx-62} 262L{cx+44} 160" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><circle cx="{cx-62}" cy="262" r="8" fill="{SOFT}"/><path d="M{cx+58} 176A76 76 0 0 1 {cx+72} 246" fill="none" stroke="{SOFT}" stroke-width="2" marker-end="url(#a)"/>'
+b+=T(616,92,'What keeps it clear',15,SOFT,600)
+for i,(c,h,d) in enumerate(((BLUE,'1. Water-repellent surface','Drops roll off, the air of the drive helps. It wears off with time.'),(INK,'2. Small wiper','Takes what still sticks: wet snow, dirt, insects.'),(ORANGE,'3. Heating wire','Melts snow and ice before the wiper starts.'),(AQUA,'4. Hard outer layer','Diamond-like carbon, so the wiper does not scratch the window.'))):
+    y=108+i*64;b+=B(616,y,548,54)+f'<rect x="632" y="{y+15}" width="6" height="24" rx="3" fill="{c}"/>'+T(654,y+23,h,16,w=600)+T(654,y+43,d,14.5,SOFT)
+b+=T(36,396,'The thermal camera needs its own window: normal glass blocks heat. The radar sits behind a plastic cover, without a wiper.',15.5,INK)
+save('camera_shield',1200,424,b,'Camera shield, design idea: two windows, clear glass for the normal camera and germanium for the thermal camera, each with a water-repellent surface, a small wiper, a heating wire and a hard outer layer')
 # 4 chart
 if len(sys.argv)>1:
     import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
