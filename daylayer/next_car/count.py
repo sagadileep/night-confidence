@@ -9,11 +9,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); lg = lambda q: float(np.log(m
 
 def candidates(A, G, k):
     """like joined.py: every find of any detector in the thermal picture, with what every sensor says about it"""
-    im = A.thermal(k).astype(np.float32); sd = float(np.log(im[125:375].std() + 1)); R = A.radar(k); D = {n: A.D[n][k] for n in A.D}
+    im = A.thermal(k).astype(np.float32); sd = float(np.log(im[125:375].std() + 1)); R = A.radar(k); D = {n: A.D[n][k] for n in A.D}; G.moment(A.vs(k))
     T = np.array([G.body_th(np.array([x, y, .3])) for x, y, *_ in R]).reshape(-1, 3); cam = [[q, G.cam2th(b), b] for q, c, *b in D['cam'] if c in (0, 1) and q >= .05]; car = [[q, b] for q, c, *b in D['cam'] if c > 1 and q >= .3]
-    S = [[q, n, b, None] for n in ('old', 'rain') for q, c, *b in D[n] if q >= .03] + [[q * .8, 'cam', b, o] for q, b, o in cam if b[2] > 2 and b[0] < TW - 2]; S.sort(key=lambda x: -x[0]); C = []
+    S = [[q, n, b, None] for n in ('old', 'rain') for q, c, *b in D[n] if q >= .03] + [[q * .8, 'cam', b, o] for q, b, o in cam if b[2] > 2 and b[0] < TW - 2]; S.sort(key=lambda x: (x[1] == 'cam', -x[0])); C = []
     for q, n, b, o in S:
-        m = next((c for c in C if iou(b, c['b']) > (.3 if n == 'cam' else .5)), None); q = q / (.8 if n == 'cam' else 1)
+        m = next((c for c in C if iou(b, c['b']) > .5), None) if n != 'cam' else max((c for c in C if near(b, c['b'], G.side) > .3), key=lambda c: near(b, c['b'], G.side), default=None); q = q / (.8 if n == 'cam' else 1)
         if m: m[n] = max(m.get(n, 0), q)
         else: C.append({'b': [float(v) for v in b], n: q})
     p = lambda a: float(a.mean()) if a.size else 0.
@@ -34,9 +34,10 @@ def feat(c, use):
     return f
 
 
+SIDE_ = {'t': 0., 'c': FC * np.radians(SIDE)}            # set below for the thermal picture
 def truth(m, b, s='t'):
-    v = max([iou(b, g[s]) for g in m['L']], default=0)
-    return 1 if v >= .3 else None if v > .1 or any(inside(b, n[s == 'c']) > .5 for n in m['N']) else 0
+    t = SIDE_[s]; v = max([near(b, g[s], t) for g in m['L']], default=0)
+    return 1 if v >= .3 else None if v > .1 or any(inside(b, [n[s == 'c'][0] - t, n[s == 'c'][1], n[s == 'c'][2] + t, n[s == 'c'][3]]) > .5 for n in m['N']) else 0
 def slim(X):
     K = []
     for x in sorted(X, key=lambda x: -x[0]):
@@ -55,8 +56,9 @@ def count(M, F, s='t'):
     P, Q = [], []
     for k, m in M.items():
         X = sorted(F[k], key=lambda x: -x[0]); L = m['L']; used, ug, st = set(), set(), [0.] * len(L)
-        for o, _, i, j in sorted(((iou(x[1], g[s]), x[0], i, j) for i, g in enumerate(L) for j, x in enumerate(X)), key=lambda t: (-t[0], -t[1])):
-            if o >= .3 and i not in ug and j not in used: ug.add(i); used.add(j); st[i] = X[j][0]
+        for o, _, i, j in sorted(((near(x[1], g[s], SIDE_[s]), x[0], i, j) for i, g in enumerate(L) for j, x in enumerate(X)), key=lambda t: (-t[0], -t[1])):
+            if o < .3: break
+            if i not in ug and j not in used: ug.add(i); used.add(j); st[i] = X[j][0]
         for j, x in enumerate(X):
             if j in used or truth(m, x[1], s) != 0 or any(iou(x[1], X[i][1]) > .3 for i in range(j)): continue
             Q.append((x[0], k))
@@ -67,7 +69,7 @@ share = lambda P, t: [round(100 * float(np.mean([p[2] > t for p in P])), 1), len
 
 
 if __name__ == '__main__':
-    ROOT, FOUND, LI, LENS, CACHE, SEC = sys.argv[1:7]; t0 = time.time(); os.makedirs(CACHE, exist_ok=True); A = Data(ROOT, FOUND, LI); G = Geometry(*json.load(open(LENS))); K = A.keys; parts = [K[i:i + 250] for i in range(0, len(K), 250)]
+    ROOT, FOUND, LI, LENS, CACHE, SEC = sys.argv[1:7]; t0 = time.time(); os.makedirs(CACHE, exist_ok=True); A = Data(ROOT, FOUND, LI); G = Geometry(*json.load(open(LENS))); SIDE_['t'] = G.side; K = A.keys; parts = [K[i:i + 250] for i in range(0, len(K), 250)]
     for i, p in enumerate(parts):
         f = os.path.join(CACHE, f'{i}.pkl')
         if os.path.exists(f): continue
@@ -109,5 +111,11 @@ if __name__ == '__main__':
     pair = max(('thermal pair, frozen', 'thermal pair, this car'), key=lambda n: OUT[n]['all'][0]); best = max((pair, 'normal camera alone'), key=lambda n: OUT[n]['all'][0]); B = {n: table(n) for n in HOLD}; OUT['gain'] = {}
     for a, b in (('TEST 1 joined, frozen', 'thermal pair, frozen'), ('TEST 2 joined, this car', best), ('TEST 2 joined, this car', 'this car, without radar')):
         d = [drawn(B[a], w) - drawn(B[b], w) for w in (np.bincount(g.integers(0, len(R), len(R)), minlength=len(R)) for _ in range(1000))]; OUT['gain'][f'{a} minus {b}'] = [round(OUT[a]['all'][0] - OUT[b]['all'][0], 1), [round(100 * float(v), 1) for v in np.percentile(d, [5, 95])]]
-    T2 = OUT['TEST 2 joined, this car']; OUT['passed'] = {'test 1': OUT['TEST 1 joined, frozen']['all'][0] - OUT['thermal pair, frozen']['all'][0] >= 3, 'test 2 rule 1': T2['all'][0] - OUT[best]['all'][0] >= 3, 'test 2 rule 2': {w: T2[w][0] - max(OUT[n][w][0] for n in ('thermal pair, frozen', 'thermal pair, this car', 'normal camera alone')) >= -1 for w in WE}}
+    rg = np.random.default_rng(2); TK = list(TE); LUCK = {}      # luck: the same finds against the labels of another picture of the same weather
+    by = {w: [k for k in TK if A.when[k] == w and TE[k]['L']] for w in WE}; other = {}
+    for w in WE:
+        for k in by[w]: o_ = [x for x in (by[w][i] for i in rg.integers(0, len(by[w]), 20)) if x[:19] != k[:19]]; other[k] = o_[0] if o_ else k
+    for nm in ('normal camera alone', pair, 'TEST 1 joined, frozen', 'TEST 2 joined, this car'):
+        F_ = S[nm](list(other)); P_, _ = count({k: dict(TE[k], L=TE[o_]['L']) for k, o_ in other.items()}, F_, 'c' if nm == 'normal camera alone' else 't'); LUCK[nm] = share(P_, HOLD[nm][2])
+    OUT['found by luck'] = LUCK; print('found by luck', LUCK); T2 = OUT['TEST 2 joined, this car']; OUT['passed'] = {'test 1': OUT['TEST 1 joined, frozen']['all'][0] - OUT['thermal pair, frozen']['all'][0] >= 3, 'test 2 rule 1': T2['all'][0] - OUT[best]['all'][0] >= 3, 'test 2 rule 2': {w: T2[w][0] - max(OUT[n][w][0] for n in ('thermal pair, frozen', 'thermal pair, this car', 'normal camera alone')) >= -1 for w in WE}}
     print(json.dumps({'gain': OUT['gain'], 'passed': OUT['passed']}, indent=1)); json.dump(OUT, open(os.path.join(CACHE, 'next_car.json'), 'w'), indent=1)

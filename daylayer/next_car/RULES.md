@@ -44,3 +44,9 @@ Detectors still frozen. Only the few weights that join the sensors are learned o
 ## Added before any detector ran on these pictures
 - Our own counting program was first tried on made-up data with a known answer. It showed that the thermal pair could fall to 0 % by ties (many finds with exactly the same strength), which would have let test 1 pass for free. Repaired: at equal strength the stronger single find comes first.
 - "Best thermal pair" in test 2 means the better of two: as set up on the Korean drives, or set up again on the learning part of this car.
+
+## Changed after the detectors ran, before anything was counted (25 December 2026, 22:50)
+Measuring the lens on the learning part showed that thermal and normal camera do **not take their pictures at the same moment**. Height and size of a person fit within a few pixels, but the place to the side is off by up to about 40 pixels: to the left when the car turns one way, to the right when it turns the other way, and also when people walk. With the old rule, correct finds would have been counted as misses. No find rate had been calculated yet, not even on the learning part. Changed:
+- **Turning** is corrected from the recorded speed and steering angle, with one number measured on the learning part.
+- **To the side, a find may be up to 1.2 degrees off** (about 0.6 m at 30 m), then the overlap must be at least 0.3 as before. Up and down nothing is allowed. The same 1.2 degrees apply to **every** method, also to the normal camera alone, and to joining a camera find with a thermal find.
+- **Luck check:** the same finds are compared with the labels of another picture. This shows how many people would be "found" by accident with this allowance.
