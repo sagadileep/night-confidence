@@ -4,7 +4,7 @@
 
 **Teaching:** only the learning part (clear nights). 70 % of its recordings teach the detector, 30 % are kept back for the weights that join the sensors, so that these weights never judge pictures the detector has learned from. Fog and snow stay unseen.
 
-**Labels:** the two cameras are not in step, so a label is up to 40 pixels off to the side in the thermal picture. A label is used only if a find of the right height and size stands close enough; the find then gives the exact place. People that cannot be lined up are painted over, so that the detector does not learn "nobody" there. Two rounds: the detector of round 1 lines up more people for round 2. Start: our old thermal detector.
+**Labels:** the two cameras are not in step, so a label is up to 40 pixels off to the side in the thermal picture. A label is used only if a find of the right height and size stands close enough; the find then gives the exact place. A strong find of the right size and height may be up to 60 pixels off (in groups the first check missed many of these). Strong finds on a labelled car are taught as "not a person". People that cannot be lined up, and strong finds nobody has labelled, are painted over, so that the detector does not learn "nobody" there. Two rounds: the detector of round 1 lines up more people for round 2. Start: our old thermal detector.
 
 **The new detector is a third voice.** Old and rain detector stay.
 

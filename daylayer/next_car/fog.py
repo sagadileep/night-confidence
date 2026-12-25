@@ -56,5 +56,11 @@ class Data:
                 P.append((b, z, float(np.hypot(x, z)), int(q[2])))
             elif q[0] in ('DontCare', 'RidableVehicle') or q[0].endswith('_is_group'): N.append((b, z if z > 1 else 25.))
         return P, N
+    def vehicles(s, k):
+        O = []
+        for l in s.L.read(f'cam_left_labels_TMP/{k}.txt').decode().splitlines():
+            q = l.split()
+            if q[0] in ('PassengerCar', 'LargeVehicle', 'Vehicle'): z = float(q[13]); O.append(([float(v) for v in q[4:8]], z if z > 1 else 30.))
+        return O
     def radar(s, k):
         t = json.loads(s.R.read(f'radar_targets/{k}.json'))['targets']; return np.array([[TR_[0] + q['x_sc'], q['y_sc'], q.get('rVelOverGroundOdo_sc', 0) or 0, q.get('rcsLog', np.nan) if q.get('rcsLog') is not None else np.nan] for q in t], float).reshape(-1, 4)

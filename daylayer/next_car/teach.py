@@ -31,14 +31,19 @@ def cover(im, b, keep):
 
 
 def build(A, G, K, det, out, name):
-    d = os.path.join(out, name); [os.makedirs(os.path.join(d, x), exist_ok=True) for x in ('images', 'labels')]; L = []; s = dict(people=0, lined_up=0, covered=0, unlabelled_strong_covered=0)
+    d = os.path.join(out, name); [os.makedirs(os.path.join(d, x), exist_ok=True) for x in ('images', 'labels')]; L = []; s = dict(further_to_the_side=0, on_vehicles_learned_as_nobody=0, people=0, lined_up=0, covered=0, unlabelled_strong_covered=0)
     for k in K:
-        G.moment(A.vs(k)); P, N = A.labels(k); T = [G.box(b, z) for b, z, r, o in P]; T = [t for t in T if t[2] > 4 and t[0] < TW - 4 and t[3] > 4 and t[1] < TH - 4 and t[3] - t[1] >= 8]; F = [f for f in det(k) if f[0] >= .05]; u = line_up(T, F, G.side * 1.3); pos = [F[j][2:] for j in u.values()]; im = A.thermal(k).copy(); e = G.side * 1.3
+        G.moment(A.vs(k)); P, N = A.labels(k); T = [G.box(b, z) for b, z, r, o in P]; T = [t for t in T if t[2] > 4 and t[0] < TW - 4 and t[3] > 4 and t[1] < TH - 4 and t[3] - t[1] >= 8]; F = [f for f in det(k) if f[0] >= .05]; u = line_up(T, F, G.side * 1.3)
+        rt, rf = [i for i in range(len(T)) if i not in u], [j for j, f in enumerate(F) if f[0] > .5 and all(iou(f[2:], F[q][2:]) < .4 for q in u.values())]      # strong finds of the right size and height may be further to the side
+        for i, j in line_up([T[i] for i in rt], [F[j] for j in rf], 60., .55).items(): u[rt[i]] = rf[j]; s['further_to_the_side'] += 1
+        cars = [G.box(b, z) for b, z in A.vehicles(k)]; pos = [F[j][2:] for j in u.values()]; im = A.thermal(k).copy(); e = G.side * 1.3
         for i, t in enumerate(T):
             if i not in u: cover(im, [t[0] - e, t[1] - 3, t[2] + e, t[3] + 3], pos); s['covered'] += 1
         for b, z in N: t = G.box(b, z); cover(im, [t[0] - e, t[1] - 2, t[2] + e, t[3] + 2], pos)
-        for f in F:                                      # strong finds without a label may be people the labels do not know
-            if f[0] > .6 and all(iou(f[2:], p) < .3 for p in pos): cover(im, [f[2] - 2, f[3] - 2, f[4] + 2, f[5] + 2], pos); s['unlabelled_strong_covered'] += 1
+        for f in F:                                      # strong finds without a label may be people the labels do not know; on a labelled car they are not
+            if f[0] <= .6 or any(iou(f[2:], p) >= .3 for p in pos): continue
+            if any(inside(f[2:], [v[0] - e, v[1] - 5, v[2] + e, v[3] + 5]) > .6 for v in cars) and all(near(f[2:], t, 60.) < .25 for t in T): s['on_vehicles_learned_as_nobody'] += 1; continue
+            cover(im, [f[2] - 2, f[3] - 2, f[4] + 2, f[5] + 2], pos); s['unlabelled_strong_covered'] += 1
         s['people'] += len(T); s['lined_up'] += len(u); p = os.path.join(d, 'images', k + '.png'); cv2.imwrite(p, cv2.cvtColor(im, cv2.COLOR_GRAY2BGR), [cv2.IMWRITE_PNG_COMPRESSION, 1]); L.append(os.path.abspath(p))
         rows = []
         for b in pos: x0, y0, x1, y1 = max(b[0], 0), max(b[1], 0), min(b[2], TW), min(b[3], TH); rows.append(f'0 {(x0 + x1) / 2 / TW:.6f} {(y0 + y1) / 2 / TH:.6f} {(x1 - x0) / TW:.6f} {(y1 - y0) / TH:.6f}')
