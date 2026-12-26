@@ -1,17 +1,17 @@
-# example pictures and what lies in the files of one video
-import json,zipfile,urllib.request as u,random,sys,os,numpy as np,cv2; OUT=sys.argv[1]; B='https://storage.googleapis.com/public-datasets-lila/nz-thermal/'; random.seed(1)
-z=zipfile.ZipFile('/content/nz/new-zealand-wildlife-thermal-imaging-metadata.json.zip'); C=json.loads(z.read(z.namelist()[0]))['clips']; rows=[]
-import collections; print('sizes',collections.Counter((q.get('width'),q.get('height')) for q in C).most_common(5))
-for l in ('deer','sheep','dog','goat','wallaby','cat','leporidae','possum','human','vehicle'):
-    L=[q for q in C if l in (q.get('labels') or []) and q.get('tracks')]; print(l,len(L),'places',len({q.get('location') for q in L}),'tracks',sum(any(t['label']==l for t in k.get('tags',[])) for q in L for k in q['tracks'])); row=[]
+# where are the animals in the raw files?
+import json,zipfile,urllib.request as u,random,sys,os,numpy as np,cv2,h5py,time; OUT=sys.argv[1]; B='https://storage.googleapis.com/public-datasets-lila/nz-thermal/'; random.seed(1)
+z=zipfile.ZipFile('/content/nz/new-zealand-wildlife-thermal-imaging-metadata.json.zip'); C=json.loads(z.read(z.namelist()[0]))['clips']; by={q['id']:q for q in C}
+D=[q for q in C if 'deer' in (q.get('labels') or [])]; f='/content/nz/a.hdf5'; t=time.time(); u.urlretrieve(B+'hdf/'+D[0]['hdf_filename'],f); print('seconds',time.time()-t,os.path.getsize(f)); h=h5py.File(f)
+def show(n,o):
+    print(n,getattr(o,'shape',''),getattr(o,'dtype',''),{k:(str(v)[:160]) for k,v in o.attrs.items()})
+print({k:str(v)[:200] for k,v in h.attrs.items()}); h.visititems(show)
+rows=[]
+for l in ('deer','deer','deer','dog','sheep','wallaby'):
+    L=[q for q in C if l in (q.get('labels') or [])]; row=[]
     for q in random.sample(L,6):
-        try:
-            t=[k for k in q['tracks'] if any(x['label']==l for x in k.get('tags',[]))][0]; f='/content/nz/'+q['video_filename']; u.urlretrieve(B+'videos/'+q['video_filename'],f); m=json.loads(u.urlopen(B+'videos/'+q['metadata_filename']).read()) if not row and l=='deer' else None
-            if m: print(json.dumps(m)[:1500])
-            c=cv2.VideoCapture(f); n=int(c.get(7)); k=(t['start_frame']+t['end_frame'])//2; c.set(1,k); ok,im=c.read(); print(l,q['id'],im.shape,n,'frames',t['start_frame'],t['end_frame']); im=cv2.resize(im,(320,240),interpolation=cv2.INTER_NEAREST); cv2.putText(im,l,(4,14),0,.5,(0,255,255),1); row.append(im)
-        except Exception as e: print(l,q['id'],repr(e)[:200])
-    row+=[np.zeros((240,320,3),np.uint8)]*(6-len(row)); rows.append(np.hstack(row))
-cv2.imwrite(OUT+'/look.jpg',np.vstack(rows),[1,85])
-for p in ('hdf/','videos/'):
-    try: r=u.urlopen(u.Request(B+p+C[5]['hdf_filename' if p=='hdf/' else 'filtered_video_filename'],method='HEAD')); print(p,r.headers['Content-Length'])
-    except Exception as e: print(p,e)
+        try: 
+            u.urlretrieve(B+'videos/'+q['video_filename'],'/content/nz/v.mp4'); T=[k for k in q['tracks'] if any(x['label']==l for x in k.get('tags',[]))]; c=cv2.VideoCapture('/content/nz/v.mp4'); c.set(1,(T[0]['start_frame']+T[0]['end_frame'])//2); ok,im=c.read(); im=cv2.resize(im,(320,240),interpolation=cv2.INTER_NEAREST); cv2.putText(im,f"{l} {q['id']} loc{q['location']}",(4,14),0,.45,(0,255,255),1); row.append(im)
+        except Exception as e: print(l,q['id'],e)
+    rows.append(np.hstack(row+[np.zeros((240,320,3),np.uint8)]*(6-len(row))))
+cv2.imwrite(OUT+'/look.jpg',np.vstack(rows),[1,85]); import collections
+for l in ('deer','sheep','dog','goat','wallaby'): print(l,collections.Counter(q['location'] for q in C if l in (q.get('labels') or [])).most_common(25))
