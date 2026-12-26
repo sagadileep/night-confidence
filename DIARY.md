@@ -926,6 +926,19 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Calm version tried with real eyes** (26 December): 112 ms from picture to screen, 3 of 3 dangers looked at. Dileep's mark: 80, brightness is good. [Details](daylayer/live/README.md)
 
+## 26 December 2026 (night): animals for the light, first try failed
+
+**Goal (my idea):** animals are the main danger on dark country roads. They should get the same light, earlier than people.
+
+**Found out:** our heat programs do not know animals. Of 208 deer sightings filmed from a moving car they found none.
+
+**Tried:** an extra program only for animals, plus a close look that sorts out lane stripes and warm car parts. No false light on ten real
+drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) and 2 of 208 deer from the moving car. Exam failed, so it stays out of the live program.
+
+**Rule worth keeping:** deer near a road run without warning, in one study with a median of 4.6 s left. So the light may not wait for the animal to move.
+
+**Next:** real heat pictures of animals at the road, and longer teaching on a graphics card. Details: [daylayer/animals](daylayer/animals/README.md)
+
 ## Next steps
 
 **Now**

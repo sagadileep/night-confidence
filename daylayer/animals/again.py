@@ -1,0 +1,4 @@
+"""second lesson: new set-in pictures plus real drives as they are, the confused ones more often. usage: python again.py mined.json heat_drives out_set"""
+import sys,os,glob,json,random,cv2; M,DS,OUT=sys.argv[1:4]; random.seed(4); R=json.load(open(M)); KB=set(open(os.path.dirname(os.path.abspath(__file__))+'/kept_back.txt').read().split()); H=[f for f,v in R.items() if not v['val'] and any(l[0]>.3 for l in v['L'])]
+src=open(os.path.dirname(os.path.abspath(__file__))+'/mine.py').read(); EX=eval(src[src.index('EXAM=')+5:src.index('}')+1]); A=[f for d in glob.glob(DS+'/*/*') if os.path.basename(d) not in EX|KB for f in glob.glob(d+'/rectified_THERMAL_L/*')]; L=random.sample(A,450)+H*max(1,min(6,450//max(len(H),1))); print('confused pictures',len(H),'real pictures added',len(L))
+for i,f in enumerate(L): cv2.imwrite(f'{OUT}/train/images/r{i:05d}.png',cv2.resize(cv2.imread(f,0),(800,640))); open(f'{OUT}/train/labels/r{i:05d}.txt','w').write('')
