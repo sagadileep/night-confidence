@@ -30,6 +30,6 @@ So it is wrong about once in 4 to 5 minutes, at worst once a minute. One person 
 **Weak:** I, the assistant (AI), judged the pictures, nobody else checked it.
 
 ## 3. What this shows
-**The light is seldom wrong. The bigger problem is that it is right too often:** 390 calls in 14 minutes, about 28 a minute. In the 17 drives, 9 of the 15 real calls were people more than 8 m to the side, and nobody was in our lane. A light that comes on for everyone on the pavement will not be believed for long, even if it is right.
+**The light is seldom wrong. The bigger problem is that it is right too often:** 390 calls in 14 minutes, about 28 a minute. In the 17 drives, 9 of the 15 real calls were people more than 8 m to the side, and only one really came into our way later. (Corrected: here it first said that nobody was in our lane. That looked only at the place at the moment of the call, not at our turn.) A light that comes on for everyone on the pavement will not be believed for long, even if it is right.
 
-**Next:** call only when a person can come into our way in time. Everybody else gets a small quiet mark.
+**Done the same day:** the light now comes on only when a person can get in our way. Everybody else gets a small quiet mark. How, and both exams: [RULES_WAY.md](RULES_WAY.md).

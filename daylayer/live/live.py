@@ -1,6 +1,6 @@
 """Night Confidence live: a recorded night drive arrives in real time, 10 pictures a second. The detectors, the joining, the memory and the screen have to keep up.
 usage: python live.py <folder with drives, models>      keys: see KEYS below"""
-import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor
+import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; import way as W_AY
 from brain import *
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
 SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True)
@@ -194,7 +194,13 @@ class Screen:
         """the same picture dt seconds later"""
         m = run.F.on(s.raw, s.F, dt) if s.F is not None else s.raw.copy(); s.over(m, s.t + dt, dt if s.F is not None else 0.); s.im[CY:CY + CH, CX:CX + CW] = m; return s.im
     def __init__(s, d):
-        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.firm = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
+        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.firm = {}; s.way = W_AY.Way(); s.J = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
+    def judge(s, f, see):
+        """can he get in our way? (way.py) Light only for these, a small quiet mark for everybody else"""
+        d = s.d; k = f['k']; W = d.pose[k]; s.way.car(d.t[k], W)
+        for p in see:
+            j = s.J.setdefault(p['id'], W_AY.Judge())
+            if getattr(j, 'k', -1) != k: X = np.array(p['X'][:2], float); j.see(d.t[k], (W @ np.array([*X, 0., 1.]))[:2]); j.light = j.step(s.way, X, my['yellow']) and not p['ride'] > f['speed'] + 1; j.k = k
     def sure(s, p, k, close):
         """everyone has to be able to believe the light: it needs one very clear find or two pictures in a row. Once believed, a person stays believed"""
         q = s.firm.setdefault(p['id'], dict(ok=False, k=-9, n=0))
@@ -203,7 +209,7 @@ class Screen:
     def cam3(s, X): u, v, z = s.d.proj(np.asarray(X, float), 'c'); return np.array([u, v]) * s.S, z
     def draw(s, f, run, lat):
         d = s.d; im = s.base.copy(); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; least[0] = ds / ego if ego > 2 else 0.; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
-        see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; main = min(see, key=dist) if see else min(mem, key=dist) if mem else None
+        see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; s.judge(f, see); lit = [p for p in see if s.J[p['id']].light and s.sure(p, f['k'], True)]; mem = [p for p in mem if p['id'] in s.J and s.J[p['id']].light]; main = min(lit, key=dist) if lit else min(mem, key=dist) if mem else None; on = {p['id'] for p in lit}; quiet = [p for p in see if p['id'] not in on and not p['ride'] > ego + 1]
         for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
         f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['c'].result()[0], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
         for c in f['cars']:
@@ -216,11 +222,11 @@ class Screen:
             tags.append(((x0 + x1) / 2, y0 - 8, f"{np.linalg.norm(c['X']):.0f} m  {abs(c['v']) * 3.6:.0f} km/h", (235, 205, 150)))
         for p in P:
             if not p['a'] or dist(p) >= 75: continue
-            x0, y0, x1, y1 = [int(v * s.S) for v in d.th2cam(p['a']['b'])]; cl = (205, 205, 200) if p['ride'] > ego + 1 else colour(sec(p)); cv2.rectangle(m, (x0 - 4, y0 - 4), (x1 + 4, y1 + 4), cl, 2 if p is main else 1, 16); tags.append(((x0 + x1) / 2, y0 - 10, ('~' if p['n'] < 12 and dist(p) > 22 else '') + f'{dist(p):.0f} m', cl))
+            x0, y0, x1, y1 = [int(v * s.S) for v in d.th2cam(p['a']['b'])]; cl = (205, 205, 200) if p['ride'] > ego + 1 else colour(sec(p))
+            if p['id'] not in on and not p['ride'] > ego + 1: cv2.circle(m, ((x0 + x1) // 2, max(y0 - 9, 6)), 4, (200, 200, 195), -1, 16); continue      # quiet mark: we know him, nothing to do
+            cv2.rectangle(m, (x0 - 4, y0 - 4), (x1 + 4, y1 + 4), cl, 2 if p is main else 1, 16); tags.append(((x0 + x1) / 2, y0 - 10, ('~' if p['n'] < 12 and dist(p) > 22 else '') + f'{dist(p):.0f} m', cl))
         DG = []
-        for p in see + mem:
-            if p['ride'] > ego + 1: continue
-            if not s.sure(p, f['k'], sec(p) < yellow()): continue
+        for p in lit + mem:
             if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
             else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
         eye = run.calm; F = f['flow']
@@ -270,7 +276,7 @@ class Screen:
             if ins(x, yy): cv2.rectangle(im, (x - 4, yy - 8), (x + 4, yy + 8), (235, 205, 150), -1)
         for p in see + mem:
             x, yy = int(ox - p['X'][1] * sc), int(oy - p['X'][0] * sc)
-            if ins(x, yy): cv2.circle(im, (x, yy), 8, colour(sec(p)), -1, 16) if p['a'] else cv2.circle(im, (x, yy), 9, OR, 2, 16)
+            if ins(x, yy): cv2.circle(im, (x, yy), 8, (170, 170, 165) if p['a'] and p['id'] not in on else colour(sec(p)), -1, 16) if p['a'] else cv2.circle(im, (x, yy), 9, OR, 2, 16)
         cv2.rectangle(im, (ox - 4, oy), (ox + 4, oy + 18), (225, 225, 225), -1); T(im, RX + 10, y + h - 9, 'arcs: your own yellow and red', 13, G_)
         # right: danger
         y = 372; av = min((c for c in f['cars'] if c['v'] > 2 and abs(c['X'][1]) < 4.5), key=lambda c: c['X'][0], default=None); off = main and main['ride'] > ego + 1; gap = av['X'][0] / max(ego, .5) if av else None
@@ -290,7 +296,7 @@ class Screen:
         for p0, p1 in zip(s.hist, s.hist[1:]):
             cv2.line(im, pt(p0[0], p0[3]), pt(p1[0], p1[3]), (215, 215, 215), 1, 16)
             if p0[1] is not None and p0[1] == p1[1]: cv2.line(im, pt(p0[0], p0[2]), pt(p1[0], p1[2]), p1[4], 3, 16)
-        fi = s.first.get(main['id']) if main else None; C = ('Beside us and out of sight. The memory holds the place.' if main and not main['a'] else 'A faster motorbike.' if off else 'Closer than our stopping distance.' if late else 'Person ahead. We can still stop.' if main else 'The road ahead is free of people.' if not av else 'Vehicle ahead, nobody on foot.'); T(im, CX + CW // 2, 832, C, 24, W_, 600, 'c'); T(im, CX + CW // 2, 856, (f'first found at {fi[1]:.0f} m, {(f["k"] - fi[0]) / 10:.1f} s ago' if fi else d.m['title']), 15, G_, 400, 'c'); T(im, CX + CW // 2, 885, KEYS, 12, (140, 140, 140), 400, 'c')
+        fi = s.first.get(main['id']) if main else None; C = ('Beside us and out of sight. The memory holds the place.' if main and not main['a'] else 'A faster motorbike.' if off else 'Closer than our stopping distance.' if late else 'Person ahead. We can still stop.' if main else f"{len(quiet)} {'people' if len(quiet) > 1 else 'person'} beside the road, not in our way." if quiet else 'The road ahead is free of people.' if not av else 'Vehicle ahead, nobody on foot.'); T(im, CX + CW // 2, 832, C, 24, W_, 600, 'c'); T(im, CX + CW // 2, 856, (f'first found at {fi[1]:.0f} m, {(f["k"] - fi[0]) / 10:.1f} s ago' if fi else d.m['title']), 15, G_, 400, 'c'); T(im, CX + CW // 2, 885, KEYS, 12, (140, 140, 140), 400, 'c')
         T(im, 14, 42, 'Night Confidence', 26, W_, 700); T(im, 14 + width('Night Confidence', 26, 700) + 12, 42, 'live', 26, OK if not run.pause else OR, 700); T(im, CX, 42, d.m['title'], 21, W_, 500); T(im, CX + CW, 42, f'{ego * 3.6:.0f} km/h', 26, W_, 700, 'r'); T(im, 1588, 42, 'recorded drive, computed live now' if not run.pause else 'paused', 15, G_, 400, 'r'); return im
 
 

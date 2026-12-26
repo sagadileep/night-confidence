@@ -209,6 +209,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 - **Joined film, snow film, ten-drive tests and night exam:** DSERT-RoLL (Jeong et al.), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures are modified.
 - **Rain and radar film:** CMHT Autonomous Dataset, McMaster University (Zhang et al. 2025), CC0. Pictures are modified; number plates are blurred.
 - **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
+- **Who can get in our way:** PIE (Rasouli et al., ICCV 2019), MIT licence, annotations only.
 - **Second eye test:** KAIST Multispectral Pedestrian (Hwang et al., CVPR 2015), CC BY-NC-SA 4.0. Its pictures are not in this repository.
 - **Detection tests:** BDD100K, Teledyne FLIR ADAS, KAIST and ZUT; sources are in the [eval](eval/RESULTS.md) documents.
 - **Clear view:** first developed on a small non-commercial set based on Oxford RobotCar. Oxford withdrew the full dataset in October 2026, so no pictures from it are shown here.

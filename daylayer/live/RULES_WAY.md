@@ -46,3 +46,20 @@ On the learning part (each drive judged by a version that never saw it): in time
 
 **It is taken over if** (a) it is in time for at most one person fewer than the old rule, and (b) it is on in at most half as many pictures of people who are not in our way.
 There will be only few people in our way here (about 5 to 15). So this exam can find a big mistake, not a small one.
+
+# Result of the second exam: passed (26 December 2026)
+
+| 182 drives, 35 minutes | Old rule | New rule |
+|---|---|---|
+| People in our way: light in time | 4 of 4 | **4 of 4** |
+| People not in our way: light for nothing | 77 of 78 | **22 of 78** |
+| ... pictures with the light on | 2,499 | **606** |
+
+It is taken over and runs in `live.py`. **Read with care:** only 4 people in our way, 3 of them in the same drive. So the safety side rests mostly on PIE (155 of 157), and there it was also used for choosing. Some people who never came into our way still get the light, for example when they stand close to the road or when we are turning. That is meant to be so.
+
+## In the live system, with its own finds (17 dark drives)
+Pictures with the light on: **86 instead of 244**. People who get the light: 9 instead of 17. The one person who really came into our way (0.2 m, we were turning) had it in all 15 pictures, first 5.3 s before.
+
+![Left: quiet marks. Right: light](../../docs/way_light.jpg)
+
+Film: [Night_Confidence_Who_Gets_The_Light.mp4](../../Night_Confidence_Who_Gets_The_Light.mp4) (recorded drives, worked out afterwards, imitated driver)

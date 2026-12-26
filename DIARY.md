@@ -920,6 +920,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **The light must be believed** (26 December, Dileep's decision): so it may almost never be wrong. Live system, 17 dark drives: 2 of 17 calls were for nothing, with a new rule 0 of 15 (same drives, needs new ones). Heat camera alone, 14 minutes: 3 of 390 calls clearly wrong, 11 not clear. New problem: it is right too often, also for people far to the side. [Details](daylayer/live/LIGHT.md)
 
+- **Light only for people who can get in our way** (26 December): learned from 1,842 people in 8 hours of city driving (PIE, only numbers). First version failed our exam by one person and was not used. Second version passed on 182 Korean drives: 4 of 4 in time, 606 pictures with the light instead of 2,499. In the live system 86 instead of 244. Everybody else gets a quiet mark. [Details](daylayer/live/RULES_WAY.md), [film](Night_Confidence_Who_Gets_The_Light.mp4)
+
 ## Next steps
 
 **Now**
