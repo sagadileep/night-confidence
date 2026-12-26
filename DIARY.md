@@ -898,6 +898,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Calm eye cue in the live program** (26 December): calls only for the most urgent danger the driver has not looked at, silent once he has seen it. The mouse plays his eyes, the laptop has no camera. Time until he looks is saved, for a test with and without the cue. [Details](daylayer/live/README.md)
 
+- **Live on the laptop, twice as fast** (26 December): picture to screen 117 ms instead of 240, 1,695 pictures, none skipped. First try of the eye cue: looked 0.8 s after the call (middle value, 10 calls, known drives, no comparison without the cue yet). New lock: red never starts later than the car needs to stop, whatever the driver sets. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

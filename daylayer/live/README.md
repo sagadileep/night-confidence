@@ -8,7 +8,7 @@ A recorded night drive arrives in real time, 10 pictures a second, just as the c
 
 **On the screen:** a clear view (tonight's own camera picture, brighter; where it is black, shapes from the heat picture), people with distance, vehicles with distance and speed, the place where we would stop, memory from above, and a live meter: how long from picture to screen, and how far we drive meanwhile.
 
-**Your own colours:** every driver sets from how many seconds a danger turns yellow and red (keys Y H R F). It is saved.
+**Your own colours:** every driver sets from how many seconds a danger turns yellow and red (keys Y H R F). It is saved. **Stopping has the last word:** red never starts later than the time this car needs to stop at this speed on this road, whatever the driver has set. In a first try the red limit was set down to 0.5 s, far too late to stop, so this lock was added.
 
 ## The calm eye cue
 
@@ -24,7 +24,8 @@ The system knows where the driver looks and calls only for the most urgent dange
 - All three detectors, joining and memory: about 57 ms per picture. No picture had to be skipped by them.
 - **The same finds live as in the test:** 61 of 75 labelled people, the tested program 59, on the same pictures (117 and 121 finds in all).
 - **From picture to screen: 240 ms** (nine of ten under 290 ms). Drawing the screen took 106 ms of it, so about 7 % of the pictures were never shown.
-- Since then the drawing was made about ten times lighter. The new time on the laptop is not measured yet.
+- **After making the drawing lighter: 117 ms** (nine of ten under 129 ms, worst 226 ms), 13 runs, 1,695 pictures, none skipped.
+- **First try of the eye cue** (Dileep with the mouse, same 13 runs): 17 dangers came up, he looked at 12 of them. Of these, 10 were called by the cue, and he looked 0.8 s later (middle value, 0.1 to 2.3 s). He already knew the drives and there was no run without the cue, so this shows that it works, not that it helps.
 
 **Not real yet:** the drives are recordings. Own speed and movement come from the recording, as a car knows them from its wheels. The grip for the stopping line is assumed (dry 7, wet 5 m/s²). Fast overtaking vehicles can be drawn a little beside their real place.
 
