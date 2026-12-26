@@ -904,6 +904,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Fair test of the eye cue, ready** (26 December): short pieces of night drives while the driver counts digits on a small display, each piece once with and once without the cue. Rules written before the first try. While building it, our system found a person whom the dataset had not labelled. [Rules](daylayer/live/RULES_EYE_TEST.md)
 
+- **Real eyes work** (26 December): a normal webcam follows Dileep's eyes with a usual error of 46 of 1600 pixels. It felt a bit slow, so the sensors are now read at the same time and the screen moves on smoothly between two pictures. New speed on the laptop not measured yet. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

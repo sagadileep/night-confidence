@@ -70,7 +70,7 @@ class Look:
             s.open_ = (s.open_ + [x[2]])[-150:]
             if x[2] < .55 * np.median(s.open_): continue                                       # a blink says nothing about where he looks
             if s.fit is not None:
-                p = s.fit(x)[0]; s.p = p if s.p is None or t - s.t > .5 else s.p + (.65 if np.linalg.norm(p - s.p) > 120 else .2) * (p - s.p)   # quick for a jump, calm while resting
+                p = s.fit(x)[0]; s.p = p if s.p is None or t - s.t > .5 else s.p + (.75 if np.linalg.norm(p - s.p) > 80 else .3) * (p - s.p)   # quick for a jump, calm while resting
             s.x, s.t, s.n = x, t, s.n + 1
     def close(s):
         s.stop = True; s.th and s.th.join(1); s.cam and s.cam.release()

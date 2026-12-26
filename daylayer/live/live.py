@@ -1,6 +1,6 @@
 """Night Confidence live: a recorded night drive arrives in real time, 10 pictures a second. The detectors, the joining, the memory and the screen have to keep up.
 usage: python live.py <folder with drives, models>      keys: see KEYS below"""
-import sys, os, json, time, threading, glob, numpy as np, cv2
+import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor
 from brain import *
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
 SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True)
@@ -57,10 +57,25 @@ class View:
         mean = float(m[::8, ::8].mean()); top = 62. / max(mean, 1); s.gain = min(s.gain + .2 * (min(my['light'], top) - s.gain), top); return (cv2.convertScaleAbs(m, alpha=s.gain) if abs(s.gain - 1) > .01 else m), small
 
 
+class Flow:
+    """the recording has 10 pictures a second. How the picture moved from the last to this one tells where everything will be a moment later, so the screen can move on smoothly until the next one"""
+    def __init__(s): s.D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); s.old = s.t = s.V = None; s.good = 0.; g = np.meshgrid(np.arange(CW, dtype=np.float32), np.arange(CH, dtype=np.float32)); s.grid = np.dstack(g); s.g4 = s.grid[:CH // 4, :CW // 4]
+    def see(s, m, t):
+        g = cv2.cvtColor(cv2.resize(m, (CW // 4, CH // 4), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); o, to = s.old, s.t; s.old, s.t = g, t
+        if o is None or not .02 < t - to < .35: s.V = None; return None
+        go = lambda F: cv2.remap(o, (s.g4 + F).astype(np.float32), None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); dt = float(t - to); still = cv2.absdiff(o, g)
+        if s.V is not None: s.good = .7 * s.good + .3 * float(np.sign(still[50:].mean() * .97 - cv2.absdiff(go(s.V * dt), g)[50:].mean()))      # did the last guess come closer to this picture than standing still?
+        F = s.D.calc(g, o, None); bad = cv2.absdiff(go(F), g).astype(np.float32); w = np.clip(1.6 - bad / 8, .02, 1) * (np.abs(F).max(2) < 14); w3 = cv2.GaussianBlur(w, (0, 0), 4.); F = cv2.GaussianBlur(F * w[..., None], (0, 0), 4.) / np.maximum(w3, .05)[..., None] / dt      # a wiper or a drop is not the road
+        s.V = F if s.V is None else .6 * F + .4 * s.V; return (s.V * 4).astype(np.float32) if s.good > 0 else None
+    def on(s, m, F, dt): return cv2.remap(m, (s.grid + cv2.resize(F, (CW, CH), interpolation=cv2.INTER_LINEAR) * np.float32(dt)).astype(np.float32), None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    @staticmethod
+    def at(F, x, y, dt): v = F[int(np.clip(y / 4, 0, F.shape[0] - 1)), int(np.clip(x / 4, 0, F.shape[1] - 1))]; return x - float(v[0]) * dt, y - float(v[1]) * dt
+
+
 class Run:
     """one drive in real time. Reader: takes each picture when it is due. Thinker: always works on the newest one. If it cannot keep up, pictures are skipped and counted"""
     def __init__(s, d, eyes, every):
-        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V, s.W = Joined(d), Places(d), View(d); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.calm = Calm(); s.t0 = now() + .4; s.end = False; s.seen = 0
+        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V, s.W = Joined(d), Places(d), View(d); s.F = Flow(); s.pool = ThreadPoolExecutor(3); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.calm = Calm(); s.t0 = now() + .4; s.end = False; s.seen = 0
         s.todo = None; s.vc = threading.Condition(); s.th = [threading.Thread(target=f, daemon=True) for f in (s.reader, s.thinker, s.painter)]; [t.start() for t in s.th]
     def reader(s):
         for k in range(s.d.n):
@@ -68,12 +83,14 @@ class Run:
             while not s.stop and (s.pause or now() < due):
                 time.sleep(.002 if not s.pause else .02); due = s.t0 + s.d.t[k]
             if s.stop: return
-            th = cv2.imread(s.d.file('thermal', k), 0); rgb = cv2.imread(s.d.file('rgb', k)); a = s.eyes.prepare('old', cv2.cvtColor(th, cv2.COLOR_GRAY2BGR)); c = s.eyes.prepare('cam', rgb) if k % s.every == 0 else None; R = s.d.radar(k); got = now()
+            def colour_picture(k=k): q = cv2.imread(s.d.file('rgb', k)); return q, s.eyes.prepare('cam', q) if k % s.every == 0 else None
+            c = s.pool.submit(colour_picture); R = s.pool.submit(s.d.radar, k); th = cv2.imread(s.d.file('thermal', k), 0); a = s.eyes.prepare('old', cv2.cvtColor(th, cv2.COLOR_GRAY2BGR)); got = now()      # all at once: the heat picture can be searched while the big one is still read
             with s.cv:
                 if s.box is not None:
                     s.skip += 1
-                    if c is None and s.box['c'] is not None: c = s.box['c']      # the camera picture of the skipped one is not lost
-                s.box = dict(k=k, due=due, th=th, rgb=rgb, a=a, c=c, R=R, read=got - due, view=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
+                    kept = s.box['c'] if k % s.every else None      # the camera picture of the skipped one is not lost
+                else: kept = None
+                s.box = dict(k=k, due=due, th=th, a=a, c=c, kept=kept, R=R, read=got - due, view=None, flow=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
             with s.vc:
                 if s.todo is not None: s.todo['ready'].set()      # replaced before it was painted: nobody has to wait for it
                 s.todo = g; s.vc.notify_all()
@@ -87,7 +104,10 @@ class Run:
             if f is None:
                 if s.end or s.stop: return
                 continue
-            f['view'] = s.W.make(f['rgb'], f['th']); f['ready'].set()
+            f['view'] = s.W.make(f['c'].result()[0], f['th']); 
+            try: f['flow'] = s.F.see(f['view'][0], float(s.d.t[f['k']]))
+            except Exception as e: print('no smooth pictures:', repr(e)[:200], file=sys.stderr, flush=True)
+            f['ready'].set()
     def thinker(s):
         cam = []
         while not s.stop:
@@ -98,9 +118,10 @@ class Run:
                 if s.end or s.stop: return
                 continue
             k = f['k']; key = f'{s.d.name}/{k}'; t0 = now(); old = s.eyes.look('old', *f['a'], key); t1 = now(); rain = s.eyes.look('rain', *f['a'], key); t2 = now()
-            if f['c'] is not None: cam = s.eyes.look('cam', *f['c'], key)
+            c = f['c'].result()[1] or (f['kept'].result()[1] if f['kept'] else None); f['R'] = f['R'].result()
+            if c is not None: cam = s.eyes.look('cam', *c, key)
             t3 = now(); x = s.B.step(k, f['th'], dict(old=old, rain=rain, cam=cam), f['R']); p, v = s.V.step(k, x, f['R'], cam, s.d.m['limit']); t4 = now()
-            f.update(finds=x, people=p, cars=v, speed=s.d.speed(k), ms=dict(wait=(t0 - f['due'] - f['read']) * 1000, read=f['read'] * 1000, thermal=(t2 - t0) * 1000, camera=(t3 - t2) * 1000, join=(t4 - t3) * 1000), looked=f['c'] is not None, n=s.seen); s.seen += 1
+            f.update(finds=x, people=p, cars=v, speed=s.d.speed(k), ms=dict(wait=(t0 - f['due'] - f['read']) * 1000, read=f['read'] * 1000, thermal=(t2 - t0) * 1000, camera=(t3 - t2) * 1000, join=(t4 - t3) * 1000), looked=c is not None, n=s.seen); s.seen += 1
             with s.cv: s.out = f
     def shift(s, dt): s.t0 += dt
 
@@ -162,6 +183,9 @@ word = lambda v: 'clear' if v > .7 else 'yes' if v > .5 else 'weak' if v > .15 e
 
 
 class Screen:
+    def between(s, run, dt):
+        """the same picture dt seconds later"""
+        m = run.F.on(s.raw, s.F, dt) if s.F is not None else s.raw.copy(); s.over(m, s.t + dt, dt if s.F is not None else 0.); s.im[CY:CY + CH, CX:CX + CW] = m; return s.im
     def __init__(s, d):
         s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
     def cam3(s, X): u, v, z = s.d.proj(np.asarray(X, float), 'c'); return np.array([u, v]) * s.S, z
@@ -169,8 +193,7 @@ class Screen:
         d = s.d; im = s.base.copy(); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; least[0] = ds / ego if ego > 2 else 0.; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
         see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; main = min(see, key=dist) if see else min(mem, key=dist) if mem else None
         for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
-        f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['rgb'], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
-        if ego > 2: hw = min(5.5, .5 * ds); L = np.int32([s.cam3((np.sqrt(ds * ds - y * y), y, GROUND))[0] for y in np.linspace(-hw, hw, 15)]); cv2.polylines(m, [L], False, (90, 90, 255) if late else (235, 235, 235), 3, 16); xr = L[:, 0].max(); fit = xr < CW - 150; T(m, int(xr + 6 if fit else CW - 10), int(min(L[0][1] + (4 if fit else 22), CH - 6)), f'we stop here: {ds:.0f} m', 14, (150, 150, 255) if late else W_, 600, 'l' if fit else 'r')
+        f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['c'].result()[0], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
         for c in f['cars']:
             p, z = s.cam3((*c['X'], -.95))
             if z < 3: continue
@@ -187,17 +210,23 @@ class Screen:
             if p['ride'] > ego + 1: continue
             if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
             else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
-        eye = run.calm; best = eye.step(d.t[f['k']], f['k'], DG); eye.draw(m, DG); gx, gy = eye.xy[0] - CX, eye.xy[1] - CY
-        for g in DG:
-            if g['quiet'] and not g['out'] and g['sec'] < yellow(): cv2.circle(m, (int(g['x'] + g['r'] * .5 + 12), int(g['y'] - g['r'])), 5, OK, -1, 16)
-        if 0 < gx < CW and 0 < gy < CH: cv2.circle(m, (int(gx), int(gy)), 13, (255, 255, 255), 1, 16); cv2.circle(m, (int(gx), int(gy)), 2, (255, 255, 255), -1, 16)
-        used = []
-        for x, y, t, c in sorted(tags, key=lambda q: -q[1]):
-            w = width(t, 15, 600) + 12; x = int(np.clip(x - w / 2, 2, CW - w - 2)); y = int(max(y, 24))
-            while any(x < q[0] + q[2] + 3 and q[0] < x + w + 3 and abs(y - q[1]) < 23 for q in used): y -= 5
-            used.append((x, y, w)); cv2.rectangle(m, (x, y - 20), (x + w, y + 2), c, -1); T(m, x + 6, y - 4, t, 15, (24, 20, 20), 600)
-        if main and not main['a']:
-            lf = main['X'][1] > 0; x = 22 if lf else CW - 22; a = -1 if lf else 1; cv2.polylines(m, [np.int32([[x - a * 10, 270], [x + a * 8, 290], [x - a * 10, 310]])], False, OR, 6, 16); t = f'remembered: {dist(main):.0f} m'; w = width(t, 16, 600) + 14; x = 8 if lf else CW - w - 8; cv2.rectangle(m, (x, 230), (x + w, 256), OR, -1); T(m, x + 7, 249, t, 16, (24, 20, 20), 600)
+        eye = run.calm; F = f['flow']
+        def over(m, t, dt=0.):
+            """cue, eyes and labels on the picture. dt: seconds since the picture, everything has moved on by then"""
+            if ego > 2: hw = min(5.5, .5 * ds); L = np.int32([s.cam3((np.sqrt(ds * ds - y * y), y, GROUND))[0] for y in np.linspace(-hw, hw, 15)]); cv2.polylines(m, [L], False, (90, 90, 255) if late else (235, 235, 235), 3, 16); xr = L[:, 0].max(); fit = xr < CW - 150; T(m, int(xr + 6 if fit else CW - 10), int(min(L[0][1] + (4 if fit else 22), CH - 6)), f'we stop here: {ds:.0f} m', 14, (150, 150, 255) if late else W_, 600, 'l' if fit else 'r')
+            G = [dict(g, **dict(zip('xy', Flow.at(F, g['x'], g['y'], dt)))) if dt and not g['out'] else g for g in DG]; best = eye.step(t, f['k'], G); eye.draw(m, G); gx, gy = eye.xy[0] - CX, eye.xy[1] - CY
+            for g in G:
+                if g['quiet'] and not g['out'] and g['sec'] < yellow(): cv2.circle(m, (int(g['x'] + g['r'] * .5 + 12), int(g['y'] - g['r'])), 5, OK, -1, 16)
+            if 0 < gx < CW and 0 < gy < CH: cv2.circle(m, (int(gx), int(gy)), 13, (255, 255, 255), 1, 16); cv2.circle(m, (int(gx), int(gy)), 2, (255, 255, 255), -1, 16)
+            used = []
+            for x, y, t, c in sorted(((*(Flow.at(F, x, y, dt) if dt else (x, y)), t, c) for x, y, t, c in tags), key=lambda q: -q[1]):
+                w = width(t, 15, 600) + 12; x = int(np.clip(x - w / 2, 2, CW - w - 2)); y = int(max(y, 24))
+                while any(x < q[0] + q[2] + 3 and q[0] < x + w + 3 and abs(y - q[1]) < 23 for q in used): y -= 5
+                used.append((x, y, w)); cv2.rectangle(m, (x, y - 20), (x + w, y + 2), c, -1); T(m, x + 6, y - 4, t, 15, (24, 20, 20), 600)
+            if main and not main['a']:
+                lf = main['X'][1] > 0; x = 22 if lf else CW - 22; a = -1 if lf else 1; cv2.polylines(m, [np.int32([[x - a * 10, 270], [x + a * 8, 290], [x - a * 10, 310]])], False, OR, 6, 16); t = f'remembered: {dist(main):.0f} m'; w = width(t, 16, 600) + 14; x = 8 if lf else CW - w - 8; cv2.rectangle(m, (x, 230), (x + w, 256), OR, -1); T(m, x + 7, 249, t, 16, (24, 20, 20), 600)
+            [o.update(need=g['need'], quiet=g['quiet'], p=g['p'], a=g['a']) for o, g in zip(DG, G)]; return best
+        s.raw, s.over, s.F, s.im, s.t = m.copy(), over, F, im, float(d.t[f['k']]); best = over(m, s.t); gx, gy = eye.xy[0] - CX, eye.xy[1] - CY
         im[CY:CY + CH, CX:CX + CW] = m; a = main['a'] if main else None
         # left: what each sensor gives
         q = a.get('cam', 0) if a else 0; q = q / (q + .207); y = 64; card(im, LX, y, PW, 249, 'Normal camera', 'person: ' + word(q), OK if q > .5 else G_); im[y + 30:y + 249, LX:LX + PW] = small
@@ -293,15 +322,21 @@ def main():
     if not SHOTS: cv2.namedWindow(win, cv2.WINDOW_NORMAL); cv2.resizeWindow(win, 1600, 900); cv2.setMouseCallback(win, lambda *a: now_run[0] and not look and now_run[0].calm.mouse(*a))
     now_run = [None]; look = None if SHOTS else webcam(win)
     while True:
-        d = Drive(F[i % len(F)]); xy = now_run[0].calm.xy if now_run[0] else None; run = Run(d, eyes, every); run.calm.xy = xy or run.calm.xy; run.calm.err = look.err if look else 0.; now_run[0] = run; sc = Screen(d); last = None; go = None; pt = None
+        d = Drive(F[i % len(F)]); xy = now_run[0].calm.xy if now_run[0] else None; run = Run(d, eyes, every); run.calm.xy = xy or run.calm.xy; run.calm.err = look.err if look else 0.; now_run[0] = run; sc = Screen(d); last = None; go = None; pt = None; steps = between = 0
+        def look_():
+            if look: g_ = look.xy; run.calm.lost = g_ is None; run.calm.xy = g_ or run.calm.xy
         while go is None:
             with run.cv: f = run.out if run.out is not last else None
             if f is not None:
-                last = f; t = now(); SHOTS and imitate(run); c_ = run.calm
-                if look: g_ = look.xy; c_.lost = g_ is None; c_.xy = g_ or c_.xy
+                last = f; t = now(); steps = 0; SHOTS and imitate(run); look_()
                 lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
                 if not SHOTS: cv2.imshow(win, im)
                 elif f['k'] % int(SHOTS) == 0: cv2.imwrite(os.path.join(HOME, 'log', f'shot_{i % len(F) + 1}_{f["k"]:03d}.png'), im)
+            elif last is not None and not run.pause and sc.shown and steps < 2 and now() - sc.shown[-1] > .031 * (steps + 1) and run.out is last:      # two pictures between two real ones
+                steps += 1; look_()
+                if not SHOTS: cv2.imshow(win, sc.between(run, now() - sc.shown[-1]))
+                elif last['k'] % int(SHOTS) == 0: cv2.imwrite(os.path.join(HOME, 'log', f'shot_{i % len(F) + 1}_{last["k"]:03d}_{steps}.png'), sc.between(run, now() - sc.shown[-1]))
+                between += 1
             mid = now(); key = poll() if not SHOTS else 255; f is None and time.sleep(.001)
             if f is not None: e = now(); sc.dt = (e - t) * 1000; paint = (mid - t) * 1000; sc.shown.append(e); run.log.append(dict(k=f['k'], late=round((e - f['due']) * 1000, 1), draw=round(sc.dt, 1), window=round((e - mid) * 1000, 1), looked=f['looked'], ms={a: round(b, 1) for a, b in f['ms'].items()}, finds=[[round(c['s'], 4), *[round(v, 1) for v in c['b']]] for c in f['finds'] if c['s'] > .02], people=[[p['id'], round(float(p['X'][0]), 2), round(float(p['X'][1]), 2), p['n'], round(p['age'], 2), bool(p['a'])] for p in f['people']]))
             c = chr(key).lower() if key < 128 else ''
@@ -318,7 +353,7 @@ def main():
             if go is None and run.end and run.box is None and last is not None and last is run.out and not run.th[1].is_alive(): go = i + 1
             if not SHOTS and go is None and last is not None and cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1: go = 'end'
         run.stop = True; [t.join(1) for t in run.th]; json.dump(my, open(SET, 'w')); L = [x['late'] for x in run.log]
-        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), looks=run.calm.log, eyes='webcam' if look else 'mouse', eyes_error_px=look.err if look else None, eyes_ms=round(look.ms, 1) if look else None, dangers=sum(p['first'] is not None for p in run.calm.P.values()), settings=dict(my), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
+        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), between=between, skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), looks=run.calm.log, eyes='webcam' if look else 'mouse', eyes_error_px=look.err if look else None, eyes_ms=round(look.ms, 1) if look else None, dangers=sum(p['first'] is not None for p in run.calm.P.values()), settings=dict(my), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
         if go == 'end' or (SHOTS and i + 1 >= len(F)): break
         i = go
     if look: look.close()
