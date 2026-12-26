@@ -892,6 +892,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Taught the thermal detector the other car's camera: failed by our rules** (26 December). Thermal alone 42% instead of 45%, everything 80% instead of 81%. On kept-back pictures it finds the same people with half the false alarms, but many of the rest are real people counted as wrong, because the two cameras of that car are not in step. Not taken into the system, no more tuning on this dataset. [Details](daylayer/next_car/RESULT.md)
 
+- **System 2, everything combined: did not take over** (26 December). 82.7% against 86.0% on the ten dark drives, one try. The old system stays. The finding part is now left alone, next is running it live. [Details](daylayer/system2/README.md)
+
 ## Next steps
 
 **Now**
