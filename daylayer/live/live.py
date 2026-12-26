@@ -42,11 +42,26 @@ class Eyes:
         return O
 
 
+CW, CH = 860, 538
+class View:
+    """the clear view: tonight's own camera picture, brighter, and where it is black the shapes from the heat picture. Whole numbers only, so it is fast"""
+    def __init__(s, d):
+        S = CW / 1920; u, v = np.meshgrid(np.arange(CW, dtype=np.float32) / S, np.arange(CH, dtype=np.float32) / S); K, L = d.Kc, d.Lc; q = np.stack([(u - K[0, 2]) / K[0, 0] * 35., (v - K[1, 2]) / K[1, 1] * 35., np.full_like(u, 35.)], -1); X = (q - L[:3, 3]) @ L[:3, :3]; c = X @ d.Lt[:3, :3].T + d.Lt[:3, 3]; mx = (c[..., 0] / c[..., 2] * d.Kt[0, 0] + d.Kt[0, 2]).astype(np.float32); my_ = (c[..., 1] / c[..., 2] * d.Kt[1, 1] + d.Kt[1, 2]).astype(np.float32); e = np.minimum(np.minimum(mx, 479 - mx), np.minimum(my_, 383 - my_)); s.edge = cv2.resize(np.clip(e / 40, 0, 1).astype(np.float32), (CW // 4, CH // 4), interpolation=cv2.INTER_AREA); s.map = cv2.convertMaps(mx, my_, cv2.CV_16SC2); s.lo = s.hi = None; s.gain = 1.; s.tab = {g: np.clip(255 * (np.arange(256) / 255.) ** g, 0, 255).astype(np.uint8) for g in (.62, .8)}
+    def make(s, rgb, th):
+        half = cv2.resize(rgb, (960, 600), interpolation=cv2.INTER_AREA); m = cv2.resize(half, (CW, CH), interpolation=cv2.INTER_LINEAR); small = cv2.resize(half, (350, 219), interpolation=cv2.INTER_AREA); lum = float(m[::8, ::8].mean())
+        if my['clear']:
+            m = cv2.LUT(m, s.tab[.62 if lum < 40 else .8]); lo, hi = np.percentile(th[60:340:4, ::4], [2, 99.6]); s.lo = lo if s.lo is None else .9 * s.lo + .1 * lo; s.hi = hi if s.hi is None else .9 * s.hi + .1 * hi; rich = float(np.clip((s.hi - s.lo - 22) / 30, 0, 1)); a = 255. / max(s.hi - s.lo, 8)
+            if rich > 0:
+                h = cv2.LUT(cv2.GaussianBlur(th, (3, 3), 0), np.clip((np.arange(256) - s.lo) * a, 0, 255).astype(np.uint8)); low = cv2.resize(cv2.GaussianBlur(cv2.resize(h, (60, 48), interpolation=cv2.INTER_AREA), (0, 0), 2.75), (h.shape[1], h.shape[0]), interpolation=cv2.INTER_LINEAR); w = cv2.remap(cv2.addWeighted(h, 1.4, low, -1.1, 15), *s.map, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+                g = cv2.GaussianBlur(cv2.resize(m, (CW // 4, CH // 4), interpolation=cv2.INTER_AREA).max(2), (3, 3), 0).astype(np.float32) / 255; k = cv2.resize((np.clip(1.15 - g * 2.2, 0, 1) * s.edge * 150 * rich).astype(np.uint8), (CW, CH), interpolation=cv2.INTER_LINEAR); w = cv2.multiply(w, k, scale=1 / 255.); m = cv2.add(m, cv2.merge([w, cv2.convertScaleAbs(w, alpha=.97), cv2.convertScaleAbs(w, alpha=.9)]))
+        mean = float(m[::8, ::8].mean()); top = 62. / max(mean, 1); s.gain = min(s.gain + .2 * (min(my['light'], top) - s.gain), top); return (cv2.convertScaleAbs(m, alpha=s.gain) if abs(s.gain - 1) > .01 else m), small
+
+
 class Run:
     """one drive in real time. Reader: takes each picture when it is due. Thinker: always works on the newest one. If it cannot keep up, pictures are skipped and counted"""
     def __init__(s, d, eyes, every):
-        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V = Joined(d), Places(d); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.t0 = now() + .4; s.end = False; s.seen = 0
-        s.th = [threading.Thread(target=f, daemon=True) for f in (s.reader, s.thinker)]; [t.start() for t in s.th]
+        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V, s.W = Joined(d), Places(d), View(d); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.t0 = now() + .4; s.end = False; s.seen = 0
+        s.todo = None; s.vc = threading.Condition(); s.th = [threading.Thread(target=f, daemon=True) for f in (s.reader, s.thinker, s.painter)]; [t.start() for t in s.th]
     def reader(s):
         for k in range(s.d.n):
             due = s.t0 + s.d.t[k]
@@ -58,9 +73,21 @@ class Run:
                 if s.box is not None:
                     s.skip += 1
                     if c is None and s.box['c'] is not None: c = s.box['c']      # the camera picture of the skipped one is not lost
-                s.box = dict(k=k, due=due, th=th, rgb=rgb, a=a, c=c, R=R, read=got - due); s.cv.notify_all()
+                s.box = dict(k=k, due=due, th=th, rgb=rgb, a=a, c=c, R=R, read=got - due, view=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
+            with s.vc:
+                if s.todo is not None: s.todo['ready'].set()      # replaced before it was painted: nobody has to wait for it
+                s.todo = g; s.vc.notify_all()
         s.end = True
         with s.cv: s.cv.notify_all()
+    def painter(s):
+        while not s.stop:
+            with s.vc:
+                while s.todo is None and not s.stop and not s.end: s.vc.wait(.1)
+                f, s.todo = s.todo, None
+            if f is None:
+                if s.end or s.stop: return
+                continue
+            f['view'] = s.W.make(f['rgb'], f['th']); f['ready'].set()
     def thinker(s):
         cam = []
         while not s.stop:
@@ -79,7 +106,7 @@ class Run:
 
 
 # ---------------------------------------------------------------- the screen
-CW, CH, CX, CY = 860, 538, 370, 64; LX, RX, PW = 12, 1238, 350; BG, CARD, LINE = (28, 22, 20), (44, 36, 33), (80, 68, 62); W_, G_, OR, OK, RED, YE = (238, 243, 245), (165, 165, 165), (60, 170, 255), (120, 220, 120), (90, 90, 255), (0, 212, 255)
+CX, CY = 370, 64; LX, RX, PW = 12, 1238, 350; BG, CARD, LINE = (28, 22, 20), (44, 36, 33), (80, 68, 62); W_, G_, OR, OK, RED, YE = (238, 243, 245), (165, 165, 165), (60, 170, 255), (120, 220, 120), (90, 90, 255), (0, 212, 255)
 FF = cv2.FontFace('sans')
 def T(im, x, y, s, z=17, c=W_, w=400, an='l'):
     if an != 'l': r = cv2.getTextSize((im.shape[1], im.shape[0]), s, (0, 0), FF, z, w); x -= r[2] if an == 'r' else r[2] // 2
@@ -99,20 +126,13 @@ word = lambda v: 'clear' if v > .7 else 'yes' if v > .5 else 'weak' if v > .15 e
 
 class Screen:
     def __init__(s, d):
-        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.lat = []; s.shown = []; u, v = np.meshgrid(np.arange(CW, dtype=np.float32) / s.S, np.arange(CH, dtype=np.float32) / s.S); K, L = d.Kc, d.Lc; q = np.stack([(u - K[0, 2]) / K[0, 0] * 35., (v - K[1, 2]) / K[1, 1] * 35., np.full_like(u, 35.)], -1); X = (q - L[:3, 3]) @ L[:3, :3]; c = X @ d.Lt[:3, :3].T + d.Lt[:3, 3]; s.mx = (c[..., 0] / c[..., 2] * d.Kt[0, 0] + d.Kt[0, 2]).astype(np.float32); s.my = (c[..., 1] / c[..., 2] * d.Kt[1, 1] + d.Kt[1, 2]).astype(np.float32); e = np.minimum(np.minimum(s.mx, 479 - s.mx), np.minimum(s.my, 383 - s.my)); s.edge = np.clip(e / 40, 0, 1); s.gain = 1.; s.lo = s.hi = None
-        s.tab = lambda g: np.clip(255 * (np.arange(256) / 255.) ** g, 0, 255).astype(np.uint8)
-    def view(s, f):
-        """the clear view: tonight's own camera picture, brighter, and where it is black the shapes from the heat picture"""
-        m = cv2.resize(f['rgb'], (CW, CH), interpolation=cv2.INTER_AREA); lum = float(m[::8, ::8].mean())
-        if my['clear']:
-            m = cv2.LUT(m, s.tab(.62 if lum < 40 else .8)); h = f['th']; lo, hi = np.percentile(h[60:340:4, ::4], [2, 99.6]); s.lo = lo if s.lo is None else .9 * s.lo + .1 * lo; s.hi = hi if s.hi is None else .9 * s.hi + .1 * hi; rich = float(np.clip((s.hi - s.lo - 22) / 30, 0, 1)); h = cv2.GaussianBlur(np.clip((h.astype(np.float32) - s.lo) / max(s.hi - s.lo, 8), 0, 1), (0, 0), .9); d = h - cv2.GaussianBlur(h, (0, 0), 22); h = np.clip(.30 * h + 1.1 * d + .06, 0, 1); w = cv2.remap(h, s.mx, s.my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); g = cv2.GaussianBlur(m, (0, 0), 3).max(2).astype(np.float32) / 255; w = w * s.edge * np.clip(1.15 - g * 2.2, 0, 1) * 150 * rich; m = np.clip(m.astype(np.float32) + w[..., None] * np.float32([1.0, .97, .9]), 0, 255)
-        mean = float(m[::8, ::8].mean()); want = min(my['light'] * (1. if my['clear'] else 1.), 62. / max(mean, 1)); s.gain = min(s.gain + .2 * (want - s.gain), 62. / max(mean, 1)); return cv2.convertScaleAbs(m, alpha=s.gain) if abs(s.gain - 1) > .01 or m.dtype != np.uint8 else m
+        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
     def cam3(s, X): u, v, z = s.d.proj(np.asarray(X, float), 'c'); return np.array([u, v]) * s.S, z
     def draw(s, f, run, lat):
-        d = s.d; im = np.full((900, 1600, 3), BG, np.uint8); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
+        d = s.d; im = s.base.copy(); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
         see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; main = min(see, key=dist) if see else min(mem, key=dist) if mem else None
         for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
-        m = s.view(f); tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
+        f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['rgb'], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
         if ego > 2: hw = min(5.5, .5 * ds); L = np.int32([s.cam3((np.sqrt(ds * ds - y * y), y, GROUND))[0] for y in np.linspace(-hw, hw, 15)]); cv2.polylines(m, [L], False, (90, 90, 255) if late else (235, 235, 235), 3, 16); T(m, int(np.clip(L[0][0] + 6, 0, CW - 150)), int(min(L[0][1] + 4, CH - 6)), f'we stop here: {ds:.0f} m', 14, (150, 150, 255) if late else W_, 600)
         for c in f['cars']:
             p, z = s.cam3((*c['X'], -.95))
@@ -134,7 +154,7 @@ class Screen:
             lf = main['X'][1] > 0; x = 22 if lf else CW - 22; a = -1 if lf else 1; cv2.polylines(m, [np.int32([[x - a * 10, 270], [x + a * 8, 290], [x - a * 10, 310]])], False, OR, 6, 16); t = f'remembered: {dist(main):.0f} m'; w = width(t, 16, 600) + 14; x = 8 if lf else CW - w - 8; cv2.rectangle(m, (x, 230), (x + w, 256), OR, -1); T(m, x + 7, 249, t, 16, (24, 20, 20), 600)
         im[CY:CY + CH, CX:CX + CW] = m; a = main['a'] if main else None
         # left: what each sensor gives
-        q = a.get('cam', 0) if a else 0; q = q / (q + .207); y = 64; card(im, LX, y, PW, 249, 'Normal camera', 'person: ' + word(q), OK if q > .5 else G_); im[y + 30:y + 249, LX:LX + PW] = cv2.resize(f['rgb'], (PW, 219), interpolation=cv2.INTER_AREA)
+        q = a.get('cam', 0) if a else 0; q = q / (q + .207); y = 64; card(im, LX, y, PW, 249, 'Normal camera', 'person: ' + word(q), OK if q > .5 else G_); im[y + 30:y + 249, LX:LX + PW] = small
         t = max(a.get('old', 0) / (a.get('old', 0) + .165), a.get('rain', 0) / (a.get('rain', 0) + .046)) if a else 0; y = 321; card(im, LX, y, PW, 236, 'Thermal camera', 'person: ' + word(t), OK if t > .5 else G_); h = f['th'][70:352]; lo, hi = np.percentile(h[::4, ::4], [1, 99.8]); z = cv2.cvtColor(cv2.resize(cv2.convertScaleAbs(h, alpha=235 / max(hi - lo, 1), beta=-lo * 235 / max(hi - lo, 1)), (PW, 206)), 8); k = PW / 480
         for p in see: b = [int(v * k) for v in p['a']['b']]; o = int(70 * k); cv2.rectangle(z, (b[0] - 2, b[1] - 2 - o), (b[2] + 2, b[3] + 2 - o), (0, 200, 255), 2 if p is main else 1, 16)
         im[y + 30:y + 236, LX:LX + PW] = z; y = 565; h = 323; e = a['nr'] if a else 0; card(im, LX, y, PW, h, 'Radar', f'person: {e} echoes' if a else f"{len(f['cars'])} vehicles" if f['cars'] else 'on', OK if e or f['cars'] else G_); sc = 3.6; ox, oy = LX + PW // 2, y + h - 34
@@ -170,7 +190,7 @@ class Screen:
         y = 506; h = 234; ms = f['ms']; s.lat.append(lat); med = float(np.median(s.lat[-30:])); good = med < 200; card(im, RX, y, PW, h, 'Live meter', 'keeps up' if good and run.skip <= .05 * (f['k'] + 1) else 'too slow', OK if good and run.skip <= .05 * (f['k'] + 1) else RED); T(im, RX + 14, y + 66, f'{med:.0f} ms', 34, W_, 700); T(im, RX + PW - 12, y + 52, 'from picture to screen', 14, G_, 400, 'r'); T(im, RX + PW - 12, y + 72, f'we drive {med / 1000 * ego:.1f} m meanwhile', 14, G_, 400, 'r')
         for j, (n, v) in enumerate((('take the pictures', ms['read']), ('thermal, two detectors', ms['thermal']), ('normal camera', ms['camera']), ('join, memory, screen', ms['join'] + ms['wait'] + getattr(s, 'dt', 25.)))): yy = y + 98 + j * 24; T(im, RX + 14, yy + 5, n, 13, G_); bar(im, RX + 170, yy - 5, 110, 10, v / 120, (240, 190, 110)); T(im, RX + PW - 12, yy + 5, f'{v:.0f} ms', 13, W_, 500, 'r')
         fps = len(s.shown) > 5 and (len(s.shown[-20:]) - 1) / max(s.shown[-1] - s.shown[-20:][0], .01); T(im, RX + 14, y + 210, f'{fps:.1f} pictures a second' if fps else 'starting', 14, W_, 500); T(im, RX + PW - 12, y + 210, f'{run.skip} skipped', 14, G_ if not run.skip else OR, 500, 'r'); T(im, RX + 14, y + 227, run.eyes.where + (', camera every 2nd picture' if run.every == 2 else ''), 12, G_)
-        y = 748; card(im, RX, y, PW, 140, 'Your own colours', 'saved for you', G_, YE); T(im, RX + 14, y + 52, f"yellow from {my['yellow']:.1f} s", 17, YE, 600); T(im, RX + PW - 12, y + 52, f"now {my['yellow'] * ego:.0f} m     Y / H", 14, G_, 400, 'r'); T(im, RX + 14, y + 80, f"red from {my['red']:.1f} s", 17, (90, 90, 255), 600); T(im, RX + PW - 12, y + 80, f"now {my['red'] * ego:.0f} m     R / F", 14, G_, 400, 'r'); T(im, RX + 14, y + 108, f"brightness {100 * float(m[::8, ::8].mean()) / 255:.0f} %", 17, W_, 600); T(im, RX + PW - 12, y + 108, 'never over 25 %     B / N', 14, G_, 400, 'r'); T(im, RX + 14, y + 130, 'clear view: ' + ('on' if my['clear'] else 'off') + '     C', 14, G_)
+        y = 748; card(im, RX, y, PW, 140, 'Your own colours', 'saved for you', G_, YE); T(im, RX + 14, y + 52, f"yellow from {my['yellow']:.1f} s", 17, YE, 600); T(im, RX + PW - 12, y + 52, f"now {my['yellow'] * ego:.0f} m     Y / H", 14, G_, 400, 'r'); T(im, RX + 14, y + 80, f"red from {my['red']:.1f} s", 17, (90, 90, 255), 600); T(im, RX + PW - 12, y + 80, f"now {my['red'] * ego:.0f} m     R / F", 14, G_, 400, 'r'); T(im, RX + 14, y + 108, f"brightness {bright:.0f} %", 17, W_, 600); T(im, RX + PW - 12, y + 108, 'never over 25 %     B / N', 14, G_, 400, 'r'); T(im, RX + 14, y + 130, 'clear view: ' + ('on' if my['clear'] else 'off') + '     C', 14, G_)
         # below the middle
         y = 610; h = 190; card(im, CX, y, CW, h, 'Who sees the person right now?' if main else 'Watching the road', '', G_, YE); J = a['s'] if a else 0
         for j, (n, v, c, t_) in enumerate((('Thermal camera', t, (240, 190, 110), word(t)), ('Normal camera', q, (240, 190, 110), word(q)), ('Radar', min(e / 12, 1), (240, 190, 110), f'{e} echoes'), ('Memory', 1 / (1 + np.exp(-a['mem'])) if a else max(0, 1 - main['age'] / 3) if main else 0, OR, '' if a or not main else f"{main['age']:.1f} s ago"), ('All together', J, YE, 'alarm' if a else 'from memory' if main else 'no alarm'))): yy = y + 48 + j * 28; T(im, CX + 14, yy + 6, n, 15, YE if j == 4 else W_ if v > .02 else G_, 600 if j == 4 else 400); bar(im, CX + 150, yy - 6, 190, 13, v, c, .5 if j in (0, 1) else d.m['limit'] if j == 4 else None); T(im, CX + 352, yy + 6, t_, 14, YE if j == 4 and main else G_)
@@ -181,6 +201,10 @@ class Screen:
             if p0[1] is not None and p0[1] == p1[1]: cv2.line(im, pt(p0[0], p0[2]), pt(p1[0], p1[2]), p1[4], 3, 16)
         fi = s.first.get(main['id']) if main else None; C = ('Beside us and out of sight. The memory holds the place.' if main and not main['a'] else 'A faster motorbike.' if off else 'Closer than our stopping distance.' if late else 'Person ahead. We can still stop.' if main else 'The road ahead is free of people.' if not av else 'Vehicle ahead, nobody on foot.'); T(im, CX + CW // 2, 832, C, 24, W_, 600, 'c'); T(im, CX + CW // 2, 856, (f'first found at {fi[1]:.0f} m, {(f["k"] - fi[0]) / 10:.1f} s ago' if fi else d.m['title']), 15, G_, 400, 'c'); T(im, CX + CW // 2, 885, KEYS, 12, (140, 140, 140), 400, 'c')
         T(im, 14, 42, 'Night Confidence', 26, W_, 700); T(im, 14 + width('Night Confidence', 26, 700) + 12, 42, 'live', 26, OK if not run.pause else OR, 700); T(im, CX, 42, d.m['title'], 21, W_, 500); T(im, CX + CW, 42, f'{ego * 3.6:.0f} km/h', 26, W_, 700, 'r'); T(im, 1588, 42, 'recorded drive, computed live now' if not run.pause else 'paused', 15, G_, 400, 'r'); return im
+
+
+def poll():
+    k = cv2.pollKey(); return k & 255 if k >= 0 else 255
 
 
 def unpack():
@@ -203,8 +227,8 @@ def main():
                 last = f; t = now(); lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
                 if not SHOTS: cv2.imshow(win, im)
                 elif f['k'] % int(SHOTS) == 0: cv2.imwrite(os.path.join(HOME, 'log', f'shot_{i % len(F) + 1}_{f["k"]:03d}.png'), im)
-            key = cv2.waitKey(1) & 255 if not SHOTS else (time.sleep(.001), 255)[1]
-            if f is not None: e = now(); sc.dt = (e - t) * 1000; sc.shown.append(e); run.log.append(dict(k=f['k'], late=round((e - f['due']) * 1000, 1), draw=round(sc.dt, 1), looked=f['looked'], ms={a: round(b, 1) for a, b in f['ms'].items()}, finds=[[round(c['s'], 4), *[round(v, 1) for v in c['b']]] for c in f['finds'] if c['s'] > .02], people=[[p['id'], round(float(p['X'][0]), 2), round(float(p['X'][1]), 2), p['n'], round(p['age'], 2), bool(p['a'])] for p in f['people']]))
+            mid = now(); key = poll() if not SHOTS else 255; f is None and time.sleep(.001)
+            if f is not None: e = now(); sc.dt = (e - t) * 1000; paint = (mid - t) * 1000; sc.shown.append(e); run.log.append(dict(k=f['k'], late=round((e - f['due']) * 1000, 1), draw=round(sc.dt, 1), window=round((e - mid) * 1000, 1), looked=f['looked'], ms={a: round(b, 1) for a, b in f['ms'].items()}, finds=[[round(c['s'], 4), *[round(v, 1) for v in c['b']]] for c in f['finds'] if c['s'] > .02], people=[[p['id'], round(float(p['X'][0]), 2), round(float(p['X'][1]), 2), p['n'], round(p['age'], 2), bool(p['a'])] for p in f['people']]))
             c = chr(key).lower() if key < 128 else ''
             if c == 'q' or key == 27: go = 'end'
             elif c in '1234' and c: go = int(c) - 1

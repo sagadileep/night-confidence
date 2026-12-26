@@ -894,6 +894,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **System 2, everything combined: did not take over** (26 December). 82.7% against 86.0% on the ten dark drives, one try. The old system stays. The finding part is now left alone, next is running it live. [Details](daylayer/system2/README.md)
 
+- **It runs live on Dileep's laptop** (26 December). A recorded night drive arrives at 10 pictures a second, detectors, joining and memory keep up (about 57 ms per picture) and find the same people as in the test (61 of 75, test 59). From picture to screen 240 ms, mostly drawing; the drawing is now rebuilt. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

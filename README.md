@@ -67,7 +67,7 @@ At night a driver sees about as far as the headlights reach. A normal camera str
 
 **In work now**
 
-- The system live on a laptop, keeping up with a night drive
+- [The system live on a laptop](daylayer/live/README.md): it keeps up with a night drive, next is making it faster
 - Everything new combined in one system: tested, [did not beat the old one](daylayer/system2/README.md), so the old one stays
 - Thermal cameras of other makes: teaching the detector [another car's camera](daylayer/next_car/RESULT.md) halved its false alarms but failed our test
 - Wet snow and dirt on the cameras, where the system still fails: a [camera shield with a small wiper](docs/CAMERA_SHIELD.md) (design idea)

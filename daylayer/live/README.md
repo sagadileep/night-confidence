@@ -12,7 +12,11 @@ A recorded night drive arrives in real time, 10 pictures a second, just as the c
 
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
 
-**Speed on Dileep's laptop:** not measured yet.
+**Measured on Dileep's laptop** (RTX 3050, 26 December 2026, first version, one run of each drive):
+- All three detectors, joining and memory: about 57 ms per picture. No picture had to be skipped by them.
+- **The same finds live as in the test:** 61 of 75 labelled people, the tested program 59, on the same pictures (117 and 121 finds in all).
+- **From picture to screen: 240 ms** (nine of ten under 290 ms). Drawing the screen took 106 ms of it, so about 7 % of the pictures were never shown.
+- Since then the drawing was made about ten times lighter. The new time on the laptop is not measured yet.
 
 **Not real yet:** the drives are recordings. Own speed and movement come from the recording, as a car knows them from its wheels. The grip for the stopping line is assumed (dry 7, wet 5 m/s²). Fast overtaking vehicles can be drawn a little beside their real place.
 
