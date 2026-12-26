@@ -1,0 +1,70 @@
+"""second try, on a graphics card. usage: python teach2.py out_folder data_folder input_folder steps [start.pt]"""
+import sys,os,glob,json,math,time,copy,numpy as np,cv2,torch; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live',H+'/../../carla_sim']; from types import SimpleNamespace
+from mix import *; from steady import steady
+OUT,DATA,INP,T=sys.argv[1:4]+[int(sys.argv[4])]; START=sys.argv[5] if len(sys.argv)>5 else ''; BS=int(os.environ.get('BS','32')); LR=float(os.environ.get('LR','1.2e-3')); DEV='cuda' if torch.cuda.is_available() else 'cpu'
+def unpack(n):
+    z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; J=json.loads(str(z['J'])); return [(cv2.imdecode(b[i-k:i],0),j[0],j[1]) for i,k,j in zip(e,z['n'],J)]
+class Set(torch.utils.data.IterableDataset):
+    def __iter__(s):
+        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA); r=[q[0] for q in unpack('roads')]; f=[q[0] for q in unpack('flir_roads')]; m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r*2+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0))
+        while True:
+            X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
+            for i in range(BS):
+                im,L=m.new(); X[i]=im
+                for x0,y0,x1,y1 in L: bi.append(i); bb.append([(x0+x1)/960,(y0+y1)/768,(x1-x0)/480,(y1-y0)/384])
+            yield torch.from_numpy(X),torch.tensor(bi,dtype=torch.float32),torch.tensor(bb,dtype=torch.float32).reshape(-1,4)
+def big(x): return torch.nn.functional.interpolate(x.to(DEV,non_blocking=True).permute(0,3,1,2).flip(1).float()/255,size=(640,800),mode='bilinear',align_corners=False)      # first layer: the plain picture
+def finds(o,th,sx=.6,sy=.6):
+    o=o.float().cpu().numpy(); R=[]
+    for p in o:
+        q=p[4]; m=q>th; q=q[m]; b=p[:4,m]
+        if not len(q): R.append([]); continue
+        b=np.stack([(b[0]-b[2]/2)*sx,(b[1]-b[3]/2)*sy,b[2]*sx,b[3]*sy],1); R.append([(float(q[j]),b[j][0],b[j][1],b[j][0]+b[j][2],b[j][1]+b[j][3]) for j in np.array(cv2.dnn.NMSBoxes(b.tolist(),q.tolist(),th,.6)).reshape(-1)])
+    return R
+def frame(a):
+    """a New Zealand picture as our camera would show it: three times larger"""
+    a=a[1:119,1:159].astype(np.float32); md=np.median(a); top=max(np.percentile(a,99.9)-md,25.); v=np.clip(90+(a-md)*min(90/top,1.6),0,255).astype(np.uint8); im=np.full((384,480),int(np.median(v)),np.uint8); q=cv2.resize(v,(474,354),interpolation=cv2.INTER_LINEAR); im[15:369,3:477]=q; return im
+def nz(part):
+    O=[]
+    for f in sorted(glob.glob(DATA+'/nz*.npz')):
+        F=np.load(f)['F']; J=json.load(open(f[:-3]+'json'))
+        for a,j in zip(F,J):
+            if j['part']!=part: continue
+            B=[(g,[(b[0]-1)*3+3,(b[1]-1)*3+15,(b[2]-1)*3+3,(b[3]-1)*3+15],t[0][3]-t[0][1]) for g,*b in j['boxes'] if g in GOOD for t in [tight(a.astype(np.float32),b)] if t]; O.append((frame(a),B,j['label'],j['id']))
+    return O
+def near(d,b): x,y=(d[1]+d[3])/2,(d[2]+d[4])/2; return b[0]-4<x<b[2]+4 and b[1]-4<y<b[3]+4 and (d[3]-d[1])*(d[4]-d[2])<6*(b[2]-b[0])*(b[3]-b[1])
+@torch.no_grad()
+def run(net,I,th=.05):
+    R=[]
+    for i in range(0,len(I),32):
+        x=torch.from_numpy(np.stack([three(q) for q in I[i:i+32]])); 
+        with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=net(big(x))
+        R+=finds(y[0] if isinstance(y,(list,tuple)) else y,th)
+    return R
+def check(net,CH,KE):
+    net=copy.deepcopy(net).eval(); D=run(net,[c[0] for c in CH]); K=run(net,[k[0] for k in KE]); dr={}
+    for k,d in zip(KE,K): dr.setdefault(k[2],[]).append(d)
+    for t in (.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8):
+        s=[(any(d[0]>t and near(d,b) for d in q),h,g) for c,q in zip(CH,D) for g,b,h in c[1]]; big_=[a for a,h,g in s if g in BIG and h>=5]; sm=[a for a,h,g in s if g in SMALL]; neg=[sum(d[0]>t for d in q) for c,q in zip(CH,D) if c[2] in('human','vehicle','false-positive')]; e=sum(len(steady([[d for d in q if d[0]>t] for q in r],15)) for r in dr.values()); print(f"   {t:.2f}: big animals {np.mean(big_):.3f} of {len(big_)}, small {np.mean(sm):.3f} of {len(sm)}, wrong on people/cars/empty {np.mean(neg):.3f} a picture, false lights in {sum(map(len,dr.values()))/10:.0f} s of road: {e}",flush=True)
+def main():
+    from ultralytics import YOLO; from ultralytics.nn.tasks import DetectionModel; from ultralytics.utils.loss import v8DetectionLoss; import ghrun
+    torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
+    CH=nz('check'); KE=unpack('kept'); print('check pictures',len(CH),'road',len(KE),flush=True); crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
+    for p in ema.parameters(): p.requires_grad_(False)
+    dl=iter(torch.utils.data.DataLoader(Set(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=6)); t0=time.time(); avg=None; EV=int(os.environ.get('EV','800'))
+    for s in range(T):
+        x,bi,bb=next(dl); lr=LR*(min((s+1)/200,1) if s<200 else .03+.97*.5*(1+math.cos(math.pi*(s-200)/(T-200)))); [g.update(lr=lr) for g in opt.param_groups]; x=big(x)
+        if s%3==1: q=[(576,704),(704,896)][s%2]; x=torch.nn.functional.interpolate(x,size=q,mode='bilinear',align_corners=False)
+        with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=m(x)
+        fl=lambda v: v.float() if isinstance(v,torch.Tensor) else {a:fl(c) for a,c in v.items()} if isinstance(v,dict) else type(v)(fl(c) for c in v)
+        loss,it=crit(fl(y),dict(batch_idx=bi.to(DEV),cls=torch.zeros(len(bi),1,device=DEV),bboxes=bb.to(DEV),img=x)); opt.zero_grad(set_to_none=True); sc.scale(loss.sum()).backward(); sc.unscale_(opt); torch.nn.utils.clip_grad_norm_(m.parameters(),10.); sc.step(opt); sc.update(); d=.9995*(1-math.exp(-(s+1)/600))
+        with torch.no_grad():
+            for a,c in zip(ema.state_dict().values(),m.state_dict().values()):
+                if a.dtype.is_floating_point: a.lerp_(c.to(a.dtype),1-d)
+                else: a.copy_(c)
+        if s%20==19:
+            it=np.array([float(v) for v in (it.values() if isinstance(it,dict) else it)][:3]); avg=it if avg is None else .9*avg+.1*it
+        if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',flush=True)
+        if s%EV==EV-1 or s==T-1:
+            torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); check(ema,CH,KE)
+if __name__=='__main__': main()
