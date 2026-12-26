@@ -46,7 +46,7 @@ def chance(x):
 
 
 class Judge:
-    """one per person: light or quiet mark. Comes on at 0.5, stays on until 0.3. Whoever is already in our way always gets the light"""
+    """one per person: light or quiet mark. Comes on at 0.35, stays on until 0.21. Whoever is already in our way always gets the light"""
     def __init__(s): s.w = Walk(); s.on = False; s.p = 0.
     def see(s, t, place): s.w.see(t, place); return s
     def step(s, way, X, top=5.5):

@@ -23,3 +23,26 @@ The light may only come on when there is something to worry about ([LIGHT.md](LI
 **It is taken over if** in the exam (a) it is in time for at most 5 of 100 people fewer than the old rule, and (b) at most half as many people not in our way get the light.
 
 On the learning part (each drive judged by a version that never saw it): in time 88 of 93 (old rule 90), for nothing 262 of 575 people (old 571), 14.5 % of the pictures (old 94.4 %).
+
+---
+# Result of the exam: failed, by one person (26 December 2026)
+
+| Exam (30 videos, one try) | Old rule | New rule |
+|---|---|---|
+| People in our way: light in time | 64 of 64 | **60 of 64** |
+| People not in our way: light for nothing | 658 of 664 | 225 of 664 |
+| ... share of the pictures | 95.6 % | 13.4 % |
+
+(b) is passed easily. (a) allows 5 of 100 fewer, it is 6. **So this version is not taken over.** The four were people who stepped out late, with the car already close (light 1.8 to 2.0 s before, one never).
+
+# Second version, and its own exam (written before it)
+
+**Changed:** learned from all six sets, and a lower limit: on at 0.35 instead of 0.5. Chosen on PIE with each video judged by a version that never saw it: in time **155 of 157** (old rule 154), people for nothing 796 of 1,239 (old 1,229), pictures 33 % (old 95 %). So it is not less safe than the old rule there, and three times calmer.
+
+**New exam, one try:** the labels of [DSERT-RoLL](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL), 182 drives in Korea, day and night, another country, car and sensor. The car's real way is known from the recording.
+- *In our way:* at a moment when we would be there within 5.5 s he is less than 1.5 m beside the middle of the way the car really takes.
+- *Not in our way:* never less than 3 m in these moments. In between: not judged.
+- *In time* and *for nothing* as above.
+
+**It is taken over if** (a) it is in time for at most one person fewer than the old rule, and (b) it is on in at most half as many pictures of people who are not in our way.
+There will be only few people in our way here (about 5 to 15). So this exam can find a big mistake, not a small one.

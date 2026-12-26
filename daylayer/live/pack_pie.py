@@ -1,6 +1,6 @@
 import glob,re,pickle,numpy as np,xml.etree.ElementTree as E,os,collections
 import sys; R=sys.argv[1].rstrip('/')+'/'      # folder with the three unpacked annotation folders of PIE
-R=R; F=1004.6; U0=960.; VH=573.55+F*np.tan(np.radians(10)); D={}; fps=30
+F=1004.6; U0=960.; VH=573.55+F*np.tan(np.radians(10)); D={}; fps=30
 for f in sorted(glob.glob(R+'annotations/set*/*_annt.xml')):
     s,v=re.findall(r'(set\d+)/(video_\d+)',f)[0]; A={p.get('id'):p.attrib for p in E.parse(R+f'annotations_attributes/{s}/{v}_attributes.xml').getroot()}; ob=[q.attrib for q in E.parse(R+f'annotations_vehicle/{s}/{v}_obd.xml').getroot()]
     n=len(ob); sp=np.array([float(q['OBD_speed']) for q in ob])/3.6; g=np.array([float(q['GPS_speed']) for q in ob])/3.6; hd=np.unwrap(np.radians([float(q['heading_angle']) for q in ob])); gy=np.array([[float(q['gyro'+a]) for a in 'XYZ'] for q in ob]); P=collections.defaultdict(list)
