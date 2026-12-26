@@ -916,6 +916,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Second eye test, ready** (26 December): 60 new night scenes from Korea (KAIST), each shown once: eyes only, clear view, clear view with the light. One digit to read instead of counting, because counting was too hard (Dileep). In some quiet scenes the light calls for nothing on purpose. Rules before the first try. [Rules](daylayer/live/RULES_EYE_TEST2.md)
 
+- **Second eye test: strong hint, but not decided** (26 December): with the whole system he saw people after 0.93 s instead of 1.41 s and missed nobody. Chance 1.4 %. But he also pressed at 2 of 3 false calls, and our own rules do not allow that. Next: the light must show why it calls. [Result](daylayer/live/RULES_EYE_TEST2.md)
+
 ## Next steps
 
 **Now**

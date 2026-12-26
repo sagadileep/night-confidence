@@ -26,7 +26,7 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 The setup now shows its error and can be repeated (R): the second one on the same day was three times worse (140 instead of 46 pixels).
 
-**Does it help?** `eye_test.py` tests it, rules fixed before the first try: [RULES_EYE_TEST.md](RULES_EYE_TEST.md). First round that counts: **not decided**, 0.06 s earlier with the cue, within chance (9 pieces, one driver who knew them). `pack_eye_test.py` cuts the pieces. A second, better test is ready: [RULES_EYE_TEST2.md](RULES_EYE_TEST2.md) (`eye_test2.py`, `pack_eye_test2.py`).
+**Does it help?** `eye_test.py` tests it, rules fixed before the first try: [RULES_EYE_TEST.md](RULES_EYE_TEST.md). First round that counts: **not decided**, 0.06 s earlier with the cue, within chance (9 pieces, one driver who knew them). `pack_eye_test.py` cuts the pieces. The second, better test (60 new scenes, each shown once): with the whole system he saw people 0.48 s earlier (0.93 instead of 1.41 s, chance 1.4 %) and missed nobody, but he also believed 2 of 3 false calls. By our rules that is **not decided**: [RULES_EYE_TEST2.md](RULES_EYE_TEST2.md) (`eye_test2.py`, `pack_eye_test2.py`).
 
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
 

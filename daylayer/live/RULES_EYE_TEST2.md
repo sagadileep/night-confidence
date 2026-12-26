@@ -28,3 +28,26 @@ The scenes with people are sorted by how hard the person is to see in the normal
 For each group of three the difference in time, then the mean, and all ways of swapping the signs as the check for chance. **Yes** needs: faster, chance 2.5 % or less (two questions), and not more presses for nothing in the quiet scenes than the other kind plus one. **Worse** the same way round. Otherwise **not decided**. Missed people are shown for all three kinds.
 
 **What it cannot show:** one driver, who built the system and sees which kind is shown. A screen, not a road, and a camera that sees less than an eye in the dark. So A is probably harder than reality. Neighbouring scenes can show the same people.
+
+# Result (26 December 2026, first round, one driver)
+
+**By the rules: not decided, for both questions.** The first question missed it by one point, and that point matters.
+
+| | A: eyes only | B: clear view | C: clear view and cue |
+|---|---|---|---|
+| Time until SPACE, mean | 1.41 s | 1.22 s | **0.93 s** |
+| Middle value | 1.18 s | 0.99 s | **0.86 s** |
+| Slowest scene | missed (3.5 s) | missed (3.5 s) | **1.5 s** |
+| Missed people, of 15 | 1 | 1 | **0** |
+| Pressed for nothing, of 5 quiet scenes | **0** | 1 | 2 |
+
+| Question | Faster by | Chance (needed: 2.5 % or less) | Verdict |
+|---|---|---|---|
+| 1. Whole system (C against A) | 0.48 s | 1.4 % | fast enough and not chance, **but** 2 presses for nothing against 0. The rules allow one more. **Not decided** |
+| 2. Cue on top of the clear view (C against B) | 0.29 s | 14 % | **Not decided** |
+
+**The weak point:** in 2 of the 3 scenes where the cue called for nothing, he pressed anyway. So he partly trusts the light instead of his eyes. Then some of the speed in C can come from following the light, not from seeing. This test cannot separate the two.
+
+**Looked at afterwards (ideas, no proof):** the gain sits mostly in the scenes where people are hard to see (0.67 s in the harder 8 groups, 0.26 s in the easier 7). Without the group with the missed person it is 0.33 s, chance 2.8 %, so the result hangs partly on one scene.
+
+**Next:** the cue has to show why it calls, so that the driver can check it at a glance. And the next test needs many more false calls.
