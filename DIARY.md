@@ -918,6 +918,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Second eye test: strong hint, but not decided** (26 December): with the whole system he saw people after 0.93 s instead of 1.41 s and missed nobody. Chance 1.4 %. But he also pressed at 2 of 3 false calls, and our own rules do not allow that. Next: the light must show why it calls. [Result](daylayer/live/RULES_EYE_TEST2.md)
 
+- **The light must be believed** (26 December, Dileep's decision): so it may almost never be wrong. Live system, 17 dark drives: 2 of 17 calls were for nothing, with a new rule 0 of 15 (same drives, needs new ones). Heat camera alone, 14 minutes: 3 of 390 calls clearly wrong, 11 not clear. New problem: it is right too often, also for people far to the side. [Details](daylayer/live/LIGHT.md)
+
 ## Next steps
 
 **Now**

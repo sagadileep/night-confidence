@@ -20,6 +20,8 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 **With the mouse:** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
 
+**Can the light be believed?** It needs one very clear find or two pictures in a row. How often it is wrong: [LIGHT.md](LIGHT.md).
+
 **A circle around the danger** (Dileep's idea). A webcam is never exact, so his eyes only have to come inside a circle around the person. Its size: the person in the picture, who grows as he comes closer, plus 1.5 times the usual error of this webcam (45 to 150 pixels). It fills while his eyes rest inside and turns green. The less exact the webcam, the longer he has to rest there (0.19 s at 46 pixels, 0.33 s at 140). If two circles lie over each other, only the closer person counts. Weak: with a bad setup the circle is so big that looking straight ahead can count as seen for a person near the middle.
 
 ![Call, eyes rest inside, seen](../../docs/live_radius.jpg)

@@ -194,7 +194,12 @@ class Screen:
         """the same picture dt seconds later"""
         m = run.F.on(s.raw, s.F, dt) if s.F is not None else s.raw.copy(); s.over(m, s.t + dt, dt if s.F is not None else 0.); s.im[CY:CY + CH, CX:CX + CW] = m; return s.im
     def __init__(s, d):
-        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
+        s.d = d; s.S = CW / 1920; s.hist = []; s.first = {}; s.firm = {}; s.lat = []; s.shown = []; s.base = np.full((900, 1600, 3), BG, np.uint8)
+    def sure(s, p, k, close):
+        """everyone has to be able to believe the light: it needs one very clear find or two pictures in a row. Once believed, a person stays believed"""
+        q = s.firm.setdefault(p['id'], dict(ok=False, k=-9, n=0))
+        if close and p['a'] and not q['ok']: q['n'] = q['n'] + 1 if k - q['k'] == 1 else q['n'] if k == q['k'] else 1; q['k'] = k; q['ok'] = q['n'] >= 2 or p['a']['s'] >= .7
+        return q['ok']
     def cam3(s, X): u, v, z = s.d.proj(np.asarray(X, float), 'c'); return np.array([u, v]) * s.S, z
     def draw(s, f, run, lat):
         d = s.d; im = s.base.copy(); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; least[0] = ds / ego if ego > 2 else 0.; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
@@ -215,6 +220,7 @@ class Screen:
         DG = []
         for p in see + mem:
             if p['ride'] > ego + 1: continue
+            if not s.sure(p, f['k'], sec(p) < yellow()): continue
             if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
             else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
         eye = run.calm; F = f['flow']
