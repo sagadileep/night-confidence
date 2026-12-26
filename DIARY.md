@@ -924,6 +924,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Calm screen** (26 December, Dileep): only the light on the road, no boxes, vehicles only on request (key V). The circle in which his eyes count still grows as the person comes closer, but nobody sees it. [Details](daylayer/live/README.md)
 
+- **Calm version tried with real eyes** (26 December): 112 ms from picture to screen, 3 of 3 dangers looked at. Dileep's mark: 80, brightness is good. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**
