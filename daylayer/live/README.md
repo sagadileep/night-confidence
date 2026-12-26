@@ -20,6 +20,8 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 **With the mouse:** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
 
+**Does it help?** `eye_test.py` tests it, rules fixed before the first try: [RULES_EYE_TEST.md](RULES_EYE_TEST.md). No result yet. `pack_eye_test.py` cuts the pieces.
+
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
 
 **Measured on Dileep's laptop** (RTX 3050, 26 December 2026, first version, one run of each drive):

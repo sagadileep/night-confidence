@@ -902,6 +902,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Real eyes instead of the mouse, prepared** (26 December): the live program can follow the driver's eyes with a normal webcam, after half a minute of looking at dots. The picture is never saved. Tested only with an imitated driver, first real try follows. [Details](daylayer/live/README.md)
 
+- **Fair test of the eye cue, ready** (26 December): short pieces of night drives while the driver counts digits on a small display, each piece once with and once without the cue. Rules written before the first try. While building it, our system found a person whom the dataset had not labelled. [Rules](daylayer/live/RULES_EYE_TEST.md)
+
 ## Next steps
 
 **Now**
