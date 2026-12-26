@@ -7,24 +7,25 @@ def tight(a,b):
     """the warm shape inside a tracked box. -> box, soft outline, warmth 0-1, how warm; or None"""
     h,w=a.shape; x0,y0,x1,y1=[int(v) for v in b]; x0,y0,x1,y1=max(x0-2,0),max(y0-2,0),min(x1+2,w),min(y1+2,h)
     if x1-x0<4 or y1-y0<4: return None
+    e0=[max(int(b[0]),0),max(int(b[1]),0),min(int(b[2]),w),min(int(b[3]),h)]; big=y1-y0>30
     X0,Y0,X1,Y1=max(x0-6,0),max(y0-6,0),min(x1+6,w),min(y1+6,h); r=a[Y0:Y1,X0:X1].astype(np.float32); p=a[y0:y1,x0:x1].astype(np.float32); ring=np.ones(r.shape,bool); ring[y0-Y0+1:y1-Y0-1,x0-X0+1:x1-X0-1]=False; v=r[ring]
     if v.size<8: return None
-    bg=float(np.median(v)); sd=1.48*float(np.median(abs(v-bg)))+.5; top=float(np.percentile(p,97))-bg
+    bg=float(np.median(v)) if not big else float(np.percentile(np.r_[v,p.ravel()],15)); sd=1.48*float(np.median(abs(v-bg)))+.5; top=float(np.percentile(p,97))-bg
     if top<max(4*sd,6): return None
-    m=(cv2.GaussianBlur(p,(3,3),0)-bg>.33*top).astype(np.uint8); n,l,s,_=cv2.connectedComponentsWithStats(m,connectivity=8)
+    m=(cv2.GaussianBlur(p,(3,3),0)-bg>(.18 if big else .33)*top).astype(np.uint8); n,l,s,_=cv2.connectedComponentsWithStats(m,connectivity=8)
     if n<2: return None
-    keep=[i for i in range(1,n) if s[i,4]>=max(3,.15*s[1:,4].max())]; m=np.isin(l,keep); y,x=np.where(m); e=[x0+x.min(),y0+y.min(),x0+x.max()+1,y0+y.max()+1]
+    keep=[i for i in range(1,n) if s[i,4]>=(6 if big else max(3,.15*s[1:,4].max()))]; m=np.isin(l,keep); y,x=np.where(m); e=[x0+x.min(),y0+y.min(),x0+x.max()+1,y0+y.max()+1]
     if e[2]-e[0]<2 or e[3]-e[1]<2: return None
     k=np.s_[y.min():y.max()+1,x.min():x.max()+1]; return e,np.clip((p[k]-bg)/top,0,1)*m[k],np.clip((p[k]-bg)/top,.05,1.15),top,m[k]
 class Real:
     """the New Zealand pictures, cleaned: known animals keep their box, every other warm spot nobody named is wiped away"""
-    def __init__(s,folder,parts=('teach',)):
+    def __init__(s,folder,parts=('teach',),clean=None):
         s.P,s.N,s.cut,s.man=[],[],[],[]; skip=set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'too_alike.json'))))
         for f in sorted(glob.glob(folder+'/nz*.npz')):
             z=np.load(f); F,J=z['F'],json.load(open(f[:-3]+'json'))
             for a,j in zip(F,J):
                 if j['part'] not in parts or int(j['id']) in skip: continue
-                a=a.astype(np.float32); B=[]; H=[]; ani=j['label'] in GOOD
+                a=a.astype(np.float32); B=[]; H=[b for b in (clean or {}).get(f"{j['id']}_{j['frame']}",[])]; ani=j['label'] in GOOD
                 for g,*b in j['boxes']:
                     if g in GOOD:
                         t=tight(a,b)
@@ -57,7 +58,7 @@ class Real:
         return a
 class Mix:
     def __init__(s,real,shapes,roads,drone,extra,seed):
-        s.r,s.g=real,np.random.default_rng(seed); s.roads,s.drone,s.extra=roads,drone,extra; Z=shapes; s.M,s.G,s.K=Z['M'],Z['G'],Z['K']; s.per=np.flatnonzero(s.K=='person'); a=np.flatnonzero(s.K!='person'); K=s.K; s.fam=dict(deer=[i for i in a if 'eer' in K[i]],boar=[i for i in a if K[i] in('wild_boar','collared_peccary','bear')],rest=[i for i in a if K[i] in('horse','cow','sheep','dog','zebra','mouflon')])
+        s.r,s.g=real,np.random.default_rng(seed); s.hard=[]; s.roads,s.drone,s.extra=roads,drone,extra; Z=shapes; s.M,s.G,s.K=Z['M'],Z['G'],Z['K']; s.per=np.flatnonzero(s.K=='person'); a=np.flatnonzero(s.K!='person'); K=s.K; s.fam=dict(deer=[i for i in a if 'eer' in K[i]],boar=[i for i in a if K[i] in('wild_boar','collared_peccary','bear')],rest=[i for i in a if K[i] in('horse','cow','sheep','dog','zebra','mouflon')])
     def shade(s,im,poly,c,blur):
         g=s.g; x,y=poly.min(0)-6,poly.max(0)+6; x0,y0,x1,y1=[int(v) for v in(max(x[0],0),max(x[1],0),min(y[0],480),min(y[1],384))]
         if x1-x0<5 or y1-y0<5: return
@@ -93,12 +94,14 @@ class Mix:
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
         if g.random()<.45: I+=[('m','human',s.r.man[g.integers(len(s.r.man))]) if g.random()<.6 and s.r.man else ('p',None,s.per[g.integers(len(s.per))]) for _ in range(1+int(g.random()<.4))]
         for w,k,q in I:
-            t=TALL[k] if w in 'rm' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(6),np.log(75)))); px=F*g.uniform(*t)/z
+            t=TALL[k] if w in 'rm' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z
             if w in 'rm':
-                if px>3.2*q[3]: px=q[3]*g.uniform(1.2,3.2)
+                if px>4*q[3]: px=q[3]*g.uniform(1.2,4)
                 H_,A=q[1],q[2]; A=cv2.resize(A,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(0,1); H_=cv2.resize(H_,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(.05,1.2); z=F*np.mean(t)/px
             else: H_,A=heat(s.M[q],s.G[q],g),s.M[q]/255.
             if px<5: continue
+            if w in 'mp' and g.random()<.35:
+                n=H_.shape[0]; c=int(n*g.uniform(.35,.7)); H_,A=(H_[c:],A[c:]) if g.random()<.7 else (H_[:c],A[:c]); px=px*H_.shape[0]/n
             b=paste(im,H_,A,g.uniform(5,475),ground(z,tilt)+g.normal(0,3),px,base*g.uniform(.7,1.3),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
             if b is not None and w in 'ro' and b[3]-b[1]>=4: L.append(b)
         if g.random()<.5: s.stripe(im)
@@ -110,7 +113,7 @@ class Mix:
         g=s.g
         if g.random()<.25: a,B,_=s.r.N[g.integers(len(s.r.N))]
         else: k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum','hedgehog'],p=[.3,.17,.15,.05,.09,.08,.09,.05,.02]); k=k if k in s.r.by else 'deer'; a,B,_=s.r.P[s.r.by[k][g.integers(len(s.r.by[k]))]]
-        a=a[1:119,1:159].astype(np.float32); B=[[x0-1,y0-1,x1-1,y1-1] for x0,y0,x1,y1 in B]; md=float(np.median(a)); hi=float(np.percentile(a,99.7))-md; top=max([float(np.percentile(a[max(b[1],0):b[3],max(b[0],0):b[2]],95))-md for b in B]+[hi*.7,12.]); gain=float(np.exp(g.uniform(np.log(14),np.log(150))))/top; k=g.uniform(2.,4.4); w,h=158*k,118*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); base=g.uniform(20,150)
+        a=a[1:119,1:159].astype(np.float32); B=[[x0-1,y0-1,x1-1,y1-1] for x0,y0,x1,y1 in B]; md=float(np.median(a)); hi=float(np.percentile(a,99.7))-md; top=max([float(np.percentile(a[max(b[1],0):b[3],max(b[0],0):b[2]],95))-md for b in B]+[hi*.7,12.]); gain=float(np.exp(g.uniform(np.log(14),np.log(150))))/top; k=g.uniform(2.,3.4) if g.random()<.55 else g.uniform(3.4,5.) if g.random()<.7 else g.uniform(5.,8.); w,h=158*k,118*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); base=g.uniform(20,150)
         v=base+(a-md)*gain; im=cv2.warpAffine(v,np.float32([[k,0,tx+k/2-.5],[0,k,ty+k/2-.5]]),(480,384),flags=cv2.INTER_LINEAR if g.random()<.5 else cv2.INTER_CUBIC,borderValue=float(base+(np.percentile(a,30)-md)*gain)); L=[]
         for x0,y0,x1,y1 in B:
             q=[x0*k+tx,y0*k+ty,x1*k+tx,y1*k+ty]; c=[max(q[0],0),max(q[1],0),min(q[2],480),min(q[3],384)]
@@ -130,6 +133,7 @@ class Mix:
         elif r<.76: im,L=s.nz()
         elif r<.80: im,L=s.given(s.drone)
         elif r<.86 and s.extra: im,L=s.given(s.extra)
+        elif s.hard and r<.93: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
         else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))

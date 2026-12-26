@@ -6,7 +6,7 @@ def unpack(n):
     z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; J=json.loads(str(z['J'])); return [(cv2.imdecode(b[i-k:i],0),j[0],j[1]) for i,k,j in zip(e,z['n'],J)]
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
-        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA); r=[q[0] for q in unpack('roads')]; f=[q[0] for q in unpack('flir_roads')]; m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r*2+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0))
+        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=[q[0] for q in unpack('roads')]; f=[q[0] for i,q in enumerate(unpack('flir_roads')) if i not in set(sort['drop'])]; m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r*2+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0)); m.hard=[r[i] for i in sort['hard']]
         while True:
             X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
             for i in range(BS):
@@ -46,10 +46,27 @@ def check(net,CH,KE):
     for k,d in zip(KE,K): dr.setdefault(k[2],[]).append(d)
     for t in (.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8):
         s=[(any(d[0]>t and near(d,b) for d in q),h,g) for c,q in zip(CH,D) for g,b,h in c[1]]; big_=[a for a,h,g in s if g in BIG and h>=5]; sm=[a for a,h,g in s if g in SMALL]; neg=[sum(d[0]>t for d in q) for c,q in zip(CH,D) if c[2] in('human','vehicle','false-positive')]; e=sum(len(steady([[d for d in q if d[0]>t] for q in r],15)) for r in dr.values()); print(f"   {t:.2f}: big animals {np.mean(big_):.3f} of {len(big_)}, small {np.mean(sm):.3f} of {len(sm)}, wrong on people/cars/empty {np.mean(neg):.3f} a picture, false lights in {sum(map(len,dr.values()))/10:.0f} s of road: {e}",flush=True)
+def sift(net):
+    """uses the first round to clean the teaching pictures: strong finds that nobody named are wiped (many are real animals without a label); roads that fool it are shown more often"""
+    net=copy.deepcopy(net).eval(); C={}; n=0; S=[]
+    for f in sorted(glob.glob(DATA+'/nz*.npz')):
+        F=np.load(f)['F']; J=json.load(open(f[:-3]+'json')); K=[i for i,j in enumerate(J) if j['part']=='teach']; D=run(net,[frame(F[i]) for i in K],.3)
+        for i,d in zip(K,D):
+            j=J[i]; B=[(g,[(b[0]-1)*3+3,(b[1]-1)*3+15,(b[2]-1)*3+3,(b[3]-1)*3+15]) for g,*b in j['boxes']]
+            for q in d:
+                x,y=(q[1]+q[3])/2,(q[2]+q[4])/2; at={g for g,b in B if b[0]-8<x<b[2]+8 and b[1]-8<y<b[3]+8}
+                if at&(GOOD|{'human','vehicle','false-positive'}) or q[0]<(.6 if j['label'] in('human','vehicle') else .45): continue
+                C.setdefault(f"{j['id']}_{j['frame']}",[]).append([float(v) for v in ((q[1]-3)/3,(q[2]-15)/3,(q[3]-3)/3+1,(q[4]-15)/3+1)]); n+=1
+                if n%17==0 and len(S)<60: c=cv2.cvtColor(frame(F[i]),cv2.COLOR_GRAY2BGR); cv2.rectangle(c,(int(q[1])-3,int(q[2])-3),(int(q[3])+3,int(q[4])+3),(0,200,255),1); cv2.putText(c,f"{q[0]:.2f} {j['label']}",(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
+    json.dump(C,open(OUT+'/clean.json','w')); print('wiped finds without a name',n,'in',len(C),'pictures'); R=run(net,[q[0] for q in unpack('roads')],.3); Q=run(net,[q[0] for q in unpack('flir_roads')],.3); T_=[(max([d[0] for d in x] or [0]),k,i) for k,L in(('roads',R),('flir',Q)) for i,x in enumerate(L)]; hard=[i for q,k,i in T_ if k=='roads' and q>.3]; drop=[i for q,k,i in T_ if k=='flir' and q>.45]; json.dump(dict(hard=hard,drop=drop),open(OUT+'/sort.json','w')); print('hard roads',len(hard),'FLIR pictures left out',len(drop)); I=dict(roads=unpack('roads'),flir=unpack('flir_roads')); A=dict(roads=R,flir=Q)
+    for q,k,i in [e for e in sorted(T_,reverse=True) if e[0]>0][:60]: c=cv2.cvtColor(I[k][i][0],cv2.COLOR_GRAY2BGR); d=max(A[k][i]); cv2.rectangle(c,(int(d[1])-3,int(d[2])-3),(int(d[3])+3,int(d[4])+3),(0,200,255),1); cv2.putText(c,f'{q:.2f} {k}',(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
+    S=S[:len(S)//10*10]; cv2.imwrite(OUT+'/look.jpg',np.vstack([np.hstack(S[i:i+10]) for i in range(0,len(S),10)]),[1,80])
 def main():
     from ultralytics import YOLO; from ultralytics.nn.tasks import DetectionModel; from ultralytics.utils.loss import v8DetectionLoss; import ghrun
     torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
-    CH=nz('check'); KE=unpack('kept'); print('check pictures',len(CH),'road',len(KE),flush=True); crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
+    CH=nz('check'); KE=unpack('kept'); print('check pictures',len(CH),'road',len(KE),flush=True)
+    if START and not os.path.exists(OUT+'/clean.json'): sift(m)
+    crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
     for p in ema.parameters(): p.requires_grad_(False)
     dl=iter(torch.utils.data.DataLoader(Set(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=6)); t0=time.time(); avg=None; EV=int(os.environ.get('EV','800'))
     for s in range(T):
