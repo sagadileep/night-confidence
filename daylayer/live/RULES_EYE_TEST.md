@@ -18,3 +18,5 @@
 Also shown: only the 6 new pieces, only the first showing of each piece, missed people, mistakes in counting sevens.
 
 **What it cannot show:** one driver, who built the system and sees whether the cue is on. A screen, not a road. Some of the pieces are slow drives. So even a clear result is a first sign and no proof.
+
+**Added after the first round (26 December):** in it SPACE was never pressed, in none of the 24 pieces. The explanation was not clear enough. So nothing was measured, neither for nor against the cue, and the round does not count. Its times are not used. Now SPACE is practised first, alone, until it works, and the screen shows when the key was taken. The counting rules stay the same. A round in which SPACE is never pressed does not count. He has seen the pieces once now, so "never seen" and "first showing" are weaker than planned.

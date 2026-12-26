@@ -910,6 +910,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **First run with the circle** (26 December): 18 runs with the webcam (usual error 100 of 1600 pixels), 2,240 pictures, 3 skipped, 114 ms from picture to screen. 22 dangers, looked at 20 of them, 0.6 s after the call (middle value of 14). With this error the circle is wide, so "looked" is counted generously. Known drives. The fair test is still to come.
 
+- **Eye test, first round: does not count** (26 December): SPACE was never pressed, the explanation was not clear enough. Nothing measured, neither for nor against the cue. The key is now practised first. [Rules](daylayer/live/RULES_EYE_TEST.md)
+
 ## Next steps
 
 **Now**
