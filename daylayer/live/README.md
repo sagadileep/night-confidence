@@ -20,6 +20,12 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 **With the mouse:** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
 
+**A circle around the danger** (Dileep's idea). A webcam is never exact, so his eyes only have to come inside a circle around the person. Its size: the person in the picture, who grows as he comes closer, plus 1.5 times the usual error of this webcam (45 to 150 pixels). It fills while his eyes rest inside and turns green. The less exact the webcam, the longer he has to rest there (0.19 s at 46 pixels, 0.33 s at 140). If two circles lie over each other, only the closer person counts. Weak: with a bad setup the circle is so big that looking straight ahead can count as seen for a person near the middle.
+
+![Call, eyes rest inside, seen](../../docs/live_radius.jpg)
+
+The setup now shows its error and can be repeated (R): the second one on the same day was three times worse (140 instead of 46 pixels).
+
 **Does it help?** `eye_test.py` tests it, rules fixed before the first try: [RULES_EYE_TEST.md](RULES_EYE_TEST.md). No result yet. `pack_eye_test.py` cuts the pieces.
 
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
@@ -30,7 +36,7 @@ The system knows where the driver looks and calls only for the most urgent dange
 - **From picture to screen: 240 ms** (nine of ten under 290 ms). Drawing the screen took 106 ms of it, so about 7 % of the pictures were never shown.
 - **After making the drawing lighter: 117 ms** (nine of ten under 129 ms, worst 226 ms), 13 runs, 1,695 pictures, none skipped.
 - **First try of the eye cue** (Dileep with the mouse, same 13 runs): 17 dangers came up, he looked at 12 of them. Of these, 10 were called by the cue, and he looked 0.8 s later (middle value, 0.1 to 2.3 s). He already knew the drives and there was no run without the cue, so this shows that it works, not that it helps.
-- **Then it felt a bit slow.** So now the cameras and the radar are read at the same time, and between two real pictures the screen shows up to two calculated ones: the picture is moved on the way it moved before. On ten drives the moved picture was closer to the real next one than a standing picture in nine of them, on the fast road it was no better. If the last guess did not help, it stands still. Finds come only from real pictures and stay exactly the same (`check_same.py`). Not measured on the laptop yet.
+- **Then it felt a bit slow.** So now the cameras and the radar are read at the same time, and between two real pictures the screen shows up to two calculated ones: the picture is moved on the way it moved before. On ten drives the moved picture was closer to the real next one than a standing picture in nine of them, on the fast road it was no better. If the last guess did not help, it stands still. Finds come only from real pictures and stay exactly the same (`check_same.py`). On the laptop: 103 to 118 ms from picture to screen (middle values of six runs, before with the webcam 115 to 142), and Dileep finds it smooth.
 
 **Not real yet:** the drives are recordings. Own speed and movement come from the recording, as a car knows them from its wheels. The grip for the stopping line is assumed (dry 7, wet 5 m/s²). Fast overtaking vehicles can be drawn a little beside their real place.
 

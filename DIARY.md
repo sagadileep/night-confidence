@@ -906,6 +906,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Real eyes work** (26 December): a normal webcam follows Dileep's eyes with a usual error of 46 of 1600 pixels. It felt a bit slow, so the sensors are now read at the same time and the screen moves on smoothly between two pictures. New speed on the laptop not measured yet. [Details](daylayer/live/README.md)
 
+- **Circle around the danger** (26 December, Dileep's idea): his eyes only have to come inside a circle that fits the size of the person and the error of the webcam. It fills, then turns green. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

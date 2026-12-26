@@ -100,7 +100,7 @@ def setup(look, show, key, text, hold=1.7):
     f = Fit(A[0], A[1]); e = np.linalg.norm(f(A[0]) - A[1], axis=1); g = e < max(3 * np.median(e), 60); f = Fit(A[0][g], A[1][g]); C = dots(CHECK)
     if C is None or not len(C[0]): return False
     look.err = float(np.median([np.linalg.norm(np.median(f(C[0][C[2] == j]), 0) - C[1][C[2] == j][0]) for j in set(C[2])])); ok = look.err <= TOO_BAD
-    if ok: look.fit = f
-    im = page(f'Ready. Usual error: {look.err:.0f} pixels of 1600.' if ok else f'Not exact enough: {look.err:.0f} pixels of 1600. The mouse stays.', 'Good.' if look.err < 90 else 'Usable. The system accepts a wider area around a person.' if ok else 'More light from the front and a camera in the middle help. Start again to retry.'); t = now()
-    while now() - t < 2.5: show(im); key()
-    return ok
+    if ok: X, Y = np.vstack([A[0][g], C[0]]), np.vstack([A[1][g], C[1]]); f = Fit(X, Y); e = np.linalg.norm(f(X) - Y, axis=1); g = e < max(3 * np.median(e), 60); look.fit = Fit(X[g], Y[g])      # measured first, then learned from all 18 dots
+    show(page(f'Ready. Usual error: {look.err:.0f} pixels of 1600.' if ok else f'Not exact enough: {look.err:.0f} pixels of 1600.', 'Very good.' if look.err < 60 else 'Good.' if look.err < 90 else 'More light from the front, the camera in the middle and a calm head make it better.', 'SPACE  go on' + ('' if ok else ' with the mouse') + '          R  once more')); k = 255
+    while k not in (32, ord('r'), 27): k = key()
+    return setup(look, show, key, text, hold) if k == ord('r') else ok

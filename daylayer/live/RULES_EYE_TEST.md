@@ -6,7 +6,7 @@
 
 **Pieces:** 9 with people: 6 from drives he has never seen in the live program (some may appear in our earlier films), 3 from drives he knows. In one of the 6 the dataset has no label for the person. Our system found him, and we checked him by eye. Each comes twice, once with and once without the cue, one of them mirrored. Half of them come first with the cue. 6 quiet pieces without people come once and show how often he presses for nothing. A further round swaps with and without. One piece before that is only practice.
 
-**The cue** is the live system's own: its real finds, its misses and false calls included (in one piece it finds the rider only at the very end, in one quiet piece it calls once for a tree trunk), one picture (0.1 s) late, as measured live. Limits fixed: yellow 5.5 s, red 2.75 s.
+**The cue** is the live system's own: its real finds, its misses and false calls included (in one piece it finds the rider only at the very end, in one quiet piece it calls once for a tree trunk), one picture (0.1 s) late, as measured live. Limits fixed: yellow 5.5 s, red 2.75 s. Added before the first try: the circle around the danger, in which his eyes count as "has looked". It only decides when the cue is silent. The result counts the SPACE key.
 
 **Counted for each piece:** time from the first picture with a labelled person until SPACE. Not pressed until the end of the piece: missed, time up to the end is used. Pressed before anybody is there: "pressed for nothing", and the next press counts.
 

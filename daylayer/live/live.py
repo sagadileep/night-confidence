@@ -131,13 +131,18 @@ class Calm:
     His eyes come from a webcam (gaze.py), or the mouse plays them"""
     def __init__(s): s.P, s.log, s.xy, s.last, s.err, s.lost = {}, [], [CX + CW / 2, CY + CH / 2], None, 0., False      # err: how exact his eyes are known, lost: the webcam cannot see them
     def mouse(s, e, x, y, *_): s.xy = [x, y]
+    def radius(s, d):
+        """how close his eyes have to come (Dileep's idea): the person's own size, which grows as he comes closer, plus as much as this webcam is usually wrong"""
+        return d['r'] + min(max(1.5 * s.err, 45.), 150.)
     def step(s, t, k, D):
         """D: dangers with id, sec (seconds until we are there), x, y, r in the middle picture, out (-1 left, 1 right, 0 in the picture)"""
-        dt = min(t - s.last, .3) if s.last is not None else .1; s.last = t; gx, gy = s.xy[0] - CX, s.xy[1] - CY; best = None
+        dt = min(t - s.last, .3) if s.last is not None else .1; s.last = t; gx, gy = s.xy[0] - CX, s.xy[1] - CY; best = None; s.long = .12 + .15 * min(s.err, 150) / 100      # the less exact the webcam, the longer he has to rest there
+        for d in D: d['R'] = s.radius(d); d['far'] = np.hypot(gx - d['x'], (gy - d['y']) * .85) / d['R'] if not d['out'] else 9.
+        top = min((d for d in D if d['far'] < 1), key=lambda d: d['far'], default=None)       # two circles over each other: only the one he is closer to counts, and who stands right beside
         for d in D:
-            p = s.P.setdefault(d['id'], dict(seen=-99., dwell=0., a=0., cue=None, looked=None, first=None)); d['p'] = p; near = not s.lost and (np.hypot(gx - d['x'], (gy - d['y']) * .8) < max(60, d['r'] + 45, min(s.err * 1.3, 190)) if not d['out'] else (gx < CW * .2 if d['out'] < 0 else gx > CW * .8)); p['dwell'] = p['dwell'] + dt if near else 0.; call = d['sec'] < yellow() or bool(d['out'])
+            p = s.P.setdefault(d['id'], dict(seen=-99., dwell=0., a=0., cue=None, looked=None, first=None)); d['p'] = p; side = max(CW * .2, 1.5 * min(s.err, 150)); near = not s.lost and ((gx < side if d['out'] < 0 else gx > CW - side) if d['out'] else d['far'] < 1 and np.hypot(d['x'] - top['x'], d['y'] - top['y']) < 30 + .6 * min(s.err, 100)); p['dwell'] = min(p['dwell'] + dt, 2 * s.long) if near else max(p['dwell'] - 1.5 * dt, 0.); call = d['sec'] < yellow() or bool(d['out'])
             if call and p['first'] is None: p['first'] = t
-            if p['dwell'] >= .12:
+            if near and p['dwell'] >= s.long:
                 p['seen'] = t
                 if p['first'] is not None and p['looked'] is None: p['looked'] = t; s.log.append(dict(id=d['id'], k=k, cue=my['cue'], after=round(t - p['first'], 2), after_cue=round(t - p['cue'], 2) if p['cue'] is not None else None, seconds_left=round(d['sec'], 1), beside=bool(d['out'])))
             s.D = D; d['need'] = call and t - p['seen'] > (1.5 if d['sec'] <= red() else 3.)
@@ -145,7 +150,7 @@ class Calm:
         for d in D:
             p = d['p']; on = my['cue'] and d is best
             if on and p['cue'] is None: p['cue'] = t
-            p['a'] = float(np.clip(p['a'] + (dt / .5 if on else -dt / .3), 0, 1)); d['a'] = p['a']; d['quiet'] = t - p['seen'] <= 3.
+            p['a'] = float(np.clip(p['a'] + (dt / .5 if on else -dt / .3), 0, 1)); d['a'] = p['a']; d['fill'] = min(p['dwell'] / s.long, 1.) if d['need'] else 0.; d['new'] = t - p['seen'] < .5; d['quiet'] = t - p['seen'] <= 3.
         return best
     def draw(s, m, D):
         gx, gy = s.xy[0] - CX, s.xy[1] - CY
@@ -155,7 +160,9 @@ class Calm:
             c = colour(d['sec']); x, y = d['x'], d['y']; side = d['out'] or (np.sign(x - gx) if abs(x - gx) > 150 and not s.lost else 0)
             if side:                                     # a soft light at the edge of the side where he should look
                 y0 = int(np.clip(y, 60, CH - 60)); w = np.exp(-((np.arange(CH) - y0) / 130.) ** 2)[:, None] * np.linspace(1, 0, 110)[None] ** 1.6 * a * .75; w = w if side < 0 else w[:, ::-1]; q = m[:, :110] if side < 0 else m[:, -110:]; q[:] = np.clip(q * (1 - w[..., None]) + np.float32(c) * w[..., None], 0, 255).astype(np.uint8)
-            if not d['out']: r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16)
+            if not d['out']:
+                r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16); R = max(int(d['R']), r + 8); cv2.circle(m, (int(x), int(y)), R, OK if d['new'] else [int(v * .55) for v in c], 1 + d['new'], 16)
+                if d['fill'] > .03 and not d['new']: cv2.ellipse(m, (int(x), int(y)), (R, R), -90, 0, 360 * d['fill'], W_, 3, 16)      # fills while his eyes rest inside
             if not s.lost and 0 < gx < CW and 0 < gy < CH and np.hypot(x - gx, y - gy) > 130:
                 for f in (.3, .45, .6, .75): cv2.circle(m, (int(gx + (x - gx) * f), int(gy + (y - gy) * f)), 2 + int(3 * a * f), c, -1, 16)
 
