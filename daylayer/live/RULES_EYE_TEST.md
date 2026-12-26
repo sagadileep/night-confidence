@@ -20,3 +20,25 @@ Also shown: only the 6 new pieces, only the first showing of each piece, missed 
 **What it cannot show:** one driver, who built the system and sees whether the cue is on. A screen, not a road. Some of the pieces are slow drives. So even a clear result is a first sign and no proof.
 
 **Added after the first round (26 December):** in it SPACE was never pressed, in none of the 24 pieces. The explanation was not clear enough. So nothing was measured, neither for nor against the cue, and the round does not count. Its times are not used. Now SPACE is practised first, alone, until it works, and the screen shows when the key was taken. The counting rules stay the same. A round in which SPACE is never pressed does not count. He has seen the pieces once now, so "never seen" and "first showing" are weaker than planned.
+
+# Result of the first round that counts (26 December 2026)
+
+**Not decided.** With the cue he noticed people 0.06 s earlier on average (middle value 0.08 s), chance 85 %. The rules ask for 5 % or less. So this round shows no benefit.
+
+| 9 pieces with people | with cue | without cue |
+|---|---|---|
+| Time until SPACE (middle value) | 0.87 s | 0.89 s |
+| Missed | 2 | 1 |
+| Pressed for nothing (all 24 pieces) | 2 | 4 |
+| Sevens counted wrong (all 24 pieces) | 6 | 5 |
+
+Only the 6 new pieces: 0.14 s earlier (middle value). Webcam error 104 of 1600 pixels.
+
+**What we saw afterwards (ideas, no proof):**
+- In 3 of the 9 pieces he had pressed before the cue would have called. It waits for the 5.5 s limit, he sees many people earlier.
+- In one piece the system finds the rider only at the very end.
+- So the cue could do something in only a few pieces. There the result is mixed: the biggest gain was 2.6 s, at a person who is hard to see.
+- He knew the pieces from the round that did not count. In one he pressed before the person was visible, that counts as missed. It makes the biggest loss (3.1 s).
+- 9 pieces of one driver are too few.
+
+**Next:** many new pieces, each shown only once, with people who are hard to see. New rules before the first try.

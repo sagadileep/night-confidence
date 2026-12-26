@@ -912,6 +912,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Eye test, first round: does not count** (26 December): SPACE was never pressed, the explanation was not clear enough. Nothing measured, neither for nor against the cue. The key is now practised first. [Rules](daylayer/live/RULES_EYE_TEST.md)
 
+- **Eye test, first round that counts: not decided** (26 December): with the cue he noticed people 0.06 s earlier on average, that is within chance. He knew the scenes and often saw the person before the cue called. Next: many new scenes, each shown once. [Result](daylayer/live/RULES_EYE_TEST.md)
+
 ## Next steps
 
 **Now**
