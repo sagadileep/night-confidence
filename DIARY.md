@@ -900,6 +900,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Live on the laptop, twice as fast** (26 December): picture to screen 117 ms instead of 240, 1,695 pictures, none skipped. First try of the eye cue: looked 0.8 s after the call (middle value, 10 calls, known drives, no comparison without the cue yet). New lock: red never starts later than the car needs to stop, whatever the driver sets. [Details](daylayer/live/README.md)
 
+- **Real eyes instead of the mouse, prepared** (26 December): the live program can follow the driver's eyes with a normal webcam, after half a minute of looking at dots. The picture is never saved. Tested only with an imitated driver, first real try follows. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

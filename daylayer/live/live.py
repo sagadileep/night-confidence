@@ -5,7 +5,7 @@ from brain import *
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
 SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True)
 if os.path.exists(SET): my.update(json.load(open(SET)))
-KEYS = 'SPACE pause    1-4 drive    E eye cue    C clear view    Y / H yellow earlier, later    R / F red earlier, later    B / N brighter, darker    Q end'
+KEYS = 'SPACE pause    1-4 drive    E eye cue    M mouse    C clear view    Y / H yellow earlier, later    R / F red earlier, later    B / N brighter, darker    Q end'
 now = time.perf_counter
 
 
@@ -107,14 +107,14 @@ class Run:
 
 class Calm:
     """the eye cue. It calls only for the most urgent danger that the driver has not looked at, gently, and is silent as soon as he has seen it.
-    His eyes are played by the mouse for now"""
-    def __init__(s): s.P, s.log, s.xy, s.last = {}, [], [CX + CW / 2, CY + CH / 2], None
+    His eyes come from a webcam (gaze.py), or the mouse plays them"""
+    def __init__(s): s.P, s.log, s.xy, s.last, s.err, s.lost = {}, [], [CX + CW / 2, CY + CH / 2], None, 0., False      # err: how exact his eyes are known, lost: the webcam cannot see them
     def mouse(s, e, x, y, *_): s.xy = [x, y]
     def step(s, t, k, D):
         """D: dangers with id, sec (seconds until we are there), x, y, r in the middle picture, out (-1 left, 1 right, 0 in the picture)"""
         dt = min(t - s.last, .3) if s.last is not None else .1; s.last = t; gx, gy = s.xy[0] - CX, s.xy[1] - CY; best = None
         for d in D:
-            p = s.P.setdefault(d['id'], dict(seen=-99., dwell=0., a=0., cue=None, looked=None, first=None)); d['p'] = p; near = np.hypot(gx - d['x'], (gy - d['y']) * .8) < max(60, d['r'] + 45) if not d['out'] else (gx < CW * .2 if d['out'] < 0 else gx > CW * .8); p['dwell'] = p['dwell'] + dt if near else 0.; call = d['sec'] < yellow() or bool(d['out'])
+            p = s.P.setdefault(d['id'], dict(seen=-99., dwell=0., a=0., cue=None, looked=None, first=None)); d['p'] = p; near = not s.lost and (np.hypot(gx - d['x'], (gy - d['y']) * .8) < max(60, d['r'] + 45, min(s.err * 1.3, 190)) if not d['out'] else (gx < CW * .2 if d['out'] < 0 else gx > CW * .8)); p['dwell'] = p['dwell'] + dt if near else 0.; call = d['sec'] < yellow() or bool(d['out'])
             if call and p['first'] is None: p['first'] = t
             if p['dwell'] >= .12:
                 p['seen'] = t
@@ -131,11 +131,11 @@ class Calm:
         for d in D:
             a = d['a']
             if a <= .02: continue
-            c = colour(d['sec']); x, y = d['x'], d['y']; side = d['out'] or (np.sign(x - gx) if abs(x - gx) > 150 else 0)
+            c = colour(d['sec']); x, y = d['x'], d['y']; side = d['out'] or (np.sign(x - gx) if abs(x - gx) > 150 and not s.lost else 0)
             if side:                                     # a soft light at the edge of the side where he should look
                 y0 = int(np.clip(y, 60, CH - 60)); w = np.exp(-((np.arange(CH) - y0) / 130.) ** 2)[:, None] * np.linspace(1, 0, 110)[None] ** 1.6 * a * .75; w = w if side < 0 else w[:, ::-1]; q = m[:, :110] if side < 0 else m[:, -110:]; q[:] = np.clip(q * (1 - w[..., None]) + np.float32(c) * w[..., None], 0, 255).astype(np.uint8)
             if not d['out']: r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16)
-            if 0 < gx < CW and 0 < gy < CH and np.hypot(x - gx, y - gy) > 130:
+            if not s.lost and 0 < gx < CW and 0 < gy < CH and np.hypot(x - gx, y - gy) > 130:
                 for f in (.3, .45, .6, .75): cv2.circle(m, (int(gx + (x - gx) * f), int(gy + (y - gy) * f)), 2 + int(3 * a * f), c, -1, 16)
 
 
@@ -214,7 +214,7 @@ class Screen:
         cv2.rectangle(im, (ox - 4, oy + 2), (ox + 4, oy + 16), (225, 225, 225), -1); T(im, LX + 10, y + h - 9, f"{len(R['z'])} echoes, {int(mv.sum())} moving", 13, G_)
         y = 778; un = [g for g in DG if g['need']]; ok = [g for g in DG if g['sec'] < yellow() or g['out']]; card(im, LX, y, PW, 110, 'Your eyes', 'cue is off' if not my['cue'] else 'look there' if best else 'you have seen it' if ok else 'cue is quiet', G_ if not my['cue'] else colour(best['sec']) if best else OK if ok else G_); x0, y0, w0, h0 = LX + 14, y + 34, 106, 66; cv2.rectangle(im, (x0, y0), (x0 + w0, y0 + h0), (66, 56, 52), -1)
         for g in DG: cv2.circle(im, (int(x0 + np.clip(g['x'] / CW, .03, .97) * w0), int(y0 + np.clip(g['y'] / CH, .05, .95) * h0)), 4, colour(g['sec']), -1, 16)
-        cv2.circle(im, (int(x0 + np.clip(gx / CW, 0, 1) * w0), int(y0 + np.clip(gy / CH, 0, 1) * h0)), 7, W_, 1, 16); lk = [q['after'] for q in eye.log]; T(im, LX + 134, y + 52, f"{len(lk)} danger{'s' * (len(lk) > 1)} looked at" if lk else 'move the mouse to where', 14, W_, 500); T(im, LX + 134, y + 72, f'last one after {lk[-1]:.1f} s' if lk else 'you look: it plays your eyes', 14, W_, 500); T(im, LX + 134, y + 95, 'mouse = your eyes     E', 13, G_)
+        cv2.circle(im, (int(x0 + np.clip(gx / CW, 0, 1) * w0), int(y0 + np.clip(gy / CH, 0, 1) * h0)), 7, W_, 1, 16); lk = [q['after'] for q in eye.log]; T(im, LX + 134, y + 52, f"{len(lk)} danger{'s' * (len(lk) > 1)} looked at" if lk else 'look around freely' if eye.err else 'move the mouse to where', 14, W_, 500); T(im, LX + 134, y + 72, f'last one after {lk[-1]:.1f} s' if lk else 'the webcam follows' if eye.err else 'you look: it plays your eyes', 14, W_, 500); T(im, LX + 134, y + 95, 'I cannot see your eyes' if eye.lost else f'webcam, ±{eye.err:.0f} px     E' if eye.err else 'mouse = your eyes     E', 13, RED if eye.lost else G_)
         # right: memory from above
         y = 64; h = 300; nm = sum(1 for p in mem); card(im, RX, y, PW, h, 'Memory from above', f'{nm} remembered' if nm else 'nobody hidden', OR if nm else G_); sc = 3.35; ox, oy = RX + PW // 2, y + h - 48
         c_ = im[y + 30:y + h, RX:RX + PW]
@@ -268,18 +268,38 @@ def unpack():
     print('Unpacking the four night drives, only the first time ...', flush=True); tarfile.open(fileobj=io.BytesIO(b''.join(open(p, 'rb').read() for p in P))).extractall(HOME, filter='data'); open(f, 'w').write('ok')
 
 
+def webcam(win):
+    """asks before any camera is switched on"""
+    if not os.path.exists(os.path.join(HOME, 'models', 'iris_landmark.onnx')): return None
+    im = np.full((900, 1600, 3), BG, np.uint8); T(im, 800, 360, 'What shall be your eyes?', 34, W_, 600, 'c'); T(im, 800, 430, 'W   webcam: the system follows your real eyes', 22, W_, 500, 'c'); T(im, 800, 470, 'M   mouse: you move it to where you look', 22, W_, 500, 'c'); T(im, 800, 540, 'The webcam picture stays in the memory of this laptop. It is never saved and never sent.', 17, G_, 400, 'c'); k = 255
+    while k not in (ord('w'), ord('m'), ord('W'), ord('M'), 27): cv2.imshow(win, im); k = cv2.waitKey(30); k = k & 255 if k >= 0 else 255
+    if chr(k).lower() != 'w': return None
+    q = im.copy(); q[:] = BG; T(q, 800, 440, 'Switching the webcam on ...', 28, W_, 600, 'c'); cv2.imshow(win, q); cv2.waitKey(50)
+    try:
+        import gaze; look = gaze.Look(os.path.join(HOME, 'models')); ok = look.open()
+        if not ok: q[:] = BG; T(q, 800, 440, 'No webcam found. The mouse plays your eyes.', 28, W_, 600, 'c'); cv2.imshow(win, q); cv2.waitKey(3000); look.close(); return None
+        cv2.setWindowProperty(win, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+        def key(): k = cv2.waitKey(10); k = k & 255 if k >= 0 else 255; return ord(chr(k).lower()) if k < 128 else 255
+        if gaze.setup(look, lambda p: cv2.imshow(win, p), key, T): return look
+        look.close()
+    except Exception as e: print('webcam not usable:', repr(e)[:300], flush=True)
+    return None
+
+
 def main():
     unpack()
     print('Night Confidence live. Starting the detectors ...', flush=True); eyes = Eyes(); th, ca = eyes.ms['old'] + eyes.ms['rain'], eyes.ms['cam']; every = 1 if th + ca < 80 else 2; print(f'together {th + ca:.0f} ms per picture, camera on every {"picture" if every == 1 else "second picture"}', flush=True)
     F = sorted(glob.glob(os.path.join(HOME, 'drives', '[0-9]_*'))); i = 0; win = 'Night Confidence live'; shot = 0; os.makedirs(os.path.join(HOME, 'log'), exist_ok=True); rnd = 0
-    if not SHOTS: cv2.namedWindow(win, cv2.WINDOW_NORMAL); cv2.resizeWindow(win, 1600, 900); cv2.setMouseCallback(win, lambda *a: now_run[0] and now_run[0].calm.mouse(*a))
-    now_run = [None]
+    if not SHOTS: cv2.namedWindow(win, cv2.WINDOW_NORMAL); cv2.resizeWindow(win, 1600, 900); cv2.setMouseCallback(win, lambda *a: now_run[0] and not look and now_run[0].calm.mouse(*a))
+    now_run = [None]; look = None if SHOTS else webcam(win)
     while True:
-        d = Drive(F[i % len(F)]); xy = now_run[0].calm.xy if now_run[0] else None; run = Run(d, eyes, every); run.calm.xy = xy or run.calm.xy; now_run[0] = run; sc = Screen(d); last = None; go = None; pt = None
+        d = Drive(F[i % len(F)]); xy = now_run[0].calm.xy if now_run[0] else None; run = Run(d, eyes, every); run.calm.xy = xy or run.calm.xy; run.calm.err = look.err if look else 0.; now_run[0] = run; sc = Screen(d); last = None; go = None; pt = None
         while go is None:
             with run.cv: f = run.out if run.out is not last else None
             if f is not None:
-                last = f; t = now(); SHOTS and imitate(run); lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
+                last = f; t = now(); SHOTS and imitate(run); c_ = run.calm
+                if look: g_ = look.xy; c_.lost = g_ is None; c_.xy = g_ or c_.xy
+                lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
                 if not SHOTS: cv2.imshow(win, im)
                 elif f['k'] % int(SHOTS) == 0: cv2.imwrite(os.path.join(HOME, 'log', f'shot_{i % len(F) + 1}_{f["k"]:03d}.png'), im)
             mid = now(); key = poll() if not SHOTS else 255; f is None and time.sleep(.001)
@@ -292,14 +312,16 @@ def main():
                 if run.pause: pt = now()
                 else: run.shift(now() - pt)
             elif c == 'c': my['clear'] = not my['clear']
+            elif c == 'm' and look: look.close(); look = None; run.calm.err = 0.; run.calm.lost = False
             elif c == 'e': my['cue'] = not my['cue']
             elif c in 'yhrfbn' and c: n, v, lo, hi = {'y': ('yellow', .5, 2., 9.), 'h': ('yellow', -.5, 2., 9.), 'r': ('red', .25, .5, 6.), 'f': ('red', -.25, .5, 6.), 'b': ('light', .1, .4, 1.6), 'n': ('light', -.1, .4, 1.6)}[c]; my[n] = round(float(np.clip(my[n] + v, lo, hi)), 2); my['red'] = min(my['red'], my['yellow'] - .5)
             if go is None and run.end and run.box is None and last is not None and last is run.out and not run.th[1].is_alive(): go = i + 1
             if not SHOTS and go is None and last is not None and cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1: go = 'end'
         run.stop = True; [t.join(1) for t in run.th]; json.dump(my, open(SET, 'w')); L = [x['late'] for x in run.log]
-        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), looks=run.calm.log, dangers=sum(p['first'] is not None for p in run.calm.P.values()), settings=dict(my), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
+        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), looks=run.calm.log, eyes='webcam' if look else 'mouse', eyes_error_px=look.err if look else None, eyes_ms=round(look.ms, 1) if look else None, dangers=sum(p['first'] is not None for p in run.calm.P.values()), settings=dict(my), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
         if go == 'end' or (SHOTS and i + 1 >= len(F)): break
         i = go
+    if look: look.close()
     print('End. Write "done" to Claude, the measurements are saved.')
 
 

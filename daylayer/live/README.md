@@ -16,7 +16,9 @@ A recorded night drive arrives in real time, 10 pictures a second, just as the c
 
 The system knows where the driver looks and calls only for the most urgent danger he has **not** seen: a soft light on that side, a few dots from his eyes to the place, a ring around the person. As soon as he has looked there it is silent (green dot). If he stays with something else for 3 seconds, or 1.5 seconds when it is red, it calls again. This also works for a person who is only remembered beside the car.
 
-**His eyes are played by the mouse for now.** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
+**His eyes: a normal webcam or the mouse** (the program asks at the start). `gaze.py` finds the face and both irises (three small models from Google's MediaPipe, Apache 2.0, converted to ONNX) and learns in half a minute, with 13 dots on the screen, where this driver looks. Five other dots measure how exact it is; if it is worse than 200 of 1600 pixels the mouse stays. If the camera cannot see his eyes, nothing counts as seen. The webcam picture is never saved and never sent. So far tested only with one test face whose irises were moved by a program (15 ms per picture, usual error 66 and 121 pixels in two runs), not yet with a real driver.
+
+**With the mouse:** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
 
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
 
@@ -29,4 +31,4 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 **Not real yet:** the drives are recordings. Own speed and movement come from the recording, as a car knows them from its wheels. The grip for the stopping line is assumed (dry 7, wet 5 m/s²). Fast overtaking vehicles can be drawn a little beside their real place.
 
-Files: `live.py` (program), `brain.py` (the system), `pack.py` (packs drives), drives from [DSERT-RoLL](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL), CC BY 4.0.
+Files: `live.py` (program), `gaze.py` (webcam eyes; its three models come from the mediapipe package 0.10.18, converted with tf2onnx), `brain.py` (the system), `pack.py` (packs drives), drives from [DSERT-RoLL](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL), CC BY 4.0.
