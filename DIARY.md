@@ -914,6 +914,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Eye test, first round that counts: not decided** (26 December): with the cue he noticed people 0.06 s earlier on average, that is within chance. He knew the scenes and often saw the person before the cue called. Next: many new scenes, each shown once. [Result](daylayer/live/RULES_EYE_TEST.md)
 
+- **Second eye test, ready** (26 December): 60 new night scenes from Korea (KAIST), each shown once: eyes only, clear view, clear view with the light. One digit to read instead of counting, because counting was too hard (Dileep). In some quiet scenes the light calls for nothing on purpose. Rules before the first try. [Rules](daylayer/live/RULES_EYE_TEST2.md)
+
 ## Next steps
 
 **Now**
