@@ -10,6 +10,14 @@ A recorded night drive arrives in real time, 10 pictures a second, just as the c
 
 **Your own colours:** every driver sets from how many seconds a danger turns yellow and red (keys Y H R F). It is saved.
 
+## The calm eye cue
+
+![The cue calls, he looks, it is silent](../../docs/live_cue.gif)
+
+The system knows where the driver looks and calls only for the most urgent danger he has **not** seen: a soft light on that side, a few dots from his eyes to the place, a ring around the person. As soon as he has looked there it is silent (green dot). If he stays with something else for 3 seconds, or 1.5 seconds when it is red, it calls again. This also works for a person who is only remembered beside the car.
+
+**His eyes are played by the mouse for now.** The program saves how long it took until he looked at each danger, so the cue can be tested with and without (key E). In the preview the driver is imitated by a program that looks 0.7 seconds after the cue. It says nothing yet about real people.
+
 **Made faster without losing people** (ten drives, 342 people): the normal camera's detector looks only at every second picture: 85.7 to 86.3% instead of 86.0%.
 
 **Measured on Dileep's laptop** (RTX 3050, 26 December 2026, first version, one run of each drive):

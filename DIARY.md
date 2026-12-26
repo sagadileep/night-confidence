@@ -896,6 +896,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **It runs live on Dileep's laptop** (26 December). A recorded night drive arrives at 10 pictures a second, detectors, joining and memory keep up (about 57 ms per picture) and find the same people as in the test (61 of 75, test 59). From picture to screen 240 ms, mostly drawing; the drawing is now rebuilt. [Details](daylayer/live/README.md)
 
+- **Calm eye cue in the live program** (26 December): calls only for the most urgent danger the driver has not looked at, silent once he has seen it. The mouse plays his eyes, the laptop has no camera. Time until he looks is saved, for a test with and without the cue. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

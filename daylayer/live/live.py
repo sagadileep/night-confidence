@@ -3,9 +3,9 @@ usage: python live.py <folder with drives, models>      keys: see KEYS below"""
 import sys, os, json, time, threading, glob, numpy as np, cv2
 from brain import *
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
-SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True)
+SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True)
 if os.path.exists(SET): my.update(json.load(open(SET)))
-KEYS = 'SPACE pause    1-4 drive    C clear view    Y / H yellow earlier, later    R / F red earlier, later    B / N brighter, darker    Q end'
+KEYS = 'SPACE pause    1-4 drive    E eye cue    C clear view    Y / H yellow earlier, later    R / F red earlier, later    B / N brighter, darker    Q end'
 now = time.perf_counter
 
 
@@ -42,7 +42,7 @@ class Eyes:
         return O
 
 
-CW, CH = 860, 538
+CW, CH, CX, CY = 860, 538, 370, 64
 class View:
     """the clear view: tonight's own camera picture, brighter, and where it is black the shapes from the heat picture. Whole numbers only, so it is fast"""
     def __init__(s, d):
@@ -60,7 +60,7 @@ class View:
 class Run:
     """one drive in real time. Reader: takes each picture when it is due. Thinker: always works on the newest one. If it cannot keep up, pictures are skipped and counted"""
     def __init__(s, d, eyes, every):
-        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V, s.W = Joined(d), Places(d), View(d); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.t0 = now() + .4; s.end = False; s.seen = 0
+        s.d, s.eyes, s.every = d, eyes, every; s.B, s.V, s.W = Joined(d), Places(d), View(d); s.box = None; s.out = None; s.cv = threading.Condition(); s.stop = False; s.pause = False; s.skip = 0; s.log = []; s.calm = Calm(); s.t0 = now() + .4; s.end = False; s.seen = 0
         s.todo = None; s.vc = threading.Condition(); s.th = [threading.Thread(target=f, daemon=True) for f in (s.reader, s.thinker, s.painter)]; [t.start() for t in s.th]
     def reader(s):
         for k in range(s.d.n):
@@ -105,8 +105,42 @@ class Run:
     def shift(s, dt): s.t0 += dt
 
 
+class Calm:
+    """the eye cue. It calls only for the most urgent danger that the driver has not looked at, gently, and is silent as soon as he has seen it.
+    His eyes are played by the mouse for now"""
+    def __init__(s): s.P, s.log, s.xy, s.last = {}, [], [CX + CW / 2, CY + CH / 2], None
+    def mouse(s, e, x, y, *_): s.xy = [x, y]
+    def step(s, t, k, D):
+        """D: dangers with id, sec (seconds until we are there), x, y, r in the middle picture, out (-1 left, 1 right, 0 in the picture)"""
+        dt = min(t - s.last, .3) if s.last is not None else .1; s.last = t; gx, gy = s.xy[0] - CX, s.xy[1] - CY; best = None
+        for d in D:
+            p = s.P.setdefault(d['id'], dict(seen=-99., dwell=0., a=0., cue=None, looked=None, first=None)); d['p'] = p; near = np.hypot(gx - d['x'], (gy - d['y']) * .8) < max(60, d['r'] + 45) if not d['out'] else (gx < CW * .2 if d['out'] < 0 else gx > CW * .8); p['dwell'] = p['dwell'] + dt if near else 0.; call = d['sec'] < my['yellow'] or bool(d['out'])
+            if call and p['first'] is None: p['first'] = t
+            if p['dwell'] >= .12:
+                p['seen'] = t
+                if p['first'] is not None and p['looked'] is None: p['looked'] = t; s.log.append(dict(id=d['id'], k=k, cue=my['cue'], after=round(t - p['first'], 2), after_cue=round(t - p['cue'], 2) if p['cue'] is not None else None, seconds_left=round(d['sec'], 1), beside=bool(d['out'])))
+            s.D = D; d['need'] = call and t - p['seen'] > (1.5 if d['sec'] <= my['red'] else 3.)
+            if d['need'] and (best is None or d['sec'] < best['sec']): best = d
+        for d in D:
+            p = d['p']; on = my['cue'] and d is best
+            if on and p['cue'] is None: p['cue'] = t
+            p['a'] = float(np.clip(p['a'] + (dt / .5 if on else -dt / .3), 0, 1)); d['a'] = p['a']; d['quiet'] = t - p['seen'] <= 3.
+        return best
+    def draw(s, m, D):
+        gx, gy = s.xy[0] - CX, s.xy[1] - CY
+        for d in D:
+            a = d['a']
+            if a <= .02: continue
+            c = colour(d['sec']); x, y = d['x'], d['y']; side = d['out'] or (np.sign(x - gx) if abs(x - gx) > 150 else 0)
+            if side:                                     # a soft light at the edge of the side where he should look
+                y0 = int(np.clip(y, 60, CH - 60)); w = np.exp(-((np.arange(CH) - y0) / 130.) ** 2)[:, None] * np.linspace(1, 0, 110)[None] ** 1.6 * a * .75; w = w if side < 0 else w[:, ::-1]; q = m[:, :110] if side < 0 else m[:, -110:]; q[:] = np.clip(q * (1 - w[..., None]) + np.float32(c) * w[..., None], 0, 255).astype(np.uint8)
+            if not d['out']: r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16)
+            if 0 < gx < CW and 0 < gy < CH and np.hypot(x - gx, y - gy) > 130:
+                for f in (.3, .45, .6, .75): cv2.circle(m, (int(gx + (x - gx) * f), int(gy + (y - gy) * f)), 2 + int(3 * a * f), c, -1, 16)
+
+
 # ---------------------------------------------------------------- the screen
-CX, CY = 370, 64; LX, RX, PW = 12, 1238, 350; BG, CARD, LINE = (28, 22, 20), (44, 36, 33), (80, 68, 62); W_, G_, OR, OK, RED, YE = (238, 243, 245), (165, 165, 165), (60, 170, 255), (120, 220, 120), (90, 90, 255), (0, 212, 255)
+LX, RX, PW = 12, 1238, 350; BG, CARD, LINE = (28, 22, 20), (44, 36, 33), (80, 68, 62); W_, G_, OR, OK, RED, YE = (238, 243, 245), (165, 165, 165), (60, 170, 255), (120, 220, 120), (90, 90, 255), (0, 212, 255)
 FF = cv2.FontFace('sans')
 def T(im, x, y, s, z=17, c=W_, w=400, an='l'):
     if an != 'l': r = cv2.getTextSize((im.shape[1], im.shape[0]), s, (0, 0), FF, z, w); x -= r[2] if an == 'r' else r[2] // 2
@@ -133,7 +167,7 @@ class Screen:
         see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; main = min(see, key=dist) if see else min(mem, key=dist) if mem else None
         for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
         f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['rgb'], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
-        if ego > 2: hw = min(5.5, .5 * ds); L = np.int32([s.cam3((np.sqrt(ds * ds - y * y), y, GROUND))[0] for y in np.linspace(-hw, hw, 15)]); cv2.polylines(m, [L], False, (90, 90, 255) if late else (235, 235, 235), 3, 16); T(m, int(np.clip(L[0][0] + 6, 0, CW - 150)), int(min(L[0][1] + 4, CH - 6)), f'we stop here: {ds:.0f} m', 14, (150, 150, 255) if late else W_, 600)
+        if ego > 2: hw = min(5.5, .5 * ds); L = np.int32([s.cam3((np.sqrt(ds * ds - y * y), y, GROUND))[0] for y in np.linspace(-hw, hw, 15)]); cv2.polylines(m, [L], False, (90, 90, 255) if late else (235, 235, 235), 3, 16); xr = L[:, 0].max(); fit = xr < CW - 150; T(m, int(xr + 6 if fit else CW - 10), int(min(L[0][1] + (4 if fit else 22), CH - 6)), f'we stop here: {ds:.0f} m', 14, (150, 150, 255) if late else W_, 600, 'l' if fit else 'r')
         for c in f['cars']:
             p, z = s.cam3((*c['X'], -.95))
             if z < 3: continue
@@ -145,6 +179,15 @@ class Screen:
         for p in P:
             if not p['a'] or dist(p) >= 75: continue
             x0, y0, x1, y1 = [int(v * s.S) for v in d.th2cam(p['a']['b'])]; cl = (205, 205, 200) if p['ride'] > ego + 1 else colour(sec(p)); cv2.rectangle(m, (x0 - 4, y0 - 4), (x1 + 4, y1 + 4), cl, 2 if p is main else 1, 16); tags.append(((x0 + x1) / 2, y0 - 10, ('~' if p['n'] < 12 and dist(p) > 22 else '') + f'{dist(p):.0f} m', cl))
+        DG = []
+        for p in see + mem:
+            if p['ride'] > ego + 1: continue
+            if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
+            else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
+        eye = run.calm; best = eye.step(d.t[f['k']], f['k'], DG); eye.draw(m, DG); gx, gy = eye.xy[0] - CX, eye.xy[1] - CY
+        for g in DG:
+            if g['quiet'] and not g['out'] and g['sec'] < my['yellow']: cv2.circle(m, (int(g['x'] + g['r'] * .5 + 12), int(g['y'] - g['r'])), 5, OK, -1, 16)
+        if 0 < gx < CW and 0 < gy < CH: cv2.circle(m, (int(gx), int(gy)), 13, (255, 255, 255), 1, 16); cv2.circle(m, (int(gx), int(gy)), 2, (255, 255, 255), -1, 16)
         used = []
         for x, y, t, c in sorted(tags, key=lambda q: -q[1]):
             w = width(t, 15, 600) + 12; x = int(np.clip(x - w / 2, 2, CW - w - 2)); y = int(max(y, 24))
@@ -157,15 +200,18 @@ class Screen:
         q = a.get('cam', 0) if a else 0; q = q / (q + .207); y = 64; card(im, LX, y, PW, 249, 'Normal camera', 'person: ' + word(q), OK if q > .5 else G_); im[y + 30:y + 249, LX:LX + PW] = small
         t = max(a.get('old', 0) / (a.get('old', 0) + .165), a.get('rain', 0) / (a.get('rain', 0) + .046)) if a else 0; y = 321; card(im, LX, y, PW, 236, 'Thermal camera', 'person: ' + word(t), OK if t > .5 else G_); h = f['th'][70:352]; lo, hi = np.percentile(h[::4, ::4], [1, 99.8]); z = cv2.cvtColor(cv2.resize(cv2.convertScaleAbs(h, alpha=235 / max(hi - lo, 1), beta=-lo * 235 / max(hi - lo, 1)), (PW, 206)), 8); k = PW / 480
         for p in see: b = [int(v * k) for v in p['a']['b']]; o = int(70 * k); cv2.rectangle(z, (b[0] - 2, b[1] - 2 - o), (b[2] + 2, b[3] + 2 - o), (0, 200, 255), 2 if p is main else 1, 16)
-        im[y + 30:y + 236, LX:LX + PW] = z; y = 565; h = 323; e = a['nr'] if a else 0; card(im, LX, y, PW, h, 'Radar', f'person: {e} echoes' if a else f"{len(f['cars'])} vehicles" if f['cars'] else 'on', OK if e or f['cars'] else G_); sc = 3.6; ox, oy = LX + PW // 2, y + h - 34
+        im[y + 30:y + 236, LX:LX + PW] = z; y = 565; h = 205; e = a['nr'] if a else 0; card(im, LX, y, PW, h, 'Radar', f'person: {e} echoes' if a else f"{len(f['cars'])} vehicle{'s' * (len(f['cars']) > 1)}" if f['cars'] else 'on', OK if e or f['cars'] else G_); sc = 2.3; ox, oy = LX + PW // 2, y + h - 26
         c_ = im[y + 30:y + h, LX:LX + PW]
         for r in (20, 40, 60): cv2.ellipse(c_, (ox - LX, oy - y - 30), (int(r * sc), int(r * sc)), 0, 222, 318, LINE, 1, 16); T(im, ox + 4, oy - int(r * sc) - 4, f'{r} m', 12, (130, 130, 130))
         px = (ox + (R['u'] - d.Kt[0, 2]) / d.Kt[0, 0] * R['z'] * sc).astype(int); py = (oy - R['z'] * sc).astype(int); ok = (px > LX + 3) & (px < LX + PW - 3) & (py > y + 32) & (py < oy) & (R['z'] > 1); mv = abs(R['own']) > .5; im[py[ok & ~mv], px[ok & ~mv]] = im[py[ok & ~mv], np.minimum(px[ok & ~mv] + 1, 1599)] = (150, 132, 122)
-        for i in np.flatnonzero(ok & mv)[:400]: cv2.circle(im, (int(px[i]), int(py[i])), 3, (60, 170, 255) if R['own'][i] < 0 else (255, 200, 90), -1)
+        for i in np.flatnonzero(ok & mv)[:400]: cv2.circle(im, (int(px[i]), int(py[i])), 2, (60, 170, 255) if R['own'][i] < 0 else (255, 200, 90), -1)
         for c in f['cars']:
             x, yy = int(ox - c['X'][1] * sc), int(oy - c['X'][0] * sc)
-            if y + 36 < yy < oy: cv2.rectangle(im, (x - 6, yy - 8), (x + 6, yy + 8), (235, 205, 150), 2, 16)
-        cv2.rectangle(im, (ox - 4, oy + 2), (ox + 4, oy + 18), (225, 225, 225), -1); T(im, LX + 10, y + h - 9, f"{len(R['z'])} echoes, {int(mv.sum())} moving", 13, G_)
+            if y + 36 < yy < oy: cv2.rectangle(im, (x - 5, yy - 6), (x + 5, yy + 6), (235, 205, 150), 2, 16)
+        cv2.rectangle(im, (ox - 4, oy + 2), (ox + 4, oy + 16), (225, 225, 225), -1); T(im, LX + 10, y + h - 9, f"{len(R['z'])} echoes, {int(mv.sum())} moving", 13, G_)
+        y = 778; un = [g for g in DG if g['need']]; ok = [g for g in DG if g['sec'] < my['yellow'] or g['out']]; card(im, LX, y, PW, 110, 'Your eyes', 'cue is off' if not my['cue'] else 'look there' if best else 'you have seen it' if ok else 'cue is quiet', G_ if not my['cue'] else colour(best['sec']) if best else OK if ok else G_); x0, y0, w0, h0 = LX + 14, y + 34, 106, 66; cv2.rectangle(im, (x0, y0), (x0 + w0, y0 + h0), (66, 56, 52), -1)
+        for g in DG: cv2.circle(im, (int(x0 + np.clip(g['x'] / CW, .03, .97) * w0), int(y0 + np.clip(g['y'] / CH, .05, .95) * h0)), 4, colour(g['sec']), -1, 16)
+        cv2.circle(im, (int(x0 + np.clip(gx / CW, 0, 1) * w0), int(y0 + np.clip(gy / CH, 0, 1) * h0)), 7, W_, 1, 16); lk = [q['after'] for q in eye.log]; T(im, LX + 134, y + 52, f"{len(lk)} danger{'s' * (len(lk) > 1)} looked at" if lk else 'move the mouse to where', 14, W_, 500); T(im, LX + 134, y + 72, f'last one after {lk[-1]:.1f} s' if lk else 'you look: it plays your eyes', 14, W_, 500); T(im, LX + 134, y + 95, 'mouse = your eyes     E', 13, G_)
         # right: memory from above
         y = 64; h = 300; nm = sum(1 for p in mem); card(im, RX, y, PW, h, 'Memory from above', f'{nm} remembered' if nm else 'nobody hidden', OR if nm else G_); sc = 3.35; ox, oy = RX + PW // 2, y + h - 48
         c_ = im[y + 30:y + h, RX:RX + PW]
@@ -203,6 +249,11 @@ class Screen:
         T(im, 14, 42, 'Night Confidence', 26, W_, 700); T(im, 14 + width('Night Confidence', 26, 700) + 12, 42, 'live', 26, OK if not run.pause else OR, 700); T(im, CX, 42, d.m['title'], 21, W_, 500); T(im, CX + CW, 42, f'{ego * 3.6:.0f} km/h', 26, W_, 700, 'r'); T(im, 1588, 42, 'recorded drive, computed live now' if not run.pause else 'paused', 15, G_, 400, 'r'); return im
 
 
+def imitate(run):
+    """only for tests without a person: looks ahead, and turns to a danger 0.7 s after the cue began"""
+    c = run.calm; T_ = [p for p in getattr(c, 'D', []) if p['a'] > 0 and c.last - p['p']['cue'] > .7]; g = (T_[0]['x'], T_[0]['y']) if T_ else (CW * .42, CH * .5); c.xy = [c.xy[0] + .6 * (CX + g[0] - c.xy[0]), c.xy[1] + .6 * (CY + g[1] - c.xy[1])]
+
+
 def poll():
     k = cv2.pollKey(); return k & 255 if k >= 0 else 255
 
@@ -218,13 +269,14 @@ def main():
     unpack()
     print('Night Confidence live. Starting the detectors ...', flush=True); eyes = Eyes(); th, ca = eyes.ms['old'] + eyes.ms['rain'], eyes.ms['cam']; every = 1 if th + ca < 80 else 2; print(f'together {th + ca:.0f} ms per picture, camera on every {"picture" if every == 1 else "second picture"}', flush=True)
     F = sorted(glob.glob(os.path.join(HOME, 'drives', '[0-9]_*'))); i = 0; win = 'Night Confidence live'; shot = 0; os.makedirs(os.path.join(HOME, 'log'), exist_ok=True); rnd = 0
-    if not SHOTS: cv2.namedWindow(win, cv2.WINDOW_NORMAL); cv2.resizeWindow(win, 1600, 900)
+    if not SHOTS: cv2.namedWindow(win, cv2.WINDOW_NORMAL); cv2.resizeWindow(win, 1600, 900); cv2.setMouseCallback(win, lambda *a: now_run[0] and now_run[0].calm.mouse(*a))
+    now_run = [None]
     while True:
-        d = Drive(F[i % len(F)]); run = Run(d, eyes, every); sc = Screen(d); last = None; go = None; pt = None
+        d = Drive(F[i % len(F)]); xy = now_run[0].calm.xy if now_run[0] else None; run = Run(d, eyes, every); run.calm.xy = xy or run.calm.xy; now_run[0] = run; sc = Screen(d); last = None; go = None; pt = None
         while go is None:
             with run.cv: f = run.out if run.out is not last else None
             if f is not None:
-                last = f; t = now(); lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
+                last = f; t = now(); SHOTS and imitate(run); lat = (t - f['due']) * 1000 + (sc.dt if hasattr(sc, 'dt') else 25.); im = sc.draw(f, run, lat)
                 if not SHOTS: cv2.imshow(win, im)
                 elif f['k'] % int(SHOTS) == 0: cv2.imwrite(os.path.join(HOME, 'log', f'shot_{i % len(F) + 1}_{f["k"]:03d}.png'), im)
             mid = now(); key = poll() if not SHOTS else 255; f is None and time.sleep(.001)
@@ -237,11 +289,12 @@ def main():
                 if run.pause: pt = now()
                 else: run.shift(now() - pt)
             elif c == 'c': my['clear'] = not my['clear']
+            elif c == 'e': my['cue'] = not my['cue']
             elif c in 'yhrfbn' and c: n, v, lo, hi = {'y': ('yellow', .5, 2., 9.), 'h': ('yellow', -.5, 2., 9.), 'r': ('red', .25, .5, 6.), 'f': ('red', -.25, .5, 6.), 'b': ('light', .1, .4, 1.6), 'n': ('light', -.1, .4, 1.6)}[c]; my[n] = round(float(np.clip(my[n] + v, lo, hi)), 2); my['red'] = min(my['red'], my['yellow'] - .5)
             if go is None and run.end and run.box is None and last is not None and last is run.out and not run.th[1].is_alive(): go = i + 1
             if not SHOTS and go is None and last is not None and cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1: go = 'end'
         run.stop = True; [t.join(1) for t in run.th]; json.dump(my, open(SET, 'w')); L = [x['late'] for x in run.log]
-        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
+        if len(L) > 5: rnd += 1; r = dict(drive=d.name, detectors_ms={a: round(b, 1) for a, b in eyes.ms.items()}, where=eyes.where, camera_every=every, pictures=len(L), skipped=run.skip, late_ms=dict(half=round(float(np.median(L)), 1), nine_of_ten=round(float(np.percentile(L, 90)), 1), worst=max(L)), looks=run.calm.log, dangers=sum(p['first'] is not None for p in run.calm.P.values()), settings=dict(my), log=run.log); json.dump(r, open(os.path.join(HOME, 'log', f'{os.path.basename(d.dir)}_{rnd:02d}.json'), 'w')); print(f"{d.m['title']}: {len(L)} pictures, {run.skip} skipped, picture to screen {r['late_ms']['half']:.0f} ms, nine of ten under {r['late_ms']['nine_of_ten']:.0f} ms", flush=True)
         if go == 'end' or (SHOTS and i + 1 >= len(F)): break
         i = go
     print('End. Write "done" to Claude, the measurements are saved.')
