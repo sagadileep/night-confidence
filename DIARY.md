@@ -908,6 +908,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Circle around the danger** (26 December, Dileep's idea): his eyes only have to come inside a circle that fits the size of the person and the error of the webcam. It fills, then turns green. [Details](daylayer/live/README.md)
 
+- **First run with the circle** (26 December): 18 runs with the webcam (usual error 100 of 1600 pixels), 2,240 pictures, 3 skipped, 114 ms from picture to screen. 22 dangers, looked at 20 of them, 0.6 s after the call (middle value of 14). With this error the circle is wide, so "looked" is counted generously. Known drives. The fair test is still to come.
+
 ## Next steps
 
 **Now**
