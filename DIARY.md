@@ -922,6 +922,8 @@ On that drive 38 of 54 people who left the picture nearby were remembered at all
 
 - **Light only for people who can get in our way** (26 December): learned from 1,842 people in 8 hours of city driving (PIE, only numbers). First version failed our exam by one person and was not used. Second version passed on 182 Korean drives: 4 of 4 in time, 606 pictures with the light instead of 2,499. In the live system 86 instead of 244. Everybody else gets a quiet mark. [Details](daylayer/live/RULES_WAY.md), [film](Night_Confidence_Who_Gets_The_Light.mp4)
 
+- **Calm screen** (26 December, Dileep): only the light on the road, no boxes, vehicles only on request (key V). The circle in which his eyes count still grows as the person comes closer, but nobody sees it. [Details](daylayer/live/README.md)
+
 ## Next steps
 
 **Now**

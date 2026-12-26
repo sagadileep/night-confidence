@@ -24,9 +24,11 @@ The system knows where the driver looks and calls only for the most urgent dange
 
 **Can the light be believed?** It needs one very clear find or two pictures in a row. How often it is wrong: [LIGHT.md](LIGHT.md).
 
-**A circle around the danger** (Dileep's idea). A webcam is never exact, so his eyes only have to come inside a circle around the person. Its size: the person in the picture, who grows as he comes closer, plus 1.5 times the usual error of this webcam (45 to 150 pixels). It fills while his eyes rest inside and turns green. The less exact the webcam, the longer he has to rest there (0.19 s at 46 pixels, 0.33 s at 140). If two circles lie over each other, only the closer person counts. Weak: with a bad setup the circle is so big that looking straight ahead can count as seen for a person near the middle.
+**A calm screen** (Dileep's decision): on the road there is only the light for the person who can get in our way, and a small quiet dot for others. Once the driver has looked, the light and the distance are gone and a small green dot stays. No boxes, and vehicles are marked only if the driver wants it (key V).
 
-![Call, eyes rest inside, seen](../../docs/live_radius.jpg)
+**An invisible circle around the danger** (Dileep's idea). A webcam is never exact, so his eyes only have to come inside a circle around the person. Its size: the person in the picture, who grows as he comes closer, plus 1.5 times the usual error of this webcam (45 to 150 pixels). The circle is never drawn: his eyes come inside, rest there for a moment, and the light goes out. The less exact the webcam, the longer he has to rest there (0.19 s at 46 pixels, 0.33 s at 140). If two circles lie over each other, only the closer person counts. Weak: with a bad setup the circle is so big that looking straight ahead can count as seen for a person near the middle.
+
+![The light calls, then he has looked](../../docs/live_radius.jpg)
 
 The setup now shows its error and can be repeated (R): the second one on the same day was three times worse (140 instead of 46 pixels).
 

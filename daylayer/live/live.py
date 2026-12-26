@@ -3,9 +3,9 @@ usage: python live.py <folder with drives, models>      keys: see KEYS below"""
 import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; import way as W_AY
 from brain import *
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
-SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True)
+SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True, cars=False)
 if os.path.exists(SET): my.update(json.load(open(SET)))
-KEYS = 'SPACE pause    1-4 drive    E eye cue    M mouse    C clear view    Y / H yellow earlier, later    R / F red earlier, later    B / N brighter, darker    Q end'
+KEYS = 'SPACE pause   1-4 drive   E eye cue   M mouse   C clear view   V vehicles   Y / H yellow   R / F red   B / N light   Q end'
 now = time.perf_counter
 
 
@@ -132,8 +132,8 @@ class Calm:
     def __init__(s): s.P, s.log, s.xy, s.last, s.err, s.lost = {}, [], [CX + CW / 2, CY + CH / 2], None, 0., False      # err: how exact his eyes are known, lost: the webcam cannot see them
     def mouse(s, e, x, y, *_): s.xy = [x, y]
     def radius(s, d):
-        """how close his eyes have to come (Dileep's idea): the person's own size, which grows as he comes closer, plus as much as this webcam is usually wrong"""
-        return d['r'] + min(max(1.5 * s.err, 45.), 150.)
+        """how close his eyes have to come (Dileep's idea): the person's own size, which grows as he comes closer, plus as much as this webcam is usually wrong. It is never drawn"""
+        return 1.3 * d['r'] + min(max(1.5 * s.err, 45.), 150.)
     def step(s, t, k, D):
         """D: dangers with id, sec (seconds until we are there), x, y, r in the middle picture, out (-1 left, 1 right, 0 in the picture)"""
         dt = min(t - s.last, .3) if s.last is not None else .1; s.last = t; gx, gy = s.xy[0] - CX, s.xy[1] - CY; best = None; s.long = .12 + .15 * min(s.err, 150) / 100      # the less exact the webcam, the longer he has to rest there
@@ -161,8 +161,7 @@ class Calm:
             if side:                                     # a soft light at the edge of the side where he should look
                 y0 = int(np.clip(y, 60, CH - 60)); w = np.exp(-((np.arange(CH) - y0) / 130.) ** 2)[:, None] * np.linspace(1, 0, 110)[None] ** 1.6 * a * .75; w = w if side < 0 else w[:, ::-1]; q = m[:, :110] if side < 0 else m[:, -110:]; q[:] = np.clip(q * (1 - w[..., None]) + np.float32(c) * w[..., None], 0, 255).astype(np.uint8)
             if not d['out']:
-                r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16); R = max(int(d['R']), r + 8); cv2.circle(m, (int(x), int(y)), R, OK if d['new'] else [int(v * .55) for v in c], 1 + d['new'], 16)
-                if d['fill'] > .03 and not d['new']: cv2.ellipse(m, (int(x), int(y)), (R, R), -90, 0, 360 * d['fill'], W_, 3, 16)      # fills while his eyes rest inside
+                r = int(d['r'] * (1.25 + .9 * (1 - a))) + 8; cv2.circle(m, (int(x), int(y)), r, c, 2 + int(2 * a), 16)      # the radius in which his eyes count (d['R']) is not drawn
             if not s.lost and 0 < gx < CW and 0 < gy < CH and np.hypot(x - gx, y - gy) > 130:
                 for f in (.3, .45, .6, .75): cv2.circle(m, (int(gx + (x - gx) * f), int(gy + (y - gy) * f)), 2 + int(3 * a * f), c, -1, 16)
 
@@ -212,7 +211,7 @@ class Screen:
         see = [p for p in P if p['a'] and p['n'] >= 3 and dist(p) < 75]; mem = [p for p in P if not p['a'] and p['n'] >= 4 and p['age'] > .05 and -4 < p['X'][0] and dist(p) < 20]; s.judge(f, see); lit = [p for p in see if s.J[p['id']].light and s.sure(p, f['k'], True)]; mem = [p for p in mem if p['id'] in s.J and s.J[p['id']].light]; main = min(lit, key=dist) if lit else min(mem, key=dist) if mem else None; on = {p['id'] for p in lit}; quiet = [p for p in see if p['id'] not in on and not p['ride'] > ego + 1]
         for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
         f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['c'].result()[0], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
-        for c in f['cars']:
+        for c in f['cars'] if my['cars'] else ():            # only if the driver wants them (key V)
             p, z = s.cam3((*c['X'], -.95))
             if z < 3: continue
             w, h = 1.05 * d.Kc[0, 0] / z * s.S, .85 * d.Kc[1, 1] / z * s.S; x0, y0, x1, y1 = int(p[0] - w), int(p[1] - h), int(p[0] + w), int(p[1] + h)
@@ -224,10 +223,11 @@ class Screen:
             if not p['a'] or dist(p) >= 75: continue
             x0, y0, x1, y1 = [int(v * s.S) for v in d.th2cam(p['a']['b'])]; cl = (205, 205, 200) if p['ride'] > ego + 1 else colour(sec(p))
             if p['id'] not in on and not p['ride'] > ego + 1: cv2.circle(m, ((x0 + x1) // 2, max(y0 - 9, 6)), 4, (200, 200, 195), -1, 16); continue      # quiet mark: we know him, nothing to do
-            cv2.rectangle(m, (x0 - 4, y0 - 4), (x1 + 4, y1 + 4), cl, 2 if p is main else 1, 16); tags.append(((x0 + x1) / 2, y0 - 10, ('~' if p['n'] < 12 and dist(p) > 22 else '') + f'{dist(p):.0f} m', cl))
+            if p['id'] not in on: continue                       # a motorbike that drives away from us
+            if not my['cue']: cv2.circle(m, ((x0 + x1) // 2, (y0 + y1) // 2), int((y1 - y0) * .62) + 8, cl, 2, 16)      # light switched off: only a thin ring
         DG = []
         for p in lit + mem:
-            if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
+            if p['a']: b = [v * s.S for v in d.th2cam(p['a']['b'])]; DG.append(dict(id=p['id'], far_m=('~' if p['n'] < 12 and dist(p) > 22 else '') + f'{dist(p):.0f} m', sec=sec(p), x=(b[0] + b[2]) / 2, y=(b[1] + b[3]) / 2, r=(b[3] - b[1]) / 2, out=0))
             else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
         eye = run.calm; F = f['flow']
         def over(m, t, dt=0.):
@@ -238,7 +238,8 @@ class Screen:
                 if g['quiet'] and not g['out'] and g['sec'] < yellow(): cv2.circle(m, (int(g['x'] + g['r'] * .5 + 12), int(g['y'] - g['r'])), 5, OK, -1, 16)
             if 0 < gx < CW and 0 < gy < CH: cv2.circle(m, (int(gx), int(gy)), 13, (255, 255, 255), 1, 16); cv2.circle(m, (int(gx), int(gy)), 2, (255, 255, 255), -1, 16)
             used = []
-            for x, y, t, c in sorted(((*(Flow.at(F, x, y, dt) if dt else (x, y)), t, c) for x, y, t, c in tags), key=lambda q: -q[1]):
+            NOW = [(*(Flow.at(F, x, y, dt) if dt else (x, y)), t, c) for x, y, t, c in tags] + [(g['x'], g['y'] - g['r'] - 14, g['far_m'], colour(g['sec'])) for g in G if not g['out'] and (g['a'] > .15 or not my['cue'])]      # the distance goes with the light, both are gone once he has seen him
+            for x, y, t, c in sorted(NOW, key=lambda q: -q[1]):
                 w = width(t, 15, 600) + 12; x = int(np.clip(x - w / 2, 2, CW - w - 2)); y = int(max(y, 24))
                 while any(x < q[0] + q[2] + 3 and q[0] < x + w + 3 and abs(y - q[1]) < 23 for q in used): y -= 5
                 used.append((x, y, w)); cv2.rectangle(m, (x, y - 20), (x + w, y + 2), c, -1); T(m, x + 6, y - 4, t, 15, (24, 20, 20), 600)
@@ -365,6 +366,7 @@ def main():
                 run.pause = not run.pause
                 if run.pause: pt = now()
                 else: run.shift(now() - pt)
+            elif c == 'v': my['cars'] = not my['cars']
             elif c == 'c': my['clear'] = not my['clear']
             elif c == 'm' and look: look.close(); look = None; run.calm.err = 0.; run.calm.lost = False
             elif c == 'e': my['cue'] = not my['cue']
