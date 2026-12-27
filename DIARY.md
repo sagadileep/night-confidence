@@ -949,6 +949,12 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 **Next:** finish the lesson that Colab cut off, teach far animals, and use the radar and the normal camera to tell what lies flat or belongs to a vehicle. Then a new exam with new material. Details: [daylayer/animals](daylayer/animals/README.md)
 
+## 27 December 2026: stage 7 on film
+
+**Made:** a 40-second film: ten seconds of the system at work, the same ten seconds with every sensor behind them, the numbers, and the light that guides the eyes. The project now counts its [stages](README.md#stages).
+
+**Real or not:** the drive and all readings are real (DSERT-RoLL), calculated afterwards and smoothed between the recorded pictures. The clear view is shown brighter than in the live program. The eye movement is simulated.
+
 ## Next steps
 
 **Now**

@@ -40,6 +40,22 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 **[Watch the full film (39 s)](Night_Confidence_San_Francisco.mp4)** · [How it was made and checked](daylayer/v8/README.md)
 
+## Stages
+
+**[Watch stage 7 (40 s)](Night_Confidence_Stage_7.mp4)**
+
+| Stage | What came | |
+|---|---|---|
+| 1 | The idea, the design of the view, a concept film | done |
+| 2 | A working prototype on real night videos | done |
+| 3 | Measured on 2,000 night pictures and taught for the night | done |
+| 4 | The heat camera | done |
+| 5 | The clear night view from the driver's seat, and the memory | done |
+| 6 | Heat, camera, radar and memory joined, tested on 32 unseen drives | done |
+| **7** | **Live on a laptop, with a light that guides the eyes and goes quiet** | **now** |
+| 8 | [Animals](daylayer/animals/README.md): three tries so far, not good enough yet | in work |
+| later | Dark country roads | |
+
 ## The problem
 
 At night a driver sees about as far as the headlights reach. A normal camera struggles too: on ten night drives it found 42% of the people, and none in the rain. And a front camera forgets a person as soon as they leave its picture, even when they are still right beside the car.
