@@ -140,7 +140,7 @@ class Mix:
         elif r<.73: im,L=s.nz()
         elif r<.76: im,L=s.given(s.drone)
         elif r<.81 and s.extra: im,L=s.given(s.extra)
-        elif s.hard and r<.92: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
+        elif len(s.hard) and r<.92: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
         else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))

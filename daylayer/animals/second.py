@@ -1,7 +1,8 @@
 """the second look: a small network that looks closely at every find of the detector, near and with its surroundings, and says animal or not.
 Taught on the detector's own finds in the teaching pictures, so mostly on its mistakes. usage: python second.py out data in detector.pt minutes"""
 import sys,os,json,glob,time,copy,math,numpy as np,cv2,torch,torch.nn as nn; from torchvision.ops import roi_align
-OUT,DATA,INP,DET,MIN=sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4],float(sys.argv[5]); sys.argv=['x',OUT,DATA,INP,'1']; import teach2 as T; from mix import *; from steady import steady; from compose import ground; DEV=T.DEV
+if 'SECOND' not in os.environ: os.environ['SECOND']=json.dumps(sys.argv[1:6])       # Windows starts helpers that read this file again
+OUT,DATA,INP,DET,MIN=json.loads(os.environ['SECOND']); MIN=float(MIN); sys.argv=['x',OUT,DATA,INP,'1']; import teach2 as T; from mix import *; from steady import steady; from compose import ground; DEV=T.DEV
 N=64
 def c(a,b,st=1): return nn.Sequential(nn.Conv2d(a,b,3,st,1,bias=False),nn.BatchNorm2d(b),nn.SiLU())
 class Res(nn.Module):
@@ -29,7 +30,7 @@ def export(net,f):
 class Roads(torch.utils.data.IterableDataset):
     """half the pictures from the mixture, a quarter roads just as they are, where every find is a mistake"""
     def __iter__(s):
-        A=iter(T.Set()); g=np.random.default_rng(torch.utils.data.get_worker_info().id+77 if torch.utils.data.get_worker_info() else 7); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(drop=[]); R=[q[0] for q in T.unpack('roads')]; F_=[q[0] for i,q in enumerate(T.unpack('flir_roads')) if i not in set(sort['drop'])]
+        A=iter(T.Set()); g=np.random.default_rng(torch.utils.data.get_worker_info().id+77 if torch.utils.data.get_worker_info() else 7); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(drop=[]); R=T.Lazy(('roads','roads2','roads3')); F_=T.Lazy(('flir_roads',),sort['drop'])
         while True:
             x,bi,bb=next(A); X=[]
             for _ in range(12):
@@ -53,7 +54,7 @@ def test(net,CH,KE,D,K,tag):
     net.train()
 def main():
     torch.manual_seed(3); det=torch.load(DET,map_location='cpu',weights_only=False)['model'].float().eval().to(DEV); CH=T.nz('check'); KE=T.unpack('kept'); D=T.run(det,[q[0] for q in CH]); K=T.run(det,[q[0] for q in KE]); print('check ready',len(CH),len(KE),flush=True)
-    net=Net().to(DEV); ema=copy.deepcopy(net); opt=torch.optim.AdamW(net.parameters(),2e-3,weight_decay=.05); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda'); dl=iter(torch.utils.data.DataLoader(Roads(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=4)); BUF=int(os.environ.get('BUF','60000')); X=torch.zeros(BUF,8,N,N,dtype=torch.half,device='cpu' if DEV=='cpu' else DEV); E=torch.zeros(BUF,2,device=DEV); Y=torch.zeros(BUF,device=DEV); n=0; t0=time.time(); st=0; avg=0; ev=1; seen=[0,0]
+    net=Net().to(DEV); ema=copy.deepcopy(net); opt=torch.optim.AdamW(net.parameters(),2e-3,weight_decay=.05); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda'); dl=iter(torch.utils.data.DataLoader(Roads(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=4)); BUF=int(os.environ.get('BUF','60000')); X=torch.zeros(BUF,8,N,N,dtype=torch.half,device='cpu' if DEV=='cpu' or os.environ.get('XCPU') else DEV); E=torch.zeros(BUF,2,device=DEV); Y=torch.zeros(BUF,device=DEV); n=0; t0=time.time(); st=0; avg=0; ev=1; seen=[0,0]
     while True:
         x,bi,bb=next(dl); im=tens(x)
         with torch.no_grad(),torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=det(T.big(x))
@@ -84,5 +85,6 @@ def main():
         if st%300==0: print(st,'steps, loss',round(avg,4),'finds seen',seen,round((time.time()-t0)/60,1),'min',flush=True)
         if frac>ev*.125 or frac>=1: ev+=1; test(ema,CH,KE,D,K,f'{frac:.2f}'); torch.save(ema.state_dict(),OUT+'/second.pt.part'); os.replace(OUT+'/second.pt.part',OUT+'/second.pt')
         if frac>=1: break
-    export(ema,OUT+'/second.onnx'); print('saved',os.path.getsize(OUT+'/second.onnx'),flush=True)
+    try: export(ema,OUT+'/second.onnx'); print('saved',os.path.getsize(OUT+'/second.onnx'),flush=True)
+    except Exception as e: print('saved second.pt, the other format is made later:',repr(e)[:200],flush=True)
 if __name__=='__main__': main()

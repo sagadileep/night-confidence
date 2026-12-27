@@ -10,9 +10,20 @@ def stands(q):
     v=q[4]-197.6; return v>-.4 and (v<15 or .25<(q[4]-q[2])*1.6/v<2.6)
 def un(n):
     z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; J=json.loads(str(z['J'])); return [(cv2.imdecode(b[i-k:i],0),j[0],j[1]) for i,k,j in zip(e,z['n'],J)]
+class Lazy:
+    """road pictures, kept packed in memory and unpacked when needed: saves 1 GB for every helper"""
+    def __init__(s,names,skip=(),only=None):
+        s.b=[]
+        for n in names:
+            if os.path.exists(f'{INP}/{n}.npz'): z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; s.b+=[b[i-k:i] for i,k in zip(e,z['n'])]
+        s.i=[i for i in range(len(s.b)) if i not in set(skip)]
+    def pick(s,i): q=Lazy(()); q.b=s.b; q.i=list(i); return q
+    def __add__(s,o): q=Lazy(()); q.b=s.b+o.b; q.i=s.i+[len(s.b)+k for k in o.i]; return q
+    def __len__(s): return len(s.i)
+    def __getitem__(s,k): return cv2.imdecode(s.b[s.i[k]],0)
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
-        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=[q[0] for q in unpack('roads')]; f=[q[0] for i,q in enumerate(unpack('flir_roads')) if i not in set(sort['drop'])]; m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r*2+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0)); m.hard=[r[i] for i in sort['hard']]
+        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0)); m.hard=r.pick(sort['hard'])
         while True:
             X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
             for i in range(BS):
@@ -42,8 +53,9 @@ def near(d,b): x,y=(d[1]+d[3])/2,(d[2]+d[4])/2; return b[0]-4<x<b[2]+4 and b[1]-
 @torch.no_grad()
 def run(net,I,th=.05):
     R=[]
-    for i in range(0,len(I),32):
-        x=torch.from_numpy(np.stack([three(q) for q in I[i:i+32]])); 
+    n=int(os.environ.get('EVB','32'))
+    for i in range(0,len(I),n):
+        x=torch.from_numpy(np.stack([three(q) for q in I[i:i+n]])); 
         with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=net(big(x))
         R+=finds(y[0] if isinstance(y,(list,tuple)) else y,th)
     return R
@@ -68,8 +80,12 @@ def sift(net):
     for q,k,i in [e for e in sorted(T_,reverse=True) if e[0]>0][:60]: c=cv2.cvtColor(I[k][i][0],cv2.COLOR_GRAY2BGR); d=max(A[k][i]); cv2.rectangle(c,(int(d[1])-3,int(d[2])-3),(int(d[3])+3,int(d[4])+3),(0,200,255),1); cv2.putText(c,f'{q:.2f} {k}',(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
     S=S[:len(S)//10*10]; cv2.imwrite(OUT+'/look.jpg',np.vstack([np.hstack(S[i:i+10]) for i in range(0,len(S),10)]),[1,80])
 def main():
-    from ultralytics import YOLO; from ultralytics.nn.tasks import DetectionModel; from ultralytics.utils.loss import v8DetectionLoss; import ghrun
+    from ultralytics.nn.tasks import DetectionModel; from ultralytics.utils.loss import v8DetectionLoss
+    if not START: from ultralytics import YOLO
+    micro=int(os.environ.get('MICRO',str(BS)))         # a small card takes the 32 pictures in several bites
+    if micro<BS and DEV=='cuda': torch.cuda.set_per_process_memory_fraction(.9)
     torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
+    if micro<BS: [q.eval() for q in m.modules() if isinstance(q,torch.nn.BatchNorm2d)]
     CH=nz('check'); KE=unpack('kept'); print('check pictures',len(CH),'road',len(KE),flush=True)
     if START and not os.path.exists(OUT+'/clean.json'): sift(m)
     crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
@@ -78,16 +94,26 @@ def main():
     for s in range(T):
         x,bi,bb=next(dl); lr=LR*(min((s+1)/200,1) if s<200 else .03+.97*.5*(1+math.cos(math.pi*(s-200)/(T-200)))); [g.update(lr=lr) for g in opt.param_groups]; x=big(x)
         if s%3==1: q=[(576,704),(704,896)][s%2]; x=torch.nn.functional.interpolate(x,size=q,mode='bilinear',align_corners=False)
-        with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=m(x)
         fl=lambda v: v.float() if isinstance(v,torch.Tensor) else {a:fl(c) for a,c in v.items()} if isinstance(v,dict) else type(v)(fl(c) for c in v)
-        loss,it=crit(fl(y),dict(batch_idx=bi.to(DEV),cls=torch.zeros(len(bi),1,device=DEV),bboxes=bb.to(DEV),img=x)); opt.zero_grad(set_to_none=True); sc.scale(loss.sum()).backward(); sc.unscale_(opt); torch.nn.utils.clip_grad_norm_(m.parameters(),10.); sc.step(opt); sc.update(); d=.9995*(1-math.exp(-(s+1)/600))
+        while True:
+            try:
+                opt.zero_grad(set_to_none=True); it=0
+                for c0 in range(0,BS,micro):
+                    q=(bi>=c0)&(bi<c0+micro); xx=x[c0:c0+micro]
+                    with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=m(xx)
+                    loss,i1=crit(fl(y),dict(batch_idx=(bi[q]-c0).to(DEV),cls=torch.zeros(int(q.sum()),1,device=DEV),bboxes=bb[q].to(DEV),img=xx)); sc.scale(loss.sum()).backward(); it=it+np.array([float(v) for v in (i1.values() if isinstance(i1,dict) else i1)][:3])*len(xx)/BS
+                break
+            except torch.OutOfMemoryError:
+                y=loss=i1=None; opt.zero_grad(set_to_none=True); torch.cuda.empty_cache(); micro//=2; print('card is full, smaller bites:',micro,flush=True)
+                if micro<2: raise
+        sc.unscale_(opt); torch.nn.utils.clip_grad_norm_(m.parameters(),10.); sc.step(opt); sc.update(); d=.9995*(1-math.exp(-(s+1)/600))
         with torch.no_grad():
             for a,c in zip(ema.state_dict().values(),m.state_dict().values()):
                 if a.dtype.is_floating_point: a.lerp_(c.to(a.dtype),1-d)
                 else: a.copy_(c)
         if s%20==19:
-            it=np.array([float(v) for v in (it.values() if isinstance(it,dict) else it)][:3]); avg=it if avg is None else .9*avg+.1*it
+            avg=it if avg is None else .9*avg+.1*it
         if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',flush=True)
         if s%EV==EV-1 or s==T-1:
-            torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); check(ema,CH,KE)
+            torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); check(ema,CH,KE)
 if __name__=='__main__': main()
