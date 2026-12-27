@@ -45,7 +45,7 @@ class Animals:
             if j in used or q < s.limit: continue
             X, z, nr = s.place(b, R)
             if not 3 < z < 90: continue
-            s.id += 1; s.P.append(dict(id=s.id, X=(W @ np.append(X, 1))[:3], z=z, n=1, age=0., first=k, H=[True], firm=False, hit=dict(b=b, s=q, animal=q, nr=nr, nm=0, mem=0., move=None, z=z)))
+            s.id += 1; s.P.append(dict(id=s.id, X=(W @ np.append(X, 1))[:3], z=z, n=1, age=0., first=k, H=[True], firm=False, u=(b[0] + b[2]) / 2, hit=dict(b=b, s=q, animal=q, nr=nr, nm=0, mem=0., move=None, z=z)))
         K = []
         for t in s.P:
             if t['hit'] is None: t['age'] += dt; t['H'] = t['H'][-2:] + [False]
