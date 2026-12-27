@@ -1003,8 +1003,20 @@ So it learns the new without the full lesson, but loses a little of the old. Whe
 - **Stronger contrast for pale people.** It helps with far animals, so I tried it for people in snow and rain (three ways, 15 drives, same number of wrong finds). No way was better overall: one gained a little on two drives and lost on others. **Not live.**
 - **Where people are missed.** In light snow it depends on the drive: two of the six with enough people find 89 to 100 %, one 74 %, but three find only 17 to 22 %. In those three the person is 13 to 21 grey steps warmer than the surroundings, against 65 and 50 in the good ones, and mostly 40 to 65 m away.
 **What I learned:** a trick on the picture is not enough for pale, far people. The detector has to be taught with such pictures, as with the animals.
-**Data found:** LYNRED Mobility Dataset (France): over 250 recordings of people crossing at up to 250 m, and 8,000 heat and normal pictures from the road. I read its licence: research only, and a detector taught on it may not be published or used to help drive a vehicle. So it is used **only as an exam** for our own detector, never for teaching, and no pictures go on GitHub. ZUT Poland part (33 GB): bad weather, real roads; so far I only used the Germany part.
+**Data found:** LYNRED Mobility Dataset (France): over 250 recordings of people crossing at up to 250 m, and 8,000 heat and normal pictures from the road. I read its licence: research only. Teaching is allowed, but a detector taught on it may not be published or used to help drive a vehicle. So the main version stays free of it: it is used **as an exam** for our own detector, and no pictures go on GitHub. ZUT Poland part (33 GB): bad weather, real roads; so far I only used the Germany part.
 **Next:** test the animal teaching that is running on the laptop, then teach people that are pale and far (from data that allows it), and measure the result on the LYNRED crossings.
+
+## 27 December 2026 (night): the premium design, and the first exam on French roads
+**The design everything is built for:** a unit at the inside mirror with two sides. Towards the road the heat camera and the normal camera,
+towards the driver the usual mirror and an alignment sensor for his head. Only the windscreen shows the enhanced view. See
+[the premium version](daylayer/premium/README.md). It comes later; first the basic version has to be strong.
+**First exam on French roads (LYNRED, research licence, only numbers here):** the present heat camera detectors, unchanged, on 492 night
+pictures of the set's own test part. At one wrong find in ten pictures they find 86 % of the people who are 70 or more picture points tall,
+79 % at 40 to 70, 66 % at 25 to 40, 57 % at 15 to 25 and 20 % at 8 to 15. On 466 pictures of the other nights: 77, 71, 61, 48 and 19 %. These are
+single pictures; radar, normal camera and memory are not in it.
+**Tested, not good enough:** a second, zoomed look at the far part of the road. On 15 recorded drives it found no more people at the same
+number of wrong finds. **Not live.**
+**Next:** teach people that are small and pale, from data that allows it, and take this exam again.
 
 ## Next steps
 
