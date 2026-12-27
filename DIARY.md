@@ -941,7 +941,7 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 ## 27 December 2026 (night): animals, taught with real animals, much better but not enough
 
-**Did:** taught the heat camera with real night videos of deer, sheep, dogs and others, and with 160 drives of roads without animals. Added a second, closer look and evidence over time.
+**Did:** taught the heat camera with real night videos of deer, sheep, dogs and others, and with 156 drives of roads without animals. Added a second, closer look and evidence over time.
 
 **Exam, written before:** 51 of 60 animals beside the road get a light (85 %, needed 90 %). 2.2 false lights in 5 minutes (allowed: 1). Deer filmed from a moving car: 13 % (needed 50 %, first try 1 %). **Failed, so it stays out of the live program.**
 

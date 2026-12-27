@@ -5,7 +5,7 @@
 ## Third try, the night of 27 December
 
 **What is new**
-- Taught on a graphics card with real heat videos of animals at night (New Zealand Wildlife Thermal Imaging, whole camera places kept back) and with 160 drives of the DSERT-RoLL set as roads without animals.
+- Taught on a graphics card with real heat videos of animals at night (New Zealand Wildlife Thermal Imaging, whole camera places kept back) and with 156 drives of the DSERT-RoLL set as roads without animals.
 - A second look: a small network looks closely at every find, near and with its surroundings.
 - Evidence over time: every picture counts for or against, and the light comes when enough has been collected.
 
@@ -22,7 +22,7 @@ With 60 animals the 85 % is uncertain: it could be anything from 74 to 92 %.
 
 **The most important number is not in the table: the light comes too late on fast roads.** Half of the lights come at 26 m or less. Below 40 km/h 37 of 46 come before our stopping distance, from 40 to 60 km/h 3 of 7, above 60 km/h **0 of 7**.
 
-**What gave false lights:** a worn zebra stripe and a painted arrow (ten drives); hot engine parts of a scooter, a lamp beside the road and the front of a far car (KAIST, first drive). The normal camera or the radar can explain most of them:
+**What gave false lights:** a worn zebra stripe and a painted arrow (ten drives); hot engine parts of a scooter, a lamp beside the road and the front of a far car (KAIST, the three that were looked at). The normal camera or the radar can explain most of them:
 paint lies flat, an animal stands up.
 
 **Why it is not higher**
