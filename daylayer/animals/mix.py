@@ -83,6 +83,12 @@ class Mix:
         else: A=(cv2.GaussianBlur(g.normal(0,1,A.shape).astype(np.float32),(0,0),max(min(h,w)/6,1))>0).astype(np.uint8)*255
         if h*w<150 and k==0: return
         paste(im,np.full(A.shape,.8,np.float32),A/255.,g.uniform(0,480),g.uniform(100,380),A.shape[0],g.uniform(10,120),g,blur=g.uniform(.5,1.2))
+    def hot(s,im):
+        """engine, exhaust or lamp: one to three very hot spots with a glow, often on a colder body"""
+        g=s.g; z=float(np.exp(g.uniform(np.log(6),np.log(60)))); u,y=g.uniform(10,470),ground(z,g.normal(0,7)); k=F/z; m=np.zeros((384,480),np.float32)
+        if g.random()<.5: h,w=g.uniform(.7,1.4)*k,g.uniform(.5,1.8)*k; s.shade(im,np.array([[u-w/2,y-h],[u+w/2,y-h],[u+w/2,y],[u-w/2,y]]),g.uniform(-12,25),1.)
+        for _ in range(g.integers(1,4)): cv2.ellipse(m,(int(u+g.normal(0,.2)*k),int(y-g.uniform(.15,.9)*k)),(max(int(g.uniform(.05,.28)*k),1),max(int(g.uniform(.05,.2)*k),1)),g.uniform(0,180),0,360,1.,-1)
+        im+=cv2.GaussianBlur(m,(0,0),g.uniform(.6,1.4))*g.uniform(60,220)+cv2.GaussianBlur(m,(0,0),max(.12*k,1.))*g.uniform(0,40)
     def road(s):
         g=s.g; im=s.roads[g.integers(len(s.roads))].astype(np.float32); L=[]
         if g.random()<.5: im=im[:,::-1].copy()
@@ -94,7 +100,7 @@ class Mix:
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
         if g.random()<.45: I+=[('m','human',s.r.man[g.integers(len(s.r.man))]) if g.random()<.6 and s.r.man else ('p',None,s.per[g.integers(len(s.per))]) for _ in range(1+int(g.random()<.4))]
         for w,k,q in I:
-            t=TALL[k] if w in 'rm' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z
+            t=TALL[k] if w in 'rm' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ro' and g.random()<.5 else g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z   # half of them far away: the light has to come early
             if w in 'rm':
                 if px>4*q[3]: px=q[3]*g.uniform(1.2,4)
                 H_,A=q[1],q[2]; A=cv2.resize(A,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(0,1); H_=cv2.resize(H_,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(.05,1.2); z=F*np.mean(t)/px
@@ -102,12 +108,13 @@ class Mix:
             if px<5: continue
             if w in 'mp' and g.random()<.35:
                 n=H_.shape[0]; c=int(n*g.uniform(.35,.7)); H_,A=(H_[c:],A[c:]) if g.random()<.7 else (H_[:c],A[:c]); px=px*H_.shape[0]/n
-            b=paste(im,H_,A,g.uniform(5,475),ground(z,tilt)+g.normal(0,3),px,base*g.uniform(.7,1.3),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
+            b=paste(im,H_,A,g.uniform(5,475),ground(z,tilt)+g.normal(0,3),px,max(base*g.uniform(.7,1.3),24 if px<16 else 9),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
             if b is not None and w in 'ro' and b[3]-b[1]>=4: L.append(b)
         if g.random()<.5: s.stripe(im)
         if g.random()<.35: s.stripe(im)
         if g.random()<.4: s.under(im)
         for _ in range(g.integers(0,3)): s.blob(im)
+        if g.random()<.3: s.hot(im)
         return im,L
     def nz(s):
         g=s.g

@@ -6,7 +6,7 @@ while True:
     sh('git','fetch','-q','origin','main'); sh('git','checkout','-q','origin/main','--','daylayer/animals','daylayer/live'); f=REPO+'/daylayer/animals/now.py'; s=open(f).read() if os.path.exists(f) else ''; h=hashlib.md5(s.encode()).hexdigest()[:8]
     if s.startswith('# stop'): print('finished for now'); gh.save('stop'); break
     if h==last or not s:
-        if time.time()-idle>float(os.environ.get('IDLE','2700')): print('nothing to do, stopping'); break
+        if time.time()-idle>float(os.environ.get('IDLE','420')): print('nothing to do, stopping'); break
         time.sleep(15); continue
     last=h; print('=== step',h,s.split('\n')[0],flush=True); log=f'{gh.dir}/log.txt'; o=open(log,'w'); o.write(f'step {h}\n'); o.flush(); t=time.time(); p=subprocess.Popen([sys.executable,'-u',f,gh.dir],stdout=o,stderr=subprocess.STDOUT,cwd=REPO); sv=time.time()
     while p.poll() is None:
