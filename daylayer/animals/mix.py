@@ -3,6 +3,7 @@ import os,sys,json,glob,numpy as np,cv2; sys.path.insert(0,os.path.dirname(os.pa
 BIG={'deer','sheep','dog','goat','wallaby','pig'}; SMALL={'cat','leporidae','rabbit','hare','possum','hedgehog','mustelid','stoat','ferret'}; GOOD=BIG|SMALL; HIDE={'?','unidentified','poor tracking','other','bird','kiwi','rodent','mouse','rat','insect','penguin','duck','black swan','pukeko','north island brown kiwi','little spotted kiwi','lizard','chicken'}
 TALL=dict(deer=(.8,1.5),sheep=(.6,.95),dog=(.35,.75),goat=(.6,.95),wallaby=(.5,.9),cat=(.25,.35),leporidae=(.2,.35),possum=(.25,.35),hedgehog=(.12,.2),human=(1.5,1.9))
 SIZE=dict(horse=(1.3,1.8),cow=(1.1,1.5),sheep=(.6,.95),dog=(.35,.8),bear=(.6,1.1),zebra=(1.,1.5),wild_boar=(.6,1.),collared_peccary=(.5,.9),mouflon=(.7,1.)); DEER=(.8,1.6)
+SIZE3=dict(deer=(.85,1.7),deer_a=(1.2,2.3),cow=(1.1,1.6),horse=(1.3,1.9),sheep=(.6,1.),goat=(.6,1.),boar=(.55,1.05),dog=(.3,.85),cat=(.22,.4),rabbit=(.18,.4)); P3=dict(deer=.36,deer_a=.14,boar=.14,cow=.08,horse=.07,sheep=.05,goat=.05,dog=.07,cat=.02,rabbit=.02)
 def tight(a,b):
     """the warm shape inside a tracked box. -> box, soft outline, warmth 0-1, how warm; or None"""
     h,w=a.shape; x0,y0,x1,y1=[int(v) for v in b]; x0,y0,x1,y1=max(x0-2,0),max(y0-2,0),min(x1+2,w),min(y1+2,h)
@@ -57,8 +58,12 @@ class Real:
             f=a.copy(); w=1-m.astype(np.float32); k=(13,13); f=cv2.blur(a*w,k)/np.maximum(cv2.blur(w,k),.02); g=np.random.default_rng(int(a.sum())%99991); f=np.where(cv2.blur(w,k)>.02,f,np.median(a)); a=np.where(m>0,f+g.normal(0,1.5,a.shape),a)
         return a
 class Mix:
-    def __init__(s,real,shapes,roads,drone,extra,seed):
+    def __init__(s,real,shapes,roads,drone,extra,seed,solid=None):
+        s.S=solid; s.S3={} if solid is None else {k:np.flatnonzero(solid['K']=='3d_'+k) for k in P3}; s.E3=None if solid is None else np.r_[0,np.cumsum(solid['n'].ravel())]
         s.r,s.g=real,np.random.default_rng(seed); s.hard=[]; s.roads,s.drone,s.extra=roads,drone,extra; Z=shapes; s.M,s.G,s.K=Z['M'],Z['G'],Z['K']; s.per=np.flatnonzero(s.K=='person'); a=np.flatnonzero(s.K!='person'); K=s.K; s.fam=dict(deer=[i for i in a if 'eer' in K[i]],boar=[i for i in a if K[i] in('wild_boar','collared_peccary','bear')],rest=[i for i in a if K[i] in('horse','cow','sheep','dog','zebra','mouflon')])
+    def solid(s,k):
+        """one of the 3D animals: how warm each place is (0-1.2) and its outline"""
+        g=s.g; i=s.S3[k][g.integers(len(s.S3[k]))]; b,e=s.S['b'],s.E3; A=cv2.imdecode(b[e[2*i]:e[2*i+1]],0).astype(np.float32)/255; G=cv2.imdecode(b[e[2*i+1]:e[2*i+2]],0).astype(np.float32)/255; lo=g.uniform(.05,.75); return np.clip(lo+(g.uniform(.95,1.2)-lo)*G**g.uniform(.7,1.6),.03,1.2),A
     def shade(s,im,poly,c,blur):
         g=s.g; x,y=poly.min(0)-6,poly.max(0)+6; x0,y0,x1,y1=[int(v) for v in(max(x[0],0),max(x[1],0),min(y[0],480),min(y[1],384))]
         if x1-x0<5 or y1-y0<5: return
@@ -98,18 +103,20 @@ class Mix:
             n=1+int(g.random()<.3)+int(g.random()<.15); real=g.random()<.6; k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum'],p=[.34,.2,.14,.06,.1,.05,.07,.04]) if real else g.choice(['deer','boar','rest'],p=[.5,.25,.25])
             if real and k not in s.r.cb: k='deer'
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
+            if s.S3 and g.random()<.55: k=str(g.choice(list(P3),p=np.array(list(P3.values()))/sum(P3.values()))); I=[('s',k,None) for _ in range(n)]
         if g.random()<.45: I+=[('m','human',s.r.man[g.integers(len(s.r.man))]) if g.random()<.6 and s.r.man else ('p',None,s.per[g.integers(len(s.per))]) for _ in range(1+int(g.random()<.4))]
         for w,k,q in I:
-            t=TALL[k] if w in 'rm' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ro' and g.random()<.5 else g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z   # half of them far away: the light has to come early
+            t=TALL[k] if w in 'rm' else SIZE3[k] if w=='s' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ros' and g.random()<(.35 if w=='s' else .5) else g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z   # half of them far away: the light has to come early
             if w in 'rm':
                 if px>4*q[3]: px=q[3]*g.uniform(1.2,4)
                 H_,A=q[1],q[2]; A=cv2.resize(A,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(0,1); H_=cv2.resize(H_,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(.05,1.2); z=F*np.mean(t)/px
+            elif w=='s': H_,A=s.solid(k)
             else: H_,A=heat(s.M[q],s.G[q],g),s.M[q]/255.
             if px<5: continue
             if w in 'mp' and g.random()<.35:
                 n=H_.shape[0]; c=int(n*g.uniform(.35,.7)); H_,A=(H_[c:],A[c:]) if g.random()<.7 else (H_[:c],A[:c]); px=px*H_.shape[0]/n
             b=paste(im,H_,A,g.uniform(5,475),ground(z,tilt)+g.normal(0,3),px,max(base*g.uniform(.7,1.3),24 if px<16 else 9),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
-            if b is not None and w in 'ro' and b[3]-b[1]>=4: L.append(b)
+            if b is not None and w in 'ros' and b[3]-b[1]>=4: L.append(b)
         if g.random()<.5: s.stripe(im)
         if g.random()<.35: s.stripe(im)
         if g.random()<.4: s.under(im)
@@ -135,6 +142,15 @@ class Mix:
         if g.random()<.5: im=im[:,::-1].copy(); O=[[480-q[2],q[1],480-q[0],q[3]] for q in O]
         return im*g.uniform(.6,1.2),O
     def new(s):
+        """a teaching picture in which every animal can really be seen"""
+        for _ in range(8):
+            x,L=s.make(); p=x[:,:,2].astype(np.float32); ok=True
+            for b in L:
+                x0,y0,x1,y1=[int(v) for v in b]; w,h=max((x1-x0)//2,4),max((y1-y0)//2,4); o=p[max(y0-h,0):y1+h,max(x0-w,0):x1+w]; i=p[max(y0,0):y1+1,max(x0,0):x1+1]
+                if i.size<9 or abs(np.percentile(i,90)-np.median(o))<max(5.,.9*float(np.std(o-cv2.blur(o,(3,3))))*2): ok=False; break
+            if ok: return x,L
+        return x,L
+    def make(s):
         g=s.g; r=g.random()
         if r<.42: im,L=s.road()
         elif r<.73: im,L=s.nz()
@@ -144,5 +160,10 @@ class Mix:
         else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))
-        if g.random()<.12: im=im.mean()+(im-im.mean())*g.uniform(.3,.7)
+        if g.random()<.35:                              # pale: fog, rain, a lens that is not clean, or a camera that spreads its greys differently
+            m=float(np.median(im)); q=float(np.exp(g.uniform(np.log(.12),np.log(.8)))); im=g.uniform(40,170)+(im-m)*q
+            if L: d=min(float(np.percentile(im[int(b[1]):int(b[3])+1,int(b[0]):int(b[2])+1],95)-np.percentile(im[int(b[1]):int(b[3])+1,int(b[0]):int(b[2])+1],8)) for b in L); im=im if d>12 else np.median(im)+(im-np.median(im))*12/max(d,1.2)
+            im=im+cv2.resize(g.normal(0,g.uniform(0,2.2),(384,1)).astype(np.float32),(480,384),interpolation=cv2.INTER_NEAREST)+g.normal(0,g.uniform(.3,2.),im.shape)
+        if g.random()<.12:                              # the car turns: everything is smeared sideways
+            n=int(g.integers(3,12)); k=np.zeros((n,n),np.float32); cv2.line(k,(0,n//2),(n-1,n//2+int(g.integers(-1,2))),1.,1); im=cv2.filter2D(im.astype(np.float32),-1,k/k.sum())
         return three(np.clip(im,0,255).astype(np.uint8)),L

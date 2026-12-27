@@ -1,5 +1,5 @@
 """the lesson on the laptop: fetches the teaching material from our GitHub, teaches, saves in out/. Closing the window is fine: the next start goes on"""
-import os,sys,time,shutil,json,hashlib,subprocess,urllib.request as U; H=os.path.dirname(os.path.abspath(__file__)); B=os.environ.get('NC_HOME',H); RES=os.environ.get('RES',B+'/results'); OUT,INP=B+'/out',B+'/in'; ALL=int(os.environ.get('ALL','6000')); MIN=os.environ.get('MIN2','40')
+import os,sys,time,shutil,json,hashlib,subprocess,urllib.request as U; H=os.path.dirname(os.path.abspath(__file__)); B=os.environ.get('NC_HOME',H); RES=os.environ.get('RES',B+'/results'); OUT,INP=B+'/out',B+'/in'; ALL=int(os.environ.get('ALL','9000')); MIN=os.environ.get('MIN2','40')
 def say(*a): print(*a,flush=True)
 def fetch(L):
     n=sum(q[3] for q in L); done=0

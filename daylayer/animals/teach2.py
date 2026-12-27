@@ -23,7 +23,7 @@ class Lazy:
     def __getitem__(s,k): return cv2.imdecode(s.b[s.i[k]],0)
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
-        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0)); m.hard=r.pick(sort['hard'])
+        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0),dict(np.load(INP+'/shapes3d.npz')) if os.path.exists(INP+'/shapes3d.npz') else None); m.hard=r.pick(sort['hard'])
         while True:
             X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
             for i in range(BS):
@@ -86,7 +86,7 @@ def main():
     if micro<BS and DEV=='cuda': torch.cuda.set_per_process_memory_fraction(.9)
     torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
     if micro<BS: [q.eval() for q in m.modules() if isinstance(q,torch.nn.BatchNorm2d)]
-    CH=nz('check'); KE=unpack('kept'); print('check pictures',len(CH),'road',len(KE),flush=True)
+    CH,KE=(nz('check'),unpack('kept')) if os.environ.get('CHECK','1')=='1' else ([],[]); print('check pictures',len(CH),'road',len(KE),flush=True)
     if START and not os.path.exists(OUT+'/clean.json'): sift(m)
     crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
     for p in ema.parameters(): p.requires_grad_(False)
@@ -115,5 +115,5 @@ def main():
             avg=it if avg is None else .9*avg+.1*it
         if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',flush=True)
         if s%EV==EV-1 or s==T-1:
-            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); check(ema,CH,KE)
+            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); os.environ.get('CHECK','1')=='1' and check(ema,CH,KE)
 if __name__=='__main__': main()

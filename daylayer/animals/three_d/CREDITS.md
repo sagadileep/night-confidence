@@ -1,0 +1,334 @@
+# 3D animals used for the teaching pictures
+
+From [Objaverse](https://objaverse.allenai.org/). Each model belongs to its maker; licence as given there. We turned them and made heat-like pictures of them.
+
+- Deer by aeonfitzgerald, CC BY 4.0, https://sketchfab.com/3d-models/01f33919650c421e91666908db8c421e
+- Renifer by evannaraspberry, CC BY 4.0, https://sketchfab.com/3d-models/0a00744980b94b97b573e05d646d31b8
+- reindeer by akarii, CC BY 4.0, https://sketchfab.com/3d-models/12a8e9f12304431889485112123c5ce2
+- Little Buck 2.0 by TheCaitasaurus, CC BY 4.0, https://sketchfab.com/3d-models/339b8902625e4f458882aeb764ecfb0c
+- Deer. or "Horse" if you are Hong Kong police by MaximilianY., CC BY 4.0, https://sketchfab.com/3d-models/43431f19525f4d6984522b285977c48f
+- Deer#01 by Ziro.com, CC BY 4.0, https://sketchfab.com/3d-models/5c48284fd1724fda94d71657a677ef6c
+- Deer by Huargenn, CC BY 4.0, https://sketchfab.com/3d-models/5d6c6d1918b64f75b76f321e8bc7a0ee
+- freeze deer by NovemberHorse, CC BY 4.0, https://sketchfab.com/3d-models/64998ee900d641d2b5096caaa5cdf006
+- origami_deer by 195970, CC BY 4.0, https://sketchfab.com/3d-models/64eaba9e990640c1ab63894bece30376
+- Deer by tuyopon, CC BY 4.0, https://sketchfab.com/3d-models/699da984a54c4bb7be431f11388e2048
+- Walk Deer by Eseyeyo, CC BY 4.0, https://sketchfab.com/3d-models/7d988ce63dae499297bc2c46007240f0
+- Low-poly Moose by Zafflex, CC BY 4.0, https://sketchfab.com/3d-models/9ba6aeef039f458eb998cbdd672b3952
+- Stag by Woodbear, CC BY 4.0, https://sketchfab.com/3d-models/a2ad7a6716cb4cccbdcb17977c9702d9
+- Huou by datnguyen3Dart, CC BY 4.0, https://sketchfab.com/3d-models/b4ce5dbdc0da4c72a6d00c06ec8db662
+- Play Station 2 - Kingdom Hearts - Bambi by badanon1, CC BY 4.0, https://sketchfab.com/3d-models/ca0e357931da46bcb19eb9401924876b
+- Deer by sinork123, CC BY 4.0, https://sketchfab.com/3d-models/ff5d94e3b3634ec5b7e8689106968bec
+- deer by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/0523afd3e60c42119a726fc6c52eedbc
+- 01 by datnguyen3Dart, CC BY 4.0, https://sketchfab.com/3d-models/0c4567b1f9a649e7bd268b11f48c116b
+- 3December 8: Reindeer by Alejandro Guzmán, CC BY 4.0, https://sketchfab.com/3d-models/0e92e5abf0f34444922783a90472073f
+- Ciervo low poly by JuanSimon, CC BY 4.0, https://sketchfab.com/3d-models/188cf7457f4646a790b1d3985450534a
+- Reindeer semi-Cartoon Model by Irunnisaa, CC BY 4.0, https://sketchfab.com/3d-models/2804957af87549f9b7050969a86c4ea8
+- Little Buck by TheCaitasaurus, CC BY 4.0, https://sketchfab.com/3d-models/2c30322d4a7445809f4bd88a31da5c15
+- Justine De Ruyck Adaptive Original by jod8801, CC BY 4.0, https://sketchfab.com/3d-models/307c5e4477254322995fd5b9d00bca53
+- Deer by DaphneeEmond.P, CC BY 4.0, https://sketchfab.com/3d-models/34179f58570045feab328b17d0173a4e
+- Deer Animation by DarryleH, CC BY 4.0, https://sketchfab.com/3d-models/347e5d4fbee14e53811c5df2221be8d0
+- Justine De Ruyck Adaptive Final by jod8801, CC BY 4.0, https://sketchfab.com/3d-models/3889bf1e6f744be7857d35ca8767a628
+- Buck Deer by IForgetHowToRead, CC BY 4.0, https://sketchfab.com/3d-models/43c8c807b35d46978658c564d876b0a2
+- DEER by lisa_shcheglova, CC BY 4.0, https://sketchfab.com/3d-models/4579cb8f24e44956b5d8682c509b4b13
+- Deer Low Poly by quang.sjlk, CC BY 4.0, https://sketchfab.com/3d-models/47715b087a24415b8d88fb7680031cf7
+- deer by konstaintin, CC BY 4.0, https://sketchfab.com/3d-models/555cb2de36f54e80a588ddd461dab91b
+- MYTHICAL DEER by Fred Drabble, CC BY 4.0, https://sketchfab.com/3d-models/578a8e3039834842989a1de9b893356a
+- Bucks Stag (LowPoly) (3D Printable) by blackleo077, CC BY 4.0, https://sketchfab.com/3d-models/58b14729159f4845abad5c735255eb93
+- Stag by Kev, CC BY 4.0, https://sketchfab.com/3d-models/5a113f8624ed4404b5f7da708afed7e0
+- low-poly model of a Deer from the "Taiga" set by 616, CC BY 4.0, https://sketchfab.com/3d-models/5fd5dd9fe5854161aba5c65d8866b039
+- Mm Project by a855526, CC BY 4.0, https://sketchfab.com/3d-models/651fdbf468124dcb93f98541d6c12706
+- DEAR 3D by MUSAB ANSARI, CC BY 4.0, https://sketchfab.com/3d-models/66ee5c5053e44d70a21e3b48de0e4db8
+- Origami Deer by Evil_Katz, CC BY 4.0, https://sketchfab.com/3d-models/6b43e64a3353476eb3a96286eb0e00ca
+- Deer-ver1 by Pixel, CC BY 4.0, https://sketchfab.com/3d-models/7642cc93fcb24c398af98476f5f0ae83
+- Animation Set Deer by rickeyponder51, CC BY 4.0, https://sketchfab.com/3d-models/7981e8bb46a841389563e257f1234d7f
+- low-poly model of a Moose from the "Taiga" set by 616, CC BY 4.0, https://sketchfab.com/3d-models/8084f30382034d3099b7b3de82fed120
+- Ren by alban, CC BY 4.0, https://sketchfab.com/3d-models/8231a91d0a1f41c88b045fe39d2bb7bc
+- wooden deer by mingizz0011, CC BY 4.0, https://sketchfab.com/3d-models/8d572c96435d4b26b2ca83aec07196a9
+- Moose animation by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/933b7b4256bd4a10a44343419bbae2f2
+- Low Poly Deer by packer, CC BY 4.0, https://sketchfab.com/3d-models/989d796409514627807378b1feccbac1
+- Deer - Carved Wood Statue by cjmitchell, CC BY 4.0, https://sketchfab.com/3d-models/99be78357eee48069420ee38af0eb5a7
+- Stag in Tilt Brush by juliusprod, CC BY 4.0, https://sketchfab.com/3d-models/99f1090a85b045efaac70ff3301b608f
+- Elk by Joanna Wiencek, CC BY 4.0, https://sketchfab.com/3d-models/9fdefa464e9044dca5fb5ce5d2aad4dd
+- HUOU by datnguyen3Dart, CC BY 4.0, https://sketchfab.com/3d-models/a3cc4c845ea44e21873e6d5345a8d531
+- Deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/a6ba4ee83fa84d11929a1135b8aaa4bd
+- Low Poly lazy deer by fasih.lisan, CC BY 4.0, https://sketchfab.com/3d-models/a71c7c8529f246b3a3a5fbc76c33fed2
+- deer - 3D printing by ronnie_yonk, CC BY 4.0, https://sketchfab.com/3d-models/ab60b69424b242bdaf63b0857415ec09
+- Low Poly Deer by nythr, CC BY 4.0, https://sketchfab.com/3d-models/b1b64047a2d94ed68864e0f6e9bf5ca0
+- Deer by Filipp, CC BY 4.0, https://sketchfab.com/3d-models/b29ea5232367477a8973e2d35d39f497
+- Deer by Bailief, CC BY 4.0, https://sketchfab.com/3d-models/b90b65af758d4c159cb9f37fee9c0f14
+- deer by Fon.Phimonphat, CC BY 4.0, https://sketchfab.com/3d-models/beb46ddb580f466ba1171317596e3133
+- moose by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/c22a351375084f79a47ecec4b3d78ba7
+- Deer-ver2 by Pixel, CC BY 4.0, https://sketchfab.com/3d-models/c3d8781a43d344bb9d1d110eb9d2ad47
+- jelonek by lunea, CC BY 4.0, https://sketchfab.com/3d-models/c7088245fe4e49a6b3a3bbe01c479b2d
+- Deer [Low-Poly] by Marcel, CC BY 4.0, https://sketchfab.com/3d-models/e2f1c33deff644488e436601fae278c0
+- Low poly deer by MrEliptik, CC BY 4.0, https://sketchfab.com/3d-models/e43c904708844579896bcb31f4416726
+- Deer by Thunk3D scanner, CC BY 4.0, https://sketchfab.com/3d-models/e5059e2c895747b084a0473520bc5bba
+- Deer Sculpture by Miaolailai, CC BY 4.0, https://sketchfab.com/3d-models/e97f99c0216a4cae9a8b11d044d2694a
+- Deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/f524bd3f08e44a4299e0f42ced91c6c7
+- Elk/Moose 3D scanned toy by OpenScan, CC BY 4.0, https://sketchfab.com/3d-models/f5fd2475def347a58089a52bbc0ffb33
+- George V 2016- Renne Anime Export by CrystalGroup, CC BY 4.0, https://sketchfab.com/3d-models/f93f44c0599b4304adf7dd1a233d9097
+- Deer Final by PlazaS, CC BY 4.0, https://sketchfab.com/3d-models/ff1ad74c1f6b4381b1897434a3f91a23
+- Ciervo by jose.caamano, CC BY 4.0, https://sketchfab.com/3d-models/081acacca0584db9a74befa5b9d0d407
+- dik dik by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/0ecac20b76804dbcbc7f155c7a41774a
+- doe by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/18f3e9d66b2047b59af80d9ee90fd036
+- Macrauchenia by budiastuti1271, CC BY 4.0, https://sketchfab.com/3d-models/296a53dcaca64681819a43b8a7ff7db9
+- Mule deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/381ebf452fa74d12a2eac1bfa332d5a0
+- Material Deer Walking Cycle by Chloe Kim, CC BY 4.0, https://sketchfab.com/3d-models/3ae0b4e6a75a41d38a2adf8db048a703
+- Female Deer Sculpt by Etruscis, CC BY 4.0, https://sketchfab.com/3d-models/3b92e52edcad4873af627f3d6a59de98
+- fawn by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/46c409b05ab34711b484d5cbad2dcb33
+- Deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/4a8cfff678454a60af839590606c69cf
+- Cervo by lorena., CC BY 4.0, https://sketchfab.com/3d-models/53b9e73599a74eb292c86ef1a219229f
+- Deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/83bfd9d4899e49448d4f5f8c286444f9
+- Paula the Antelope by Diana Varro, CC BY 4.0, https://sketchfab.com/3d-models/a08d208d9ad74d41b35efe309c61aefd
+- Stylized lowpoly dear by Absence, CC BY 4.0, https://sketchfab.com/3d-models/a87e3b0306774d65b1c64c3d699fc5c2
+- pronghorn by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/b4a2cb799fbf43d68b9870f6f97f7a06
+- Lowpoly Addax by Ailusoive, CC BY 4.0, https://sketchfab.com/3d-models/b9ca1dbd956b4dbf9997c00852b40ef9
+- Deer-ver3 by Pixel, CC BY 4.0, https://sketchfab.com/3d-models/cad14c16803e4bd39f3204aa94b9639a
+- Deer by MOHMAX1, CC BY 4.0, https://sketchfab.com/3d-models/ce3382f53a27486b96d9ac5ba2b14d55
+- Happy Deer by besfortk1, CC BY 4.0, https://sketchfab.com/3d-models/3e8b854c8b144272890265e32699f19b
+- Pronghorn Final by kilianmcmann, CC BY 4.0, https://sketchfab.com/3d-models/5ccadc20cccd4e38a5a9965da8054a85
+- Mule Deer from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/c8fe4f012fed41e0bb629b8a8d20c316
+- Gazelle by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/4afbf4bd95764e32b8a29168cb2549da
+- cow by Man.Uel.Msc, CC BY 4.0, https://sketchfab.com/3d-models/2beb642c96274e91b843d4eb5954501a
+- Bull by Artbake Graphics, CC BY 4.0, https://sketchfab.com/3d-models/5be2396518564f10bace613add0f1711
+- Leikkilehmä - Toy Cow by Turku Museum Centre - Turun museokeskus, CC BY 4.0, https://sketchfab.com/3d-models/759ec098a2c74d80b92f02eb1e61339a
+- Cow by nandakishor.irnv, CC BY 4.0, https://sketchfab.com/3d-models/14e616e26823472c809a03042a94b990
+- Cow by shakiller, CC BY 4.0, https://sketchfab.com/3d-models/1703672ed68f417698ea017af3066d61
+- Cow NPC - Now free to download by Owlish Media, CC BY 4.0, https://sketchfab.com/3d-models/2ca1db4e890e4b24a68624597e7d2fc8
+- Kalfje by bartmachielsen, CC BY 4.0, https://sketchfab.com/3d-models/3efb27bc2d694cc982bb076cc017c674
+- Bevo longhorn mascot of the University of Texas by Reuben Reyes, CC BY 4.0, https://sketchfab.com/3d-models/45ef4b97649b494992315925009f81ab
+- unreliableobject_20 by ACollectionOfUnreliableObjects, CC BY 4.0, https://sketchfab.com/3d-models/4c08526679324761855bece36a478dd1
+- Cow / Vaca by @fkpresenza, CC BY 4.0, https://sketchfab.com/3d-models/4fe5e63b33074b9892285f452820307a
+- Cow by sinork123, CC BY 4.0, https://sketchfab.com/3d-models/58d15c2d67b147d09bc5e46f0fbcb0b2
+- Big Fat  Bull Rigged Test Frame ( Free ) by Nyilonelycompany, CC BY 4.0, https://sketchfab.com/3d-models/5a6e32e8b8f84f94b514830f67fc96d3
+- TOREIRO by Alexis Ramos, CC BY 4.0, https://sketchfab.com/3d-models/5c32977055dd4ee49b19b179f212a54d
+- Cow2 by shakiller, CC BY 4.0, https://sketchfab.com/3d-models/6f6770b0a9e64d7d9ca99d722a9561f9
+- Low Poly Cow by nfbvmc, CC BY 4.0, https://sketchfab.com/3d-models/73eae40d79dc48bebc4a593ce5bce0ff
+- Vaca 2 by rodrigolaorden, CC BY 4.0, https://sketchfab.com/3d-models/77161168dfb342e59a36436cd4953442
+- Cow by Josué Boisvert, CC BY 4.0, https://sketchfab.com/3d-models/99d333e3b4e4470a8d7d38436489c001
+- Vaca Low Poly by waltervalentim, CC BY 4.0, https://sketchfab.com/3d-models/abcb6181604d405caec3a3e3c8e1dd4f
+- Aggeggio by r3Direct, CC BY 4.0, https://sketchfab.com/3d-models/aedba510bc2c458c99bb6aa7fddf3b83
+- Tutorial12 by jungrok5, CC BY 4.0, https://sketchfab.com/3d-models/c32c07a1cc154da7a70362019d891a24
+- CS6554_Cow by elementmo, CC BY 4.0, https://sketchfab.com/3d-models/ca8e20b9776b4bb3a46cb4685e9fc2f1
+- cow by jmlg10, CC BY 4.0, https://sketchfab.com/3d-models/cfeff228086c4beeb46d3b900ae2f78a
+- Gnarly Clay Bison by Cobblestone_face, CC BY 4.0, https://sketchfab.com/3d-models/d0c428c2e18d4680aaa34d8ebb1cc055
+- EOY Project Organism Final by B127844, CC BY 4.0, https://sketchfab.com/3d-models/f3c4623a34ba414c973d8d07be98cec6
+- Zebu by Lary, CC BY 4.0, https://sketchfab.com/3d-models/905455b40c12417f98569a20206b6577
+- Texan Cowboy Cow Photo Scan by Austin Beaulier, CC BY 4.0, https://sketchfab.com/3d-models/1da305867563444eb1aea189d0ee740a
+- Cow by C.anton, CC BY 4.0, https://sketchfab.com/3d-models/2eac97eb3c6c4675bf9ecc8436f11892
+- Low Poly Bull by Kavinda.Attanayake, CC BY 4.0, https://sketchfab.com/3d-models/685d34bc87a643289d31c0c1e4072029
+- A fuzzy cow! by powersimon, CC BY 4.0, https://sketchfab.com/3d-models/7aa5b4a496de4fdd9d5f3608b3120657
+- Realistic Cows, Cows, Cows by 1024399576, CC BY 4.0, https://sketchfab.com/3d-models/c7edf48644e346b2b277f87df2d6ab22
+- cow by rocket95, CC BY 4.0, https://sketchfab.com/3d-models/dfa314a5b6bb4ec6b3fdbdc2ab59cbad
+- Cow Skin by GSCreations, CC BY 4.0, https://sketchfab.com/3d-models/f79f2bc987f94c9ead02a36844e7c48b
+- Low-poly Longhorn by Zafflex, CC BY 4.0, https://sketchfab.com/3d-models/f8e006b05e2c4fc5ab47db65dc4c70df
+- Cow by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/dc8185e4e21747fb8b394e40d3ec125a
+- Donkey by Alok, CC BY 4.0, https://sketchfab.com/3d-models/049a1db6b9bb498d8d74370be258e0b6
+- Walking Horse by Vaporworks, CC BY 4.0, https://sketchfab.com/3d-models/37edd07985684e18a50e111cd4087824
+- donkey by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/38570bfff3e04df2ac8663276455b958
+- ram by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/6ca0d62287c2439d9b24ba3179aae960
+- Donkey by SleepyPineapple, CC BY 4.0, https://sketchfab.com/3d-models/914dc213ff2f43658f6c858e24c3da0a
+- Wild- Ass by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/54b3933b79a84b608c6e498c072061a9
+- Horse by Graphfun, CC BY 4.0, https://sketchfab.com/3d-models/01d49e77147a4b57ba3f10eccb949803
+- White horse by Meee, CC BY 4.0, https://sketchfab.com/3d-models/1eb75ee3ccab43459accb4a4138915b2
+- Horse by Artbake Graphics, CC BY 4.0, https://sketchfab.com/3d-models/2151e81af03d478f918511ffb1783218
+- EAD_LEONARDO_ABREU by leomachado92, CC BY 4.0, https://sketchfab.com/3d-models/2536e6eb87f94e7195115c551db52e76
+- CAVALO by laurianel, CC BY 4.0, https://sketchfab.com/3d-models/2809ec55e0774a02b457030173debf3c
+- Brown horse by Meee, CC BY 4.0, https://sketchfab.com/3d-models/33182480373c4c12a120b45d2d612155
+- Koń by Robert, CC BY 4.0, https://sketchfab.com/3d-models/36ec2a3c75ed42c3aa673597dec72a1a
+- Basic Chunky Horse Square by Maggie.Jenner-Bennett, CC BY 4.0, https://sketchfab.com/3d-models/46743d3ca1f64dce8faee122bdcd55fb
+- Autodesk Horse Modeling by inesgoncalves, CC BY 4.0, https://sketchfab.com/3d-models/52c9e26b0ad943c7a1d190d4cf3a2903
+- Caballo blender  fbx by deki2134, CC BY 4.0, https://sketchfab.com/3d-models/534540122bb84605bd21edf9338f10d6
+- Horse by sevketkabatas, CC BY 4.0, https://sketchfab.com/3d-models/53a6eb7ccf054aa2a378dd7ec08f88fe
+- Horse Low Poly by pooiloui2, CC BY 4.0, https://sketchfab.com/3d-models/5b1bbcb42f4544c892381acdcb57c0de
+- Paraceratherium by Dr. Keith Chan, CC BY 4.0, https://sketchfab.com/3d-models/66f7b46d429748db81cf07ab22663874
+- Horse Without Saddle by Ayan, CC BY 4.0, https://sketchfab.com/3d-models/6b47d0ab0b1644c3a700cd853308500c
+- Jylky by swittzz, CC BY 4.0, https://sketchfab.com/3d-models/7b3e7c7d0220479fb392a9a02a73ad11
+- Horse by Mateus Schwaab, CC BY 4.0, https://sketchfab.com/3d-models/8015ed2937b6422b9f7092a096c9453b
+- 3DB Horse by mweisburgh, CC BY 4.0, https://sketchfab.com/3d-models/810f897e3d264f7a8daa4e047b40582a
+- CAVALLO horse-basemesh-free-download by s.zoppini, CC BY 4.0, https://sketchfab.com/3d-models/81cd003c9464476bbb6caa756559d8ae
+- Low Poly Horse(Free Download) by ouz209, CC BY 4.0, https://sketchfab.com/3d-models/a938d9527eb14bdfb9efe45073fa9c18
+- Horse by aazkhey, CC BY 4.0, https://sketchfab.com/3d-models/b25366a78f134cc3bab5d990a32bfbc8
+- Untitled by megananda2005, CC BY 4.0, https://sketchfab.com/3d-models/b41057bfd40741e8a844102958a8c6d8
+- Horse Rig by CreativeMachine, CC BY 4.0, https://sketchfab.com/3d-models/bd71883bad9845389ef4ec2801004801
+- Horse02 by Alok, CC BY 4.0, https://sketchfab.com/3d-models/bf1a64c7e3fc48e6a2d8c23277b56434
+- Horse by crisem1994, CC BY 4.0, https://sketchfab.com/3d-models/c66ca5635c2a42178b7dc5c5e547c404
+- Low Poly Horse by Nioma van der Steen, CC BY 4.0, https://sketchfab.com/3d-models/c8778532ab804fc18cae6a0e20feffd3
+- Horse by ridit, CC BY 4.0, https://sketchfab.com/3d-models/c93e5d4f14954e959eafb91ffbe6087d
+- Horse by rikku25, CC BY 4.0, https://sketchfab.com/3d-models/ccd5c179aad548a09e6f7eb0d4142936
+- horse by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/d5b01ea213cd490eaf98d0fb68848306
+- Horse [Medieval Assets] by Hanesto, CC BY 4.0, https://sketchfab.com/3d-models/e1526b1163d84d6bbbf1f23a5f49f676
+- Transparent horse wireframe by AIUM2, CC BY 4.0, https://sketchfab.com/3d-models/f50ece93d4684d77ad930d11c8e17f60
+- 1801005 - Ping Pong by Arty Lobster - Pet Sculptures Made Simple, CC BY 4.0, https://sketchfab.com/3d-models/f753ec2a20c24063ac0b9bccd04329b2
+- Sheep from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/17a53efb74c84681a8a45429b7486fa7
+- 玄哲的羊 Zip (2) by 811108, CC BY 4.0, https://sketchfab.com/3d-models/1c7c1fd10f72468e8551ab33d48f72b0
+- Sheep-ver2 by Pixel, CC BY 4.0, https://sketchfab.com/3d-models/2d0bee1113e942bf97ecb0a3e5cad43a
+- Sheep-ver3 by Pixel, CC BY 4.0, https://sketchfab.com/3d-models/475b2d180e964d2ab8ab55ff1bee2de6
+- Sheep 2 by Artbake Graphics, CC BY 4.0, https://sketchfab.com/3d-models/5e52b176b573484ca31f709ec1c441a5
+- Merinó by humanti, CC BY 4.0, https://sketchfab.com/3d-models/84908d9db2f5493bb288b21f6c8126f2
+- 04_city by julianwa, CC BY 4.0, https://sketchfab.com/3d-models/f096f7e1488d49ea821aff5d7e211374
+- Ram by AlexandriaBrock, CC BY 4.0, https://sketchfab.com/3d-models/5cd508e9465d4c709d064efc772031ad
+- RAM by jks_rnr, CC BY 4.0, https://sketchfab.com/3d-models/a90c581065bc4816b3d1711b1d8b8a2f
+- Low Poly Sheep by The_Cyborg_Lord/Elijah_The_Peacock, CC BY 4.0, https://sketchfab.com/3d-models/20ef523bee784e4a939b4c5f8734edfc
+- Sheep by Froggreen, CC BY 4.0, https://sketchfab.com/3d-models/2bd4697eae874ec581981dd7bb12ae77
+- 504-19-張筑媛-雙面羊 by chhhc, CC BY 4.0, https://sketchfab.com/3d-models/4c4176a3d1b34dd194bd580115ed71a0
+- Sheep 1 by Artbake Graphics, CC BY 4.0, https://sketchfab.com/3d-models/4e1b30d8166f4824b798b76ed74ff387
+- Sheep by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/67abff7459f34afca11e3effab62c761
+- 3d scan of a sheep toy by ChemicalArgtist, CC BY 4.0, https://sketchfab.com/3d-models/8c42ea688b5f45e3885c43bfb82ba1bf
+- Sheep Green by DEV_RUBS, CC BY 4.0, https://sketchfab.com/3d-models/a6773090ec184aacb8239eb0050cd34b
+- Goat 3D Scanned toy by OpenScan, CC BY 4.0, https://sketchfab.com/3d-models/bea3a799cb03498c951bf779e084dc12
+- Goat simulator goat by Octane reboot, CC BY 4.0, https://sketchfab.com/3d-models/9b50fe39df9b4cd89fba0c4717ac267b
+- Goat from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/0ba9866287744c97a585105564416640
+- Goat by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/2624ac2ce2364930ba2d5f70eb7aa1ea
+- goat animation by dinomaster, CC BY 4.0, https://sketchfab.com/3d-models/6efcfd71eb54471da0ddeccc79336d80
+- The Goat From Goat Simulator by BlenderUser, CC BY 4.0, https://sketchfab.com/3d-models/96559e5e447e4873bd862e8207e66dea
+- Goat sim brown goat by Octane reboot, CC BY 4.0, https://sketchfab.com/3d-models/a116571cddad4b0d97062f107ee833c7
+- goat by gashtan, CC BY 4.0, https://sketchfab.com/3d-models/b1fb5b82ab694a8e8316693fa9fb37c4
+- Goat by neutralize, CC BY 4.0, https://sketchfab.com/3d-models/ca85e1fcc3dd4fcfaace02404959a2af
+- Low-poly Goat by Zafflex, CC BY 4.0, https://sketchfab.com/3d-models/e08bb2e734004870b1ed4c21f111a854
+- Goat by sinork123, CC BY 4.0, https://sketchfab.com/3d-models/f78ad5dfb4cf4400a006a46ffe2889f8
+- Animal : Oryx by mehdi_beigi, CC BY 4.0, https://sketchfab.com/3d-models/a6de52aed4a840a28ff95c7d97f79564
+- Sheep from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/e82e5ff7ae9b49d9b8ff09e7067b1ada
+- Model Dog by rebk96, CC BY 4.0, https://sketchfab.com/3d-models/079495b273584867b3767d05aa244bad
+- Low-poly pixel art Antelope by Amara, CC BY 4.0, https://sketchfab.com/3d-models/19df87a3e28747a185ad949cf6f32933
+- Chèvre by flaunay, CC BY 4.0, https://sketchfab.com/3d-models/706ade297ac94bf49fe132ed3784a8a9
+- weekly: Cow by juliekglos, CC BY 4.0, https://sketchfab.com/3d-models/94d10b9747dd4982a98e327b87609624
+- Gompers by vladislav.bagnyuk, CC BY 4.0, https://sketchfab.com/3d-models/af7cd2807d9249efb4304a8d7d4c1b51
+- Bighorn Sheep by Nioma van der Steen, CC BY 4.0, https://sketchfab.com/3d-models/d02aca356cfb4d5b9836b7c4663bd447
+- Ibex by Lary, CC BY 4.0, https://sketchfab.com/3d-models/f7c4914e04404e1e85f1e5215131ad0a
+- piggy (low poly) by DemuriaGT, CC BY 4.0, https://sketchfab.com/3d-models/001f5b9d3b7d4210b0dee5139c664a89
+- Low poly sow by pigttoos, CC BY 4.0, https://sketchfab.com/3d-models/027ac64798274c3297d2fe9b09ac7a09
+- Pig by hendrikReyneke, CC BY 4.0, https://sketchfab.com/3d-models/041ea96fc6ae4839bf9ce16f8ea4ad68
+- Piggy by ROCABO, CC BY 4.0, https://sketchfab.com/3d-models/1ff7542d6b34498f9dcbd1ed44cb2523
+- lowpoly pig by fabiotambone, CC BY 4.0, https://sketchfab.com/3d-models/26ae14bd0d2b4650b4bf878ca85ad06a
+- Lowpoly origami pig by assetfactory, CC BY 4.0, https://sketchfab.com/3d-models/2a74e808c7984b09a13f4daec0ab373d
+- Low poly swine by pigttoos, CC BY 4.0, https://sketchfab.com/3d-models/34f8f2779f7c4b2e82954118583a5fb2
+- lowpoly pig black by fabiotambone, CC BY 4.0, https://sketchfab.com/3d-models/3837b45508f84399820b8bad3d6c2520
+- Colin | The Wolf Among Us by Dreday5365, CC BY 4.0, https://sketchfab.com/3d-models/4bcef2f7b2854659bb9a0514d44436a9
+- ブタ by megaudon, CC BY 4.0, https://sketchfab.com/3d-models/61c36cd1799b43499b33d28496fd0143
+- Pig by BojanBabic, CC BY 4.0, https://sketchfab.com/3d-models/6d78fe9cec03483ba6d3e4ff30dc6265
+- Low-Poly Pig by Grant_Johnson, CC BY 4.0, https://sketchfab.com/3d-models/6eac0832d89d4628b8309f4796803561
+- Pig by Nicole Harris, CC BY 4.0, https://sketchfab.com/3d-models/83358848ab0b4b7c8cbbe9d6b0860468
+- Pig by AnyRPG, CC BY 4.0, https://sketchfab.com/3d-models/8f8ebd43fbd6423eb4e1042a7d53b91e
+- The pig by hackerman_den, CC BY 4.0, https://sketchfab.com/3d-models/9a191b9a479a4ef9b9ef4794d19b6035
+- LLL pig by TakeThisL, CC BY 4.0, https://sketchfab.com/3d-models/cc31edc74a7949d7b3d35a092cf5ea09
+- Lion by omkar.jawake, CC BY 4.0, https://sketchfab.com/3d-models/158970a7d7a044588235c2e73793fe41
+- Il cane by maestrapalma, CC BY 4.0, https://sketchfab.com/3d-models/1a11f7daa5c746cba6957c1897ec1442
+- GD53_Ion Rodriguez_MOD2 by IonRodriguez, CC BY 4.0, https://sketchfab.com/3d-models/211ab520b68640a883ed9e2829f9b49f
+- Mastiff by 69.ash.lucas.69, CC BY 4.0, https://sketchfab.com/3d-models/422d16255d984803848e489f3782cacb
+- Bulldog Puppy by FainoDS, CC BY 4.0, https://sketchfab.com/3d-models/7081c9c27df244bf84774361888f58a2
+- Dead frontier dog zombie by themultiplayer1, CC BY 4.0, https://sketchfab.com/3d-models/0836fce981954665bf69374053e76713
+- Dog-3D- Model-218674ce by royalrebel2016, CC BY 4.0, https://sketchfab.com/3d-models/0964ad0c8f09472f86712a752b98e714
+- dog walk by 周芸儀, CC BY 4.0, https://sketchfab.com/3d-models/0972e51c873e4956a5da30e7668cd5d5
+- Low Australian Shepherd by Luckypon, CC BY 4.0, https://sketchfab.com/3d-models/166469433a8948c386d127c6cf374513
+- Doge by Kitsuneko, CC BY 4.0, https://sketchfab.com/3d-models/2beaf073b9de4d499d24f799865a59d0
+- Puppy X by raferty-d16, CC BY 4.0, https://sketchfab.com/3d-models/2e0d2a9821df44ada9a2a3fb6aa40ea1
+- wolf by Роман, CC BY 4.0, https://sketchfab.com/3d-models/32ab53cfe10e422d933755f9fe32f88d
+- Bull Terrier by Niters, CC BY 4.0, https://sketchfab.com/3d-models/33ce7928b38e4e55a865b0fcfa6a7558
+- 32310 by 950034, CC BY 4.0, https://sketchfab.com/3d-models/3cdb7952ed1d40d0a68cbc364cd175d9
+- Mm Project by a955087, CC BY 4.0, https://sketchfab.com/3d-models/412544b36a81481c879b0420c513da6c
+- Akita by Fazikku, CC BY 4.0, https://sketchfab.com/3d-models/5577e0c007b34ce88d04e2fdab684524
+- Enhanced Yeen by Duhyeen, CC BY 4.0, https://sketchfab.com/3d-models/57698b6adc504efb81478e1627f0a2cf
+- Mm Project by a955122, CC BY 4.0, https://sketchfab.com/3d-models/5906b11989484691917e9262b4225db5
+- Dog Low Poly Base by Polyel, CC BY 4.0, https://sketchfab.com/3d-models/5d033c4a978c4efa8575e3012bc40c11
+- Husky - modelling practice by Michał, CC BY 4.0, https://sketchfab.com/3d-models/716a867e38c94d9dad278c1befe1aaeb
+- Doge by Epic_Jaguara, CC BY 4.0, https://sketchfab.com/3d-models/734c7a8da4c44094aa3a2482ff3d8a84
+- Lion lowpoly by Filip, CC BY 4.0, https://sketchfab.com/3d-models/7c29f75f055349e492c60e4600496437
+- 狗狗走路 by HonDaMcd, CC BY 4.0, https://sketchfab.com/3d-models/7d6d8c6b5a4a4377823ef1b837848177
+- Simple Dog in 10 mins by Toby.The.Wild.Man, CC BY 4.0, https://sketchfab.com/3d-models/84aa0fda52b54a658e610e12ad989a6d
+- Dog V1 L2 Model by SD Designer, CC BY 4.0, https://sketchfab.com/3d-models/85229c525ded401ca3a1456e1f238758
+- Speckles by alessandrah1000, CC BY 4.0, https://sketchfab.com/3d-models/ab564bc564ed401e9b0f6dc95072e2b3
+- Minnie LOW by Lara.Rollo, CC BY 4.0, https://sketchfab.com/3d-models/aebf93e711ea440688db27f3042fafaa
+- dog01 by initialdm, CC BY 4.0, https://sketchfab.com/3d-models/c67d1a28ed8f4069916d9f6d999590f9
+- jp644 by jp644, CC BY 4.0, https://sketchfab.com/3d-models/f2bd49e39a864c889c5d6836ae8610b1
+- Jaguar from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/5a649462ebef4028b6fee2656aa406d7
+- Dog by Andy Andy, CC BY 4.0, https://sketchfab.com/3d-models/10f72adc3c5f4e6db3322963d73e14ee
+- Blue Heeler - Australian Cattle Dog by DavidA3D, CC BY 4.0, https://sketchfab.com/3d-models/17c6a24dfab7436e927bffd1738b4081
+- Low Poly Dog(Free Download) by ouz209, CC BY 4.0, https://sketchfab.com/3d-models/1a8537532c34412182652cbd392d9d0a
+- alaskan malamute!! by natashakrawczuk, CC BY 4.0, https://sketchfab.com/3d-models/1cab4b56966a4b49bd2f3c6f32e5021a
+- Mm Project by a950020, CC BY 4.0, https://sketchfab.com/3d-models/84093c9ff75b4fe48a79b3fad099fdb0
+- Nina by benmahu, CC BY 4.0, https://sketchfab.com/3d-models/85fef97e48774694b74f621ac75b6711
+- Riley by 3D Resource, CC BY 4.0, https://sketchfab.com/3d-models/8aedf051c5714409a1171ceed6543644
+- Perro Lowpoly - lowpoly dog by Harold.Llanos, CC BY 4.0, https://sketchfab.com/3d-models/a5e68d1f73d74a0f959150be8d0ca31c
+- animal by a950074, CC BY 4.0, https://sketchfab.com/3d-models/a6cac3d2379b4b96940c522eba569aca
+- Hell Hound by LisbetBrioso, CC BY 4.0, https://sketchfab.com/3d-models/110ba0ff4c8c414988c454749e52f3be
+- Low-poly Arcticfox by Zafflex, CC BY 4.0, https://sketchfab.com/3d-models/12bbcaa59be246f0bf9d94a3f9dc869a
+- Акамару by Наруто, CC BY 4.0, https://sketchfab.com/3d-models/1bdb934dcf7943bcad6cea9a687d8af2
+- Wolves by neutralize, CC BY 4.0, https://sketchfab.com/3d-models/1c94748821704dd09de0bf973f5abb5d
+- Italian White Wolf by SDPM Esare, CC BY 4.0, https://sketchfab.com/3d-models/1de9441cb0744c0d8459ce957b8d0a57
+- Ocelot from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/222a5ea42903439aaaa344da26e7f9ec
+- Coyote from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/236675a2aff5435780e4429ab4300a16
+- Wolf Lowpoly by Mirandanimator, CC BY 4.0, https://sketchfab.com/3d-models/24bae7f3e42642ceb3f08a78085d1288
+- Loup by alexandre.ltrgn, CC BY 4.0, https://sketchfab.com/3d-models/3af6d9d8a5e648939298a9c8cdbc0bc4
+- Doggo by Purely Upset, CC BY 4.0, https://sketchfab.com/3d-models/4e9a40bb13074339b2b1baea925136a4
+- low-poly model of a Wolf from the "Taiga" set by 616, CC BY 4.0, https://sketchfab.com/3d-models/4fdc6821397142fbbc5dbacaa2fd4051
+- Cougar from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/535e4ca30101418f8398a2bf35ed6346
+- Grey Wolf (Rigged and Animated) by rhcreations, CC BY 4.0, https://sketchfab.com/3d-models/56de4df672654ed599777d2980bf0f53
+- Husky Model With Redone Topology by alextimo90, CC BY 4.0, https://sketchfab.com/3d-models/5a02716654ed41ccbcfa356c51c4851c
+- Siberian Husky Rigged Model by JohnBear23, CC BY 4.0, https://sketchfab.com/3d-models/5af702fd6cbf4115a3580d29b8bd128b
+- Lobo V1.4 by wendell2509, CC BY 4.0, https://sketchfab.com/3d-models/5d0a63c2e123406b8a88a854745d7768
+- Aleu by donmcdonough, CC BY 4.0, https://sketchfab.com/3d-models/5d401697df2b445e845feba567d19216
+- Bobcat from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/5f7e0d429a9d41e0b6c60ec56715f959
+- wolf by vlad56, CC BY 4.0, https://sketchfab.com/3d-models/6a0ae028c73b4baa84fdc8b1cb64224d
+- Wolf by Tari Buttaccio, CC BY 4.0, https://sketchfab.com/3d-models/6e3e38b674474dc8877a051e7c5794d7
+- fox by victory_mirosya, CC BY 4.0, https://sketchfab.com/3d-models/6ee7ecf9930e48ecae4ee848c92bf56f
+- Wolf | Humility | Dbaadendiziwin by fluffubun, CC BY 4.0, https://sketchfab.com/3d-models/6fb99a87667c4bd0849c641f2fdcbf30
+- Raccoon from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/7537fb9b87f34db991fffd18119d0865
+- Wolf - Low poly by lucalderanb, CC BY 4.0, https://sketchfab.com/3d-models/78aeb85f59224bf3970b0f7a734fb209
+- Wolf sculpture by Paulina, CC BY 4.0, https://sketchfab.com/3d-models/7a16ce66ec734399953087438a0963ae
+- Arabian wildcat from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/7bd76fafb0e04c498fd1a764ae337ee5
+- Day 13 - Arctic Fox by Lilly!, CC BY 4.0, https://sketchfab.com/3d-models/8a65fab5402d473c8fff58ad7d8d7ab4
+- Low Poly Wolf by Anthony Girdler, CC BY 4.0, https://sketchfab.com/3d-models/920dfe5c30254f1ea672688d08c1ccd1
+- Renan Atividade C by Renan.Duarte, CC BY 4.0, https://sketchfab.com/3d-models/98074cb87fb94ba6a487e678b444d2d9
+- Gray Wolf by hamidkhan224, CC BY 4.0, https://sketchfab.com/3d-models/a2832b845e4e4edd9d439342cf4fd590
+- Skinning de animal (lobo branco) by nathanael.nascimento, CC BY 4.0, https://sketchfab.com/3d-models/a2a9d279102c40eaa6e18d8d8e22dc17
+- Wolf by Slavonics Bendeguz, CC BY 4.0, https://sketchfab.com/3d-models/a330f31c57134b8fb59c93a033b6268f
+- Dog for Assignment 2 by Greydon3D, CC BY 4.0, https://sketchfab.com/3d-models/a9e46996a5f845659ea8bf01a76b3920
+- out5 by MaximilianY., CC BY 4.0, https://sketchfab.com/3d-models/ab220f191a88494aac55dc854e51c420
+- volf (free animals) by FrodaJan, CC BY 4.0, https://sketchfab.com/3d-models/b1bd4a382af347d1bc102bf731296331
+- Dingo from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/b1cc93ae04d74cddbea477a27e190fb1
+- Husky Puppy by quietmarin, CC BY 4.0, https://sketchfab.com/3d-models/b2f538bcd6a44b67909f07cb8d0606f5
+- Wolf2 by MaximilianY., CC BY 4.0, https://sketchfab.com/3d-models/b6bedd6209644bacb5941d79cfc4a3ca
+- Lobo No texture by wendell2509, CC BY 4.0, https://sketchfab.com/3d-models/c46b8a42615b4a3ea4e0343ef68b0f23
+- Wolf by Thomas, CC BY 4.0, https://sketchfab.com/3d-models/c89f01b2d4bc4a27981d26ddb9b0e49d
+- Wolf from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/cdaa00b3051e4227981b78d88fe00721
+- Low Poly Wolf by Marcos Roberto, CC BY 4.0, https://sketchfab.com/3d-models/ceac388cb5ed406a9a728c48d6cda71f
+- Low-poly wolf by sinork123, CC BY 4.0, https://sketchfab.com/3d-models/d8c1d7dc47cb40128826157775031dcc
+- Husky - Day 6 #3DInktober2019-Husky by MMKH, CC BY 4.0, https://sketchfab.com/3d-models/ddc43d4a100b4bc18598eb2df839a409
+- Cheetah from Poly by Google by IronEqual, CC BY 4.0, https://sketchfab.com/3d-models/e666d13b9bb445e0814151f5af4d4fe7
+- Silver Fox by jcamilophoto, CC BY 4.0, https://sketchfab.com/3d-models/ee668a20118343cbb7cf26f4ef7054fa
+- Wolf Lowpoly by Mirandanimator, CC BY 4.0, https://sketchfab.com/3d-models/f47fc9da2afd47a38186424be583c0df
+- Low Poly Wolf by Mysticreator, CC BY 4.0, https://sketchfab.com/3d-models/f8ae73f41a6f40259d9d811f525ee745
+- Spooky Cat by PaigeyLeighWolf, CC BY 4.0, https://sketchfab.com/3d-models/1e1c77e3898f43b780fa240175b7183f
+- My Cat Modeled by lilyjoyhanna, CC BY 4.0, https://sketchfab.com/3d-models/28d33c1592e14d8b895d36a1e0dfaa5d
+- 駁二轉到的貓貓 by yn0102, CC BY 4.0, https://sketchfab.com/3d-models/39046b987b664bd7b9e01bf03d188996
+- Cat by leandro estrella, CC BY 4.0, https://sketchfab.com/3d-models/4123853f54a040c6a24ab9ed97f1b841
+- Brighton Museum Brummel by sheepfilms, CC BY 4.0, https://sketchfab.com/3d-models/4459b90d0e87486b96739feb2a40e0ee
+- ATTACK DOGE by Someone, CC BY 4.0, https://sketchfab.com/3d-models/495b31d94bea4d0b811e70e5c98de56a
+- my cat by -Sunny-Lo, CC BY 4.0, https://sketchfab.com/3d-models/4a6230ecf8c64cb2b503123a254124bb
+- DTS4.2_CUINDA_Y1_GUITAR_H03_CAT by ramita.c, CC BY 4.0, https://sketchfab.com/3d-models/5c512a0a5d23490399725b818f3d5aee
+- PC Computer - Garfield 2 Tale of Two Kitties - G by howardlipscomb819, CC BY 4.0, https://sketchfab.com/3d-models/6a0a93cf64ef4cfdb06fef0641286a06
+- Dan Dan Cat by yiuvince, CC BY 4.0, https://sketchfab.com/3d-models/6fd942297dc34b6cb12dca4be2710b80
+- Cat v1.0 by rhcreations, CC BY 4.0, https://sketchfab.com/3d-models/7239efeec7104dc3af46a8842a66aec0
+- Cat by Vr-cvantorium, CC BY 4.0, https://sketchfab.com/3d-models/a503ae2a7bdd43ada7f3bea3ae0a523f
+- Kosmos by ankylosaurus, CC BY 4.0, https://sketchfab.com/3d-models/a83e6be0775c4ed2ae7ee24fd53f49cd
+- Meonk by dongmul, CC BY 4.0, https://sketchfab.com/3d-models/bac002cf45fc4c468d01a976cb04ff6b
+- Lowpoly cat 2 by Danila Dryga, CC BY 4.0, https://sketchfab.com/3d-models/d048f7bd322a491cb270d6312962c2bc
+- Low-poly cat by sinork123, CC BY 4.0, https://sketchfab.com/3d-models/e50773b1d03f49bea7da90f45fa5523b
+- Smoothie-3D upload by Glenn Hofman, CC BY 4.0, https://sketchfab.com/3d-models/fc89fe933afe448084682263a5d0f10e
+- Rabbit by Dakota.Hinkle, CC BY 4.0, https://sketchfab.com/3d-models/073eef14ae3c4d06808498c3ba895e67
+- Bunny by polarqubes, CC BY 4.0, https://sketchfab.com/3d-models/28a183399ea14d5e976b5f80fdf2bbc5
+- Pandora by roxyspring, CC BY 4.0, https://sketchfab.com/3d-models/2fc1abf210b348469d65914c62da19a7
+- Bobo by riddle0104, CC BY 4.0, https://sketchfab.com/3d-models/3bdd6f3dae3f4c5f85643b2a90b5983e
+- Hare by Polifeya, CC BY 4.0, https://sketchfab.com/3d-models/4bb02868441d447187e27a60acfbc896
+- Another Rabbit Turned Into Stone by marvelvsdcvscapcomvssega, CC BY 4.0, https://sketchfab.com/3d-models/51729a7b387b4d81b518d05192da9f21
+- Rabbit toy 3d scan by OpenScan, CC BY 4.0, https://sketchfab.com/3d-models/613da9912a4740a1a4c01e9de6dac0ce
+- Rabbit by sara3dbear, CC BY 4.0, https://sketchfab.com/3d-models/7a49a0485d8e46d09647834d200c33fb
+- Rabbitthai by abgroup6395, CC BY 4.0, https://sketchfab.com/3d-models/7adc38ead24746be844dea0e952b76d4
+- rabbit by Polifeya, CC BY 4.0, https://sketchfab.com/3d-models/87fbad645cf449a6a8158993bec30e50
+- Hare statue by GNSSStylist, CC BY 4.0, https://sketchfab.com/3d-models/9a2e0e42cb814438a949a6f265b9ac2b
+- Bunny by kennedy.adams, CC BY 4.0, https://sketchfab.com/3d-models/b20887a16acf43a2bd102a857d67f1e5
+- Bunny by vivienne0716, CC BY 4.0, https://sketchfab.com/3d-models/c362411a4a744b6bb18ce4ffcf4e7f43
+- Rabbit by Tiko, CC BY 4.0, https://sketchfab.com/3d-models/caba07ca532947858ab66b65879cc105
+- Desktop by a955087, CC BY 4.0, https://sketchfab.com/3d-models/ec467ff629e343d7a0101cf490726cd9
+- Hare by afedoruk, CC BY 4.0, https://sketchfab.com/3d-models/f466a81875ee4d10b0c122d1d9838008

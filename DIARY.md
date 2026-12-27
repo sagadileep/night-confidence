@@ -977,6 +977,25 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 **Learned:** more of the same lesson does not help. After 1,000 steps the values on kept-back places hardly moved, and on the unknown film it got worse. It needs new and different pictures, not more hours. Not in the live program. KAIST false lights were not measured again.
 
+## 27 December 2026: animals, new material
+
+**Why the unknown film went badly:** its deer are pale grey on grey, sharp, with warm legs and faces. Our lessons had mostly small, soft, bright animals. With stronger contrast alone, this morning's model finds 79 instead of 27 of 208 deer.
+
+**New material:** 330 different 3D animals with free licences, turned into 5,598 heat-like pictures from every side, plus pale pictures and camera smear. Real heat films of deer from a car exist, but nobody has published them. Details: [ROUND4.md](daylayer/animals/ROUND4.md).
+
+**Small trial on the processor** (12,800 pictures; the laptop run has 288,000):
+
+| | Before | After the trial |
+|---|---|---|
+| Deer in the unknown film | 15 of 208 | 58 of 208 |
+| Other finds in that film | 2 | 5 |
+| Big animals, kept-back New Zealand places | 88 % | 80 % |
+| Wrong finds on people, cars, empty, per picture | 0.47 | 0.42 |
+
+So it learns the new without the full lesson, but loses a little of the old. Whether the full lesson keeps both must be shown. The film was used to find our weak points, so this is practice, not an exam.
+
+**Next:** the full lesson on the laptop.
+
 ## Next steps
 
 **Now**
