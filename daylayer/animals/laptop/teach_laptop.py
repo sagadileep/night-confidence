@@ -25,6 +25,7 @@ def run(a,**e):
         for l in p.stdout:
             print(l,end='',flush=True); o.write(l); o.flush()
             if l.startswith(('saved','  1.00')): keep()
+            elif ' loss ' in l or 'steps, loss' in l: shutil.copyfile(OUT+'/log.txt',RES+'/log.txt')      # a sign of life every few minutes
     keep()
     if p.wait(): sys.exit(f'STOPPED with an error ({p.returncode}). Write "stopped" to Claude, the reason is saved.')
 if __name__=='__main__':
@@ -40,5 +41,5 @@ if __name__=='__main__':
     if not os.path.exists(OUT+'/round3.done'):
         have=torch.load(a,map_location='cpu',weights_only=False)['step'] if os.path.exists(a) else 0
         if have: gone+=have; os.replace(a,b); open(g,'w').write(str(gone))
-        say(f'Step 2 of 3: teaching, {gone} of {ALL} done'); run([H+'/teach2.py',OUT,OUT+'/data',INP,str(max(ALL-gone,int(os.environ.get('LEAST','500')))),b if os.path.exists(b) else OUT+'/round3a.pt'],LR='6e-4',EV=os.environ.get('EV','500'),MICRO=os.environ.get('MICRO','8'),NW=os.environ.get('NW','1')); open(OUT+'/round3.done','w').write('ok')
+        say(f'Step 2 of 3: teaching, {gone} of {ALL} done'); run([H+'/teach2.py',OUT,OUT+'/data',INP,str(max(ALL-gone,int(os.environ.get('LEAST','500')))),b if os.path.exists(b) else OUT+'/round3a.pt'],CHECK='0',LR='6e-4',EV=os.environ.get('EV','500'),MICRO=os.environ.get('MICRO','8'),NW=os.environ.get('NW','1')); open(OUT+'/round3.done','w').write('ok')
     say('Step 3 of 3: the second look'); run([H+'/second.py',OUT,OUT+'/data',INP,a,MIN],XCPU='1',BUF=os.environ.get('BUF','22000'),NW=os.environ.get('NW','1')); open(OUT+'/all.done','w').write('ok'); keep(); say('\nFINISHED. Write "done" to Claude.')
