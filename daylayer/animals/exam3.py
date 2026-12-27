@@ -9,8 +9,8 @@ def drive(d,DET,add=None,F=None):
     for k in range(d.n):
         th=cv2.imread(d.file('thermal',k),0); b=None
         if add: f=th.astype(np.float32); b=add(k,f); th=np.clip(f,0,255).astype(np.uint8)
-        if F is None: r=d.radar(k); X.append((r,J.step(k,th,{n:DET[n][f'{d.name}/{k}'] for n in DET},r)))
-        a=E.look(th,.05); W.car(d.t[k],d.pose[k]); S=An.step(k,[(s,0,*bb) for s,*bb in a],*X[k],DET['cam'][f'{d.name}/{k}']); o=[]
+        if F is None: r=d.radar(k); X.append((r,J.step(k,th,{n:DET[n][f'{d.name}/{k}'] for n in DET},r),E.look(th,.05)))
+        a=E.look(th,.05) if b is not None else X[k][2]; W.car(d.t[k],d.pose[k]); S=An.step(k,[(s,0,*bb) for s,*bb in a],*X[k][:2],DET['cam'][f'{d.name}/{k}']); o=[]
         for p in S:
             l=L.setdefault(p['id'],Light()); on=l.step(W,np.array(p['X'][:2],float),True)
             if on: o.append((p['id'],float(np.linalg.norm(p['X'])),float(l.T),p['a']['b'] if p['a'] else None))
