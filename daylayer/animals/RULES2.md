@@ -16,3 +16,9 @@ drone deer (ThermalDroneDeer, CC BY), road pictures without animals (DSERT-RoLL 
 - **E (reported, no limit):** ten groups of real dogs filmed from a car (FLIR, mostly by day); false finds on people, vehicles and empty videos at the New Zealand exam places.
 
 **Goes into the live program only if A, B, C and D are all passed.**
+
+## Added at 03:00 the same night, before any exam picture was looked at
+
+On the check places one detector alone was not enough. Two things were added to what is examined, and everything else stays:
+- **A second look.** A small network looks closely at every find, near and with its surroundings. The strength is both together.
+- **It must stand somewhere.** Feet below the horizon, and between 0.25 and 2.6 m tall at that place. This was already a rule in the live program. It counts in B and D. In KAIST we do not know the camera well enough, so there only the horizon counts (line 215 of 512). In A and C it does not count.
