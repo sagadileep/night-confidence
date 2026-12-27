@@ -37,22 +37,22 @@ def ring(im,x,y,r,c,th=5,glow=.8):
         q=np.zeros(((Y1-Y0)//4+1,(X1-X0)//4+1),np.float32); cv2.circle(q,(int((x-X0)*4),int((y-Y0)*4)),int(r*4),1.,max(int(th*.9),3),cv2.LINE_AA,4); q=cv2.GaussianBlur(q,(0,0),5)*1.0*glow; q=cv2.resize(np.clip(q,0,1),(o.shape[1],o.shape[0]))[...,None]; o[:]=np.clip(o+np.float32(c)*q*.75,0,255).astype(np.uint8)
     cv2.circle(im,(int(x*16),int(y*16)),int(r*16),c,int(th),cv2.LINE_AA,4)
 def dot(im,x,y,r,c,th=-1): cv2.circle(im,(int(x*16),int(y*16)),int(r*16),c,th,cv2.LINE_AA,4)
-RAW,VIEW,TH=np.load('/home/claude/reel/raw.npy',mmap_mode='r'),np.load('/home/claude/reel/view.npy',mmap_mode='r'),np.load('/home/claude/reel/th.npy'); N=len(TH); DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+V_={c:{w:np.load(f'/home/claude/reel/{c}_{w}.npy',mmap_mode='r') for w in('raw','view','th')} for c in('rain','dry')}; DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); K0=dict(rain=10,dry=0)
+GRD={'rain':np.clip(255*(np.clip((np.arange(256)-16)/239.,0,1)**1.05)*1.38,0,255).astype(np.uint8),'dry':np.clip(255*(np.clip((np.arange(256)-9)/246.,0,1)**1.0)*1.35,0,255).astype(np.uint8)}
 @functools.lru_cache(8)
-def small(i): return cv2.cvtColor(cv2.resize(VIEW[i],(480,300),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
+def small(c,i): return cv2.cvtColor(cv2.resize(V_[c]['view'][i],(480,300),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
 @functools.lru_cache(8)
-def flow(i): a,b=small(i),small(i+1); return [cv2.GaussianBlur(DIS.calc(p,q,None),(0,0),2.) for p,q in((a,b),(b,a))]
+def flow(c,i): a,b=small(c,i),small(c,i+1); return [cv2.GaussianBlur(DIS.calc(p,q,None),(0,0),2.5) for p,q in((a,b),(b,a))]
 @functools.lru_cache(4)
-def fr(what,i): return np.array(RAW[i]) if what=='raw' else cv2.LUT(np.array(VIEW[i]),GR)
-GR=np.clip(255*(np.clip((np.arange(256)-9)/246.,0,1)**1.02)*1.22,0,255).astype(np.uint8)
-def cut(what,t,x0,y0,w,h,ow,oh):
-    """the picture at time t (in recorded pictures, may lie between two), a part of it, at any size"""
-    t=float(np.clip(t,0,N-1)); i=min(int(t),N-2); f=t-i; u=np.meshgrid(x0+(np.arange(ow,dtype=np.float32)+.5)*w/ow-.5,y0+(np.arange(oh,dtype=np.float32)+.5)*h/oh-.5); u=np.dstack(u).astype(np.float32); inter=cv2.INTER_LINEAR if w/ow<1.6 else cv2.INTER_AREA
+def fr(c,what,i): return np.array(V_[c]['raw'][i]) if what=='raw' else cv2.LUT(np.array(V_[c]['view'][i]),GRD[c])
+def cut(c,what,k,x0,y0,w,h,ow,oh):
+    """clip c at picture number k (may lie between two), a part of it, at any size"""
+    N=len(V_[c]['raw']); t=float(np.clip(k-K0[c],0,N-1)); i=min(int(t),N-2); f=t-i; u=np.dstack(np.meshgrid(x0+(np.arange(ow,dtype=np.float32)+.5)*w/ow-.5,y0+(np.arange(oh,dtype=np.float32)+.5)*h/oh-.5)).astype(np.float32)
     if w/ow>=1.6: big=lambda A,m: cv2.remap(cv2.resize(A,(960,600),interpolation=cv2.INTER_AREA),m/2,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     else: big=lambda A,m: cv2.remap(A,m,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    if f<.03: return big(fr(what,i),u)
-    if f>.97: return big(fr(what,i+1),u)
-    F,G=[cv2.remap(q,u/4,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*4 for q in flow(i)]; return cv2.addWeighted(big(fr(what,i),u-F*f),1-f,big(fr(what,i+1),u-G*(1-f)),f,0)
+    if f<.03: return big(fr(c,what,i),u)
+    if f>.97: return big(fr(c,what,i+1),u)
+    F,G=[cv2.remap(q,u/4,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*4 for q in flow(c,i)]; return cv2.addWeighted(big(fr(c,what,i),u-F*f),1-f,big(fr(c,what,i+1),u-G*(1-f)),f,0)
 def write(name,n,draw,start=0):
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',f'{name}.part.mp4'],stdin=subprocess.PIPE)
     for i in range(n): p.stdin.write(cv2.cvtColor(draw(i/FPS),cv2.COLOR_BGR2RGB).tobytes())
