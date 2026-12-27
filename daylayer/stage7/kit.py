@@ -43,8 +43,14 @@ GRD={'rain':np.clip(255*(np.clip((np.arange(256)-16)/239.,0,1)**1.05)*1.38,0,255
 def small(c,i): return cv2.cvtColor(cv2.resize(V_[c]['view'][i],(480,300),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
 @functools.lru_cache(8)
 def flow(c,i): a,b=small(c,i),small(c,i+1); return [cv2.GaussianBlur(DIS.calc(p,q,None),(0,0),2.5) for p,q in((a,b),(b,a))]
+# the rain picture: calmer sky (lamps shine in the drops on the lens) and less green
+_g=GRD['rain'].astype(np.float32); LR=np.clip(np.dstack([_g*1.27,_g*1.22,_g*1.23]),0,255).astype(np.uint8).reshape(1,256,3)
+_v=np.interp(np.arange(1200),[0,400,540],[.42,.60,1.]); SKY=np.repeat(np.repeat((_v*255).astype(np.uint8)[:,None],1920,1)[...,None],3,2)
 @functools.lru_cache(4)
-def fr(c,what,i): return np.array(V_[c]['raw'][i]) if what=='raw' else cv2.LUT(np.array(V_[c]['view'][i]),GRD[c])
+def fr(c,what,i):
+    if what=='raw': return np.array(V_[c]['raw'][i])
+    if c=='dry': return cv2.LUT(np.array(V_[c]['view'][i]),GRD[c])
+    return cv2.multiply(cv2.LUT(np.array(V_[c]['view'][i]),LR),SKY,scale=1/255)
 def cut(c,what,k,x0,y0,w,h,ow,oh):
     """clip c at picture number k (may lie between two), a part of it, at any size"""
     N=len(V_[c]['raw']); t=float(np.clip(k-K0[c],0,N-1)); i=min(int(t),N-2); f=t-i; u=np.dstack(np.meshgrid(x0+(np.arange(ow,dtype=np.float32)+.5)*w/ow-.5,y0+(np.arange(oh,dtype=np.float32)+.5)*h/oh-.5)).astype(np.float32)

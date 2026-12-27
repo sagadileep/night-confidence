@@ -42,7 +42,7 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 
 ## Stages
 
-**[Watch stage 7 (39 s)](Night_Confidence_Stage_7.mp4)**
+**[Watch stage 7 (38 s)](Night_Confidence_Stage_7.mp4)**
 
 | Stage | What came | |
 |---|---|---|

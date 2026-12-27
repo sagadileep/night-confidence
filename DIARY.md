@@ -951,13 +951,13 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 ## 27 December 2026: stage 7 on film
 
-**Made:** a 39-second film: ten seconds of the system at work, the same ten seconds with every sensor behind them, the numbers, and the light that guides the eyes. The project now counts its [stages](README.md#stages).
+**Made:** a 38-second film: ten seconds of the system at work, the same ten seconds with every sensor behind them, the numbers, and the light that guides the eyes. The project now counts its [stages](README.md#stages).
 
-**Remade the same day with fast drives:** the first version showed a car at about 20 km/h, where anybody could stop. Now it opens at 70 km/h on a dry dark road, then 57 km/h in heavy rain. A person walks beside the road. The light comes at about 60 m, and at that speed we need 42 m to stop. The normal camera never finds the person in this drive.
+**Remade the same day with fast drives:** the first version showed a car at about 20 km/h, where anybody could stop. Now it opens at nearly 70 km/h on a dry dark road, then 58 km/h in heavy rain. A person walks beside the road. The light comes at about 60 m, and at that speed we need 42 m to stop. The normal camera never finds the person in this drive.
 
 **Distances:** the film shows them recalculated afterwards from the car's own movement, checked against the labels (within about 2 m between 60 and 25 m). The live program guessed too near when the person was far away: 43 m shown when it was 61 m. That makes it warn early, but it must get better.
 
-**Real or not:** the drive and all readings are real (DSERT-RoLL), calculated afterwards and smoothed between the recorded pictures. The clear view is shown brighter than in the live program. The person's shape inside the ring comes from the real heat picture and is also shown brighter. The eye movement is simulated.
+**Real or not:** the drive and all readings are real (DSERT-RoLL), calculated afterwards and smoothed between the recorded pictures. The clear view is shown brighter than in the live program. The person's shape inside the ring comes from the real heat picture and is also shown brighter. In the rain drive the sky is shown darker, because street lamps shine in the drops on the lens. The person walks beside the road, about 10 m to the side, and the recorded car did not react to our light: the film shows finding early, not a prevented accident. The eye movement is simulated.
 
 ## Next steps
 
