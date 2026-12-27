@@ -47,13 +47,13 @@ def look2(net,I,D):
 def test(net,CH,KE,D,K,tag):
     net=net.eval(); P,Q=look2(net,[q[0] for q in CH],D),look2(net,[q[0] for q in KE],K); json.dump(dict(D=[[list(map(float,q)) for q in d] for d in D],P=P,K=[[list(map(float,q)) for q in d] for d in K],Q=Q),open(OUT+'/second_check.json','w')); hor=ground(60,0)-12
     for a in (0,.35,.5,.65):
-        f=lambda D,P:[[(q[0]**(1-a)*p**a,*q[1:5]) for q,p in zip(d,r)] for d,r in zip(D,P)]; d_,k_=f(D,P),[[q for q in d if q[4]>hor] for d in f(K,Q)]; s=[(max([d[0] for d in q if T.near(d,b)] or [0]),h) for c_,q in zip(CH,d_) for g,b,h in c_[1] if g in BIG and h>=5]; dr={}
+        f=lambda D,P:[[(q[0]**(1-a)*p**a,*q[1:5]) for q,p in zip(d,r)] for d,r in zip(D,P)]; d_,k_=f(D,P),[[q for q in d if T.stands(q)] for d in f(K,Q)]; s=[(max([d[0] for d in q if T.near(d,b)] or [0]),h) for c_,q in zip(CH,d_) for g,b,h in c_[1] if g in BIG and h>=5]; dr={}
         for k,d in zip(KE,k_): dr.setdefault(k[2],[]).append(d)
         for r in (.85,.9,.93): t=sorted([q[0] for q in s],reverse=True)[int(r*len(s))]-1e-6; w=np.mean([sum(d[0]>t for d in q) for c_,q in zip(CH,d_) if c_[2] in('human','vehicle','false-positive')]); print(f'  {tag} share of second look {a}: to find {r:.2f} (strength {t:.3f}): false road lights {sum(len(steady([[d for d in q if d[0]>t] for q in x],15)) for x in dr.values())}, single ones a picture {np.mean([sum(d[0]>t for d in q) for q in k_]):.3f}, wrong in New Zealand {w:.3f}',flush=True)
     net.train()
 def main():
     torch.manual_seed(3); det=torch.load(DET,map_location='cpu',weights_only=False)['model'].float().eval().to(DEV); CH=T.nz('check'); KE=T.unpack('kept'); D=T.run(det,[q[0] for q in CH]); K=T.run(det,[q[0] for q in KE]); print('check ready',len(CH),len(KE),flush=True)
-    net=Net().to(DEV); ema=copy.deepcopy(net); opt=torch.optim.AdamW(net.parameters(),2e-3,weight_decay=.03); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda'); dl=iter(torch.utils.data.DataLoader(Roads(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=4)); BUF=int(os.environ.get('BUF','60000')); X=torch.zeros(BUF,8,N,N,dtype=torch.half,device='cpu' if DEV=='cpu' else DEV); E=torch.zeros(BUF,2,device=DEV); Y=torch.zeros(BUF,device=DEV); n=0; t0=time.time(); st=0; avg=0; ev=1; seen=[0,0]
+    net=Net().to(DEV); ema=copy.deepcopy(net); opt=torch.optim.AdamW(net.parameters(),2e-3,weight_decay=.05); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda'); dl=iter(torch.utils.data.DataLoader(Roads(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=4)); BUF=int(os.environ.get('BUF','60000')); X=torch.zeros(BUF,8,N,N,dtype=torch.half,device='cpu' if DEV=='cpu' else DEV); E=torch.zeros(BUF,2,device=DEV); Y=torch.zeros(BUF,device=DEV); n=0; t0=time.time(); st=0; avg=0; ev=1; seen=[0,0]
     while True:
         x,bi,bb=next(dl); im=tens(x)
         with torch.no_grad(),torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=det(T.big(x))
@@ -65,7 +65,7 @@ def main():
                 f=torch.tensor([q[1:5] for q in f],dtype=torch.float32); v=iou(f,g).amax(1) if len(g) else torch.zeros(len(f)); cx=(f[:,:2]+f[:,2:])/2; ins=((cx[:,None]>g[None,:,:2]-3)&(cx[:,None]<g[None,:,2:]+3)).all(2).any(1) if len(g) else torch.zeros(len(f),dtype=torch.bool)
                 for u,(q,a) in enumerate(zip(v,ins)):
                     l=1. if q>.4 else 0. if not a and q<.1 else None
-                    if l is not None: b_.append(f[u:u+1]); i_.append(i); y_.append(l)
+                    if l is not None: w=(f[u:u+1,2:]-f[u:u+1,:2]).repeat(1,2); b_+=[f[u:u+1],f[u:u+1]+w*torch.randn(1,4)*.06]; i_+=[i,i]; y_+=[l,l]
         if not b_: continue
         B=torch.cat(b_).to(DEV); 
         with torch.no_grad(): cx_,ex=crops(im,torch.tensor(i_,device=DEV),B)
@@ -73,9 +73,9 @@ def main():
         if m<min(4000,BUF//2): continue
         pos,neg=torch.nonzero(Y[:m]>.5)[:,0],torch.nonzero(Y[:m]<.5)[:,0]
         for _ in range(3):
-            BS=192; j=torch.cat([pos[torch.randint(len(pos),(BS//2,),device=DEV)],neg[torch.randint(len(neg),(BS//2,),device=DEV)]]); a=X[j.to(X.device)].to(DEV).float(); fl=torch.rand(BS,device=DEV)<.5; a=torch.where(fl[:,None,None,None],a.flip(3),a); a=torch.cat([a[:,:6]*(1+.12*torch.randn(BS,1,1,1,device=DEV))+.1*torch.randn(BS,1,1,1,device=DEV),a[:,6:]],1)
+            BS=192; j=torch.cat([pos[torch.randint(len(pos),(BS//2,),device=DEV)],neg[torch.randint(len(neg),(BS//2,),device=DEV)]]); a=X[j.to(X.device)].to(DEV).float(); fl=torch.rand(BS,device=DEV)<.5; a=torch.where(fl[:,None,None,None],a.flip(3),a); a=torch.cat([(a[:,:6]*(1+.15*torch.randn(BS,6,1,1,device=DEV))+.12*torch.randn(BS,6,1,1,device=DEV)+torch.rand(BS,1,1,1,device=DEV)*.12*torch.randn_like(a[:,:6]))*(torch.rand(BS,6,1,1,device=DEV)>.07),a[:,6:]],1); ej=E[j]+.08*torch.randn(BS,2,device=DEV)
             lr=2e-3*min((st+1)/300,1)*(.02+.98*.5*(1+math.cos(math.pi*min(frac,1)))); [g.update(lr=lr) for g in opt.param_groups]
-            with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): o=net(a,E[j]*(1+0.*lr))
+            with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): o=net(a,ej)
             l=nn.functional.binary_cross_entropy_with_logits(o.float(),Y[j]*.95+.02); opt.zero_grad(set_to_none=True); sc.scale(l).backward(); sc.step(opt); sc.update(); st+=1; avg=.99*avg+.01*float(l) if st>1 else float(l); d=.999*(1-math.exp(-st/500))
             with torch.no_grad():
                 for u,v in zip(ema.state_dict().values(),net.state_dict().values()):
