@@ -1,4 +1,49 @@
-# Animals for the light: first try, exam failed (26 December 2026)
+# Animals for the light
+
+**State (27 December 2026):** much better than the first try, but still not good enough. **Not in the live program.**
+
+## Third try, the night of 27 December
+
+**What is new**
+- Taught on a graphics card with real heat videos of animals at night (New Zealand Wildlife Thermal Imaging, whole camera places kept back) and with 160 drives of the DSERT-RoLL set as roads without animals.
+- A second look: a small network looks closely at every find, near and with its surroundings.
+- Evidence over time: every picture counts for or against, and the light comes when enough has been collected.
+
+**Exam** ([RULES3.md](RULES3.md), written before the exam material was looked at, each part run once)
+
+| | needed | reached | |
+|---|---|---|---|
+| 60 animals beside the road, whole live program, nearer than 30 m: gets a light | 90 % | **85 %** (51 of 60) | failed |
+| ... with 1.5 s or more left | 70 % | **77 %** (46 of 60) | passed |
+| False animal lights, ten drives (133 s) and KAIST (839 s) | 1 per 5 min | **2.2 per 5 min** (2 and 5) | failed |
+| Deer filmed from a moving car, Illinois, one picture | 50 % | **13 %** (27 of 208) | failed |
+
+With 60 animals the 85 % is uncertain: it could be anything from 74 to 92 %.
+
+**The most important number is not in the table: the light comes too late on fast roads.** Half of the lights come at 26 m or less. Below 40 km/h 37 of 46 come before our stopping distance, from 40 to 60 km/h 3 of 7, above 60 km/h **0 of 7**.
+
+**What gave false lights:** a worn zebra stripe and a painted arrow (ten drives); hot engine parts of a scooter, a lamp beside the road and the front of a far car (KAIST, first drive). The normal camera or the radar can explain most of them:
+paint lies flat, an animal stands up.
+
+**Why it is not higher**
+- The lesson was cut off. Colab ended the free graphics card after 3000 of 7500 steps of the last round. The detector used here is a mix of the last two rounds, and the second look was finished on a normal processor.
+- Animals far away are only a few points tall in this heat camera (480 x 384).
+
+**Said openly**
+- The second rules ([RULES2.md](RULES2.md)) asked for 90 % in one single picture. On the check places it was clear that this would not be reached, so they count as **not passed**. They were replaced by RULES3 before any exam material was looked at.
+- The animals are real heat pictures, but we set them into the drives. We have no film of an animal in front of our own car.
+- The Polish animals and the Illinois film had been seen once in the first try. The New Zealand exam places were new. Everything has been seen now: the next try needs new exam material.
+- Exam part 4 (single pictures, reported only) was not run, because the exam was already lost.
+
+**A test drive to watch:** [film/Night_Confidence_Deer_Test.mp4](film/Night_Confidence_Deer_Test.mp4). At 69 km/h the light comes at 31 m, and we need about 44 m to stop. That is exactly what has to get better.
+
+**Files:** see3.py, mix.py, teach2.py, second.py (teaching), night.py, now.py, night_colab.ipynb (Colab, GitHub only), evidence.py, animals.py (live), exam3.py, exam3_result.json, models/. live_with_animals.patch, evidence.py, see3.py and animals.py are ready for the live program.
+**Data:** New Zealand Wildlife Thermal Imaging (Cacophony Project, CDLA-Permissive), DSERT-RoLL (CC BY 4.0), FLIR ADAS, COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0).
+KAIST and Illinois only measured, no pictures published.
+
+---
+
+## First try, 26 December
 
 **Where we were:** the live system knows people, bikes and vehicles. On 208 sightings of deer filmed with a heat camera from a moving car (Illinois) our two
 heat programs found **none**. So today a deer gets no light.

@@ -12,14 +12,14 @@ index 6fef156..4c245dd 100644
          a, c = s.lift((b[0] + b[2]) / 2, b[3], 1.), s.lift((b[0] + b[2]) / 2, b[3], 2.); d = c - a
          if d[2] > -.015: return None
 diff --git a/daylayer/live/live.py b/daylayer/live/live.py
-index 916bc42..f05dabd 100644
+index 916bc42..1934674 100644
 --- a/daylayer/live/live.py
 +++ b/daylayer/live/live.py
-@@ -1,20 +1,20 @@
+@@ -1,20 +1,21 @@
  """Night Confidence live: a recorded night drive arrives in real time, 10 pictures a second. The detectors, the joining, the memory and the screen have to keep up.
  usage: python live.py <folder with drives, models>      keys: see KEYS below"""
 -import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; import way as W_AY
-+import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; import way as W_AY, animals as AN
++import sys, os, json, time, threading, glob, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor; import way as W_AY, animals as AN, see3
  from brain import *
  HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)); FAKE = os.environ.get('LIVE_FAKE'); SHOTS = os.environ.get('LIVE_SHOTS')
 -SET = os.path.join(HOME, 'my_settings.json'); my = dict(yellow=5., red=2.5, light=1., clear=True, cue=True, cars=False)
@@ -37,11 +37,25 @@ index 916bc42..f05dabd 100644
 +        if FAKE: s.D = {k: json.load(open(os.path.join(FAKE, k + '.json'))) for k in ('old', 'rain', 'cam')}; q = os.path.join(FAKE, 'animal.json'); s.D['animal'] = json.load(open(q)) if os.path.exists(q) else {}; s.ms = dict(old=20., rain=20., cam=50., animal=15.); s.size = dict(old=(768, 960), rain=(768, 960), cam=(800, 1280), animal=(640, 800)); s.where = 'imitation'; return
          import onnxruntime as rt; s.M, s.ms, s.size = {}, {}, {}; av = rt.get_available_providers(); o = rt.SessionOptions(); o.enable_mem_pattern = False; o.execution_mode = rt.ExecutionMode.ORT_SEQUENTIAL; o.log_severity_level = 3
 -        for n in ('old', 'rain', 'cam'):
++        s.close = rt.InferenceSession(os.path.join(HOME, 'models', 'second.onnx'), providers=['CPUExecutionProvider'])
 +        for n in ('old', 'rain', 'animal', 'cam'):
              f = os.path.join(HOME, 'models', n + '16.onnx')
              if not os.path.exists(f): q = b''.join(open(p, 'rb').read() for p in sorted(glob.glob(f + '.*'))); open(f + '.part', 'wb').write(q); os.replace(f + '.part', f)
              best = None
-@@ -32,8 +32,8 @@ class Eyes:
+@@ -25,6 +26,12 @@ class Eyes:
+                     if best is None or t < best[0]: best = (t, m, (H, W), f'graphics card {p[0][1]["device_id"]}' if p else 'processor')
+                 except Exception as e: print('  not usable:', str(e)[:160], flush=True)
+             t, s.M[n], s.size[n], s.where = best; s.ms[n] = t * 1000; print(f'  {n}: {s.where}, {t * 1000:.0f} ms', flush=True)
++    def second(s, h3, finds, share=.5):
++        """a small network looks closely at every animal find, near and with its surroundings. The strength is both together"""
++        if FAKE: return finds
++        finds = [f for f in finds if f[0] > .05][:40]
++        if not finds: return []
++        p = s.close.run(None, {'images': h3.transpose(2, 0, 1)[None].astype(np.float32) / 255, 'boxes': np.array([f[2:6] for f in finds], np.float32)})[0]; return [[f[0] ** (1 - share) * float(q) ** share, *f[1:]] for f, q in zip(finds, p)]
+     def prepare(s, n, im):
+         H, W = s.size[n]; h, w = im.shape[:2]; r = min(H / h, W / w); nw, nh = round(w * r), round(h * r); dx, dy = (W - nw) / 2, (H - nh) / 2
+         if (nw, nh) != (w, h): im = cv2.resize(im, (nw, nh), interpolation=cv2.INTER_LINEAR)
+@@ -32,13 +39,13 @@ class Eyes:
          if (nh, nw) != (H, W): im = cv2.copyMakeBorder(im, t, H - nh - t, l, W - nw - l, cv2.BORDER_CONSTANT, value=(114, 114, 114))
          return cv2.dnn.blobFromImage(im, 1 / 255., swapRB=True), (r, l, t, w, h)
      def look(s, n, x, g, key):
@@ -52,7 +66,13 @@ index 916bc42..f05dabd 100644
          if not len(m): return []
          y, q = y[:, m], q[m]; k = y[4:].argmax(0); m = np.isin(k, cl); y, q, k = y[:4, m], q[m], k[m]
          if not len(q): return []
-@@ -75,7 +75,7 @@ class Flow:
+         b = np.stack([y[0] - y[2] / 2, y[1] - y[3] / 2, y[2], y[3]], 1); o = b.copy(); o[:, 0] += k * 7680.; O = []
+-        for j in np.array(cv2.dnn.NMSBoxes(o.tolist(), q.tolist(), .02, .7)).reshape(-1)[:300]: x0, y0, bw, bh = b[j]; O.append([float(q[j]), int(k[j]), *[float(np.clip(v, 0, z)) for v, z in (((x0 - l) / r, w), ((y0 - t) / r, h), ((x0 + bw - l) / r, w), ((y0 + bh - t) / r, h))]])
++        for j in np.array(cv2.dnn.NMSBoxes(o.tolist(), q.tolist(), .02, .6 if n == 'animal' else .7)).reshape(-1)[:300]: x0, y0, bw, bh = b[j]; O.append([float(q[j]), int(k[j]), *[float(np.clip(v, 0, z)) for v, z in (((x0 - l) / r, w), ((y0 - t) / r, h), ((x0 + bw - l) / r, w), ((y0 + bh - t) / r, h))]])
+         return O
+ 
+ 
+@@ -75,7 +82,7 @@ class Flow:
  class Run:
      """one drive in real time. Reader: takes each picture when it is due. Thinker: always works on the newest one. If it cannot keep up, pictures are skipped and counted"""
      def __init__(s, d, eyes, every):
@@ -61,28 +81,28 @@ index 916bc42..f05dabd 100644
          s.todo = None; s.vc = threading.Condition(); s.th = [threading.Thread(target=f, daemon=True) for f in (s.reader, s.thinker, s.painter)]; [t.start() for t in s.th]
      def reader(s):
          for k in range(s.d.n):
-@@ -84,13 +84,13 @@ class Run:
+@@ -84,13 +91,13 @@ class Run:
                  time.sleep(.002 if not s.pause else .02); due = s.t0 + s.d.t[k]
              if s.stop: return
              def colour_picture(k=k): q = cv2.imread(s.d.file('rgb', k)); return q, s.eyes.prepare('cam', q) if k % s.every == 0 else None
 -            c = s.pool.submit(colour_picture); R = s.pool.submit(s.d.radar, k); th = cv2.imread(s.d.file('thermal', k), 0); a = s.eyes.prepare('old', cv2.cvtColor(th, cv2.COLOR_GRAY2BGR)); got = now()      # all at once: the heat picture can be searched while the big one is still read
-+            c = s.pool.submit(colour_picture); R = s.pool.submit(s.d.radar, k); th = cv2.imread(s.d.file('thermal', k), 0); t3 = cv2.cvtColor(th, cv2.COLOR_GRAY2BGR); a = s.eyes.prepare('old', t3); an = s.eyes.prepare('animal', t3); got = now()      # all at once: the heat picture can be searched while the big one is still read
++            c = s.pool.submit(colour_picture); R = s.pool.submit(s.d.radar, k); th = cv2.imread(s.d.file('thermal', k), 0); t3 = cv2.cvtColor(th, cv2.COLOR_GRAY2BGR); a = s.eyes.prepare('old', t3); h3 = see3.three(th); an = s.eyes.prepare('animal', h3); got = now()      # all at once: the heat picture can be searched while the big one is still read
              with s.cv:
                  if s.box is not None:
                      s.skip += 1
                      kept = s.box['c'] if k % s.every else None      # the camera picture of the skipped one is not lost
                  else: kept = None
 -                s.box = dict(k=k, due=due, th=th, a=a, c=c, kept=kept, R=R, read=got - due, view=None, flow=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
-+                s.box = dict(k=k, due=due, th=th, a=a, an=an, c=c, kept=kept, R=R, read=got - due, view=None, flow=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
++                s.box = dict(k=k, due=due, th=th, a=a, an=an, h3=h3, c=c, kept=kept, R=R, read=got - due, view=None, flow=None, ready=threading.Event()); g = s.box; s.cv.notify_all()
              with s.vc:
                  if s.todo is not None: s.todo['ready'].set()      # replaced before it was painted: nobody has to wait for it
                  s.todo = g; s.vc.notify_all()
-@@ -117,10 +117,10 @@ class Run:
+@@ -117,10 +124,10 @@ class Run:
              if f is None:
                  if s.end or s.stop: return
                  continue
 -            k = f['k']; key = f'{s.d.name}/{k}'; t0 = now(); old = s.eyes.look('old', *f['a'], key); t1 = now(); rain = s.eyes.look('rain', *f['a'], key); t2 = now()
-+            k = f['k']; key = f'{s.d.name}/{k}'; t0 = now(); old = s.eyes.look('old', *f['a'], key); t1 = now(); rain = s.eyes.look('rain', *f['a'], key); animal = s.eyes.look('animal', *f['an'], key); t2 = now()
++            k = f['k']; key = f'{s.d.name}/{k}'; t0 = now(); old = s.eyes.look('old', *f['a'], key); t1 = now(); rain = s.eyes.look('rain', *f['a'], key); animal = s.eyes.second(f['h3'], s.eyes.look('animal', *f['an'], key)); t2 = now()
              c = f['c'].result()[1] or (f['kept'].result()[1] if f['kept'] else None); f['R'] = f['R'].result()
              if c is not None: cam = s.eyes.look('cam', *c, key)
 -            t3 = now(); x = s.B.step(k, f['th'], dict(old=old, rain=rain, cam=cam), f['R']); p, v = s.V.step(k, x, f['R'], cam, s.d.m['limit']); t4 = now()
@@ -90,7 +110,7 @@ index 916bc42..f05dabd 100644
              f.update(finds=x, people=p, cars=v, speed=s.d.speed(k), ms=dict(wait=(t0 - f['due'] - f['read']) * 1000, read=f['read'] * 1000, thermal=(t2 - t0) * 1000, camera=(t3 - t2) * 1000, join=(t4 - t3) * 1000), looked=c is not None, n=s.seen); s.seen += 1
              with s.cv: s.out = f
      def shift(s, dt): s.t0 += dt
-@@ -198,6 +198,7 @@ class Screen:
+@@ -198,6 +205,7 @@ class Screen:
          """can he get in our way? (way.py) Light only for these, a small quiet mark for everybody else"""
          d = s.d; k = f['k']; W = d.pose[k]; s.way.car(d.t[k], W)
          for p in see:
@@ -98,7 +118,7 @@ index 916bc42..f05dabd 100644
              j = s.J.setdefault(p['id'], W_AY.Judge())
              if getattr(j, 'k', -1) != k: X = np.array(p['X'][:2], float); j.see(d.t[k], (W @ np.array([*X, 0., 1.]))[:2]); j.light = j.step(s.way, X, my['yellow']) and not p['ride'] > f['speed'] + 1; j.k = k
      def sure(s, p, k, close):
-@@ -208,7 +209,7 @@ class Screen:
+@@ -208,7 +216,7 @@ class Screen:
      def cam3(s, X): u, v, z = s.d.proj(np.asarray(X, float), 'c'); return np.array([u, v]) * s.S, z
      def draw(s, f, run, lat):
          d = s.d; im = s.base.copy(); ego = f['speed']; grip = d.m['grip']; ds = ego + ego * ego / 2 / grip; least[0] = ds / ego if ego > 2 else 0.; P = [p for p in f['people'] if p['n'] >= 2]; R = f['R']; dist = lambda p: float(np.linalg.norm(p['X'])); sec = lambda p: dist(p) / max(ego, .5)
@@ -107,7 +127,7 @@ index 916bc42..f05dabd 100644
          for p in see: s.first.setdefault(p['id'], (f['k'], dist(p)))
          f['ready'].wait(.5); m, small = f['view'] if f['view'] else run.W.make(f['c'].result()[0], f['th']); m = m.copy(); bright = 100 * float(m[::8, ::8].mean()) / 255; tags = []; late = main and main['a'] and dist(main) < ds and not main['ride']
          for c in f['cars'] if my['cars'] else ():            # only if the driver wants them (key V)
-@@ -221,13 +222,13 @@ class Screen:
+@@ -221,13 +229,13 @@ class Screen:
              tags.append(((x0 + x1) / 2, y0 - 8, f"{np.linalg.norm(c['X']):.0f} m  {abs(c['v']) * 3.6:.0f} km/h", (235, 205, 150)))
          for p in P:
              if not p['a'] or dist(p) >= 75: continue
@@ -123,7 +143,7 @@ index 916bc42..f05dabd 100644
              else: sd = -1 if p['X'][1] > 0 else 1; DG.append(dict(id=p['id'], sec=sec(p), x=30 if sd < 0 else CW - 30, y=300, r=20, out=sd))
          eye = run.calm; F = f['flow']
          def over(m, t, dt=0.):
-@@ -247,12 +248,12 @@ class Screen:
+@@ -247,12 +255,12 @@ class Screen:
                  lf = main['X'][1] > 0; x = 22 if lf else CW - 22; a = -1 if lf else 1; cv2.polylines(m, [np.int32([[x - a * 10, 270], [x + a * 8, 290], [x - a * 10, 310]])], False, OR, 6, 16); t = f'remembered: {dist(main):.0f} m'; w = width(t, 16, 600) + 14; x = 8 if lf else CW - w - 8; cv2.rectangle(m, (x, 230), (x + w, 256), OR, -1); T(m, x + 7, 249, t, 16, (24, 20, 20), 600)
              [o.update(need=g['need'], quiet=g['quiet'], p=g['p'], a=g['a']) for o, g in zip(DG, G)]; return best
          s.raw, s.over, s.F, s.im, s.t = m.copy(), over, F, im, float(d.t[f['k']]); best = over(m, s.t); gx, gy = eye.xy[0] - CX, eye.xy[1] - CY
@@ -139,7 +159,7 @@ index 916bc42..f05dabd 100644
          c_ = im[y + 30:y + h, LX:LX + PW]
          for r in (20, 40, 60): cv2.ellipse(c_, (ox - LX, oy - y - 30), (int(r * sc), int(r * sc)), 0, 222, 318, LINE, 1, 16); T(im, ox + 4, oy - int(r * sc) - 4, f'{r} m', 12, (130, 130, 130))
          px = (ox + (R['u'] - d.Kt[0, 2]) / d.Kt[0, 0] * R['z'] * sc).astype(int); py = (oy - R['z'] * sc).astype(int); ok = (px > LX + 3) & (px < LX + PW - 3) & (py > y + 32) & (py < oy) & (R['z'] > 1); mv = abs(R['own']) > .5; im[py[ok & ~mv], px[ok & ~mv]] = im[py[ok & ~mv], np.minimum(px[ok & ~mv] + 1, 1599)] = (150, 132, 122)
-@@ -281,23 +282,23 @@ class Screen:
+@@ -281,23 +289,23 @@ class Screen:
          cv2.rectangle(im, (ox - 4, oy), (ox + 4, oy + 18), (225, 225, 225), -1); T(im, RX + 10, y + h - 9, 'arcs: your own yellow and red', 13, G_)
          # right: danger
          y = 372; av = min((c for c in f['cars'] if c['v'] > 2 and abs(c['X'][1]) < 4.5), key=lambda c: c['X'][0], default=None); off = main and main['ride'] > ego + 1; gap = av['X'][0] / max(ego, .5) if av else None

@@ -939,6 +939,16 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 **Next:** real heat pictures of animals at the road, and longer teaching on a graphics card. Details: [daylayer/animals](daylayer/animals/README.md)
 
+## 27 December 2026 (night): animals, taught with real animals, much better but not enough
+
+**Did:** taught the heat camera with real night videos of deer, sheep, dogs and others, and with 160 drives of roads without animals. Added a second, closer look and evidence over time.
+
+**Exam, written before:** 51 of 60 animals beside the road get a light (85 %, needed 90 %). 2.2 false lights in 5 minutes (allowed: 1). Deer filmed from a moving car: 13 % (needed 50 %, first try 1 %). **Failed, so it stays out of the live program.**
+
+**What I learned:** the light comes too late when we drive fast. Half of them come at 26 m or less, and above 60 km/h none of 7 came before our stopping distance. False lights come from paint on the road and from hot engines.
+
+**Next:** finish the lesson that Colab cut off, teach far animals, and use the radar and the normal camera to tell what lies flat or belongs to a vehicle. Then a new exam with new material. Details: [daylayer/animals](daylayer/animals/README.md)
+
 ## Next steps
 
 **Now**
