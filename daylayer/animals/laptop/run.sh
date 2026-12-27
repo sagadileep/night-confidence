@@ -16,4 +16,5 @@ install() {
   touch "$B/ready_v1"
 }
 if [ ! -f "$B/ready_v1" ]; then install 2>&1 | tee "$RES/install_log.txt"; [ -f "$B/ready_v1" ] || { echo; echo 'The installation did not work. Write "stopped" to Claude, the reason is saved.'; exit 1; }; fi
+pkill -9 -f 'teach_laptop[.]py|nightconf/code/(teach2|second)[.]py' 2>/dev/null; sleep 1      # an earlier, frozen run must not be in the way
 cp "$HERE"/*.py "$HERE"/*.json "$B/code/"; cd "$B/code" && exec "$P" -u teach_laptop.py
