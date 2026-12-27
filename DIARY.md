@@ -1018,6 +1018,13 @@ single pictures; radar, normal camera and memory are not in it.
 number of wrong finds. **Not live.**
 **Next:** teach people that are small and pale, from data that allows it, and take this exam again.
 
+## 27 December 2026 (late): the laptop run on animals, and the big run is built
+**The laptop run (9,000 steps, second look 40 minutes):** the deer film from a moving car goes from 27 to **58 of 208**. On the 60 animals set into our drives it
+gives 48 lights instead of 51 (45 instead of 46 with 1.5 s or more), with 1 false light instead of 2. Better on real deer, slightly worse on the big test: **not live**.
+Averaging this version with the one from Colab gives only 29 of 208.
+**The big run:** people that are small, far or pale, in a version for GitHub and a private one with the French pictures, then the animals once more. The rules
+were written before it was started: [RULES.md](daylayer/big_run/RULES.md).
+
 ## Next steps
 
 **Now**

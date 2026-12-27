@@ -3,6 +3,7 @@ import os,sys,json,glob,numpy as np,cv2; sys.path.insert(0,os.path.dirname(os.pa
 BIG={'deer','sheep','dog','goat','wallaby','pig'}; SMALL={'cat','leporidae','rabbit','hare','possum','hedgehog','mustelid','stoat','ferret'}; GOOD=BIG|SMALL; HIDE={'?','unidentified','poor tracking','other','bird','kiwi','rodent','mouse','rat','insect','penguin','duck','black swan','pukeko','north island brown kiwi','little spotted kiwi','lizard','chicken'}
 TALL=dict(deer=(.8,1.5),sheep=(.6,.95),dog=(.35,.75),goat=(.6,.95),wallaby=(.5,.9),cat=(.25,.35),leporidae=(.2,.35),possum=(.25,.35),hedgehog=(.12,.2),human=(1.5,1.9))
 SIZE=dict(horse=(1.3,1.8),cow=(1.1,1.5),sheep=(.6,.95),dog=(.35,.8),bear=(.6,1.1),zebra=(1.,1.5),wild_boar=(.6,1.),collared_peccary=(.5,.9),mouflon=(.7,1.)); DEER=(.8,1.6)
+SOLID,PALE=float(os.environ.get('SOLID','.55')),float(os.environ.get('PALE','.35'))      # how many of the set-in animals are 3D models, how many pictures are pale
 SIZE3=dict(deer=(.85,1.7),deer_a=(1.2,2.3),cow=(1.1,1.6),horse=(1.3,1.9),sheep=(.6,1.),goat=(.6,1.),boar=(.55,1.05),dog=(.3,.85),cat=(.22,.4),rabbit=(.18,.4)); P3=dict(deer=.36,deer_a=.14,boar=.14,cow=.08,horse=.07,sheep=.05,goat=.05,dog=.07,cat=.02,rabbit=.02)
 def tight(a,b):
     """the warm shape inside a tracked box. -> box, soft outline, warmth 0-1, how warm; or None"""
@@ -103,7 +104,7 @@ class Mix:
             n=1+int(g.random()<.3)+int(g.random()<.15); real=g.random()<.6; k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum'],p=[.34,.2,.14,.06,.1,.05,.07,.04]) if real else g.choice(['deer','boar','rest'],p=[.5,.25,.25])
             if real and k not in s.r.cb: k='deer'
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
-            if s.S3 and g.random()<.55: k=str(g.choice(list(P3),p=np.array(list(P3.values()))/sum(P3.values()))); I=[('s',k,None) for _ in range(n)]
+            if s.S3 and g.random()<SOLID: k=str(g.choice(list(P3),p=np.array(list(P3.values()))/sum(P3.values()))); I=[('s',k,None) for _ in range(n)]
         if g.random()<.45: I+=[('m','human',s.r.man[g.integers(len(s.r.man))]) if g.random()<.6 and s.r.man else ('p',None,s.per[g.integers(len(s.per))]) for _ in range(1+int(g.random()<.4))]
         for w,k,q in I:
             t=TALL[k] if w in 'rm' else SIZE3[k] if w=='s' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ros' and g.random()<(.35 if w=='s' else .5) else g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z   # half of them far away: the light has to come early
@@ -160,7 +161,7 @@ class Mix:
         else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))
-        if g.random()<.35:                              # pale: fog, rain, a lens that is not clean, or a camera that spreads its greys differently
+        if g.random()<PALE:                             # pale: fog, rain, a lens that is not clean, or a camera that spreads its greys differently
             m=float(np.median(im)); q=float(np.exp(g.uniform(np.log(.12),np.log(.8)))); im=g.uniform(40,170)+(im-m)*q
             if L: d=min(float(np.percentile(im[int(b[1]):int(b[3])+1,int(b[0]):int(b[2])+1],95)-np.percentile(im[int(b[1]):int(b[3])+1,int(b[0]):int(b[2])+1],8)) for b in L); im=im if d>12 else np.median(im)+(im-np.median(im))*12/max(d,1.2)
             im=im+cv2.resize(g.normal(0,g.uniform(0,2.2),(384,1)).astype(np.float32),(480,384),interpolation=cv2.INTER_NEAREST)+g.normal(0,g.uniform(.3,2.),im.shape)
