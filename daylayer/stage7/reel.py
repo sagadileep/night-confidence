@@ -53,9 +53,9 @@ def A(ts):
         k=2+ts*10; w=940-46*ts; h=w*1.25; x0,y0=960-w/2-10,(1200-h)*.5; sx=W*.5*(1-ez((ts-1.05)/1.05))-6*ez((ts-1.9)/.2); im=cut('dry','view',k,x0,y0,w,h,W,H); shade(im,.30,.35)
         if sx>0: ra=cut('dry','raw',k,x0,y0,w,h,W,H); shade(ra,.30,.35); c=int(sx); im[:,:c]=ra[:,:c]; im[:,max(c-2,0):c+3]=(240,240,240)
         a=1-ez((ts-1.0)/.3); T(im,'normal camera',W/2-34,H-92,38,'SemiBold',al=a,an='r',sh=True); T(im,'Night Confidence',W/2+34,H-92,38,'SemiBold',al=a,sh=True)
-        head(im,'Nearly 70 km/h at night.','Same road, same second.',1-ez((ts-T1_+.25)/.25),z=66); speedo(im,float(np.interp(k,range(len(DV)),[o['ego']*3.6 for o in DV])),ez((ts-1.5)/.4)); return im
+        head(im,'Nearly 70 km/h','',1-ez((ts-T1_+.25)/.25),z=66); speedo(im,float(np.interp(k,range(len(DV)),[o['ego']*3.6 for o in DV])),ez((ts-1.5)/.4)); return im
     u=ts-T1_; k,x0,y0,w,h=camA(u); im=cut('rain','view',k,x0,y0,w,h,W,H); shade(im,.5,.45); lights(im,k,x0,y0,W/w,1.3)
-    head(im,'58 km/h. Heavy rain.','Someone is walking here.',fade(u,.05,1.6,.2,.25),ez((u-.4)/.3),z=66); head(im,'Found at 60 m.','We need 42 m to stop.',fade(u,1.8,4.4,.25,.25),ez((u-2.4)/.3),z=66); T(im,'The normal camera',72,H-124,38,'SemiBold',al=fade(u,2.9,4.5,.3,.25),sh=True); T(im,'never finds them.',72,H-76,38,'SemiBold',al=fade(u,2.9,4.5,.3,.25),sh=True); head(im,'Out of sight.','Still remembered.',fade(u,4.6,5.95,.25,.3),ez((u-4.95)/.3),AMB,z=66); speedo(im,num('ego',k)*3.6); return im
+    head(im,'58 km/h. Heavy rain.','',fade(u,.05,1.6,.2,.25),ez((u-.4)/.3),z=66); head(im,'Found at 60 m.','Stopping takes 42 m.',fade(u,1.8,4.4,.25,.25),ez((u-2.4)/.3),z=66); T(im,'Still remembered.',72,190,66,'SemiBold',c=AMB,al=fade(u,4.6,5.95,.25,.3),disp=True,sh=True); speedo(im,num('ego',k)*3.6); return im
 # ------------------------------------------------------------------ B: what works behind it
 VX,VY,VW,VH=24,108,1032,528; GY=654; CWD,CHT,GP=509,216,14; KB,KE,SP=26,91,7.5; QX,QY,QW=420,196,1500
 sec=lambda k:(k-KB)/SP
@@ -113,14 +113,11 @@ TB=round((1.+sec(KE))*30)/30
 def B(ts):
     im=np.empty((H,W,3),np.uint8); im[:]=BG
     if ts<1.:
-        e=ez(ts/.85); k0,a0,b0,w0,h0=camA(TA-T1_); k=k0+(KB-k0)*ez(ts/.95); f=lambda a,b: a+(b-a)*e; ow,oh=int(f(W,VW)),int(f(H,VH)); ox,oy=int(f(0,VX)),int(f(0,VY)); p=cut('rain','view',k,f(a0,QX),f(b0,QY),f(w0,QW),f(h0,QW*VH/VW),ow,oh); m=rmask(ow,oh,int(1+19*e))[...,None]; r=im[oy:oy+oh,ox:ox+ow]; r[:]=(r*(1-m)+p[:r.shape[0],:r.shape[1]]*m).astype(np.uint8); T(im,'The same moment, a bit slower',VX+4,78,46,'SemiBold',al=ez((ts-.45)/.4),disp=True); return im
-    s=ts-1.; t=min(KB+s*SP,KE); view_small(im,t,VX,VY,VW,VH); T(im,'The same moment, a bit slower',VX+4,78,46,'SemiBold',al=1-ez((s-1.3)/.25),disp=True); T(im,'What works behind it',VX+4,78,46,'SemiBold',al=ez((s-1.5)/.3),disp=True); T(im,f"{num('ego',t)*3.6:.0f} km/h",VX+VW-4,78,46,'Bold',INK,an='r',disp=True); cards(im,t,s)
-    for i,(p,q) in enumerate(WHEN):
-        al=ez((s-p-.05)/.18)*ez((min(q,20)-s)/.15)
-        if al>0: g=np.linspace(0,.85,150)[:,None,None]*al; r=im[VY+VH-150:VY+VH,VX:VX+VW]; keep=rmask(VW,VH,20)[-150:,:,None]>.5; r[:]=np.where(keep,(r*(1-g)).astype(np.uint8),r); T(im,WHAT[i],VX+VW/2,VY+VH-34,40,'SemiBold',al=al,an='c')
+        e=ez(ts/.85); k0,a0,b0,w0,h0=camA(TA-T1_); k=k0+(KB-k0)*ez(ts/.95); f=lambda a,b: a+(b-a)*e; ow,oh=int(f(W,VW)),int(f(H,VH)); ox,oy=int(f(0,VX)),int(f(0,VY)); p=cut('rain','view',k,f(a0,QX),f(b0,QY),f(w0,QW),f(h0,QW*VH/VW),ow,oh); m=rmask(ow,oh,int(1+19*e))[...,None]; r=im[oy:oy+oh,ox:ox+ow]; r[:]=(r*(1-m)+p[:r.shape[0],:r.shape[1]]*m).astype(np.uint8); T(im,'Same moment, slower',VX+4,78,46,'SemiBold',al=ez((ts-.45)/.4),disp=True); return im
+    s=ts-1.; t=min(KB+s*SP,KE); view_small(im,t,VX,VY,VW,VH); T(im,'Same moment, slower',VX+4,78,46,'SemiBold',al=1-ez((s-1.3)/.25),disp=True); T(im,'How it works',VX+4,78,46,'SemiBold',al=ez((s-1.5)/.3),disp=True); T(im,f"{num('ego',t)*3.6:.0f} km/h",VX+VW-4,78,46,'Bold',INK,an='r',disp=True); cards(im,t,s)
     return im
 # ------------------------------------------------------------------ C: numbers
-TC=8.4
+TC=7.8
 def base():
     im=np.empty((H,W,3),np.uint8); im[:]=BG; return im
 def bar(im,y,name,v,c,ts,al,big=False):
@@ -135,13 +132,12 @@ def C(ts):
         e=ts-1.75; a=ez(e/.35)*al; T(im,'In falling snow',72,832,62,'Bold',al=a,disp=True); T(im,'drives it had never seen',72,888,38,'Medium',DIM,al=a); T(im,'40%',72,1064,150,'Bold',GREY,al=a,disp=True); T(im,'normal camera',78,1118,36,'Medium',GREY,al=a); b=ez((e-.4)/.35)*al; T(im,'66%',520,1064,150,'Bold',YEL,al=b,disp=True); T(im,'everything together',526,1118,36,'Medium',INK,al=b)
         a=ez((ts-.6)/.4)*al; T(im,'The ten drives were also used while building.',72,1250,28,'Medium',DIM,al=a); T(im,'Snow: one try, 11 people. Same limit for false alarms.',72,1290,28,'Medium',DIM,al=a)
     else:
-        u=ts-C1; T(im,'What each part did',72,140,76,'Bold',al=ez(u/.3),disp=True)
+        u=ts-C1; T(im,'Each part',72,140,76,'Bold',al=ez(u/.3),disp=True)
         for i,(n,h_,l1,l2,c) in enumerate((('105 m','Radar','found a car hidden behind','headlights, in night rain',CY),('20 of 35','Memory','times the right place of a','person beside the car',AMB),('0.11 s','My laptop','from picture to screen,','with a recorded drive',GR2))):
-            e=u-.1-.18*i; a=ez(e/.3); y=214+i*264; rrect(im,48,y,W-96,240,26,CARD,a); T(im,n,84,y+156,104 if i!=1 else 96,'Bold',c,al=a,disp=True); T(im,h_,548,y+80,44,'Bold',al=a); T(im,l1,548,y+134,33,'Medium',INK,al=a); T(im,l2,548,y+178,33,'Medium',INK,al=a)
-        T(im,'The quality improves',W/2,1138,60,'Bold',GR2,al=ez((u-1.1)/.4),an='c',disp=True); T(im,'stage by stage.',W/2,1212,60,'Bold',GR2,al=ez((u-1.1)/.4),an='c',disp=True)
+            e=u-.1-.18*i; a=ez(e/.3); y=236+i*330; rrect(im,48,y,W-96,296,26,CARD,a); T(im,n,84,y+184,104 if i!=1 else 96,'Bold',c,al=a,disp=True); T(im,h_,548,y+104,48,'Bold',al=a); T(im,l1,548,y+164,34,'Medium',INK,al=a); T(im,l2,548,y+210,34,'Medium',INK,al=a)
     return im
 # ------------------------------------------------------------------ D: the eyes
-TD=4.6
+TD=4.4
 def Ds(ts):
     t=61+ts*3.; w=520; h=650; pp=[(lambda z:(z[0][0]+z[0][2])/2)(at(v)) for v in(61,68,74.8)]; px=float(np.interp(t,[61,68,74.8],pp)); x0,y0=float(np.clip(px-w*.66,0,1920-w)),270; im=cut('rain','view',t,x0,y0,w,h,W,H); s=W/w; body(im,t,x0,y0,s,.92); g=np.ones((H,1,1),np.float32); g[:430]=np.linspace(.25,1,430)[:,None,None]; g[840:]=np.linspace(1,.12,H-840)[:,None,None]; im=(im*g).astype(np.uint8); q=at(t); b=q[0]; x,y=((b[0]+b[2])/2-x0)*s,((b[1]+b[3])/2-y0)*s; r=(b[3]-b[1])*.72*s+14; on=.6; go,seen=1.45,2.0; a=ez((ts-on)/.3); done=ez((ts-seen)/.35); p=ez((ts-go)/.42); ex,ey=(250+10*np.sin(ts*3))*(1-p)+x*p,(840+6*np.sin(ts*4))*(1-p)+y*p
     if a>0:
@@ -152,22 +148,23 @@ def Ds(ts):
                 if v>0 and p<.6: dot(im,ex+(x-ex)*f,ey+(y-ey)*f,(4+7*f)*v,tuple(z*fl for z in YEL))
         if done>0: ring(im,x,y,r,tuple(v*done for v in GRN),3,.0); dot(im,x-r*.8,y-r*.8,13*done,GRN); cv2.polylines(im,[np.int32([[x-r*.8-6,y-r*.8],[x-r*.8-1,y-r*.8+5],[x-r*.8+7,y-r*.8-6]])],False,(22,40,20),3,cv2.LINE_AA) if done>.7 else None
     dot(im,ex,ey,30,(255,255,255),4); dot(im,ex,ey,6,(255,255,255)); T(im,'your eyes',ex-62,ey+82,38,'SemiBold',al=1-ez((ts-go+.2)/.2),sh=True)
-    T(im,'A soft light guides your eyes.',72,150,66,'Bold',al=ez(ts/.3),disp=True,sh=True); T(im,'Once you have seen it, it goes quiet.',72,218,46,'SemiBold',GR2,al=ez((ts-seen)/.3),sh=True,disp=True)
+    T(im,'A light for your eyes.',72,150,66,'Bold',al=ez(ts/.3),disp=True,sh=True); T(im,'Seen. Now quiet.',72,218,46,'SemiBold',GR2,al=ez((ts-seen)/.3),sh=True,disp=True)
     a=ez((ts-2.2)/.3); b=ez((ts-2.5)/.3); T(im,'Time until I saw the person',72,1010,38,'SemiBold',al=a,sh=True); T(im,'1.41 s',72,1132,116,'Bold',GREY,al=a,disp=True,sh=True); T(im,'plain camera picture',78,1180,34,'Medium',INK,al=a,sh=True)
     T(im,'0.93 s',540,1132,116,'Bold',YEL,al=b,disp=True,sh=True); T(im,'with the system',546,1180,34,'Medium',INK,al=b,sh=True); T(im,'First small test: only me, 60 night scenes on a screen.',72,1264,28,'Medium',DIM,al=a,sh=True); T(im,'The eye movement here is simulated.',72,1302,28,'Medium',DIM,al=a,sh=True); return im
 # ------------------------------------------------------------------ E: the stage
-TE=5.7
+TE=4.9
 def E(ts):
-    im=base(); t=2+ts*6; p=cut('dry','view',t,480,0,960,1200,W,H).astype(np.float32); im=np.clip(im+p*.24*ez(ts/.6),0,255).astype(np.uint8); a=fade(ts,.1,2.45,.45,.35)
-    T(im,'This is not some new invention.',W/2,570,64,'Bold',al=a,an='c',disp=True); b=min(a,ez((ts-.7)/.45)); T(im,'It is about making night drives',W/2,690,58,'SemiBold',INK,al=b,an='c',disp=True); T(im,'safer and more comfortable.',W/2,766,58,'SemiBold',YEL,al=b,an='c',disp=True)
-    u=ts-2.45; A_=lambda s_: ez((u-s_)/.4)
-    T(im,'Night Confidence',W/2,210,54,'SemiBold',INK,al=A_(0),an='c',disp=True); T(im,'Stage 7',W/2,390,190,'Bold',YEL,al=A_(.05),an='c',disp=True)
-    T(im,'The next stages',W/2,520,42,'Medium',GREY,al=A_(.55),an='c',disp=True); T(im,'Animals, and country roads',W/2,600,56,'Bold',al=A_(.6),an='c',disp=True); T(im,'where the eyes are completely blind.',W/2,672,56,'Bold',al=A_(.6),an='c',disp=True)
+    im=base(); p=cut('dry','view',2+ts*6,480,0,960,1200,W,H); im=cv2.addWeighted(im,1.,p,.24*ez(ts/.6),0); A_=lambda s_: ez((ts-s_)/.4)
+    T(im,'Night Confidence',W/2,230,58,'SemiBold',INK,al=A_(.1),an='c',disp=True); T(im,'Stage 7',W/2,420,200,'Bold',YEL,al=A_(.15),an='c',disp=True)
+    for i in range(9):
+        a=A_(.45+.09*i); x=W/2+(i-4)*74
+        if a>0: dot(im,x,520,(17 if i==6 else 13)*a,YEL if i<7 else (190,180,172),-1 if i<7 else 4)
+    T(im,'Safer, calmer night drives.',W/2,672,64,'Bold',al=A_(1.3),an='c',disp=True); T(im,'Next: animals and country roads',W/2,790,44,'SemiBold',GREY,al=A_(1.8),an='c',disp=True)
     for i,q in enumerate(DEERS):
-        v=A_(.75+.08*i); x,y=int(72+i*240),744
+        v=A_(1.9+.08*i); x,y=int(72+i*240),836
         if v>0: rm=rmask(216,162,14)[...,None]*v; o=im[y:y+162,x:x+216]; o[:]=(o*(1-rm)+q*rm).astype(np.uint8)
-    T(im,'Saga Dileep Sai',W/2,1020,50,'Bold',al=A_(.9),an='c',disp=True); T(im,'M.Sc. student, RWTH Aachen. Independent project.',W/2,1072,33,'Medium',INK,al=A_(.9),an='c')
-    for i,l in enumerate(('Recordings: DSERT-RoLL dataset, CC BY 4.0, processed. Deer: Cacophony Project.','Distances recalculated afterwards. Built with the help of AI tools.','Research prototype, not for use on the road.')): T(im,l,W/2,1220+i*38,26,'Medium',DIM,al=A_(.2),an='c')
+    T(im,'Saga Dileep Sai',W/2,1092,46,'Bold',al=A_(2.),an='c',disp=True); T(im,'M.Sc. student, RWTH Aachen. Independent project.',W/2,1140,32,'Medium',INK,al=A_(2.),an='c')
+    for i,l in enumerate(('Recordings: DSERT-RoLL dataset, CC BY 4.0, processed. Deer: Cacophony Project.','Distances recalculated afterwards. Built with the help of AI tools.','Research prototype, not for use on the road.')): T(im,l,W/2,1236+i*38,26,'Medium',DIM,al=A_(.3),an='c')
     return im
 DEERS=np.load('deer.npy')
 SC=dict(A=(A,TA),B=(B,TB),C=(C,TC),D=(Ds,TD),E=(E,TE))
@@ -179,7 +176,7 @@ def cover():
     """the same moment twice: what the normal camera sees, and Night Confidence"""
     k=76; h2=H//2; w=640; h=w*h2/W; x0,y0=1265,385; out=np.zeros((H,W,3),np.uint8); s_=W/w
     out[:h2]=cut('rain','raw',k,x0,y0,w,h,W,h2); b=cut('rain','view',k,x0,y0,w,h,W,h2); lights(b,k,x0,y0,s_,1.2,num_=False); out[h2:]=b; out[h2-3:h2+3]=(235,235,235)
-    T(out,'53 km/h. Heavy rain.',72,130,66,'SemiBold',disp=True,sh=True); T(out,'Someone is walking here.',72,212,66,'SemiBold',c=YEL,disp=True,sh=True); T(out,'normal camera',72,h2-46,32,'SemiBold',sh=True); T(out,'the same second, Night Confidence',72,H-52,32,'SemiBold',sh=True); return out
+    T(out,'Can you see the person?',72,140,76,'Bold',disp=True,sh=True); T(out,'normal camera',72,h2-46,32,'SemiBold',sh=True); T(out,'same second, Night Confidence',72,H-52,32,'SemiBold',sh=True); return out
 if __name__=='__main__':
     if sys.argv[1]=='still':
         S=[]

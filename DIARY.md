@@ -951,7 +951,7 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 ## 27 December 2026: stage 7 on film
 
-**Made:** a 38-second film: ten seconds of the system at work, the same ten seconds with every sensor behind them, the numbers, and the light that guides the eyes. The project now counts its [stages](README.md#stages).
+**Made:** a 36-second film: ten seconds of the system at work, the same ten seconds with every sensor behind them, the numbers, and the light that guides the eyes. The project now counts its [stages](README.md#stages).
 
 **Remade the same day with fast drives:** the first version showed a car at about 20 km/h, where anybody could stop. Now it opens at nearly 70 km/h on a dry dark road, then 58 km/h in heavy rain. A person walks beside the road. The light comes at about 60 m, and at that speed we need 42 m to stop. The normal camera never finds the person in this drive.
 
