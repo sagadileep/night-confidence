@@ -129,11 +129,11 @@ class Mix:
         return im*g.uniform(.6,1.2),O
     def new(s):
         g=s.g; r=g.random()
-        if r<.44: im,L=s.road()
-        elif r<.76: im,L=s.nz()
-        elif r<.80: im,L=s.given(s.drone)
-        elif r<.86 and s.extra: im,L=s.given(s.extra)
-        elif s.hard and r<.93: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
+        if r<.42: im,L=s.road()
+        elif r<.73: im,L=s.nz()
+        elif r<.76: im,L=s.given(s.drone)
+        elif r<.81 and s.extra: im,L=s.given(s.extra)
+        elif s.hard and r<.92: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
         else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))

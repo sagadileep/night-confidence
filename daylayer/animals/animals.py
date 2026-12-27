@@ -30,7 +30,7 @@ class Animals:
         d = s.d; u = (b[0] + b[2]) / 2; a, c = d.lift(u, b[3], 1.), d.lift(u, b[3], 2.); q = c - a
         if q[2] > -.02: return None
         z = 1 + (GROUND - a[2]) / q[2]; return (b[3] - b[1]) * z / d.Kt[1, 1]
-    def real(s, b, cam): t = s.size(b); return (t is None or .25 < t < 2.6) and not s.ofcar(b, cam)
+    def real(s, b, cam): t = s.size(b); return b[3] > s.d.proj(np.array([60., 0, GROUND]))[1] - 12 and (t is None or .25 < t < 2.6) and not s.ofcar(b, cam)
     def step(s, k, dets, R, finds, cam=()):
         """dets: strength, class, box in the heat picture. finds: what the system says about people: whoever is clearly a person stays a person"""
         d = s.d; W = d.pose[k]; Wi = np.linalg.inv(W); dt = d.t[k] - d.t[s.last] if s.last is not None else .1; s.last = k; loc = lambda X: (Wi @ np.append(X, 1))[:3]; used = set(); D = [(q, b) for q, c, *b in dets if q >= .5 * s.limit and s.real(b, cam) and not any(iou(b, a['b']) > .35 and a['s'] > max(q, d.m['limit']) for a in finds)]

@@ -3,6 +3,12 @@ import sys,os,glob,json,math,time,copy,numpy as np,cv2,torch; H=os.path.dirname(
 from mix import *; from steady import steady
 OUT,DATA,INP,T=sys.argv[1:4]+[int(sys.argv[4])]; START=sys.argv[5] if len(sys.argv)>5 else ''; BS=int(os.environ.get('BS','32')); LR=float(os.environ.get('LR','1.2e-3')); DEV='cuda' if torch.cuda.is_available() else 'cpu'
 def unpack(n):
+    if n in('roads','kept') and os.path.exists(f'{INP}/{n}2.npz'): return un(n)+[q for k in('2','3') if os.path.exists(f'{INP}/{n}{k}.npz') for q in un(n+k)]
+    return un(n)
+def stands(q):
+    """feet below the horizon and 0.25 to 2.6 m tall there, for the heat camera of the drives"""
+    v=q[4]-197.6; return v>-.4 and (v<15 or .25<(q[4]-q[2])*1.6/v<2.6)
+def un(n):
     z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; J=json.loads(str(z['J'])); return [(cv2.imdecode(b[i-k:i],0),j[0],j[1]) for i,k,j in zip(e,z['n'],J)]
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
@@ -43,8 +49,8 @@ def run(net,I,th=.05):
     return R
 def check(net,CH,KE):
     net=copy.deepcopy(net).eval(); D=run(net,[c[0] for c in CH]); K=run(net,[k[0] for k in KE]); dr={}
-    for k,d in zip(KE,K): dr.setdefault(k[2],[]).append(d)
-    for t in (.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8):
+    for k,d in zip(KE,K): dr.setdefault(k[2],[]).append([q for q in d if stands(q)])
+    for t in (.1,.12,.15,.17,.2,.22,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8):
         s=[(any(d[0]>t and near(d,b) for d in q),h,g) for c,q in zip(CH,D) for g,b,h in c[1]]; big_=[a for a,h,g in s if g in BIG and h>=5]; sm=[a for a,h,g in s if g in SMALL]; neg=[sum(d[0]>t for d in q) for c,q in zip(CH,D) if c[2] in('human','vehicle','false-positive')]; e=sum(len(steady([[d for d in q if d[0]>t] for q in r],15)) for r in dr.values()); print(f"   {t:.2f}: big animals {np.mean(big_):.3f} of {len(big_)}, small {np.mean(sm):.3f} of {len(sm)}, wrong on people/cars/empty {np.mean(neg):.3f} a picture, false lights in {sum(map(len,dr.values()))/10:.0f} s of road: {e}",flush=True)
 def sift(net):
     """uses the first round to clean the teaching pictures: strong finds that nobody named are wiped (many are real animals without a label); roads that fool it are shown more often"""
@@ -58,7 +64,7 @@ def sift(net):
                 if at&(GOOD|{'human','vehicle','false-positive'}) or q[0]<(.6 if j['label'] in('human','vehicle') else .45): continue
                 C.setdefault(f"{j['id']}_{j['frame']}",[]).append([float(v) for v in ((q[1]-3)/3,(q[2]-15)/3,(q[3]-3)/3+1,(q[4]-15)/3+1)]); n+=1
                 if n%17==0 and len(S)<60: c=cv2.cvtColor(frame(F[i]),cv2.COLOR_GRAY2BGR); cv2.rectangle(c,(int(q[1])-3,int(q[2])-3),(int(q[3])+3,int(q[4])+3),(0,200,255),1); cv2.putText(c,f"{q[0]:.2f} {j['label']}",(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
-    json.dump(C,open(OUT+'/clean.json','w')); print('wiped finds without a name',n,'in',len(C),'pictures'); R=run(net,[q[0] for q in unpack('roads')],.3); Q=run(net,[q[0] for q in unpack('flir_roads')],.3); T_=[(max([d[0] for d in x] or [0]),k,i) for k,L in(('roads',R),('flir',Q)) for i,x in enumerate(L)]; hard=[i for q,k,i in T_ if k=='roads' and q>.3]; drop=[i for q,k,i in T_ if k=='flir' and q>.45]; json.dump(dict(hard=hard,drop=drop),open(OUT+'/sort.json','w')); print('hard roads',len(hard),'FLIR pictures left out',len(drop)); I=dict(roads=unpack('roads'),flir=unpack('flir_roads')); A=dict(roads=R,flir=Q)
+    json.dump(C,open(OUT+'/clean.json','w')); print('wiped finds without a name',n,'in',len(C),'pictures'); R=run(net,[q[0] for q in unpack('roads')],.1); Q=run(net,[q[0] for q in unpack('flir_roads')],.3); T_=[(max([d[0] for d in x] or [0]),k,i) for k,L in(('roads',R),('flir',Q)) for i,x in enumerate(L)]; hard=[i for q,k,i in T_ if k=='roads' and q>.12]; drop=[i for q,k,i in T_ if k=='flir' and q>.45]; json.dump(dict(hard=hard,drop=drop),open(OUT+'/sort.json','w')); print('hard roads',len(hard),'FLIR pictures left out',len(drop)); I=dict(roads=unpack('roads'),flir=unpack('flir_roads')); A=dict(roads=R,flir=Q)
     for q,k,i in [e for e in sorted(T_,reverse=True) if e[0]>0][:60]: c=cv2.cvtColor(I[k][i][0],cv2.COLOR_GRAY2BGR); d=max(A[k][i]); cv2.rectangle(c,(int(d[1])-3,int(d[2])-3),(int(d[3])+3,int(d[4])+3),(0,200,255),1); cv2.putText(c,f'{q:.2f} {k}',(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
     S=S[:len(S)//10*10]; cv2.imwrite(OUT+'/look.jpg',np.vstack([np.hstack(S[i:i+10]) for i in range(0,len(S),10)]),[1,80])
 def main():
