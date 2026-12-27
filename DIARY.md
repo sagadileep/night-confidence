@@ -959,6 +959,24 @@ drives, but only 56 % of real Polish deer and boar at 10 to 30 m (needed: 90 %) 
 
 **Real or not:** the drive and all readings are real (DSERT-RoLL), calculated afterwards and smoothed between the recorded pictures. The clear view is shown brighter than in the live program. The person's shape inside the ring comes from the real heat picture and is also shown brighter. In the rain drive the sky is shown darker, because street lamps shine in the drops on the lens. The person walks beside the road, about 10 m to the side, and the recorded car did not react to our light: the film shows finding early, not a prevented accident. The eye movement is simulated.
 
+## 27 December 2026: animals, the full lesson
+
+**Done on Colab:** the whole third lesson (6,000 steps) and a new second look, 87 minutes.
+
+**A fault found:** a few numbers in the network had grown too large for the small format we saved in, and became infinite. In the new file this switched off the part for large, near animals. Repaired by measuring them again (`animals/repair.py`); the repaired file gives the same values as Colab measured. Lessons are now saved in the large format. This morning's examined version had the same fault in a milder form; on the Illinois film the repair changes nothing for it.
+
+**Practice test** (material already seen this morning, so not an exam):
+
+| | This morning | Full lesson |
+|---|---|---|
+| Same 60 animals in the live program: light | 51 | 53 |
+| Light with 1.5 s or more left | 46 | 51 |
+| Typical distance of the first light | 26 m | 30 m |
+| False lights in our ten drives (133 s) | 2 | 2 |
+| Deer in the unknown film from a moving car (Illinois) | 27 of 208 | 15 of 208 |
+
+**Learned:** more of the same lesson does not help. After 1,000 steps the values on kept-back places hardly moved, and on the unknown film it got worse. It needs new and different pictures, not more hours. Not in the live program. KAIST false lights were not measured again.
+
 ## Next steps
 
 **Now**

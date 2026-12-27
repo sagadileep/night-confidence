@@ -74,3 +74,5 @@ The Ford set (26,127 heat pictures of deer from a car at night, arXiv 2304.05345
 deer_drive.py (ready for the live program once the exam is passed; system.py tests that and has not been run yet).
 **Data:** COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0), Polish deer and boar by Popek and others (MIT), DSERT-RoLL (CC BY 4.0).
 The Illinois film has no licence: only measured here, not published and not used for teaching.
+
+**Third round, full lesson (27 December 2026):** better on the same 60 set-in animals (51 to 53 lights, 46 to 51 in time), worse on the unknown Illinois film (27 to 15 of 208). Still not in the live program. Files: `models/*_round3.onnx`, `results_round3/`, `repair.py`. See the diary.

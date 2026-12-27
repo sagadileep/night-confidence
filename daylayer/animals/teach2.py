@@ -115,5 +115,5 @@ def main():
             avg=it if avg is None else .9*avg+.1*it
         if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',flush=True)
         if s%EV==EV-1 or s==T-1:
-            torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); check(ema,CH,KE)
+            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); check(ema,CH,KE)
 if __name__=='__main__': main()

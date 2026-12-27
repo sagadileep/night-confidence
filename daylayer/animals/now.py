@@ -1,3 +1,4 @@
+# stop: the third round is finished (27 December 2026). The next step needs new material.
 # third round goes on, now with more far animals and hot engines, then the second look
 import os,sys,subprocess,torch; OUT=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NO GPU'); assert torch.cuda.is_available()
 subprocess.run('pip -q install ultralytics onnx',shell=True); I='/content/in'
