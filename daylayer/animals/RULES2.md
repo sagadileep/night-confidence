@@ -22,3 +22,8 @@ drone deer (ThermalDroneDeer, CC BY), road pictures without animals (DSERT-RoLL 
 On the check places one detector alone was not enough. Two things were added to what is examined, and everything else stays:
 - **A second look.** A small network looks closely at every find, near and with its surroundings. The strength is both together.
 - **It must stand somewhere.** Feet below the horizon, and between 0.25 and 2.6 m tall at that place. This was already a rule in the live program. It counts in B and D. In KAIST we do not know the camera well enough, so there only the horizon counts (line 215 of 512). In A and C it does not count.
+
+## 06:15 the same night: not passed, seen already on the check places
+
+With the third round and the second look, about 85 % are found in a single picture with 4 to 5 false steady lights in 274 s of kept-back road. The rules ask for 90 % and 1 in 300 s. That gap cannot be hidden by a lucky exam, so this version counts as **not passed**.
+The exam material was not touched. What replaces it is in [RULES3.md](RULES3.md).
