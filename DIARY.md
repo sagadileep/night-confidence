@@ -1003,8 +1003,8 @@ So it learns the new without the full lesson, but loses a little of the old. Whe
 - **Stronger contrast for pale people.** It helps with far animals, so I tried it for people in snow and rain (three ways, 15 drives, same number of wrong finds). No way was better overall: one gained a little on two drives and lost on others. **Not live.**
 - **Where people are missed.** In light snow it depends on the drive: two of the six with enough people find 89 to 100 %, one 74 %, but three find only 17 to 22 %. In those three the person is 13 to 21 grey steps warmer than the surroundings, against 65 and 50 in the good ones, and mostly 40 to 65 m away.
 **What I learned:** a trick on the picture is not enough for pale, far people. The detector has to be taught with such pictures, as with the animals.
-**Data found:** LYNRED Mobility Dataset (France): over 250 recordings of people crossing at up to 250 m, and 8,000 heat and normal pictures from the road. It needs a form and has its own licence, not read yet. ZUT Poland part (33 GB): bad weather, real roads; so far I only used the Germany part.
-**Next:** test the animal teaching that is running on the laptop, then teach people that are pale and far.
+**Data found:** LYNRED Mobility Dataset (France): over 250 recordings of people crossing at up to 250 m, and 8,000 heat and normal pictures from the road. I read its licence: research only, and a detector taught on it may not be published or used to help drive a vehicle. So it is used **only as an exam** for our own detector, never for teaching, and no pictures go on GitHub. ZUT Poland part (33 GB): bad weather, real roads; so far I only used the Germany part.
+**Next:** test the animal teaching that is running on the laptop, then teach people that are pale and far (from data that allows it), and measure the result on the LYNRED crossings.
 
 ## Next steps
 
