@@ -1,0 +1,311 @@
+step afd507e1
+Tesla T4
+['drone_train.npz', 'flir_dogs.npz', 'roads.npz', 'shapes.npz', 'kept2.npz', '.git', 'flir_roads.npz', 'roads2.npz', 'roads3.npz', 'kept.npz']
+already taught 0 of 6000
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+Overriding model.yaml nc=80 with nc=1
+taken over 355 of 355 cuda
+check pictures 711 road 2737
+100 / 6000 loss [1.083, 0.738, 1.052] 21 pictures/s 155 s
+200 / 6000 loss [1.124, 0.844, 1.081] 32 pictures/s 203 s
+300 / 6000 loss [1.178, 0.874, 1.09] 38 pictures/s 250 s
+400 / 6000 loss [1.156, 0.86, 1.082] 43 pictures/s 298 s
+500 / 6000 loss [1.215, 0.82, 1.127] 46 pictures/s 345 s
+600 / 6000 loss [1.131, 0.855, 1.092] 49 pictures/s 394 s
+700 / 6000 loss [1.205, 0.915, 1.093] 51 pictures/s 441 s
+800 / 6000 loss [1.204, 0.897, 1.11] 52 pictures/s 489 s
+900 / 6000 loss [1.22, 0.993, 1.118] 54 pictures/s 537 s
+1000 / 6000 loss [1.196, 0.948, 1.122] 55 pictures/s 585 s
+saved 1000
+   0.10: big animals 0.981 of 264, small 0.890 of 146, wrong on people/cars/empty 0.846 a picture, false lights in 274 s of road: 35
+   0.12: big animals 0.966 of 264, small 0.884 of 146, wrong on people/cars/empty 0.776 a picture, false lights in 274 s of road: 25
+   0.15: big animals 0.951 of 264, small 0.856 of 146, wrong on people/cars/empty 0.731 a picture, false lights in 274 s of road: 18
+   0.17: big animals 0.939 of 264, small 0.849 of 146, wrong on people/cars/empty 0.667 a picture, false lights in 274 s of road: 15
+   0.20: big animals 0.913 of 264, small 0.836 of 146, wrong on people/cars/empty 0.590 a picture, false lights in 274 s of road: 13
+   0.22: big animals 0.894 of 264, small 0.822 of 146, wrong on people/cars/empty 0.519 a picture, false lights in 274 s of road: 14
+   0.25: big animals 0.871 of 264, small 0.815 of 146, wrong on people/cars/empty 0.487 a picture, false lights in 274 s of road: 12
+   0.30: big animals 0.833 of 264, small 0.788 of 146, wrong on people/cars/empty 0.442 a picture, false lights in 274 s of road: 5
+   0.35: big animals 0.795 of 264, small 0.760 of 146, wrong on people/cars/empty 0.423 a picture, false lights in 274 s of road: 3
+   0.40: big animals 0.754 of 264, small 0.705 of 146, wrong on people/cars/empty 0.391 a picture, false lights in 274 s of road: 3
+   0.45: big animals 0.716 of 264, small 0.699 of 146, wrong on people/cars/empty 0.288 a picture, false lights in 274 s of road: 2
+   0.50: big animals 0.678 of 264, small 0.637 of 146, wrong on people/cars/empty 0.237 a picture, false lights in 274 s of road: 2
+   0.55: big animals 0.648 of 264, small 0.582 of 146, wrong on people/cars/empty 0.173 a picture, false lights in 274 s of road: 2
+   0.60: big animals 0.595 of 264, small 0.514 of 146, wrong on people/cars/empty 0.141 a picture, false lights in 274 s of road: 2
+   0.65: big animals 0.545 of 264, small 0.452 of 146, wrong on people/cars/empty 0.115 a picture, false lights in 274 s of road: 1
+   0.70: big animals 0.466 of 264, small 0.329 of 146, wrong on people/cars/empty 0.064 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.333 of 264, small 0.212 of 146, wrong on people/cars/empty 0.013 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.223 of 264, small 0.110 of 146, wrong on people/cars/empty 0.006 a picture, false lights in 274 s of road: 0
+1100 / 6000 loss [1.262, 0.923, 1.119] 53 pictures/s 665 s
+1200 / 6000 loss [1.201, 0.88, 1.12] 54 pictures/s 713 s
+1300 / 6000 loss [1.134, 0.848, 1.077] 55 pictures/s 761 s
+1400 / 6000 loss [1.137, 0.861, 1.069] 55 pictures/s 811 s
+1500 / 6000 loss [1.092, 0.874, 1.066] 56 pictures/s 858 s
+1600 / 6000 loss [1.077, 0.86, 1.061] 57 pictures/s 906 s
+1700 / 6000 loss [1.137, 0.863, 1.084] 57 pictures/s 957 s
+1800 / 6000 loss [1.128, 0.857, 1.1] 57 pictures/s 1005 s
+1900 / 6000 loss [1.137, 0.827, 1.11] 58 pictures/s 1052 s
+2000 / 6000 loss [1.078, 0.823, 1.087] 58 pictures/s 1103 s
+saved 2000
+   0.10: big animals 0.962 of 264, small 0.884 of 146, wrong on people/cars/empty 0.731 a picture, false lights in 274 s of road: 20
+   0.12: big animals 0.947 of 264, small 0.877 of 146, wrong on people/cars/empty 0.667 a picture, false lights in 274 s of road: 17
+   0.15: big animals 0.928 of 264, small 0.870 of 146, wrong on people/cars/empty 0.590 a picture, false lights in 274 s of road: 11
+   0.17: big animals 0.894 of 264, small 0.856 of 146, wrong on people/cars/empty 0.571 a picture, false lights in 274 s of road: 9
+   0.20: big animals 0.860 of 264, small 0.836 of 146, wrong on people/cars/empty 0.506 a picture, false lights in 274 s of road: 8
+   0.22: big animals 0.845 of 264, small 0.808 of 146, wrong on people/cars/empty 0.468 a picture, false lights in 274 s of road: 7
+   0.25: big animals 0.826 of 264, small 0.788 of 146, wrong on people/cars/empty 0.455 a picture, false lights in 274 s of road: 3
+   0.30: big animals 0.780 of 264, small 0.774 of 146, wrong on people/cars/empty 0.391 a picture, false lights in 274 s of road: 1
+   0.35: big animals 0.739 of 264, small 0.760 of 146, wrong on people/cars/empty 0.365 a picture, false lights in 274 s of road: 1
+   0.40: big animals 0.712 of 264, small 0.733 of 146, wrong on people/cars/empty 0.327 a picture, false lights in 274 s of road: 1
+   0.45: big animals 0.674 of 264, small 0.678 of 146, wrong on people/cars/empty 0.314 a picture, false lights in 274 s of road: 1
+   0.50: big animals 0.652 of 264, small 0.651 of 146, wrong on people/cars/empty 0.269 a picture, false lights in 274 s of road: 1
+   0.55: big animals 0.640 of 264, small 0.630 of 146, wrong on people/cars/empty 0.167 a picture, false lights in 274 s of road: 1
+   0.60: big animals 0.583 of 264, small 0.541 of 146, wrong on people/cars/empty 0.128 a picture, false lights in 274 s of road: 0
+   0.65: big animals 0.519 of 264, small 0.486 of 146, wrong on people/cars/empty 0.096 a picture, false lights in 274 s of road: 0
+   0.70: big animals 0.439 of 264, small 0.390 of 146, wrong on people/cars/empty 0.071 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.333 of 264, small 0.253 of 146, wrong on people/cars/empty 0.058 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.167 of 264, small 0.144 of 146, wrong on people/cars/empty 0.000 a picture, false lights in 274 s of road: 0
+2100 / 6000 loss [1.14, 0.871, 1.124] 57 pictures/s 1179 s
+2200 / 6000 loss [1.189, 0.891, 1.118] 57 pictures/s 1229 s
+2300 / 6000 loss [1.136, 0.904, 1.107] 58 pictures/s 1278 s
+2400 / 6000 loss [1.149, 0.881, 1.082] 58 pictures/s 1326 s
+2500 / 6000 loss [1.11, 0.864, 1.094] 58 pictures/s 1376 s
+2600 / 6000 loss [1.123, 0.881, 1.121] 58 pictures/s 1425 s
+2700 / 6000 loss [1.167, 0.845, 1.11] 59 pictures/s 1472 s
+2800 / 6000 loss [1.145, 0.873, 1.073] 59 pictures/s 1521 s
+2900 / 6000 loss [1.152, 0.819, 1.114] 59 pictures/s 1570 s
+3000 / 6000 loss [1.161, 0.834, 1.097] 59 pictures/s 1618 s
+saved 3000
+   0.10: big animals 0.966 of 264, small 0.890 of 146, wrong on people/cars/empty 0.737 a picture, false lights in 274 s of road: 28
+   0.12: big animals 0.958 of 264, small 0.863 of 146, wrong on people/cars/empty 0.686 a picture, false lights in 274 s of road: 22
+   0.15: big animals 0.936 of 264, small 0.849 of 146, wrong on people/cars/empty 0.654 a picture, false lights in 274 s of road: 14
+   0.17: big animals 0.928 of 264, small 0.829 of 146, wrong on people/cars/empty 0.545 a picture, false lights in 274 s of road: 8
+   0.20: big animals 0.920 of 264, small 0.829 of 146, wrong on people/cars/empty 0.506 a picture, false lights in 274 s of road: 7
+   0.22: big animals 0.909 of 264, small 0.815 of 146, wrong on people/cars/empty 0.494 a picture, false lights in 274 s of road: 5
+   0.25: big animals 0.867 of 264, small 0.795 of 146, wrong on people/cars/empty 0.442 a picture, false lights in 274 s of road: 3
+   0.30: big animals 0.833 of 264, small 0.774 of 146, wrong on people/cars/empty 0.372 a picture, false lights in 274 s of road: 3
+   0.35: big animals 0.799 of 264, small 0.733 of 146, wrong on people/cars/empty 0.340 a picture, false lights in 274 s of road: 1
+   0.40: big animals 0.750 of 264, small 0.699 of 146, wrong on people/cars/empty 0.295 a picture, false lights in 274 s of road: 1
+   0.45: big animals 0.705 of 264, small 0.685 of 146, wrong on people/cars/empty 0.263 a picture, false lights in 274 s of road: 1
+   0.50: big animals 0.659 of 264, small 0.616 of 146, wrong on people/cars/empty 0.224 a picture, false lights in 274 s of road: 1
+   0.55: big animals 0.595 of 264, small 0.568 of 146, wrong on people/cars/empty 0.179 a picture, false lights in 274 s of road: 1
+   0.60: big animals 0.542 of 264, small 0.500 of 146, wrong on people/cars/empty 0.128 a picture, false lights in 274 s of road: 1
+   0.65: big animals 0.489 of 264, small 0.411 of 146, wrong on people/cars/empty 0.090 a picture, false lights in 274 s of road: 0
+   0.70: big animals 0.417 of 264, small 0.356 of 146, wrong on people/cars/empty 0.058 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.314 of 264, small 0.219 of 146, wrong on people/cars/empty 0.026 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.205 of 264, small 0.116 of 146, wrong on people/cars/empty 0.000 a picture, false lights in 274 s of road: 0
+3100 / 6000 loss [1.1, 0.842, 1.049] 58 pictures/s 1698 s
+3200 / 6000 loss [1.125, 0.802, 1.059] 59 pictures/s 1746 s
+3300 / 6000 loss [1.097, 0.811, 1.048] 59 pictures/s 1793 s
+3400 / 6000 loss [1.125, 0.808, 1.059] 59 pictures/s 1844 s
+3500 / 6000 loss [1.092, 0.79, 1.034] 59 pictures/s 1893 s
+3600 / 6000 loss [1.052, 0.743, 1.031] 59 pictures/s 1940 s
+3700 / 6000 loss [1.053, 0.78, 1.043] 59 pictures/s 1991 s
+3800 / 6000 loss [1.062, 0.797, 1.059] 60 pictures/s 2038 s
+3900 / 6000 loss [1.028, 0.789, 1.014] 60 pictures/s 2086 s
+4000 / 6000 loss [1.081, 0.806, 1.046] 60 pictures/s 2137 s
+saved 4000
+   0.10: big animals 0.943 of 264, small 0.863 of 146, wrong on people/cars/empty 0.667 a picture, false lights in 274 s of road: 27
+   0.12: big animals 0.928 of 264, small 0.842 of 146, wrong on people/cars/empty 0.635 a picture, false lights in 274 s of road: 22
+   0.15: big animals 0.924 of 264, small 0.829 of 146, wrong on people/cars/empty 0.577 a picture, false lights in 274 s of road: 14
+   0.17: big animals 0.902 of 264, small 0.822 of 146, wrong on people/cars/empty 0.519 a picture, false lights in 274 s of road: 12
+   0.20: big animals 0.871 of 264, small 0.801 of 146, wrong on people/cars/empty 0.513 a picture, false lights in 274 s of road: 8
+   0.22: big animals 0.852 of 264, small 0.801 of 146, wrong on people/cars/empty 0.500 a picture, false lights in 274 s of road: 8
+   0.25: big animals 0.830 of 264, small 0.795 of 146, wrong on people/cars/empty 0.449 a picture, false lights in 274 s of road: 6
+   0.30: big animals 0.814 of 264, small 0.747 of 146, wrong on people/cars/empty 0.385 a picture, false lights in 274 s of road: 4
+   0.35: big animals 0.795 of 264, small 0.719 of 146, wrong on people/cars/empty 0.333 a picture, false lights in 274 s of road: 1
+   0.40: big animals 0.754 of 264, small 0.699 of 146, wrong on people/cars/empty 0.308 a picture, false lights in 274 s of road: 1
+   0.45: big animals 0.716 of 264, small 0.651 of 146, wrong on people/cars/empty 0.295 a picture, false lights in 274 s of road: 1
+   0.50: big animals 0.663 of 264, small 0.616 of 146, wrong on people/cars/empty 0.269 a picture, false lights in 274 s of road: 1
+   0.55: big animals 0.617 of 264, small 0.562 of 146, wrong on people/cars/empty 0.212 a picture, false lights in 274 s of road: 1
+   0.60: big animals 0.557 of 264, small 0.473 of 146, wrong on people/cars/empty 0.173 a picture, false lights in 274 s of road: 1
+   0.65: big animals 0.515 of 264, small 0.418 of 146, wrong on people/cars/empty 0.122 a picture, false lights in 274 s of road: 1
+   0.70: big animals 0.443 of 264, small 0.342 of 146, wrong on people/cars/empty 0.071 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.360 of 264, small 0.267 of 146, wrong on people/cars/empty 0.045 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.235 of 264, small 0.116 of 146, wrong on people/cars/empty 0.013 a picture, false lights in 274 s of road: 0
+4100 / 6000 loss [1.088, 0.854, 1.052] 59 pictures/s 2214 s
+4200 / 6000 loss [1.097, 0.864, 1.062] 59 pictures/s 2263 s
+4300 / 6000 loss [1.058, 0.784, 1.039] 60 pictures/s 2312 s
+4400 / 6000 loss [1.065, 0.75, 1.041] 60 pictures/s 2360 s
+4500 / 6000 loss [1.076, 0.767, 1.043] 60 pictures/s 2408 s
+4600 / 6000 loss [1.039, 0.764, 1.046] 60 pictures/s 2458 s
+4700 / 6000 loss [1.094, 0.785, 1.071] 60 pictures/s 2506 s
+4800 / 6000 loss [1.117, 0.765, 1.062] 60 pictures/s 2556 s
+4900 / 6000 loss [1.129, 0.752, 1.079] 60 pictures/s 2606 s
+5000 / 6000 loss [1.077, 0.735, 1.057] 60 pictures/s 2653 s
+saved 5000
+   0.10: big animals 0.936 of 264, small 0.856 of 146, wrong on people/cars/empty 0.654 a picture, false lights in 274 s of road: 29
+   0.12: big animals 0.928 of 264, small 0.856 of 146, wrong on people/cars/empty 0.603 a picture, false lights in 274 s of road: 24
+   0.15: big animals 0.917 of 264, small 0.842 of 146, wrong on people/cars/empty 0.532 a picture, false lights in 274 s of road: 17
+   0.17: big animals 0.898 of 264, small 0.829 of 146, wrong on people/cars/empty 0.506 a picture, false lights in 274 s of road: 11
+   0.20: big animals 0.867 of 264, small 0.808 of 146, wrong on people/cars/empty 0.494 a picture, false lights in 274 s of road: 9
+   0.22: big animals 0.856 of 264, small 0.801 of 146, wrong on people/cars/empty 0.455 a picture, false lights in 274 s of road: 6
+   0.25: big animals 0.837 of 264, small 0.774 of 146, wrong on people/cars/empty 0.423 a picture, false lights in 274 s of road: 5
+   0.30: big animals 0.803 of 264, small 0.740 of 146, wrong on people/cars/empty 0.372 a picture, false lights in 274 s of road: 3
+   0.35: big animals 0.777 of 264, small 0.712 of 146, wrong on people/cars/empty 0.301 a picture, false lights in 274 s of road: 2
+   0.40: big animals 0.727 of 264, small 0.671 of 146, wrong on people/cars/empty 0.295 a picture, false lights in 274 s of road: 1
+   0.45: big animals 0.678 of 264, small 0.623 of 146, wrong on people/cars/empty 0.282 a picture, false lights in 274 s of road: 1
+   0.50: big animals 0.640 of 264, small 0.589 of 146, wrong on people/cars/empty 0.244 a picture, false lights in 274 s of road: 1
+   0.55: big animals 0.583 of 264, small 0.507 of 146, wrong on people/cars/empty 0.205 a picture, false lights in 274 s of road: 1
+   0.60: big animals 0.564 of 264, small 0.459 of 146, wrong on people/cars/empty 0.141 a picture, false lights in 274 s of road: 1
+   0.65: big animals 0.500 of 264, small 0.404 of 146, wrong on people/cars/empty 0.083 a picture, false lights in 274 s of road: 1
+   0.70: big animals 0.428 of 264, small 0.315 of 146, wrong on people/cars/empty 0.058 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.348 of 264, small 0.260 of 146, wrong on people/cars/empty 0.045 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.231 of 264, small 0.130 of 146, wrong on people/cars/empty 0.013 a picture, false lights in 274 s of road: 0
+5100 / 6000 loss [1.109, 0.781, 1.084] 60 pictures/s 2733 s
+5200 / 6000 loss [1.081, 0.799, 1.063] 60 pictures/s 2780 s
+5300 / 6000 loss [1.059, 0.772, 1.028] 60 pictures/s 2828 s
+5400 / 6000 loss [1.019, 0.747, 1.015] 60 pictures/s 2879 s
+5500 / 6000 loss [1.012, 0.756, 1.004] 60 pictures/s 2927 s
+5600 / 6000 loss [1.028, 0.763, 1.011] 60 pictures/s 2975 s
+5700 / 6000 loss [1.04, 0.767, 1.016] 60 pictures/s 3025 s
+5800 / 6000 loss [1.012, 0.745, 1.019] 60 pictures/s 3074 s
+5900 / 6000 loss [1.025, 0.692, 1.017] 60 pictures/s 3121 s
+6000 / 6000 loss [1.012, 0.691, 1.038] 61 pictures/s 3172 s
+saved 6000
+   0.10: big animals 0.936 of 264, small 0.856 of 146, wrong on people/cars/empty 0.647 a picture, false lights in 274 s of road: 29
+   0.12: big animals 0.924 of 264, small 0.856 of 146, wrong on people/cars/empty 0.583 a picture, false lights in 274 s of road: 23
+   0.15: big animals 0.909 of 264, small 0.856 of 146, wrong on people/cars/empty 0.551 a picture, false lights in 274 s of road: 18
+   0.17: big animals 0.898 of 264, small 0.836 of 146, wrong on people/cars/empty 0.506 a picture, false lights in 274 s of road: 13
+   0.20: big animals 0.867 of 264, small 0.808 of 146, wrong on people/cars/empty 0.494 a picture, false lights in 274 s of road: 8
+   0.22: big animals 0.856 of 264, small 0.795 of 146, wrong on people/cars/empty 0.468 a picture, false lights in 274 s of road: 7
+   0.25: big animals 0.841 of 264, small 0.767 of 146, wrong on people/cars/empty 0.442 a picture, false lights in 274 s of road: 5
+   0.30: big animals 0.811 of 264, small 0.740 of 146, wrong on people/cars/empty 0.378 a picture, false lights in 274 s of road: 3
+   0.35: big animals 0.765 of 264, small 0.699 of 146, wrong on people/cars/empty 0.308 a picture, false lights in 274 s of road: 2
+   0.40: big animals 0.720 of 264, small 0.664 of 146, wrong on people/cars/empty 0.295 a picture, false lights in 274 s of road: 1
+   0.45: big animals 0.686 of 264, small 0.630 of 146, wrong on people/cars/empty 0.282 a picture, false lights in 274 s of road: 1
+   0.50: big animals 0.648 of 264, small 0.575 of 146, wrong on people/cars/empty 0.224 a picture, false lights in 274 s of road: 1
+   0.55: big animals 0.591 of 264, small 0.507 of 146, wrong on people/cars/empty 0.173 a picture, false lights in 274 s of road: 1
+   0.60: big animals 0.561 of 264, small 0.452 of 146, wrong on people/cars/empty 0.135 a picture, false lights in 274 s of road: 1
+   0.65: big animals 0.508 of 264, small 0.390 of 146, wrong on people/cars/empty 0.083 a picture, false lights in 274 s of road: 1
+   0.70: big animals 0.432 of 264, small 0.308 of 146, wrong on people/cars/empty 0.058 a picture, false lights in 274 s of road: 0
+   0.75: big animals 0.348 of 264, small 0.260 of 146, wrong on people/cars/empty 0.045 a picture, false lights in 274 s of road: 0
+   0.80: big animals 0.239 of 264, small 0.123 of 146, wrong on people/cars/empty 0.013 a picture, false lights in 274 s of road: 0
+check ready 711 2737
+/content/night-confidence/daylayer/animals/second.py:79: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  l=nn.functional.binary_cross_entropy_with_logits(o.float(),Y[j]*.95+.02); opt.zero_grad(set_to_none=True); sc.scale(l).backward(); sc.step(opt); sc.update(); st+=1; avg=.99*avg+.01*float(l) if st>1 else float(l); d=.999*(1-math.exp(-st/500))
+300 steps, loss 0.6352 finds seen [12624, 17270] 2.6 min
+600 steps, loss 0.6059 finds seen [22384, 30650] 3.9 min
+  0.13 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.13 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.13 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.13 share of second look 0.35: to find 0.85 (strength 0.323): false road lights 2, single ones a picture 0.010, wrong in New Zealand 0.397
+  0.13 share of second look 0.35: to find 0.90 (strength 0.261): false road lights 8, single ones a picture 0.022, wrong in New Zealand 0.500
+  0.13 share of second look 0.35: to find 0.93 (strength 0.174): false road lights 21, single ones a picture 0.066, wrong in New Zealand 0.647
+  0.13 share of second look 0.5: to find 0.85 (strength 0.362): false road lights 1, single ones a picture 0.007, wrong in New Zealand 0.397
+  0.13 share of second look 0.5: to find 0.90 (strength 0.293): false road lights 7, single ones a picture 0.018, wrong in New Zealand 0.500
+  0.13 share of second look 0.5: to find 0.93 (strength 0.234): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.628
+  0.13 share of second look 0.65: to find 0.85 (strength 0.374): false road lights 2, single ones a picture 0.006, wrong in New Zealand 0.429
+  0.13 share of second look 0.65: to find 0.90 (strength 0.333): false road lights 3, single ones a picture 0.012, wrong in New Zealand 0.545
+  0.13 share of second look 0.65: to find 0.93 (strength 0.268): false road lights 12, single ones a picture 0.037, wrong in New Zealand 0.724
+900 steps, loss 0.5748 finds seen [31994, 43880] 5.4 min
+1200 steps, loss 0.562 finds seen [42010, 57432] 6.7 min
+1500 steps, loss 0.5538 finds seen [51372, 70324] 8.0 min
+  0.25 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.25 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.25 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.25 share of second look 0.35: to find 0.85 (strength 0.340): false road lights 1, single ones a picture 0.008, wrong in New Zealand 0.385
+  0.25 share of second look 0.35: to find 0.90 (strength 0.264): false road lights 5, single ones a picture 0.019, wrong in New Zealand 0.487
+  0.25 share of second look 0.35: to find 0.93 (strength 0.186): false road lights 20, single ones a picture 0.054, wrong in New Zealand 0.596
+  0.25 share of second look 0.5: to find 0.85 (strength 0.372): false road lights 1, single ones a picture 0.007, wrong in New Zealand 0.365
+  0.25 share of second look 0.5: to find 0.90 (strength 0.310): false road lights 2, single ones a picture 0.013, wrong in New Zealand 0.455
+  0.25 share of second look 0.5: to find 0.93 (strength 0.237): false road lights 12, single ones a picture 0.034, wrong in New Zealand 0.558
+  0.25 share of second look 0.65: to find 0.85 (strength 0.402): false road lights 2, single ones a picture 0.005, wrong in New Zealand 0.353
+  0.25 share of second look 0.65: to find 0.90 (strength 0.354): false road lights 4, single ones a picture 0.011, wrong in New Zealand 0.442
+  0.25 share of second look 0.65: to find 0.93 (strength 0.297): false road lights 7, single ones a picture 0.022, wrong in New Zealand 0.558
+1800 steps, loss 0.5367 finds seen [61118, 83652] 9.6 min
+2100 steps, loss 0.5265 finds seen [70632, 96496] 10.9 min
+  0.38 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.38 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.38 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.38 share of second look 0.35: to find 0.85 (strength 0.311): false road lights 2, single ones a picture 0.010, wrong in New Zealand 0.423
+  0.38 share of second look 0.35: to find 0.90 (strength 0.259): false road lights 5, single ones a picture 0.018, wrong in New Zealand 0.468
+  0.38 share of second look 0.35: to find 0.93 (strength 0.188): false road lights 15, single ones a picture 0.048, wrong in New Zealand 0.615
+  0.38 share of second look 0.5: to find 0.85 (strength 0.362): false road lights 1, single ones a picture 0.005, wrong in New Zealand 0.353
+  0.38 share of second look 0.5: to find 0.90 (strength 0.294): false road lights 2, single ones a picture 0.012, wrong in New Zealand 0.462
+  0.38 share of second look 0.5: to find 0.93 (strength 0.213): false road lights 14, single ones a picture 0.047, wrong in New Zealand 0.692
+  0.38 share of second look 0.65: to find 0.85 (strength 0.379): false road lights 1, single ones a picture 0.006, wrong in New Zealand 0.353
+  0.38 share of second look 0.65: to find 0.90 (strength 0.333): false road lights 3, single ones a picture 0.013, wrong in New Zealand 0.481
+  0.38 share of second look 0.65: to find 0.93 (strength 0.286): false road lights 5, single ones a picture 0.025, wrong in New Zealand 0.609
+2400 steps, loss 0.5107 finds seen [80190, 109688] 12.4 min
+2700 steps, loss 0.4999 finds seen [89722, 122714] 13.7 min
+3000 steps, loss 0.4818 finds seen [99424, 135834] 15.0 min
+  0.50 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.50 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.50 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.50 share of second look 0.35: to find 0.85 (strength 0.316): false road lights 1, single ones a picture 0.007, wrong in New Zealand 0.372
+  0.50 share of second look 0.35: to find 0.90 (strength 0.240): false road lights 7, single ones a picture 0.022, wrong in New Zealand 0.449
+  0.50 share of second look 0.35: to find 0.93 (strength 0.164): false road lights 22, single ones a picture 0.062, wrong in New Zealand 0.647
+  0.50 share of second look 0.5: to find 0.85 (strength 0.333): false road lights 1, single ones a picture 0.007, wrong in New Zealand 0.340
+  0.50 share of second look 0.5: to find 0.90 (strength 0.270): false road lights 3, single ones a picture 0.015, wrong in New Zealand 0.436
+  0.50 share of second look 0.5: to find 0.93 (strength 0.214): false road lights 16, single ones a picture 0.043, wrong in New Zealand 0.596
+  0.50 share of second look 0.65: to find 0.85 (strength 0.337): false road lights 1, single ones a picture 0.011, wrong in New Zealand 0.397
+  0.50 share of second look 0.65: to find 0.90 (strength 0.277): false road lights 7, single ones a picture 0.024, wrong in New Zealand 0.538
+  0.50 share of second look 0.65: to find 0.93 (strength 0.227): false road lights 17, single ones a picture 0.051, wrong in New Zealand 0.673
+3300 steps, loss 0.4699 finds seen [109114, 149016] 16.5 min
+3600 steps, loss 0.4527 finds seen [119116, 162294] 17.8 min
+3900 steps, loss 0.4426 finds seen [128706, 175368] 19.2 min
+  0.63 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.63 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.63 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.63 share of second look 0.35: to find 0.85 (strength 0.304): false road lights 2, single ones a picture 0.009, wrong in New Zealand 0.372
+  0.63 share of second look 0.35: to find 0.90 (strength 0.247): false road lights 5, single ones a picture 0.019, wrong in New Zealand 0.429
+  0.63 share of second look 0.35: to find 0.93 (strength 0.162): false road lights 22, single ones a picture 0.060, wrong in New Zealand 0.641
+  0.63 share of second look 0.5: to find 0.85 (strength 0.309): false road lights 3, single ones a picture 0.011, wrong in New Zealand 0.365
+  0.63 share of second look 0.5: to find 0.90 (strength 0.251): false road lights 8, single ones a picture 0.024, wrong in New Zealand 0.468
+  0.63 share of second look 0.5: to find 0.93 (strength 0.216): false road lights 16, single ones a picture 0.041, wrong in New Zealand 0.596
+  0.63 share of second look 0.65: to find 0.85 (strength 0.341): false road lights 3, single ones a picture 0.013, wrong in New Zealand 0.417
+  0.63 share of second look 0.65: to find 0.90 (strength 0.246): false road lights 13, single ones a picture 0.041, wrong in New Zealand 0.628
+  0.63 share of second look 0.65: to find 0.93 (strength 0.193): false road lights 21, single ones a picture 0.078, wrong in New Zealand 0.737
+4200 steps, loss 0.4333 finds seen [138256, 188414] 20.6 min
+4500 steps, loss 0.4156 finds seen [148212, 201728] 21.9 min
+4800 steps, loss 0.4114 finds seen [157418, 214282] 23.2 min
+  0.75 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.75 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.75 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.75 share of second look 0.35: to find 0.85 (strength 0.307): false road lights 2, single ones a picture 0.011, wrong in New Zealand 0.378
+  0.75 share of second look 0.35: to find 0.90 (strength 0.226): false road lights 10, single ones a picture 0.028, wrong in New Zealand 0.474
+  0.75 share of second look 0.35: to find 0.93 (strength 0.161): false road lights 17, single ones a picture 0.062, wrong in New Zealand 0.667
+  0.75 share of second look 0.5: to find 0.85 (strength 0.305): false road lights 6, single ones a picture 0.016, wrong in New Zealand 0.404
+  0.75 share of second look 0.5: to find 0.90 (strength 0.239): false road lights 11, single ones a picture 0.031, wrong in New Zealand 0.538
+  0.75 share of second look 0.5: to find 0.93 (strength 0.192): false road lights 16, single ones a picture 0.056, wrong in New Zealand 0.679
+  0.75 share of second look 0.65: to find 0.85 (strength 0.328): false road lights 8, single ones a picture 0.020, wrong in New Zealand 0.468
+  0.75 share of second look 0.65: to find 0.90 (strength 0.236): false road lights 13, single ones a picture 0.051, wrong in New Zealand 0.622
+  0.75 share of second look 0.65: to find 0.93 (strength 0.157): false road lights 28, single ones a picture 0.106, wrong in New Zealand 0.788
+5100 steps, loss 0.4098 finds seen [167354, 227870] 24.7 min
+5400 steps, loss 0.4127 finds seen [177150, 241236] 26.0 min
+5700 steps, loss 0.4214 finds seen [186304, 253984] 27.3 min
+  0.88 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  0.88 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  0.88 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  0.88 share of second look 0.35: to find 0.85 (strength 0.311): false road lights 2, single ones a picture 0.012, wrong in New Zealand 0.378
+  0.88 share of second look 0.35: to find 0.90 (strength 0.237): false road lights 9, single ones a picture 0.024, wrong in New Zealand 0.436
+  0.88 share of second look 0.35: to find 0.93 (strength 0.164): false road lights 17, single ones a picture 0.060, wrong in New Zealand 0.635
+  0.88 share of second look 0.5: to find 0.85 (strength 0.304): false road lights 6, single ones a picture 0.017, wrong in New Zealand 0.404
+  0.88 share of second look 0.5: to find 0.90 (strength 0.242): false road lights 10, single ones a picture 0.033, wrong in New Zealand 0.494
+  0.88 share of second look 0.5: to find 0.93 (strength 0.188): false road lights 17, single ones a picture 0.067, wrong in New Zealand 0.679
+  0.88 share of second look 0.65: to find 0.85 (strength 0.337): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.474
+  0.88 share of second look 0.65: to find 0.90 (strength 0.230): false road lights 14, single ones a picture 0.060, wrong in New Zealand 0.628
+  0.88 share of second look 0.65: to find 0.93 (strength 0.176): false road lights 29, single ones a picture 0.094, wrong in New Zealand 0.724
+6000 steps, loss 0.4275 finds seen [196134, 267388] 28.9 min
+6300 steps, loss 0.4384 finds seen [206036, 280754] 30.1 min
+6600 steps, loss 0.4513 finds seen [215832, 294018] 31.5 min
+  1.00 share of second look 0: to find 0.85 (strength 0.240): false road lights 6, single ones a picture 0.020, wrong in New Zealand 0.442
+  1.00 share of second look 0: to find 0.90 (strength 0.171): false road lights 13, single ones a picture 0.038, wrong in New Zealand 0.506
+  1.00 share of second look 0: to find 0.93 (strength 0.104): false road lights 29, single ones a picture 0.090, wrong in New Zealand 0.622
+  1.00 share of second look 0.35: to find 0.85 (strength 0.314): false road lights 2, single ones a picture 0.011, wrong in New Zealand 0.372
+  1.00 share of second look 0.35: to find 0.90 (strength 0.232): false road lights 9, single ones a picture 0.027, wrong in New Zealand 0.481
+  1.00 share of second look 0.35: to find 0.93 (strength 0.180): false road lights 15, single ones a picture 0.052, wrong in New Zealand 0.603
+  1.00 share of second look 0.5: to find 0.85 (strength 0.317): false road lights 4, single ones a picture 0.015, wrong in New Zealand 0.372
+  1.00 share of second look 0.5: to find 0.90 (strength 0.252): false road lights 7, single ones a picture 0.029, wrong in New Zealand 0.474
+  1.00 share of second look 0.5: to find 0.93 (strength 0.192): false road lights 16, single ones a picture 0.062, wrong in New Zealand 0.673
+  1.00 share of second look 0.65: to find 0.85 (strength 0.353): false road lights 5, single ones a picture 0.017, wrong in New Zealand 0.442
+  1.00 share of second look 0.65: to find 0.90 (strength 0.268): false road lights 11, single ones a picture 0.045, wrong in New Zealand 0.577
+  1.00 share of second look 0.65: to find 0.93 (strength 0.186): false road lights 23, single ones a picture 0.083, wrong in New Zealand 0.699
+/content/night-confidence/daylayer/animals/second.py:28: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  m=All(copy.deepcopy(net).cpu().eval().float()); torch.onnx.export(m,(torch.rand(1,3,384,480),torch.tensor([[100.,100,130,140],[200,200,220,212]])),f,input_names=['images','boxes'],output_names=['p'],dynamic_axes={'boxes':{0:'n'},'p':{0:'n'}},opset_version=17,dynamo=False)
+saved 12845631
+
+=== done afd507e1 code 0 after 5249 s
