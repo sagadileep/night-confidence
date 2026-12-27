@@ -996,6 +996,16 @@ So it learns the new without the full lesson, but loses a little of the old. Whe
 
 **Next:** the full lesson on the laptop.
 
+## 27 December 2026 (evening): two ideas tested, neither good enough, and where the real gap is
+**Goal:** find what makes the system better next, with the recordings we already have, and find more suitable data.
+**Done:**
+- **Distance of far people.** Up to 45 m the shown distance is 2 to 5 % off (middle value). At 45 to 60 m it is 12 % off, beyond 60 m 21 %, mostly shown too near. I tried searching the radar echoes at the place where a person of that size should stand. On the ten drives the error fell to 8 % and 7 %, but only two drives got better, three got worse. On the 32 other night drives nothing changed: only two people there are 45 m or more away. My rule, written before that run, asked for a smaller error, so the change is **not live**.
+- **Stronger contrast for pale people.** It helps with far animals, so I tried it for people in snow and rain (three ways, 15 drives, same number of wrong finds). No way was better overall: one gained a little on two drives and lost on others. **Not live.**
+- **Where people are missed.** In light snow it depends on the drive: two of the six with enough people find 89 to 100 %, one 74 %, but three find only 17 to 22 %. In those three the person is 13 to 21 grey steps warmer than the surroundings, against 65 and 50 in the good ones, and mostly 40 to 65 m away.
+**What I learned:** a trick on the picture is not enough for pale, far people. The detector has to be taught with such pictures, as with the animals.
+**Data found:** LYNRED Mobility Dataset (France): over 250 recordings of people crossing at up to 250 m, and 8,000 heat and normal pictures from the road. It needs a form and has its own licence, not read yet. ZUT Poland part (33 GB): bad weather, real roads; so far I only used the Germany part.
+**Next:** test the animal teaching that is running on the laptop, then teach people that are pale and far.
+
 ## Next steps
 
 **Now**
