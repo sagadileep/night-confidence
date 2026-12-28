@@ -44,7 +44,7 @@ The run is now 8,000 steps, about one picture in four a real one. **Added mark 4
 Last snapshot (8,000), as good as the others on the watch part (174 of 178 deer; the live version 73). Light rules set on `fair.py` only: **strength 0.18, needed evidence 2.5, no second look**: no false light in 274 s, 92 % of the set-in animals, 80 % with 1.5 s or more
 (live version with its rules: 0, 87 %, 71 %).
 
-## Exams of the deer run (28 December 2026, 18:50)
+## Exams of the deer run (28 December 2026, 18:20)
 
 | | Before | Deer run | Mark |
 |---|---|---|---|
