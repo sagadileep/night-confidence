@@ -1,5 +1,5 @@
 """the exam of RULES3.md. usage: python exam3.py animal16.onnx second.onnx live_detections_folder polish_repo out.json parts"""
-import sys,os,glob,json,time; A=sys.argv[:]; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live']; SHARE,ONE='.35','.25'
+import sys,os,glob,json,time; A=sys.argv[:]; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live']; SHARE,ONE=os.environ.get('SHARE','.35'),'.25'      # share of the second look
 sys.argv=['exam2.py',A[1],A[2],SHARE,ONE,'/tmp/none.json','']; import exam2 as E; import numpy as np,cv2; from brain import Drive,Joined,GROUND; from animals import Animals,Light; from way import Way; from compose import paste; from evidence import tracks
 OUT,PARTS=A[5],A[6]; R=json.load(open(OUT)) if os.path.exists(OUT) else {}; save=lambda: json.dump(R,open(OUT,'w'),default=float)
 DR=[Drive(d) for r in('/home/claude/lv/drives','/home/claude/et/drives') for d in sorted(glob.glob(r+'/*')) if os.path.isdir(d)]
@@ -24,7 +24,7 @@ if '1' in PARTS:
             for i,m,T,b in l: ids.setdefault(i,[]).append((k,round(m,1),b and [round(v) for v in b]))
         R['false'].append(dict(drive=d.name,seconds=float(d.t[-1]),lights=ids)); print(d.name,'false animal lights',len(ids),{i:(v[0],len(v)) for i,v in ids.items()},flush=True)
     print('PART 2, ten drives in the live program: false animal lights',sum(len(q['lights']) for q in R['false']),'in',round(sec),'s',flush=True); save()
-    S_=sys.argv; sys.argv=['x',A[1],'.7','/x','/x','/x',A[4],'x','x','/tmp/none.json','']; import exam as E1; PL=[('polish '+k,h,m,None) for k,h,m in E1.polish()]; sys.argv=S_; from mix import Real,BIG,TALL; q=Real(E.P+'nz',parts=('exam',)); NZ=[(k,h,m,TALL[k]) for k,h,m,p in q.cut if k in BIG and p>=14]; g=np.random.default_rng(66); import collections; print('animals: Polish',len(PL),'New Zealand exam places',collections.Counter(c[0] for c in NZ),flush=True); kinds=sorted({c[0] for c in NZ}); D=[]; n=0; save()
+    S_=sys.argv; sys.argv=['x',A[1],'.7','/x','/x','/x',A[4],'x','x','/tmp/none.json','']; import exam as E1; PL=[('polish '+k,h,m,None) for k,h,m in E1.polish()]; sys.argv=S_; from mix import Real,BIG,TALL; q=Real(E.P+'nz',parts=('exam',)); NZ=[(k,h,m,TALL[k]) for k,h,m,p in q.cut if k in BIG and p>=14]; g=np.random.default_rng(int(os.environ.get('SEED','66'))); import collections; print('animals: Polish',len(PL),'New Zealand exam places',collections.Counter(c[0] for c in NZ),flush=True); kinds=sorted({c[0] for c in NZ}); D=[]; n=0; save()
     while len(D)<60 and n<200:
         d=DR[n%len(DR)]; c=[PL[g.integers(len(PL))]] if n//len(DR)%2 else [z for z in NZ if z[0]==kinds[g.integers(len(kinds))]] or NZ; kind,h_,M,tr=c[g.integers(len(c))]; n+=1; P=np.array([p[:3,3] for p in d.pose]); a=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P[:,:2],axis=0),axis=1))]
         if a[-1]<8: continue

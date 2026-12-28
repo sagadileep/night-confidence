@@ -1,6 +1,6 @@
 """evidence over time: a find counts for or against, a missing find counts against. The light comes when enough has been collected"""
-import numpy as np
-BASE, NEED, MISS, TOP, KEEP = .25, 2.5, .5, 1.6, .9       # strength that says nothing; how much is needed; a picture without a find; most that one picture can add; how fast old evidence fades
+import os, numpy as np
+BASE, NEED, MISS, TOP, KEEP = float(os.environ.get('EVBASE', '.25')), 2.5, .5, 1.6, .9       # strength that says nothing; how much is needed; a picture without a find; most that one picture can add; how fast old evidence fades
 lo = lambda p: float(np.log(max(p, .01) / (1 - min(p, .99))))
 class Evidence:
     def __init__(s, base=BASE, need=NEED, miss=MISS, top=TOP, keep=KEEP): s.b, s.need, s.miss, s.top, s.keep, s.e, s.n, s.on = lo(base), need, miss, top, keep, 0., 0, False

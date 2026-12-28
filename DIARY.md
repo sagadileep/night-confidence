@@ -1033,6 +1033,12 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Animals:** 60 of 208 in the film from a moving car (live version 27), but 46 of 60 set-in animals (live version 51). Two runs now lost several of the same kind: medium warm sheep and deer close to the road.
 **Next:** find out whether these animals are lost by the detector or by the rules after it, and mend the French part before another long run.
 
+## 28 December 2026: why the big run gave nothing for people, and the animals judged fairly
+
+- **French part:** my mistake. The steps were too large, the numbers became invalid in the first round and my program did not stop. Mixing old and new detector (35 and 50 %) was worse than either, which shows how far they had moved apart.
+- **Repair:** the gentle run (`daylayer/big_run/gentle.py`): smaller steps, a check after each round, a stop when it gets worse. Running on the laptop.
+- **Animals:** with light settings of its own the new detector gets back the animals it had lost (51 of 60, as the live one). On 60 newly placed animals it is equal (55 against 56), with more false lights (3 against 2 in the drives, 7 against 3 in four parts of KAIST). Not live. See `daylayer/animals/RULES5.md`.
+
 ## Next steps
 
 **Now**
