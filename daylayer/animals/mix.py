@@ -68,6 +68,7 @@ class Real:
         if m.any():
             f=a.copy(); w=1-m.astype(np.float32); k=(13,13); f=cv2.blur(a*w,k)/np.maximum(cv2.blur(w,k),.02); g=np.random.default_rng(int(a.sum())%99991); f=np.where(cv2.blur(w,k)>.02,f,np.median(a)); a=np.where(m>0,f+g.normal(0,1.5,a.shape),a)
         return a
+PAINT=os.environ.get('PAINT','')=='1'
 class Mix:
     def __init__(s,real,shapes,roads,drone,extra,seed,solid=None):
         s.S=solid; s.S3={} if solid is None else {k:np.flatnonzero(solid['K']=='3d_'+k) for k in P3}; s.E3=None if solid is None else np.r_[0,np.cumsum(solid['n'].ravel())]
@@ -105,8 +106,22 @@ class Mix:
         if g.random()<.5: h,w=g.uniform(.7,1.4)*k,g.uniform(.5,1.8)*k; s.shade(im,np.array([[u-w/2,y-h],[u+w/2,y-h],[u+w/2,y],[u-w/2,y]]),g.uniform(-12,25),1.)
         for _ in range(g.integers(1,4)): cv2.ellipse(m,(int(u+g.normal(0,.2)*k),int(y-g.uniform(.15,.9)*k)),(max(int(g.uniform(.05,.28)*k),1),max(int(g.uniform(.05,.2)*k),1)),g.uniform(0,180),0,360,1.,-1)
         im+=cv2.GaussianBlur(m,(0,0),g.uniform(.6,1.4))*g.uniform(60,220)+cv2.GaussianBlur(m,(0,0),max(.12*k,1.))*g.uniform(0,40)
+    def paint(s,im):
+        """road paint, patches and worn stripes that lie flat on the road, a little warmer or colder than it. They are never an animal"""
+        g=s.g; im=im.astype(np.float32).copy(); F,HZ,C=439.,197.6+g.normal(0,3),1.75; P=lambda x,z:(240+F*x/z,HZ+F*C/z); m=np.zeros(im.shape[:2],np.float32)
+        for _ in range(int(g.integers(1,6))):
+            z=float(np.exp(g.uniform(np.log(9),np.log(85)))); x=g.uniform(-5.5,5.5); k=g.random(); t=g.normal(0,.5); one=np.zeros_like(m)
+            if k<.4: Q=[[(x,z),(x+g.uniform(.12,.5),z),(x+t+.3,z+g.uniform(1,6)),(x+t,z+g.uniform(1,6))]]                                                   # a stripe
+            elif k<.65: w,l=g.uniform(.35,.6),g.uniform(2,4); Q=[[(x+i*2*w,z),(x+i*2*w+w,z),(x+i*2*w+w,z+l),(x+i*2*w,z+l)] for i in range(int(g.integers(1,6))) if g.random()<.75]      # a worn crossing
+            elif k<.8: l=g.uniform(2,5); Q=[[(x,z),(x+.2,z),(x+.2,z+l),(x,z+l)],[(x-.35,z+l),(x+.55,z+l),(x+.1,z+l+1.6)]]                                 # an arrow
+            else: a=np.sort(g.uniform(0,6.28,7)); q=g.uniform(.2,1.3,7); Q=[[(x+q[i]*np.cos(a[i]),z+2*q[i]*np.sin(a[i])) for i in range(7)]]              # a patch
+            for q in Q: cv2.fillPoly(one,[np.int32(np.round(np.array([P(u,max(v,3.)) for u,v in q])*8))],1.,cv2.LINE_AA,3)
+            if g.random()<.6: one*=np.clip(cv2.resize(g.random((24,30)).astype(np.float32),(480,384),interpolation=cv2.INTER_CUBIC)*1.6-.1,0,1)
+            m+=cv2.GaussianBlur(one,(0,0),g.uniform(.5,1.2))*g.uniform(6,34)*(1 if g.random()<.8 else -1)
+        return im+m
     def road(s):
         g=s.g; im=s.roads[g.integers(len(s.roads))].astype(np.float32); L=[]
+        if PAINT and g.random()<.4: im=s.paint(im)
         if g.random()<.5: im=im[:,::-1].copy()
         if g.random()<.4: im=im*g.uniform(.4,1.3)+g.uniform(-10,35)
         tilt=g.normal(0,9); I=[]; base=float(np.exp(g.uniform(np.log(9),np.log(115))))
@@ -174,13 +189,14 @@ class Mix:
         return x,L
     def make(s):
         g=s.g; r=g.random()
-        if s.r.car and g.random()<.27: im,L=s.car()
+        if PAINT and len(s.hard) and g.random()<.14: r=.9
+        if r!=.9 and s.r.car and g.random()<.27: im,L=s.car()
         elif r<.42: im,L=s.road()
         elif r<.73: im,L=s.nz()
         elif r<.76: im,L=s.given(s.drone)
         elif r<.81 and s.extra: im,L=s.given(s.extra)
-        elif len(s.hard) and r<.92: im,L=s.given([(s.hard[g.integers(len(s.hard))],[])])
-        else: im,L=s.given([(s.roads[g.integers(len(s.roads))],[])])
+        elif len(s.hard) and r<.92: a=s.hard[g.integers(len(s.hard))]; im,L=s.given([(s.paint(a) if PAINT and g.random()<.4 else a,[])])
+        else: a=s.roads[g.integers(len(s.roads))]; im,L=s.given([(s.paint(a) if PAINT and g.random()<.6 else a,[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
         if g.random()<.1: im=cv2.GaussianBlur(im,(0,0),g.uniform(.5,1.6))
         if g.random()<PALE:                             # pale: fog, rain, a lens that is not clean, or a camera that spreads its greys differently
