@@ -15,13 +15,14 @@ night = json.load(open(H + '/night_exam_drives.json')); NIGHT = [n for v in nigh
 
 def drives():
     t = [rain.when(s) for s in NIGHT + rain.CFG['test']]; return [s for s in rain.CFG['all'] if s not in NIGHT + rain.CFG['test'] and all(abs((rain.when(s) - x).total_seconds()) > 600 for x in t)]
-def put(name, im, L):
+def put_labels(name, shape, L):
     """L: class, x0, y0, x1, y1 in picture points"""
-    h, w = im.shape[:2]; o = []
+    h, w = shape[:2]; o = []
     for c, x0, y0, x1, y1 in L:
         x0, x1, y0, y1 = max(x0, 0), min(x1, w), max(y0, 0), min(y1, h)
         if x1 - x0 > 1 and y1 - y0 > 2.9: o.append(f'{c} {(x0 + x1) / 2 / w:.6f} {(y0 + y1) / 2 / h:.6f} {(x1 - x0) / w:.6f} {(y1 - y0) / h:.6f}')
-    cv2.imwrite(f'{IM}/{name}.jpg', im, [1, 95]); open(f'{LB}/{name}.txt', 'w').write('\n'.join(o))
+    open(f'{LB}/{name}.txt', 'w').write('\n'.join(o))
+def put(name, im, L): cv2.imwrite(f'{IM}/{name}.jpg', im, [1, 95]); put_labels(name, im.shape, L)
 def read(name):
     im = cv2.imread(f'{IM}/{name}.jpg', 0); h, w = im.shape; L = []
     for l in open(f'{LB}/{name}.txt'):
@@ -164,10 +165,10 @@ def teach(arm, start, rounds, lr):
     say(arm, 'finished')
 
 
-def exam():
+def exam(also=None):
     """every detector looks at the same exam pictures once. Only the finds are written down, the marks are given later"""
     import torch; from ultralytics import YOLO
-    M = dict(old=H + '/start.pt', rain=H + '/B.pt', open=P + '/open.pt', french=P + '/french.pt'); Z, R = zipfile.ZipFile(DET), zipfile.ZipFile(RNG); J = json.load(Z.open('detection_dataset/metadata/ir_test.json')); T = json.load(open(J_())); has = {a['image_id'] for a in T['annotations']}; s = collections.defaultdict(list)
+    M = dict(old=H + '/start.pt', rain=H + '/B.pt', open=P + '/open.pt', french=P + '/french.pt'); M = {k: v for k, v in {**M, **(also or {})}.items() if os.path.exists(v)}; Z, R = zipfile.ZipFile(DET), zipfile.ZipFile(RNG); J = json.load(Z.open('detection_dataset/metadata/ir_test.json')); T = json.load(open(J_())); has = {a['image_id'] for a in T['annotations']}; s = collections.defaultdict(list)
     [s[os.path.dirname(i['file_name'])].append(i['file_name']) for i in T['images'] if i['id'] in has and i['file_name'].startswith('vga') and any(e in i['file_name'] for e in EXAM)]
     S = dict(lynred_test=[i['file_name'] for i in J['images']][:TINY or None], lynred_range=[n for k in sorted(s) for n in s[k][::max(len(s[k]) // 16, 1)][:16]][:TINY or None]); K = []
     for d in (rain.CFG['test'] + NIGHT)[:1 if TINY else None]: F = rain.frames(d, P + '/dsert'); k = list(range(0, len(F), 3))[:TINY or None]; q = rain.many([F[i]['sensor']['thermal_left_path'] for i in k], P + '/dsert', 4); K += [(f'{d}/{i}', p) for i, p in zip(k, q) if p]
