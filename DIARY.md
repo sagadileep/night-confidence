@@ -1039,6 +1039,12 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - **Repair:** the gentle run (`daylayer/big_run/gentle.py`): smaller steps, a check after each round, a stop when it gets worse. Running on the laptop.
 - **Animals:** with light settings of its own the new detector gets back the animals it had lost (51 of 60, as the live one). On 60 newly placed animals it is equal (55 against 56), with more false lights (3 against 2 in the drives, 7 against 3 in four parts of KAIST). Not live. See `daylayer/animals/RULES5.md`.
 
+## 28 December 2026 (afternoon): the French pictures work, and real animals at last
+
+- **Gentle run:** taught with smaller steps, the private version with the French pictures finds a person on a dark country road in every picture up to 200 m (old detector: 39 % at 160 to 200 m). It stays private: the licence is for research only.
+- **Public version:** worse than the old one far away, so it does not replace it. Added as a third detector to the whole system it finds 86 instead of 70 % of the people in the snow exam at the same number of wrong finds. Not live yet: false lights and speed come first.
+- **Animals, a hard truth:** on 632 real deer filmed from a car, and on 817 animals in nine films of others, the live version finds 30 %. The set-in test animals had been too easy. Three new sets with real animals were found, and the deer run is teaching with two of them and the deer from the car.
+
 ## Next steps
 
 **Now**

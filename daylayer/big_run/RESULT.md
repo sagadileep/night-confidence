@@ -37,3 +37,18 @@ so they differ a little from the table above.
 - **Read with care:** one place, one person, 16 pictures at each distance. The set's other crossings, other seasons and another person with the same camera, were used for teaching. It shows other times and people, not other cameras.
 - **`people2_open` misses mark 2** (worse than the old one far away), so it does not replace it.
 - **The private version** is taught on LYNRED pictures: research only, never published, never used in a vehicle.
+
+## The public version as a third detector in the whole system
+
+Heat detectors, normal camera, radar and memory together, the weights learned again on the ten live drives only and then frozen (`joined/third_detector.py`, the method of the [night exam](../joined/NIGHT_EXAM.md)). At one wrong find in ten pictures:
+
+| People found | Live now (old + rain) | New instead of old | **Old, new and rain** |
+|---|---|---|---|
+| Ten live drives (342; the weights were learned here) | 90.4 % | 89.8 % | **92.1 %** |
+| 32 night exam drives, all people in snow (223) | 70.0 % | 87.0 % | **85.7 %** |
+| of these, 30 to 60 m away | 44 % | 78 % | **76 %** |
+
+- Kept beside the old detector nothing is lost far away on the country road (88 % at 110 to 150 m, as now, without camera, radar and memory).
+- With the limit fixed on the ten drives it finds 84 % instead of 65 % in the exam drives, with 4.7 instead of 2.8 wrong finds in 100 pictures.
+- **Read with care:** 223 moments, but only 11 people, from one night. These drives were used before, and "old, new and rain" was not written down as a candidate before the run.
+- **Still to do before it goes live:** false lights in the live program, and the speed with three heat detectors.
