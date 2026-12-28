@@ -1025,6 +1025,14 @@ Averaging this version with the one from Colab gives only 29 of 208.
 **The big run:** people that are small, far or pale, in a version for GitHub and a private one with the French pictures, then the animals once more. The rules
 were written before it was started: [RULES.md](daylayer/big_run/RULES.md).
 
+## 28 December 2026: the big run, checked. Nothing goes live
+**Result:** [RESULT.md](daylayer/big_run/RESULT.md). The new version for GitHub finds more people in snow (49 % instead of 38 %) and is one point better on the French test pictures, but it is
+worse at long range on the French country road (28 % instead of 80 % at 110 to 150 m). The rules were written before, so it stays out.
+**A fault:** the private version with the French pictures broke in its first round, and my program did not notice. It does now: it stops when the error number becomes invalid.
+**Good news from the exam:** the detector that is live already finds a crossing person at night in every picture up to 120 m on that road (one place, one person).
+**Animals:** 60 of 208 in the film from a moving car (live version 27), but 46 of 60 set-in animals (live version 51). Two runs now lost several of the same kind: medium warm sheep and deer close to the road.
+**Next:** find out whether these animals are lost by the detector or by the rules after it, and mend the French part before another long run.
+
 ## Next steps
 
 **Now**

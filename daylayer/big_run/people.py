@@ -139,6 +139,7 @@ def teach(arm, start, rounds, lr):
         def go(t): [m.eval() for m in t.model.modules() if isinstance(m, torch.nn.BatchNorm2d)]; c['t'] = c['t'] or time.time()
         def step(t):
             c['n'] += 1; n = len(t.train_loader)
+            if not all(np.isfinite(float(v)) for v in (t.loss_items.values() if isinstance(t.loss_items, dict) else t.loss_items)): c['bad'] = c.get('bad', 0) + 1; assert c['bad'] < 20, 'the error number is invalid: stopped, so that no time is wasted'
             if c['n'] % (2 if TINY else 200) == 0: i = (c['n'] - 1) % n + 1; q = (time.time() - c['t']) / c['n']; left = ((t.epochs - t.epoch) * n - i) * q / 60; say(f"{arm} round {t.epoch + 1} of {t.epochs}, {i}/{n}, loss {[round(float(v), 3) for v in (t.tloss.values() if isinstance(t.tloss, dict) else t.tloss)]} {t.batch_size / q:.0f} pictures/s, about {left:.0f} min left")
         def saved(t): say(f'saved {arm} round {t.epoch + 1}')
         ok = False
