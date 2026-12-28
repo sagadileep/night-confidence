@@ -1,6 +1,6 @@
 # Animals for the light
 
-**State (27 December 2026):** much better than the first try, but still not good enough. **Not in the live program.**
+**State (28 December 2026):** real deer from a car 30 % → **95 %**, films of others 30 % → **58 %**, false lights in KAIST 5 → **3**. One mark of seven was missed by one animal, so animals run in a separate test version, [live_animals](../live_animals), not yet in the main live program. All numbers and what is not solved: [RULES6.md](RULES6.md).
 
 ## Third try, the night of 27 December
 

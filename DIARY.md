@@ -1045,6 +1045,15 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - **Public version:** worse than the old one far away, so it does not replace it. Added as a third detector to the whole system it finds 86 instead of 70 % of the people in the snow exam at the same number of wrong finds. Not live yet: false lights and speed come first.
 - **Animals, a hard truth:** on 632 real deer filmed from a car, and on 817 animals in nine films of others, the live version finds 30 %. The set-in test animals had been too easy. Three new sets with real animals were found, and the deer run is teaching with two of them and the deer from the car.
 
+## 28 December 2026 (evening): animals get their first live version
+
+- Paint run on Dileep's laptop: roads that fooled the detector were shown more often, with stripes and patches drawn on them. False animal lights in the ten drives 4 → 3.
+- New rule: an animal must be warmer than what is around it. 3 → 2, and no real deer was lost.
+- All exams: real deer 95 %, films 58 %, KAIST 3 false lights (limit 5), 108 of 120 set-in animals. One mark missed by one animal.
+- So `START_LIVE` stays, and `START_LIVE_ANIMALS` is new, with a fifth drive (deer set in).
+- Third detector for people: in snow 70 → 86 % of the people, on dry and rainy roads the same as before. Built in, but switched on only when it is needed.
+- Still open: the light comes too late at high speed, and road paint fools it sometimes.
+
 ## Next steps
 
 **Now**

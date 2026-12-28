@@ -2,11 +2,13 @@
 import sys,os,glob,json,time,numpy as np,cv2; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live']; import onnxruntime as rt
 from see3 import three; from steady import steady; from compose import paste; from brain import Drive,GROUND; from mix import BIG,SMALL
 P='/home/claude/an/'; MODEL,SEC,SH,TH,OUT,PARTS=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),sys.argv[5],sys.argv[6]; s2=rt.InferenceSession(SEC,providers=['CPUExecutionProvider']); s=rt.InferenceSession(MODEL,providers=['CPUExecutionProvider']); HH,WW=s.get_inputs()[0].shape[2:]
+import os as _os, warm as WA; WARM=_os.environ.get('WARM','')=='1'      # the rule of warm.py
 def look(im,th=.1):
     """im: grey, any size. Brought to the size of our camera first. -> strength (detector and second look together) and box in im"""
     h,w=im.shape; k=min(480/w,384/h); a=cv2.resize(im,(round(w*k),round(h*k)),interpolation=cv2.INTER_AREA) if (w,h)!=(480,384) and k!=1 else im; A=np.full((384,480),int(np.median(a)),np.uint8); A[:a.shape[0],:a.shape[1]]=a; t=three(A); x=cv2.resize(t,(WW,HH),interpolation=cv2.INTER_LINEAR); o=s.run(None,{'images':x[:,:,::-1].transpose(2,0,1)[None].astype(np.float32)/255})[0][0]; m=o[4]>.05; q=o[4][m]; b=o[:4,m]*480/WW
     if not len(q): return []
-    b=np.stack([b[0]-b[2]/2,b[1]-b[3]/2,b[2],b[3]],1); j=np.array(cv2.dnn.NMSBoxes(b.tolist(),q.tolist(),.05,.6)).reshape(-1); b=b[j]; q=q[j]; b[:,2:]+=b[:,:2]; p=s2.run(None,{'images':t.transpose(2,0,1)[None].astype(np.float32)/255,'boxes':b.astype(np.float32)})[0]; r=q**(1-SH)*p**SH; return [(float(v),*(float(u)/k for u in c)) for v,c in zip(r,b) if v>th]
+    nd=WA.need(im) if WARM else 0.
+    b=np.stack([b[0]-b[2]/2,b[1]-b[3]/2,b[2],b[3]],1); j=np.array(cv2.dnn.NMSBoxes(b.tolist(),q.tolist(),.05,.6)).reshape(-1); b=b[j]; q=q[j]; b[:,2:]+=b[:,:2]; p=s2.run(None,{'images':t.transpose(2,0,1)[None].astype(np.float32)/255,'boxes':b.astype(np.float32)})[0]; r=q**(1-SH)*p**SH; return [(float(v),*(float(u)/k for u in c)) for v,c in zip(r,b) if v>th and (not WARM or WA.warm(im,[float(u)/k for u in c])>=nd)]
 def stands(q,d):
     """an animal stands on the road or beside it: its feet are below the horizon, and it is between 0.25 and 2.6 m tall there. The same as in the live program"""
     from animals import Animals; t=Animals.size(type('x',(),dict(d=d))(),q[1:]); return q[4]>d.proj(np.array([60.,0,GROUND]))[1]-12 and (t is None or .25<t<2.6)
