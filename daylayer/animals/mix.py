@@ -1,7 +1,7 @@
 """teaching pictures, new ones every time: real animals from New Zealand (whole and cut out), outlines, drones, real roads without animals"""
 import os,sys,json,glob,numpy as np,cv2; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from compose import *; from see3 import three
 BIG={'deer','sheep','dog','goat','wallaby','pig'}; SMALL={'cat','leporidae','rabbit','hare','possum','hedgehog','mustelid','stoat','ferret'}; GOOD=BIG|SMALL; HIDE={'?','unidentified','poor tracking','other','bird','kiwi','rodent','mouse','rat','insect','penguin','duck','black swan','pukeko','north island brown kiwi','little spotted kiwi','lizard','chicken'}
-TALL=dict(deer=(.8,1.5),sheep=(.6,.95),dog=(.35,.75),goat=(.6,.95),wallaby=(.5,.9),cat=(.25,.35),leporidae=(.2,.35),possum=(.25,.35),hedgehog=(.12,.2),human=(1.5,1.9))
+TALL=dict(deer=(.8,1.5),sheep=(.6,.95),dog=(.35,.75),goat=(.6,.95),wallaby=(.5,.9),cat=(.25,.35),leporidae=(.2,.35),possum=(.25,.35),hedgehog=(.12,.2),human=(1.5,1.9),boar=(.55,1.),fox=(.33,.45))
 SIZE=dict(horse=(1.3,1.8),cow=(1.1,1.5),sheep=(.6,.95),dog=(.35,.8),bear=(.6,1.1),zebra=(1.,1.5),wild_boar=(.6,1.),collared_peccary=(.5,.9),mouflon=(.7,1.)); DEER=(.8,1.6)
 SOLID,PALE=float(os.environ.get('SOLID','.55')),float(os.environ.get('PALE','.35'))      # how many of the set-in animals are 3D models, how many pictures are pale
 SIZE3=dict(deer=(.85,1.7),deer_a=(1.2,2.3),cow=(1.1,1.6),horse=(1.3,1.9),sheep=(.6,1.),goat=(.6,1.),boar=(.55,1.05),dog=(.3,.85),cat=(.22,.4),rabbit=(.18,.4)); P3=dict(deer=.36,deer_a=.14,boar=.14,cow=.08,horse=.07,sheep=.05,goat=.05,dog=.07,cat=.02,rabbit=.02)
@@ -43,12 +43,14 @@ class Real:
         for i,q in enumerate(s.P): s.by.setdefault(q[2],[]).append(i)
         s.car=[]; f=os.environ.get('CAR','')
         if f and os.path.exists(f):                     # real deer filmed from a car (RULES6.md, teaching day only): whole pictures, and cut out for our own roads
-            z=np.load(f); F,J=z['F'],json.loads(str(z['J']))
-            for a,B in zip(F,J):
-                s.car.append((a,B))
-                for b in B:
+            z=np.load(f); e=np.cumsum(z['n']); b_=z['b']; s.car={}
+            for i,k,(q,B) in zip(e,z['n'],json.loads(str(z['J']))):
+                s.car.setdefault(q,[]).append((b_[i-k:i],[c[1:] for c in B]))
+                if q=='bridge' or not B: continue
+                a=cv2.imdecode(b_[i-k:i],0); h,w=a.shape; u=max(1,round(h/192)); a=cv2.resize(a,(w//u,h//u),interpolation=cv2.INTER_AREA) if u>1 else a; B=[(c[0],*(v/u for v in c[1:])) for c in B]; h,w=a.shape
+                for g_,*b in B:
                     t=tight(a.astype(np.float32),b)
-                    if t and b[0]>1 and b[1]>1 and b[2]<255 and b[3]<191 and 9<=t[0][3]-t[0][1] and t[3]>25 and sum(max(0,min(b[2],c[2])-max(b[0],c[0]))*max(0,min(b[3],c[3])-max(b[1],c[1]))>0 for c in B)==1: s.cut.append(('deer',t[2],t[4].astype(np.float32),t[0][3]-t[0][1]))
+                    if t and b[0]>1 and b[1]>1 and b[2]<w-1 and b[3]<h-1 and 9<=t[0][3]-t[0][1] and t[3]>25 and sum(max(0,min(b[2],c[3])-max(b[0],c[1]))*max(0,min(b[3],c[4])-max(b[1],c[2]))>0 for c in B)==1: s.cut.append((g_,t[2],t[4].astype(np.float32),t[0][3]-t[0][1]))
         s.cb={}
         for i,q in enumerate(s.cut): s.cb.setdefault(q[0],[]).append(i)
     @staticmethod
@@ -110,6 +112,7 @@ class Mix:
         tilt=g.normal(0,9); I=[]; base=float(np.exp(g.uniform(np.log(9),np.log(115))))
         if g.random()<.8:
             n=1+int(g.random()<.3)+int(g.random()<.15); real=g.random()<.6; k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum'],p=[.34,.2,.14,.06,.1,.05,.07,.04]) if real else g.choice(['deer','boar','rest'],p=[.5,.25,.25])
+            if real and s.r.car and g.random()<.3: k=str(g.choice(['boar','fox'],p=[.75,.25]))
             if real and k not in s.r.cb: k='deer'
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
             if s.S3 and g.random()<SOLID: k=str(g.choice(list(P3),p=np.array(list(P3.values()))/sum(P3.values()))); I=[('s',k,None) for _ in range(n)]
@@ -145,9 +148,9 @@ class Mix:
         return im.astype(np.float32),L
     def car(s):
         """a real picture with deer from a car, 256 x 192, as our camera could show it"""
-        g=s.g; a,B=s.r.car[g.integers(len(s.r.car))]; k=float(np.exp(g.uniform(np.log(1.875),np.log(3.6)))) if g.random()<.7 else g.uniform(1.1,1.875); w,h=256*k,192*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); L=[]
-        if B and k>1.9: b=B[g.integers(len(B))]; tx=float(np.clip(g.uniform(80,400)-(b[0]+b[2])/2*k,480-w,0)); ty=float(np.clip(g.uniform(90,310)-(b[1]+b[3])/2*k,384-h,0)) if h>384 else ty
-        im=cv2.warpAffine(a.astype(np.float32),np.float32([[k,0,tx],[0,k,ty]]),(480,384),flags=cv2.INTER_LINEAR if g.random()<.5 else cv2.INTER_AREA,borderValue=float(np.median(a)))
+        g=s.g; q=list(s.r.car); p=np.array([dict(car=.55,forest=.3,bridge=.15).get(k,.1) for k in q]); q=s.r.car[q[g.choice(len(q),p=p/p.sum())]]; a,B=q[g.integers(len(q))]; a=cv2.imdecode(a,0); H,W=a.shape; k=float(np.exp(g.uniform(np.log(1.875),np.log(3.6)))) if g.random()<.7 else g.uniform(1.1,1.875); k*=192/H; w,h=W*k,H*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); L=[]
+        if B and w>486: b=B[g.integers(len(B))]; tx=float(np.clip(g.uniform(80,400)-(b[0]+b[2])/2*k,480-w,0)); ty=float(np.clip(g.uniform(90,310)-(b[1]+b[3])/2*k,384-h,0)) if h>384 else ty
+        im=cv2.warpAffine(a.astype(np.float32),np.float32([[k,0,tx],[0,k,ty]]),(480,384),flags=cv2.INTER_LINEAR,borderValue=float(np.median(a)))
         for x0,y0,x1,y1 in B:
             q=[x0*k+tx,y0*k+ty,x1*k+tx,y1*k+ty]; c=[max(q[0],0),max(q[1],0),min(q[2],480),min(q[3],384)]
             if c[2]-c[0]>3 and c[3]-c[1]>3 and (c[2]-c[0])*(c[3]-c[1])>.3*(q[2]-q[0])*(q[3]-q[1]): L.append(c)
@@ -171,7 +174,7 @@ class Mix:
         return x,L
     def make(s):
         g=s.g; r=g.random()
-        if s.r.car and g.random()<.22: im,L=s.car()
+        if s.r.car and g.random()<.27: im,L=s.car()
         elif r<.42: im,L=s.road()
         elif r<.73: im,L=s.nz()
         elif r<.76: im,L=s.given(s.drone)

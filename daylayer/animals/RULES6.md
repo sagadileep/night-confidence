@@ -26,3 +26,15 @@ The snapshots, the share of the second look and the light rules are chosen on th
 3. it gives at most 2 false lights in the ten live drives and at most 5 in the KAIST drives, as the live version.
 
 **Limit:** the exam days are from the same neighbourhood and the same camera. Passing shows that it copes with other days, not with other countries.
+
+## More real animals, added before the run started (28 December, 13:45)
+
+| Set (Roboflow, CC BY 4.0) | Used for | What it is |
+|---|---|---|
+| Far infrared rays Animals, KawaharaLABO | teaching: 2,688 pictures, 2,139 animals (deer, wild boar, fox, cats, raccoons and others) | heat films from one forest slope in Okutama, Japan. Normal photos and films of others in the set are left out |
+| Deer_Thermal_Dataset, WSDOT Thermal Dataset | teaching: 1,250 pictures, 1,958 deer | fixed heat cameras, mostly by a bridge |
+| Animal Thermal, s Workspace | **second exam only** | nine films filmed from the side: wild boar, deer, wolf, cow, bobcat. They look like films of other people, so they are only measured, not taught and not published. Films from above and one with a picture in the picture are left out |
+
+**Second exam, starting point** (every third picture, 396 pictures, 817 animals, strength 0.25): live version **245 = 30 %** (wild boar 90 of 312), 52 wrong finds; version of the big run 174 = 21 %, 15 wrong finds.
+
+The run is now 8,000 steps, about one picture in four a real one. **Added mark 4:** on this second exam it finds at least **50 %**, and at least half of the wild boar, with no more wrong finds than the live version. Marks 1 to 3 stay.

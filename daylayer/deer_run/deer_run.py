@@ -40,7 +40,7 @@ if __name__=='__main__':
     os.makedirs(A6,exist_ok=True); os.makedirs(RES,exist_ok=True); W=0
     try:
         import cv2,numpy
-        CAR=A6+'/car.npz'
+        CAR=A6+'/real.npz'
         if not os.path.exists(CAR): run([H+'/deer_data.py',os.environ['DEER'],CAR])
         while busy():
             if W%10==0: say(time.strftime('%H:%M'),'waiting until the run in the other window is finished. Leave both windows open.')
@@ -53,8 +53,8 @@ if __name__=='__main__':
     for n in('clean.json','sort.json'):
         f=next((f'{d}/{n}' for d in(A5,OLD) if os.path.exists(f'{d}/{n}')),None)
         if f and not os.path.exists(f'{A6}/{n}'): shutil.copyfile(f,f'{A6}/{n}')
-    ALL=int(os.environ.get('ANIMALS','6000')); e=dict(CAR=CAR,BF='1',SOLID='.35',PALE='.25',NW=os.environ.get('NW','1'),EVB='8'); a,b,g=A6+'/animal.pt',A6+'/before.pt',A6+'/gone'; gone=int(open(g).read()) if os.path.exists(g) else 0
-    say('\n==== Part 1 of 2: the detector learns real deer ====')
+    ALL=int(os.environ.get('ANIMALS','8000')); e=dict(CAR=CAR,BF='1',SOLID='.35',PALE='.25',NW=os.environ.get('NW','1'),EVB='8'); a,b,g=A6+'/animal.pt',A6+'/before.pt',A6+'/gone'; gone=int(open(g).read()) if os.path.exists(g) else 0
+    say('\n==== Part 1 of 2: the detector learns real animals ====')
     if not os.path.exists(A6+'/round.done'):
         have=torch.load(a,map_location='cpu',weights_only=False)['step'] if os.path.exists(a) else 0
         if have: gone+=have; os.replace(a,b); open(g,'w').write(str(gone))
