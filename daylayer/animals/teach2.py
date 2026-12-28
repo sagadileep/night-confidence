@@ -1,7 +1,7 @@
 """second try, on a graphics card. usage: python teach2.py out_folder data_folder input_folder steps [start.pt]"""
 import sys,os,glob,json,math,time,copy,numpy as np,cv2,torch; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live',H+'/../../carla_sim']; from types import SimpleNamespace
 from mix import *; from steady import steady
-OUT,DATA,INP,T=sys.argv[1:4]+[int(sys.argv[4])]; START=sys.argv[5] if len(sys.argv)>5 else ''; BS=int(os.environ.get('BS','32')); LR=float(os.environ.get('LR','1.2e-3')); DEV='cuda' if torch.cuda.is_available() else 'cpu'
+OUT,DATA,INP,T=sys.argv[1:4]+[int(sys.argv[4])]; START=sys.argv[5] if len(sys.argv)>5 else ''; BS=int(os.environ.get('BS','32')); LR=float(os.environ.get('LR','1.2e-3')); DEV='cuda' if torch.cuda.is_available() else 'cpu'; BF=os.environ.get('BF','')=='1'      # the calmer number format, no overflow
 def unpack(n):
     if n in('roads','kept') and os.path.exists(f'{INP}/{n}2.npz'): return un(n)+[q for k in('2','3') if os.path.exists(f'{INP}/{n}{k}.npz') for q in un(n+k)]
     return un(n)
@@ -56,7 +56,7 @@ def run(net,I,th=.05):
     n=int(os.environ.get('EVB','32'))
     for i in range(0,len(I),n):
         x=torch.from_numpy(np.stack([three(q) for q in I[i:i+n]])); 
-        with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=net(big(x))
+        with torch.autocast(DEV,torch.float16 if DEV=='cuda' and not BF else torch.bfloat16): y=net(big(x))
         R+=finds(y[0] if isinstance(y,(list,tuple)) else y,th)
     return R
 def check(net,CH,KE):
@@ -88,7 +88,7 @@ def main():
     if micro<BS: [q.eval() for q in m.modules() if isinstance(q,torch.nn.BatchNorm2d)]
     CH,KE=(nz('check'),unpack('kept')) if os.environ.get('CHECK','1')=='1' else ([],[]); print('check pictures',len(CH),'road',len(KE),flush=True)
     if START and not os.path.exists(OUT+'/clean.json'): sift(m)
-    crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda')
+    crit=v8DetectionLoss(m); dec=[p for q,p in m.named_parameters() if p.ndim>1 and 'dfl' not in q]; no=[p for q,p in m.named_parameters() if p.ndim<=1]; opt=torch.optim.AdamW([dict(params=dec,weight_decay=5e-4),dict(params=no,weight_decay=0)],lr=LR); ema=copy.deepcopy(m).eval(); sc=torch.amp.GradScaler('cuda',enabled=DEV=='cuda' and not BF)
     for p in ema.parameters(): p.requires_grad_(False)
     dl=iter(torch.utils.data.DataLoader(Set(),batch_size=None,num_workers=int(os.environ.get('NW',str(os.cpu_count()))),pin_memory=DEV=='cuda',prefetch_factor=6)); t0=time.time(); avg=None; EV=int(os.environ.get('EV','800'))
     for s in range(T):
@@ -100,7 +100,7 @@ def main():
                 opt.zero_grad(set_to_none=True); it=0
                 for c0 in range(0,BS,micro):
                     q=(bi>=c0)&(bi<c0+micro); xx=x[c0:c0+micro]
-                    with torch.autocast(DEV,torch.float16 if DEV=='cuda' else torch.bfloat16): y=m(xx)
+                    with torch.autocast(DEV,torch.float16 if DEV=='cuda' and not BF else torch.bfloat16): y=m(xx)
                     loss,i1=crit(fl(y),dict(batch_idx=(bi[q]-c0).to(DEV),cls=torch.zeros(int(q.sum()),1,device=DEV),bboxes=bb[q].to(DEV),img=xx)); sc.scale(loss.sum()).backward(); it=it+np.array([float(v) for v in (i1.values() if isinstance(i1,dict) else i1)][:3])*len(xx)/BS
                 break
             except torch.OutOfMemoryError:
@@ -111,9 +111,10 @@ def main():
             for a,c in zip(ema.state_dict().values(),m.state_dict().values()):
                 if a.dtype.is_floating_point: a.lerp_(c.to(a.dtype),1-d)
                 else: a.copy_(c)
+        if not np.isfinite(it).all(): print('the numbers ran away at step',s+1,flush=True); sys.exit(3)
         if s%20==19:
             avg=it if avg is None else .9*avg+.1*it
         if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',flush=True)
         if s%EV==EV-1 or s==T-1:
-            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); os.environ.get('CHECK','1')=='1' and check(ema,CH,KE)
+            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); os.environ.get('SNAP') and torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),f"{OUT}/snap_{int(os.environ['SNAP'])+s+1}.pt"); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); os.environ.get('CHECK','1')=='1' and check(ema,CH,KE)
 if __name__=='__main__': main()

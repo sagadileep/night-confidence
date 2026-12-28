@@ -41,6 +41,14 @@ class Real:
                 a=s.wipe(a,B,H,ani); (s.P if B else s.N).append((a.astype(np.uint16),B,j['label']))
         s.by={}
         for i,q in enumerate(s.P): s.by.setdefault(q[2],[]).append(i)
+        s.car=[]; f=os.environ.get('CAR','')
+        if f and os.path.exists(f):                     # real deer filmed from a car (RULES6.md, teaching day only): whole pictures, and cut out for our own roads
+            z=np.load(f); F,J=z['F'],json.loads(str(z['J']))
+            for a,B in zip(F,J):
+                s.car.append((a,B))
+                for b in B:
+                    t=tight(a.astype(np.float32),b)
+                    if t and b[0]>1 and b[1]>1 and b[2]<255 and b[3]<191 and 9<=t[0][3]-t[0][1] and t[3]>25 and sum(max(0,min(b[2],c[2])-max(b[0],c[0]))*max(0,min(b[3],c[3])-max(b[1],c[1]))>0 for c in B)==1: s.cut.append(('deer',t[2],t[4].astype(np.float32),t[0][3]-t[0][1]))
         s.cb={}
         for i,q in enumerate(s.cut): s.cb.setdefault(q[0],[]).append(i)
     @staticmethod
@@ -135,6 +143,16 @@ class Mix:
             if c[2]-c[0]>3 and c[3]-c[1]>3 and (c[2]-c[0])*(c[3]-c[1])>.3*(q[2]-q[0])*(q[3]-q[1]): L.append(c)
         if g.random()<.5: im=im[:,::-1].copy(); L=[[480-q[2],q[1],480-q[0],q[3]] for q in L]
         return im.astype(np.float32),L
+    def car(s):
+        """a real picture with deer from a car, 256 x 192, as our camera could show it"""
+        g=s.g; a,B=s.r.car[g.integers(len(s.r.car))]; k=float(np.exp(g.uniform(np.log(1.875),np.log(3.6)))) if g.random()<.7 else g.uniform(1.1,1.875); w,h=256*k,192*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); L=[]
+        if B and k>1.9: b=B[g.integers(len(B))]; tx=float(np.clip(g.uniform(80,400)-(b[0]+b[2])/2*k,480-w,0)); ty=float(np.clip(g.uniform(90,310)-(b[1]+b[3])/2*k,384-h,0)) if h>384 else ty
+        im=cv2.warpAffine(a.astype(np.float32),np.float32([[k,0,tx],[0,k,ty]]),(480,384),flags=cv2.INTER_LINEAR if g.random()<.5 else cv2.INTER_AREA,borderValue=float(np.median(a)))
+        for x0,y0,x1,y1 in B:
+            q=[x0*k+tx,y0*k+ty,x1*k+tx,y1*k+ty]; c=[max(q[0],0),max(q[1],0),min(q[2],480),min(q[3],384)]
+            if c[2]-c[0]>3 and c[3]-c[1]>3 and (c[2]-c[0])*(c[3]-c[1])>.3*(q[2]-q[0])*(q[3]-q[1]): L.append(c)
+        if g.random()<.5: im=im[:,::-1].copy(); L=[[480-q[2],q[1],480-q[0],q[3]] for q in L]
+        return (im-np.median(im))*g.uniform(.45,1.2)+g.uniform(30,120),L
     def given(s,S):
         g=s.g; im,L=S[g.integers(len(S))]; im=im.astype(np.float32); k=g.uniform(.8,1.5); tx,ty=[g.uniform(min(0,n-n*k),max(0,n-n*k)) for n in(480,384)]; im=cv2.warpAffine(im,np.float32([[k,0,tx],[0,k,ty]]),(480,384),borderValue=float(np.median(im))); O=[]
         for x0,y0,x1,y1 in L:
@@ -153,7 +171,8 @@ class Mix:
         return x,L
     def make(s):
         g=s.g; r=g.random()
-        if r<.42: im,L=s.road()
+        if s.r.car and g.random()<.22: im,L=s.car()
+        elif r<.42: im,L=s.road()
         elif r<.73: im,L=s.nz()
         elif r<.76: im,L=s.given(s.drone)
         elif r<.81 and s.extra: im,L=s.given(s.extra)
