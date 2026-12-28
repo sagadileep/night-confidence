@@ -33,6 +33,7 @@ def clean():
         if a % 3200 == 0 and a: say(f'  cleaned {a} of {len(L)}')
     say(f'labels nobody can see taken out: {gone}, people named: {added}'); D = sorted({n[:-5] for n in B['ds']}); wd = set(D[4::11] if not TINY else D[:1]); far = [n for n in B['rg'] if n.startswith(FAR)] or (B['rg'][:4] if TINY else []); ly = B['ly'][-240:] if not TINY else B['ly'][:3]
     watch = dict(far=[n for n in far if any(f'_{z}m_' in n for z in range(90, 160, 10))][::3] if not TINY else far, middle=[n for n in far if any(f'_{z}m_' in n for z in range(30, 90, 10))][::6] if not TINY else far, french_town=ly, dry=[n for n in B['ds'] if n[:-5] in wd and not n.startswith(('Light_', 'Heavy_', 'Fog'))], wet=[n for n in B['ds'] if n[:-5] in wd and n.startswith(('Light_', 'Heavy_', 'Fog'))])
+    watch['small'] = p.more(watch['dry'] + watch['wet'], 'g_watch', r, 0., .3)      # four pictures on one sheet: everybody half as big
     watch = {k: v for k, v in watch.items() if v}; off = set(sum(watch.values(), [])) | {n for n in B['ds'] if n[:-5] in wd} | set(far) | {n.replace('rg_vga', 'rg_qvga') for n in far} | {n for n in B['rg'] if n.startswith(FAR.replace('vga', 'qvga'))}
     json.dump(watch, open(G + '/watch.json', 'w')); say('watch part:', {k: len(v) for k, v in watch.items()}); o = [n for k in ('flir', 'zut', 'ds') for n in B[k] if n not in off]; f = [n for k in ('ly', 'rg') for n in B[k] if n not in off]
     X, Y = p.more(o, 'g_open', r, .32, .22), p.more(f, 'g_french', r, .25, .12); w = o + X; k = 0
@@ -61,8 +62,9 @@ def mix(a, b, f, s=.5):
 def teach(arm, start, rounds):
     import torch, ultralytics; from ultralytics import YOLO; import ultralytics.engine.trainer as E
     E.check_amp = lambda m: True; torch.cuda.is_available() and torch.set_autocast_dtype('cuda', torch.bfloat16); d = f'{G}/{arm}'; os.makedirs(d, exist_ok=True); last = f'{G}/runs/{arm}/weights/last.pt'; done = f'{G}/{arm}.pt'; T = f'{d}/table.json'; tab = json.load(open(T)) if os.path.exists(T) else {}; out = RES + ('/private' if arm == 'french' else ''); os.makedirs(out, exist_ok=True)
-    score = lambda q: float(np.mean([v for v in q.values() if v is not None])); keep = lambda: json.dump(tab, open(T, 'w'))
-    def worse(q): return max([tab['old'][k] - q[k] for k in q if q[k] is not None] or [0])
+    USE = ('dry', 'wet', 'small') if arm == 'open' else ('dry', 'wet', 'small', 'far', 'middle', 'french_town')      # the public version is never chosen or stopped by LYNRED pictures, they are only shown
+    score = lambda q: float(np.mean([v for k, v in q.items() if v is not None and k in USE])); keep = lambda: json.dump(tab, open(T, 'w'))
+    def worse(q): return max([tab['old'][k] - q[k] for k in q if q[k] is not None and k in USE] or [0])
     def show(n): say(f"  {n:16s}", ' '.join(f'{k} {v:.0%}' for k, v in tab[n].items() if v is not None), f'| mean {score(tab[n]):.1%}')
     if 'old' not in tab: tab['old'] = marks(YOLO(H + '/start.pt')); keep()
     show('old')
