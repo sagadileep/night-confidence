@@ -24,7 +24,7 @@ def cover(a,L,hide,spots):
             if c>=4 and w<34*h_ and h<34*h_ and not any(x<b[2]+3 and b[0]-3<x+w and y<b[3]+3 and b[1]-3<y+h for b in L): m[max(y-2,0):y+h+2,max(x-2,0):x+w+2]=1; wiped+=1
     for b in L: m[int(b[1]):int(b[3])+1,int(b[0]):int(b[2])+1]=0
     return cv2.inpaint(a,m,3,cv2.INPAINT_TELEA) if m.any() else a
-def keep(s,a,L): e=cv2.imencode('.jpg',a,[1,93])[1].ravel(); B_.append(e); N_.append(len(e)); J_.append([s,[[k]+[round(float(v),1) for v in b] for k,b in L]])
+def keep(s,a,L): e=cv2.imencode('.jpg',a,[1,90])[1].ravel(); B_.append(e); N_.append(len(e)); J_.append([s,[[k]+[round(float(v),1) for v in b] for k,b in L]])
 def pics(Z): return [n for n in Z.namelist() if n.lower().endswith(('.jpg','.png')) and '/images/' in n]
 def find(p): f=glob.glob(D+'/'+p); return zipfile.ZipFile(f[0]) if f else print('not there, left out:',p,flush=True)
 def say(t,n): L=[k for s,q in J_[n:] for k,*_ in q]; print(t,len(J_)-n,'pictures,',len(L),'animals',{k:L.count(k) for k in sorted(set(L))},flush=True)
@@ -39,7 +39,7 @@ if Z:
     C=names(Z); e=0
     for x in sorted(pics(Z)):
         if 'FIR' not in os.path.basename(x): continue                      # normal photos and films of others are mixed in
-        a=cv2.imdecode(np.frombuffer(Z.read(x),np.uint8),0); a=cv2.resize(a,(640,360),interpolation=cv2.INTER_AREA); Q=boxes(Z,x,C,640,360); L=[(KIND[k],b) for k,b in Q if k in KIND]; H=[b for k,b in Q if k not in KIND]
+        a=cv2.imdecode(np.frombuffer(Z.read(x),np.uint8),0); a=cv2.resize(a,(480,270),interpolation=cv2.INTER_AREA); Q=boxes(Z,x,C,480,270); L=[(KIND[k],b) for k,b in Q if k in KIND]; H=[b for k,b in Q if k not in KIND]
         if not L:
             e+=1
             if e%4: continue
@@ -51,6 +51,6 @@ if Z:
     for x in sorted(pics(Z)):
         k=os.path.basename(x).split('.rf.')[0]
         if k in seen: continue
-        seen.add(k); a=cv2.medianBlur(cv2.imdecode(np.frombuffer(Z.read(x),np.uint8),0),3); keep('bridge',a,[('deer',b) for _,b in boxes(Z,x,names(Z),a.shape[1],a.shape[0])])      # the white dots were added by the web page
+        seen.add(k); a=cv2.medianBlur(cv2.imdecode(np.frombuffer(Z.read(x),np.uint8),0),3); a=cv2.resize(a,(480,round(480*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA); keep('bridge',a,[('deer',b) for _,b in boxes(Z,x,names(Z),a.shape[1],a.shape[0])])      # the white dots were added by the web page
     say('by a bridge:',n)
 np.savez(OUT+'.part.npz',b=np.concatenate(B_),n=np.array(N_),J=json.dumps(J_)); os.replace(OUT+'.part.npz',OUT); print('real pictures in all',len(J_),'| painted over',wiped,flush=True)

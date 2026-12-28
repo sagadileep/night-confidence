@@ -21,9 +21,14 @@ class Lazy:
     def __add__(s,o): q=Lazy(()); q.b=s.b+o.b; q.i=s.i+[len(s.b)+k for k in o.i]; return q
     def __len__(s): return len(s.i)
     def __getitem__(s,k): return cv2.imdecode(s.b[s.i[k]],0)
+class Named:
+    """pictures with boxes, kept packed too"""
+    def __init__(s,n): z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; s.q=[(b[i-k:i],j[0]) for i,k,j in zip(e,z['n'],json.loads(str(z['J'])))]
+    def __len__(s): return len(s.q)
+    def __getitem__(s,i): return cv2.imdecode(s.q[i][0],0),s.q[i][1]
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
-        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,[q[:2] for q in unpack('drone_train')],[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0),dict(np.load(INP+'/shapes3d.npz')) if os.path.exists(INP+'/shapes3d.npz') else None); m.hard=r.pick(sort['hard'])
+        cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,Named('drone_train'),[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0),dict(np.load(INP+'/shapes3d.npz')) if os.path.exists(INP+'/shapes3d.npz') else None); m.hard=r.pick(sort['hard'])
         while True:
             X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
             for i in range(BS):

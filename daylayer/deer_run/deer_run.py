@@ -1,4 +1,4 @@
-"""The deer run on the laptop: real deer filmed from a car. Waits for the gentle run. Closing the window is fine: the next start goes on."""
+"""The deer run on the laptop: real deer filmed from a car. Waits for the gentle run. Second version: less memory. Closing the window is fine: the next start goes on."""
 import os,sys,time,shutil,json,subprocess; H=os.path.dirname(os.path.abspath(__file__)); B=os.environ.get('NC_HOME',H); RES=os.environ.get('RES',B+'/results'); OLD,A5,A6=B+'/out',B+'/out5',B+'/out6'
 import threading,queue; SHOW=queue.Queue()
 def screen():
@@ -40,15 +40,15 @@ if __name__=='__main__':
     os.makedirs(A6,exist_ok=True); os.makedirs(RES,exist_ok=True); W=0
     try:
         import cv2,numpy
-        CAR=A6+'/real.npz'
+        CAR=A6+'/real2.npz'
         if not os.path.exists(CAR): run([H+'/deer_data.py',os.environ['DEER'],CAR])
         while busy():
-            if W%10==0: say(time.strftime('%H:%M'),'waiting until the run in the other window is finished. Leave both windows open.')
+            if W%10==0: say('version 3,',time.strftime('%H:%M'),'waiting until the run in the other window is finished. Leave both windows open.')
             W+=1; time.sleep(60)
         import torch,ultralytics,torchvision
     except Exception as e: log('IMPORT '+repr(e)); bye('\nSTOPPED: a helper did not start: '+repr(e)[:200]+'\nWrite "stopped" to Claude.',1)
     if not torch.cuda.is_available() and not os.environ.get('CPU_OK'): log('NO CARD'); bye('\nSTOPPED: the graphics card was not found. Write "stopped" to Claude.',1)
-    log(f"start {time.strftime('%H:%M')}, torch {torch.__version__}"); START=next((f for f in(A5+'/animal.pt',RES+'/../../big_run/results/animal.pt') if os.path.exists(f)),None)
+    log(f"version 3, start {time.strftime('%H:%M')}, torch {torch.__version__}"); START=next((f for f in(A5+'/animal.pt',RES+'/../../big_run/results/animal.pt') if os.path.exists(f)),None)
     if not START: bye('STOPPED: the animal detector of yesterday was not found. Write "stopped" to Claude.',1)
     for n in('clean.json','sort.json'):
         f=next((f'{d}/{n}' for d in(A5,OLD) if os.path.exists(f'{d}/{n}')),None)

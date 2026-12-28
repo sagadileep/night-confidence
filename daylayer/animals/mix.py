@@ -47,7 +47,7 @@ class Real:
             for i,k,(q,B) in zip(e,z['n'],json.loads(str(z['J']))):
                 s.car.setdefault(q,[]).append((b_[i-k:i],[c[1:] for c in B]))
                 if q=='bridge' or not B: continue
-                a=cv2.imdecode(b_[i-k:i],0); h,w=a.shape; u=max(1,round(h/192)); a=cv2.resize(a,(w//u,h//u),interpolation=cv2.INTER_AREA) if u>1 else a; B=[(c[0],*(v/u for v in c[1:])) for c in B]; h,w=a.shape
+                a=cv2.imdecode(b_[i-k:i],0); h,w=a.shape; u=max(1,h/192); a=cv2.resize(a,(round(w/u),round(h/u)),interpolation=cv2.INTER_AREA) if u>1 else a; B=[(c[0],*(v/u for v in c[1:])) for c in B]; h,w=a.shape
                 for g_,*b in B:
                     t=tight(a.astype(np.float32),b)
                     if t and b[0]>1 and b[1]>1 and b[2]<w-1 and b[3]<h-1 and 9<=t[0][3]-t[0][1] and t[3]>25 and sum(max(0,min(b[2],c[3])-max(b[0],c[1]))*max(0,min(b[3],c[4])-max(b[1],c[2]))>0 for c in B)==1: s.cut.append((g_,t[2],t[4].astype(np.float32),t[0][3]-t[0][1]))
