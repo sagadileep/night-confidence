@@ -53,7 +53,7 @@ Author: Saga Dileep Sai, M.Sc. Robotic Systems Engineering, RWTH Aachen · Indep
 | 5 | The clear night view from the driver's seat, and the memory | done |
 | 6 | Heat, camera, radar and memory joined, tested on 32 unseen drives | done |
 | **7** | **Live on a laptop, with a light that guides the eyes and goes quiet** | **now** |
-| 8 | [Animals](daylayer/animals/README.md): 95 % of real deer filmed from a car (30 % before); too late on fast roads, some false lights on road paint; separate test version | in work |
+| 8 | [Animals](daylayer/animals/README.md): 95 % of real deer filmed from a car (30 % before); too late on fast roads; separate test version | in work |
 | later | Dark country roads | |
 
 ## The problem

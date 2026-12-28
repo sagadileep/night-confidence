@@ -1,6 +1,6 @@
 # Animals for the light
 
-**State (28 December 2026):** real deer from a car 30 % → **95 %**, films of others 30 % → **58 %**, false lights in KAIST 5 → **3**. One mark of seven was missed by one animal, so animals run in a separate test version, [live_animals](../live_animals), not yet in the main live program. All numbers and what is not solved: [RULES6.md](RULES6.md).
+**State (28 December 2026):** real deer from a car 30 % → **95 %**, films of others 30 % → **58 %**, false lights in KAIST 5 → **3**, in the ten drives 2 → **0** since the program tells flat paint from standing animals (`flat.py`). One mark of seven was missed by one animal, so animals run in a separate test version, [live_animals](../live_animals), not yet in the main live program. All numbers and what is not solved: [RULES6.md](RULES6.md).
 
 ## Third try, the night of 27 December
 

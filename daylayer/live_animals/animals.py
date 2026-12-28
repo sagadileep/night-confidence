@@ -1,18 +1,19 @@
 """Animals: found in the heat picture, a place on the road, and the light. Rules: ../animals/RULES.md. Past pictures only"""
 import numpy as np
-from brain import GROUND, iou; from evidence import Evidence
+from brain import GROUND, iou; from evidence import Evidence; import flat
 TALL = 1.1; SIDE, RUN, FAR = 1.5, 8., 20.       # metres tall when nothing better is known; half our lane, how fast it may run at us (m/s), never further beside than this
 
 
 class Light:
     """the same for the screen as way.Judge. We do not guess from how it moves: deer near a road run without warning"""
     def __init__(s): s.light = False
-    def step(s, way, X, ok):
-        e, a = [float(q[0]) for q in way.beside([X])]; s.beside = e; s.T = a / way.v if way.v > .8 and a > 0 else 99.; s.light = bool(ok and way.v > .8 and a > 0 and abs(e) <= min(SIDE + RUN * s.T, FAR)); return s.light
+    def step(s, way, X, ok, stands=True):
+        """far away the light needs the proof that something stands there and does not lie flat like paint. Near by it always comes"""
+        e, a = [float(q[0]) for q in way.beside([X])]; s.beside = e; s.T = a / way.v if way.v > .8 and a > 0 else 99.; s.light = bool(ok and (stands or s.T <= flat.SOON) and way.v > .8 and a > 0 and abs(e) <= min(SIDE + RUN * s.T, FAR)); return s.light
 
 
 class Animals:
-    def __init__(s, d, limit): s.d, s.limit, s.P, s.id, s.last = d, limit, [], 90000, None
+    def __init__(s, d, limit): s.d, s.limit, s.P, s.id, s.last, s.pics = d, limit, [], 90000, None, {}
     def place(s, b, R):
         """how far: from where its feet touch the road, from its size, and from the radar if something stands exactly there"""
         d = s.d; h = max(b[3] - b[1], 3.); zs = d.Kt[1, 1] * TALL / h; u = (b[0] + b[2]) / 2; a, c = d.lift(u, b[3], 1.), d.lift(u, b[3], 2.); q = c - a; zg = 1 + (GROUND - a[2]) / q[2] if q[2] < -.02 else None; z = zs if zg is None or not .5 < zg / zs < 2. else np.exp((.65 * np.log(zg) + .35 * np.log(zs)))
@@ -31,9 +32,11 @@ class Animals:
         if q[2] > -.02: return None
         z = 1 + (GROUND - a[2]) / q[2]; return (b[3] - b[1]) * z / d.Kt[1, 1]
     def real(s, b, cam): t = s.size(b); return b[3] > s.d.proj(np.array([60., 0, GROUND]))[1] - 12 and (t is None or .25 < t < 2.6) and not s.ofcar(b, cam)
-    def step(s, k, dets, R, finds, cam=()):
+    def step(s, k, dets, R, finds, cam=(), th=None):
         """dets: strength, class, box in the heat picture. finds: what the system says about people: whoever is clearly a person stays a person"""
-        d = s.d; W = d.pose[k]; Wi = np.linalg.inv(W); dt = d.t[k] - d.t[s.last] if s.last is not None else .1; s.last = k; loc = lambda X: (Wi @ np.append(X, 1))[:3]; used = set(); D = [(q, b) for q, c, *b in dets if q >= .06 and s.real(b, cam) and not any(iou(b, a['b']) > .35 and a['s'] > max(q, d.m['limit']) for a in finds)]
+        d = s.d
+        if th is not None: s.pics[k] = th; [s.pics.pop(j) for j in [j for j in s.pics if j < k - flat.FAR_BACK]]
+        W = d.pose[k]; Wi = np.linalg.inv(W); dt = d.t[k] - d.t[s.last] if s.last is not None else .1; s.last = k; loc = lambda X: (Wi @ np.append(X, 1))[:3]; used = set(); D = [(q, b) for q, c, *b in dets if q >= .06 and s.real(b, cam) and not any(iou(b, a['b']) > .35 and a['s'] > max(q, d.m['limit']) for a in finds)]
         for t in s.P: X = loc(t['X']); t['u'] = d.proj(X)[0] if X[0] > 1 else -999.; t['hit'] = None
         for e, i, j in sorted((abs(t['u'] - (b[0] + b[2]) / 2), i, j) for i, t in enumerate(s.P) for j, (q, b) in enumerate(D)):
             t, (q, b) = s.P[i], D[j]
@@ -53,5 +56,6 @@ class Animals:
             X = loc(t['X']); t['z'] = max(float(d.proj(X)[2]), 1.); inside = X[0] > 2 and 12 < t['u'] < 468
             if t['hit'] is None and inside: t['ev'].step(None)
             t['firm'] = t['ev'].on
+            if t['hit'] is not None and th is not None and not t.get('stands'): t['up'] = flat.step(t.get('up', 0.), d, k, t['hit']['b'], s.pics); t['stands'] = t['up'] <= -flat.PROOF
             if t['age'] <= (3. if t['firm'] and not inside else .6 if t['firm'] else .25): K.append(t)
-        s.P = K; return [dict(id=t['id'], X=loc(t['X'])[:2], n=max(t['n'], 4) if t['firm'] else 1, age=t['age'], a=t['hit'], ride=0., first=t['first'], animal=True) for t in s.P if t['firm']]
+        s.P = K; return [dict(id=t['id'], X=loc(t['X'])[:2], n=max(t['n'], 4) if t['firm'] else 1, age=t['age'], a=t['hit'], ride=0., first=t['first'], animal=True, stands=bool(t.get('stands')) or not s.pics) for t in s.P if t['firm']]

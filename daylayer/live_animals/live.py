@@ -132,7 +132,7 @@ class Run:
             k = f['k']; key = f'{s.d.name}/{k}'; t0 = now(); old = s.eyes.look('old', *f['a'], key); t1 = now(); rain = s.eyes.look('rain', *f['a'], key); old = s.eyes.both(old, s.eyes.look('new', *f['a'], key)) if s.eyes.use3 else old; animal = s.eyes.animals(f['th'], s.eyes.look('animal', *f['an'], key)); t2 = now()
             c = f['c'].result()[1] or (f['kept'].result()[1] if f['kept'] else None); f['R'] = f['R'].result()
             if c is not None: cam = s.eyes.look('cam', *c, key)
-            t3 = now(); x = s.B.step(k, f['th'], dict(old=old, rain=rain, cam=cam), f['R']); p, v = s.V.step(k, x, f['R'], cam, s.d.m['limit']); p = p + s.A.step(k, animal, f['R'], x, cam); t4 = now()
+            t3 = now(); x = s.B.step(k, f['th'], dict(old=old, rain=rain, cam=cam), f['R']); p, v = s.V.step(k, x, f['R'], cam, s.d.m['limit']); p = p + s.A.step(k, animal, f['R'], x, cam, f['th']); t4 = now()
             f.update(finds=x, people=p, cars=v, speed=s.d.speed(k), ms=dict(wait=(t0 - f['due'] - f['read']) * 1000, read=f['read'] * 1000, thermal=(t2 - t0) * 1000, camera=(t3 - t2) * 1000, join=(t4 - t3) * 1000), looked=c is not None, n=s.seen); s.seen += 1
             with s.cv: s.out = f
     def shift(s, dt): s.t0 += dt
@@ -210,7 +210,7 @@ class Screen:
         """can he get in our way? (way.py) Light only for these, a small quiet mark for everybody else"""
         d = s.d; k = f['k']; W = d.pose[k]; s.way.car(d.t[k], W)
         for p in see:
-            if p.get('animal'): s.J.setdefault(p['id'], AN.Light()).step(s.way, np.array(p['X'][:2], float), True); continue
+            if p.get('animal'): s.J.setdefault(p['id'], AN.Light()).step(s.way, np.array(p['X'][:2], float), True, p['stands']); continue
             j = s.J.setdefault(p['id'], W_AY.Judge())
             if getattr(j, 'k', -1) != k: X = np.array(p['X'][:2], float); j.see(d.t[k], (W @ np.array([*X, 0., 1.]))[:2]); j.light = j.step(s.way, X, my['yellow']) and not p['ride'] > f['speed'] + 1; j.k = k
     def sure(s, p, k, close):

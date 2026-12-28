@@ -1054,6 +1054,13 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - Third detector for people: in snow 70 → 86 % of the people, on dry and rainy roads the same as before. Built in, but switched on only when it is needed.
 - Still open: the light comes too late at high speed, and road paint fools it sometimes.
 
+## 29 December 2026 (night): Dileep finds the road paint, and the program learns flat from standing
+
+- Live test on the laptop: smooth, the animal part needs 7 ms. Dileep saw animal lights on road paint. Both were real mistakes: a worn crossing stripe and a lane dash.
+- New rule: far away, the light needs the proof that something stands there. Less than 5 seconds away it always comes.
+- False animal lights in the ten drives 2 → 0, animals found the same (108 of 120). The price: at 26 km/h and slower some lights come later, never with less than 2.7 s left.
+- Leftover install files deleted on the laptop (351 MB), after checking that they were exact copies.
+
 ## Next steps
 
 **Now**

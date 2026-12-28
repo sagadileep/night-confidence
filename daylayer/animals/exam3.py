@@ -1,6 +1,7 @@
 """the exam of RULES3.md. usage: python exam3.py animal16.onnx second.onnx live_detections_folder polish_repo out.json parts"""
 import sys,os,glob,json,time; A=sys.argv[:]; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/../live']; SHARE,ONE=os.environ.get('SHARE','.35'),'.25'      # share of the second look
-sys.argv=['exam2.py',A[1],A[2],SHARE,ONE,'/tmp/none.json','']; import exam2 as E; import numpy as np,cv2; from brain import Drive,Joined,GROUND; from animals import Animals,Light; from way import Way; from compose import paste; from evidence import tracks
+sys.argv=['exam2.py',A[1],A[2],SHARE,ONE,'/tmp/none.json','']; import exam2 as E; FLAT=os.environ.get('FLAT','')=='1'      # the rule of flat.py
+import numpy as np,cv2; from brain import Drive,Joined,GROUND; from animals import Animals,Light; from way import Way; from compose import paste; from evidence import tracks
 OUT,PARTS=A[5],A[6]; R=json.load(open(OUT)) if os.path.exists(OUT) else {}; save=lambda: json.dump(R,open(OUT,'w'),default=float)
 DR=[Drive(d) for r in('/home/claude/lv/drives','/home/claude/et/drives') for d in sorted(glob.glob(r+'/*')) if os.path.isdir(d)]
 def drive(d,DET,add=None,F=None):
@@ -10,9 +11,9 @@ def drive(d,DET,add=None,F=None):
         th=cv2.imread(d.file('thermal',k),0); b=None
         if add: f=th.astype(np.float32); b=add(k,f); th=np.clip(f,0,255).astype(np.uint8)
         if F is None: r=d.radar(k); X.append((r,J.step(k,th,{n:DET[n][f'{d.name}/{k}'] for n in DET},r),E.look(th,.05)))
-        a=E.look(th,.05) if b is not None else X[k][2]; W.car(d.t[k],d.pose[k]); S=An.step(k,[(s,0,*bb) for s,*bb in a],*X[k][:2],DET['cam'][f'{d.name}/{k}']); o=[]
+        a=E.look(th,.05) if b is not None else X[k][2]; W.car(d.t[k],d.pose[k]); S=An.step(k,[(s,0,*bb) for s,*bb in a],*X[k][:2],DET['cam'][f'{d.name}/{k}'],th=th if FLAT else None); o=[]
         for p in S:
-            l=L.setdefault(p['id'],Light()); on=l.step(W,np.array(p['X'][:2],float),True)
+            l=L.setdefault(p['id'],Light()); on=l.step(W,np.array(p['X'][:2],float),True,p['stands'])
             if on: o.append((p['id'],float(np.linalg.norm(p['X'])),float(l.T),p['a']['b'] if p['a'] else None))
         out.append((k,b,o))
     return out,X

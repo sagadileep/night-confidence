@@ -87,3 +87,21 @@ Both sets together: 108 instead of 107 lights, 106 instead of 99 with 1.5 s or m
 
 Not solved: both false lights in the ten drives come in the same drive, on road paint. In both sets the light at over 60 km/h came for 7 of 7 animals, but mostly at 25 to 35 m, less than the way we need to stop at that speed. The films are weakest for one of the boar films, bobcats and cows.
 The wrong finds on real pictures are more than before (58 instead of 21, most of those looked at are deer without a name).
+
+## Flat or standing, `flat.py`, fixed before its exam (29 December 2026, 00:50)
+
+Dileep saw it himself in the live test: two lights on road paint, a worn crossing stripe and one dash of a lane. Both are warm enough for `warm.py`.
+**Rule:** paint lies flat, an animal stands up. The find is compared with earlier pictures, once as if it lay on the road and once as if it stood there. Far away the light needs the proof that something stands. When it is less than 5 seconds away, the light comes without a proof, so nothing near is ever held back.
+Set on 315 real road patches and 417 upright set-in animals from 30 drives that are in no animal exam: a wrong proof for 1.3 % of the road patches, a proof for 77 % of the animals. A first version was thrown away: its road patches were smaller than the animals, so it had learned size.
+The two lights in the ten drives are the reason for this rule, so their disappearance proves little. **Marks:** set-in animals not worse than the evening before with the same seeds: 53 / 52 (`SEED=66`) and 55 / 54 (`SEED=99`); at most 2 false lights in the ten drives. KAIST, the deer pictures and the films have no car movement, so nothing changes there.
+
+**Exam of the flat rule (29 December 2026, 01:00):**
+
+| | Before | With the rule |
+|---|---|---|
+| False lights, ten drives (133 s) | 2 | **0** |
+| Set-in animals, `SEED=66`: light / with 1.5 s or more | 53 / 52 of 60 | 53 / 52 |
+| Set-in animals, `SEED=99` | 55 / 54 of 60 | 55 / 54 |
+
+**The price:** 49 of the 120 lights come later than before. All of these drives are at 26 km/h or slower, and the shortest time left among them is 2.7 s. Faster drives are unchanged.
+Not shown yet: that it also helps on new roads. The two false lights were known before the rule was made. The 30 drives used to set the rule had no false animal light before either (340 s), so they cannot show it.
