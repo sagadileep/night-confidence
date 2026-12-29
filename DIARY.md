@@ -1079,6 +1079,13 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What went wrong / what I learned:** More teaching does not help here, the limit is the picture. 28 % of these animals cannot be told from what is around them, they are 4 to 9 points tall. There was also a mistake in the start file (4 values too large for the small number format). It was mended and tested, and it did not decide the result. The teaching program now refuses such a file.
 **Next:** No more runs of this kind. More distance needs a sharper heat picture, for example a second heat camera with a longer lens for the road far ahead.
 
+## 29 December 2026, night: a sharper camera doubles the distance
+**Goal:** The same as before: at 40 to 75 m find at least 67 % of the animals in one picture, with at most 2.5 wrong finds in 100.
+**Done:** Tested the present detector on real night roads of "Seeing Through Fog", filmed with a heat camera 3.1 times as sharp as ours, next to the same pictures at the sharpness of our camera. Nothing was taught. Everything was fixed before the last exam.
+**Result:** Our camera finds 45 %, the sharp one **71 %**. Found is reached. Wrong finds are 4.1 in 100 (ours 5.1), so that part is not reached yet. At 75 to 90 m the sharp camera finds about as many as ours at 40 m.
+**What went wrong / what I learned:** A first try on daytime roads was useless, warm roads hide warm animals. The day of teaching brought nothing, the better picture brought a lot.
+**Next:** Bring the wrong finds down: teach the detector with empty roads of the sharp camera, on other recordings than the exam.
+
 ## Next steps
 
 **Now**

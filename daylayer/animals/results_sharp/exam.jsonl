@@ -1,0 +1,1215 @@
+{"id": ["road", 0, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 4, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 8, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 12, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 16, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 20, 0], "half": 1, "now": 0.069, "sharp23": 0.101, "mid31": 0.088}
+{"id": ["road", 24, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 28, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.12}
+{"id": ["road", 32, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 36, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 40, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 44, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 48, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 52, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 56, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 60, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 64, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 68, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 72, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 76, 0], "half": 1, "now": 0.497, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 80, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 84, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 88, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 92, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 96, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 100, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 104, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 108, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 112, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 116, 0], "half": 0, "now": 0.084, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 120, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 124, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 128, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 132, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 136, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 140, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 144, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 148, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 152, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 156, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 160, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 164, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 168, 0], "half": 0, "now": 0.0, "sharp23": 0.269, "mid31": 0.219}
+{"id": ["road", 172, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 176, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 180, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 184, 0], "half": 0, "now": 0.074, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 188, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 192, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 196, 0], "half": 1, "now": 0.066, "sharp23": 0.09, "mid31": 0.0}
+{"id": ["road", 200, 0], "half": 1, "now": 0.0, "sharp23": 0.341, "mid31": 0.434}
+{"id": ["road", 204, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 208, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 212, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.087}
+{"id": ["road", 216, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 220, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 224, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 228, 0], "half": 0, "now": 0.117, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 232, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 236, 0], "half": 0, "now": 0.072, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 240, 0], "half": 1, "now": 0.0, "sharp23": 0.454, "mid31": 0.424}
+{"id": ["road", 244, 0], "half": 0, "now": 0.0, "sharp23": 0.064, "mid31": 0.055}
+{"id": ["road", 248, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 252, 0], "half": 1, "now": 0.054, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 256, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 260, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 264, 0], "half": 1, "now": 0.0, "sharp23": 0.399, "mid31": 0.238}
+{"id": ["road", 268, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 272, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 276, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 280, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 284, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 288, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 292, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 296, 0], "half": 0, "now": 0.0, "sharp23": 0.228, "mid31": 0.0}
+{"id": ["road", 300, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 304, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 308, 0], "half": 0, "now": 0.41, "sharp23": 0.288, "mid31": 0.652}
+{"id": ["road", 312, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["far", 30, 0], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 75, 0], "half": 0, "kind": "deer", "now": 0.145, "px_now": 5.5, "sharp23": 0.212, "px_sharp23": 12.8, "mid31": 0.5, "px_mid31": 17.0}
+{"id": ["far", 20, 1], "half": 0, "kind": "dog", "now": 0.0, "px_now": 15.5, "sharp23": 0.182, "px_sharp23": 36.0, "mid31": 0.795, "px_mid31": 48.0}
+{"id": ["far", 60, 1], "half": 0, "kind": "sheep", "now": 0.223, "px_now": 5.2, "sharp23": 0.776, "px_sharp23": 12.0, "mid31": 0.78, "px_mid31": 16.0}
+{"id": ["far", 140, 1], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.101, "px_sharp23": 4.5, "mid31": 0.432, "px_mid31": 6.0}
+{"id": ["far", 50, 2], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.5, "sharp23": 0.0, "px_sharp23": 12.8, "mid31": 0.585, "px_mid31": 17.0}
+{"id": ["far", 110, 2], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.091, "px_sharp23": 6.0, "mid31": 0.26, "px_mid31": 8.0}
+{"id": ["far", 40, 3], "half": 1, "kind": "deer", "now": 0.696, "px_now": 11.3, "sharp23": 0.859, "px_sharp23": 26.2, "mid31": 0.892, "px_mid31": 35.0}
+{"id": ["far", 90, 3], "half": 0, "kind": "deer", "now": 0.532, "px_now": 7.1, "sharp23": 0.112, "px_sharp23": 16.5, "mid31": 0.115, "px_mid31": 22.0}
+{"id": ["far", 30, 4], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 4], "half": 0, "kind": "deer", "now": 0.597, "px_now": 7.4, "sharp23": 0.648, "px_sharp23": 17.2, "mid31": 0.732, "px_mid31": 23.0}
+{"id": ["far", 20, 5], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 5], "half": 0, "kind": "deer", "now": 0.273, "px_now": 11.0, "sharp23": 0.501, "px_sharp23": 25.5, "mid31": 0.644, "px_mid31": 34.0}
+{"id": ["far", 140, 5], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 50, 6], "half": 0, "kind": "deer", "now": 0.7, "px_now": 12.3, "sharp23": 0.784, "px_sharp23": 28.5, "mid31": 0.701, "px_mid31": 38.0}
+{"id": ["far", 110, 6], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 40, 7], "half": 1, "kind": "deer", "now": 0.743, "px_now": 10.7, "sharp23": 0.868, "px_sharp23": 24.8, "mid31": 0.855, "px_mid31": 33.0}
+{"id": ["far", 90, 7], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.081, "px_sharp23": 13.5, "mid31": 0.549, "px_mid31": 18.0}
+{"id": ["far", 30, 8], "half": 0, "kind": "deer", "now": 0.619, "px_now": 12.9, "sharp23": 0.747, "px_sharp23": 30.0, "mid31": 0.842, "px_mid31": 40.0}
+{"id": ["far", 75, 8], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.276, "px_mid31": 9.0}
+{"id": ["far", 20, 9], "half": 0, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 9], "half": 1, "kind": "deer", "now": 0.685, "px_now": 8.4, "sharp23": 0.832, "px_sharp23": 19.5, "mid31": 0.855, "px_mid31": 26.0}
+{"id": ["far", 140, 9], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.142, "px_mid31": 8.0}
+{"id": ["far", 50, 10], "half": 0, "kind": "deer", "now": 0.392, "px_now": 8.4, "sharp23": 0.623, "px_sharp23": 19.5, "mid31": 0.278, "px_mid31": 26.0}
+{"id": ["far", 110, 10], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.308, "px_sharp23": 6.0, "mid31": 0.461, "px_mid31": 8.0}
+{"id": ["far", 40, 11], "half": 0, "kind": "sheep", "now": 0.575, "px_now": 7.1, "sharp23": 0.839, "px_sharp23": 16.5, "mid31": 0.831, "px_mid31": 22.0}
+{"id": ["far", 90, 11], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.071, "px_sharp23": 8.2, "mid31": 0.083, "px_mid31": 11.0}
+{"id": ["far", 30, 12], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 75, 12], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.816, "px_sharp23": 11.2, "mid31": 0.835, "px_mid31": 15.0}
+{"id": ["far", 20, 13], "half": 0, "kind": "dog", "now": 0.622, "px_now": 14.5, "sharp23": 0.474, "px_sharp23": 33.8, "mid31": 0.236, "px_mid31": 45.0}
+{"id": ["far", 60, 13], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 5.2, "sharp23": 0.732, "px_sharp23": 12.0, "mid31": 0.786, "px_mid31": 16.0}
+{"id": ["far", 140, 13], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 50, 14], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.5, "sharp23": 0.462, "px_sharp23": 12.8, "mid31": 0.692, "px_mid31": 17.0}
+{"id": ["far", 110, 14], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 40, 15], "half": 0, "kind": "deer", "now": 0.0, "px_now": 14.5, "sharp23": 0.632, "px_sharp23": 33.8, "mid31": 0.726, "px_mid31": 45.0}
+{"id": ["far", 90, 15], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.167, "px_mid31": 5.0}
+{"id": ["far", 30, 16], "half": 1, "kind": "dog", "now": 0.662, "px_now": 10.3, "sharp23": 0.393, "px_sharp23": 24.0, "mid31": 0.546, "px_mid31": 32.0}
+{"id": ["far", 75, 16], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.088, "px_sharp23": 3.8, "mid31": 0.279, "px_mid31": 5.0}
+{"id": ["far", 20, 17], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 17], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.795, "px_sharp23": 11.2, "mid31": 0.82, "px_mid31": 15.0}
+{"id": ["far", 140, 17], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.214, "px_mid31": 6.0}
+{"id": ["far", 50, 18], "half": 0, "kind": "deer", "now": 0.402, "px_now": 7.8, "sharp23": 0.86, "px_sharp23": 18.0, "mid31": 0.809, "px_mid31": 24.0}
+{"id": ["far", 110, 18], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.556, "px_sharp23": 9.8, "mid31": 0.362, "px_mid31": 13.0}
+{"id": ["far", 40, 19], "half": 1, "kind": "dog", "now": 0.154, "px_now": 6.1, "sharp23": 0.808, "px_sharp23": 14.2, "mid31": 0.795, "px_mid31": 19.0}
+{"id": ["far", 90, 19], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.0, "px_sharp23": 7.5, "mid31": 0.0, "px_mid31": 10.0}
+{"id": ["far", 30, 20], "half": 0, "kind": "sheep", "now": 0.075, "px_now": 8.7, "sharp23": 0.572, "px_sharp23": 20.2, "mid31": 0.299, "px_mid31": 27.0}
+{"id": ["far", 75, 20], "half": 0, "kind": "deer", "now": 0.567, "px_now": 7.4, "sharp23": 0.438, "px_sharp23": 17.2, "mid31": 0.229, "px_mid31": 23.0}
+{"id": ["far", 20, 21], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 21], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.274, "px_sharp23": 7.5, "mid31": 0.755, "px_mid31": 10.0}
+{"id": ["far", 140, 21], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.067, "px_mid31": 4.0}
+{"id": ["far", 50, 22], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 6.1, "sharp23": 0.201, "px_sharp23": 14.2, "mid31": 0.177, "px_mid31": 19.0}
+{"id": ["far", 110, 22], "half": 0, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.63, "px_sharp23": 13.5, "mid31": 0.726, "px_mid31": 18.0}
+{"id": ["far", 40, 23], "half": 0, "kind": "sheep", "now": 0.254, "px_now": 8.1, "sharp23": 0.346, "px_sharp23": 18.8, "mid31": 0.147, "px_mid31": 25.0}
+{"id": ["far", 90, 23], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.35, "px_sharp23": 9.8, "mid31": 0.425, "px_mid31": 13.0}
+{"id": ["far", 30, 24], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 24], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.408, "px_mid31": 12.0}
+{"id": ["far", 20, 25], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 25], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 6.8, "sharp23": 0.0, "px_sharp23": 15.8, "mid31": 0.183, "px_mid31": 21.0}
+{"id": ["far", 140, 25], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.281, "px_mid31": 4.0}
+{"id": ["far", 50, 26], "half": 0, "kind": "dog", "now": 0.2, "px_now": 5.8, "sharp23": 0.729, "px_sharp23": 13.5, "mid31": 0.743, "px_mid31": 18.0}
+{"id": ["far", 110, 26], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.145, "px_sharp23": 6.0, "mid31": 0.233, "px_mid31": 8.0}
+{"id": ["far", 40, 27], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 9.4, "sharp23": 0.0, "px_sharp23": 21.8, "mid31": 0.0, "px_mid31": 29.0}
+{"id": ["far", 90, 27], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 30, 28], "half": 0, "kind": "deer", "now": 0.827, "px_now": 13.6, "sharp23": 0.818, "px_sharp23": 31.5, "mid31": 0.876, "px_mid31": 42.0}
+{"id": ["far", 75, 28], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 5.5, "sharp23": 0.738, "px_sharp23": 12.8, "mid31": 0.813, "px_mid31": 17.0}
+{"id": ["far", 20, 29], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 29], "half": 0, "kind": "deer", "now": 0.292, "px_now": 9.0, "sharp23": 0.155, "px_sharp23": 21.0, "mid31": 0.264, "px_mid31": 28.0}
+{"id": ["far", 140, 29], "half": 1, "kind": "dog", "now": 0.0, "px_now": 0.6, "sharp23": 0.0, "px_sharp23": 1.5, "mid31": 0.0, "px_mid31": 2.0}
+{"id": ["far", 50, 30], "half": 0, "kind": "sheep", "now": 0.457, "px_now": 7.4, "sharp23": 0.696, "px_sharp23": 17.2, "mid31": 0.846, "px_mid31": 23.0}
+{"id": ["far", 110, 30], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.302, "px_sharp23": 6.8, "mid31": 0.418, "px_mid31": 9.0}
+{"id": ["far", 40, 31], "half": 1, "kind": "dog", "now": 0.0, "px_now": 6.1, "sharp23": 0.729, "px_sharp23": 14.2, "mid31": 0.223, "px_mid31": 19.0}
+{"id": ["far", 90, 31], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.244, "px_sharp23": 6.0, "mid31": 0.688, "px_mid31": 8.0}
+{"id": ["far", 30, 32], "half": 0, "kind": "dog", "now": 0.238, "px_now": 10.7, "sharp23": 0.0, "px_sharp23": 24.8, "mid31": 0.168, "px_mid31": 33.0}
+{"id": ["far", 75, 32], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.474, "px_sharp23": 8.2, "mid31": 0.562, "px_mid31": 11.0}
+{"id": ["far", 20, 33], "half": 1, "kind": "sheep", "now": 0.594, "px_now": 13.3, "sharp23": 0.697, "px_sharp23": 30.8, "mid31": 0.866, "px_mid31": 41.0}
+{"id": ["far", 60, 33], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.5, "sharp23": 0.43, "px_sharp23": 12.8, "mid31": 0.174, "px_mid31": 17.0}
+{"id": ["far", 140, 33], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 50, 34], "half": 0, "kind": "dog", "now": 0.273, "px_now": 5.5, "sharp23": 0.786, "px_sharp23": 12.8, "mid31": 0.755, "px_mid31": 17.0}
+{"id": ["far", 110, 34], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.31, "px_sharp23": 8.2, "mid31": 0.475, "px_mid31": 11.0}
+{"id": ["far", 40, 35], "half": 1, "kind": "deer", "now": 0.758, "px_now": 9.4, "sharp23": 0.831, "px_sharp23": 21.8, "mid31": 0.875, "px_mid31": 29.0}
+{"id": ["far", 90, 35], "half": 0, "kind": "deer", "now": 0.167, "px_now": 4.8, "sharp23": 0.527, "px_sharp23": 11.2, "mid31": 0.532, "px_mid31": 15.0}
+{"id": ["far", 30, 36], "half": 0, "kind": "sheep", "now": 0.097, "px_now": 10.7, "sharp23": 0.23, "px_sharp23": 24.8, "mid31": 0.794, "px_mid31": 33.0}
+{"id": ["far", 75, 36], "half": 1, "kind": "sheep", "now": 0.294, "px_now": 4.5, "sharp23": 0.809, "px_sharp23": 10.5, "mid31": 0.823, "px_mid31": 14.0}
+{"id": ["far", 20, 37], "half": 0, "kind": "sheep", "now": 0.298, "px_now": 18.1, "sharp23": 0.716, "px_sharp23": 42.0, "mid31": 0.0, "px_mid31": 56.0}
+{"id": ["far", 60, 37], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.781, "px_sharp23": 11.2, "mid31": 0.833, "px_mid31": 15.0}
+{"id": ["far", 140, 37], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.243, "px_mid31": 8.0}
+{"id": ["far", 50, 38], "half": 1, "kind": "dog", "now": 0.166, "px_now": 3.9, "sharp23": 0.234, "px_sharp23": 9.0, "mid31": 0.074, "px_mid31": 12.0}
+{"id": ["far", 110, 38], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.554, "px_sharp23": 8.2, "mid31": 0.479, "px_mid31": 11.0}
+{"id": ["far", 40, 39], "half": 1, "kind": "sheep", "now": 0.464, "px_now": 8.1, "sharp23": 0.633, "px_sharp23": 18.8, "mid31": 0.736, "px_mid31": 25.0}
+{"id": ["far", 90, 39], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.179, "px_sharp23": 5.2, "mid31": 0.365, "px_mid31": 7.0}
+{"id": ["far", 30, 40], "half": 0, "kind": "dog", "now": 0.0, "px_now": 8.4, "sharp23": 0.425, "px_sharp23": 19.5, "mid31": 0.618, "px_mid31": 26.0}
+{"id": ["far", 75, 40], "half": 0, "kind": "sheep", "now": 0.177, "px_now": 3.9, "sharp23": 0.181, "px_sharp23": 9.0, "mid31": 0.122, "px_mid31": 12.0}
+{"id": ["far", 20, 41], "half": 0, "kind": "dog", "now": 0.88, "px_now": 16.2, "sharp23": 0.921, "px_sharp23": 37.5, "mid31": 0.888, "px_mid31": 50.0}
+{"id": ["far", 60, 41], "half": 0, "kind": "deer", "now": 0.296, "px_now": 6.5, "sharp23": 0.526, "px_sharp23": 15.0, "mid31": 0.491, "px_mid31": 20.0}
+{"id": ["far", 140, 41], "half": 0, "kind": "deer", "now": 0.066, "px_now": 4.2, "sharp23": 0.775, "px_sharp23": 9.8, "mid31": 0.823, "px_mid31": 13.0}
+{"id": ["far", 50, 42], "half": 0, "kind": "deer", "now": 0.789, "px_now": 12.9, "sharp23": 0.595, "px_sharp23": 30.0, "mid31": 0.514, "px_mid31": 40.0}
+{"id": ["far", 110, 42], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 40, 43], "half": 0, "kind": "deer", "now": 0.641, "px_now": 11.6, "sharp23": 0.761, "px_sharp23": 27.0, "mid31": 0.711, "px_mid31": 36.0}
+{"id": ["far", 90, 43], "half": 0, "kind": "deer", "now": 0.496, "px_now": 5.5, "sharp23": 0.476, "px_sharp23": 12.8, "mid31": 0.811, "px_mid31": 17.0}
+{"id": ["far", 30, 44], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 75, 44], "half": 0, "kind": "dog", "now": 0.067, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.142, "px_mid31": 11.0}
+{"id": ["far", 20, 45], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 45], "half": 0, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.0, "px_sharp23": 14.2, "mid31": 0.259, "px_mid31": 19.0}
+{"id": ["far", 140, 45], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 50, 46], "half": 1, "kind": "dog", "now": 0.215, "px_now": 4.8, "sharp23": 0.525, "px_sharp23": 11.2, "mid31": 0.446, "px_mid31": 15.0}
+{"id": ["far", 110, 46], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.82, "px_sharp23": 11.2, "mid31": 0.822, "px_mid31": 15.0}
+{"id": ["far", 40, 47], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.225, "px_sharp23": 9.8, "mid31": 0.184, "px_mid31": 13.0}
+{"id": ["far", 90, 47], "half": 0, "kind": "deer", "now": 0.113, "px_now": 6.5, "sharp23": 0.427, "px_sharp23": 15.0, "mid31": 0.75, "px_mid31": 20.0}
+{"id": ["far", 30, 48], "half": 0, "kind": "dog", "now": 0.096, "px_now": 10.3, "sharp23": 0.507, "px_sharp23": 24.0, "mid31": 0.664, "px_mid31": 32.0}
+{"id": ["far", 75, 48], "half": 0, "kind": "deer", "now": 0.312, "px_now": 6.8, "sharp23": 0.721, "px_sharp23": 15.8, "mid31": 0.726, "px_mid31": 21.0}
+{"id": ["far", 20, 49], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 49], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.103, "px_mid31": 11.0}
+{"id": ["far", 140, 49], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.2, "sharp23": 0.419, "px_sharp23": 7.5, "mid31": 0.325, "px_mid31": 10.0}
+{"id": ["far", 50, 50], "half": 1, "kind": "deer", "now": 0.453, "px_now": 8.4, "sharp23": 0.622, "px_sharp23": 19.5, "mid31": 0.666, "px_mid31": 26.0}
+{"id": ["far", 110, 50], "half": 1, "kind": "deer", "now": 0.235, "px_now": 5.5, "sharp23": 0.306, "px_sharp23": 12.8, "mid31": 0.234, "px_mid31": 17.0}
+{"id": ["far", 40, 51], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 90, 51], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.104, "px_mid31": 4.0}
+{"id": ["far", 30, 52], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 52], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.149, "px_sharp23": 9.8, "mid31": 0.683, "px_mid31": 13.0}
+{"id": ["far", 20, 53], "half": 1, "kind": "deer", "now": 0.658, "px_now": 18.7, "sharp23": 0.859, "px_sharp23": 43.5, "mid31": 0.689, "px_mid31": 58.0}
+{"id": ["far", 60, 53], "half": 0, "kind": "deer", "now": 0.217, "px_now": 7.1, "sharp23": 0.805, "px_sharp23": 16.5, "mid31": 0.786, "px_mid31": 22.0}
+{"id": ["far", 140, 53], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.2, "sharp23": 0.299, "px_sharp23": 7.5, "mid31": 0.163, "px_mid31": 10.0}
+{"id": ["far", 50, 54], "half": 0, "kind": "deer", "now": 0.192, "px_now": 7.4, "sharp23": 0.815, "px_sharp23": 17.2, "mid31": 0.829, "px_mid31": 23.0}
+{"id": ["far", 110, 54], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 40, 55], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.0, "px_sharp23": 13.5, "mid31": 0.0, "px_mid31": 18.0}
+{"id": ["far", 90, 55], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.076, "px_sharp23": 4.5, "mid31": 0.345, "px_mid31": 6.0}
+{"id": ["far", 30, 56], "half": 0, "kind": "dog", "now": 0.0, "px_now": 6.5, "sharp23": 0.0, "px_sharp23": 15.0, "mid31": 0.0, "px_mid31": 20.0}
+{"id": ["far", 75, 56], "half": 0, "kind": "deer", "now": 0.396, "px_now": 7.1, "sharp23": 0.794, "px_sharp23": 16.5, "mid31": 0.775, "px_mid31": 22.0}
+{"id": ["far", 20, 57], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 57], "half": 0, "kind": "sheep", "now": 0.138, "px_now": 4.8, "sharp23": 0.361, "px_sharp23": 11.2, "mid31": 0.412, "px_mid31": 15.0}
+{"id": ["far", 140, 57], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.115, "px_sharp23": 3.8, "mid31": 0.276, "px_mid31": 5.0}
+{"id": ["far", 50, 58], "half": 1, "kind": "deer", "now": 0.384, "px_now": 11.6, "sharp23": 0.744, "px_sharp23": 27.0, "mid31": 0.768, "px_mid31": 36.0}
+{"id": ["far", 110, 58], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.292, "px_sharp23": 4.5, "mid31": 0.215, "px_mid31": 6.0}
+{"id": ["far", 40, 59], "half": 1, "kind": "dog", "now": 0.461, "px_now": 7.4, "sharp23": 0.543, "px_sharp23": 17.2, "mid31": 0.417, "px_mid31": 23.0}
+{"id": ["far", 90, 59], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.746, "px_sharp23": 11.2, "mid31": 0.838, "px_mid31": 15.0}
+{"id": ["far", 30, 60], "half": 0, "kind": "dog", "now": 0.0, "px_now": 10.3, "sharp23": 0.173, "px_sharp23": 24.0, "mid31": 0.295, "px_mid31": 32.0}
+{"id": ["far", 75, 60], "half": 1, "kind": "deer", "now": 0.521, "px_now": 6.8, "sharp23": 0.768, "px_sharp23": 15.8, "mid31": 0.746, "px_mid31": 21.0}
+{"id": ["far", 20, 61], "half": 0, "kind": "dog", "now": 0.544, "px_now": 13.9, "sharp23": 0.818, "px_sharp23": 32.2, "mid31": 0.903, "px_mid31": 43.0}
+{"id": ["far", 60, 61], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 140, 61], "half": 0, "kind": "deer", "now": 0.072, "px_now": 3.2, "sharp23": 0.307, "px_sharp23": 7.5, "mid31": 0.052, "px_mid31": 10.0}
+{"id": ["far", 50, 62], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.269, "px_sharp23": 8.2, "mid31": 0.093, "px_mid31": 11.0}
+{"id": ["far", 110, 62], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.2, "sharp23": 0.312, "px_sharp23": 7.5, "mid31": 0.334, "px_mid31": 10.0}
+{"id": ["far", 40, 63], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 90, 63], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 30, 64], "half": 0, "kind": "dog", "now": 0.583, "px_now": 7.4, "sharp23": 0.842, "px_sharp23": 17.2, "mid31": 0.833, "px_mid31": 23.0}
+{"id": ["far", 75, 64], "half": 0, "kind": "deer", "now": 0.303, "px_now": 5.2, "sharp23": 0.818, "px_sharp23": 12.0, "mid31": 0.813, "px_mid31": 16.0}
+{"id": ["far", 20, 65], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 65], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.257, "px_sharp23": 6.8, "mid31": 0.354, "px_mid31": 9.0}
+{"id": ["far", 140, 65], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.0, "sharp23": 0.0, "px_sharp23": 2.2, "mid31": 0.0, "px_mid31": 3.0}
+{"id": ["far", 50, 66], "half": 1, "kind": "deer", "now": 0.0, "px_now": 8.7, "sharp23": 0.275, "px_sharp23": 20.2, "mid31": 0.638, "px_mid31": 27.0}
+{"id": ["far", 110, 66], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.702, "px_sharp23": 11.2, "mid31": 0.655, "px_mid31": 15.0}
+{"id": ["far", 40, 67], "half": 0, "kind": "deer", "now": 0.69, "px_now": 14.5, "sharp23": 0.834, "px_sharp23": 33.8, "mid31": 0.597, "px_mid31": 45.0}
+{"id": ["far", 90, 67], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.601, "px_sharp23": 6.0, "mid31": 0.774, "px_mid31": 8.0}
+{"id": ["far", 30, 68], "half": 1, "kind": "deer", "now": 0.0, "px_now": 12.3, "sharp23": 0.231, "px_sharp23": 28.5, "mid31": 0.13, "px_mid31": 38.0}
+{"id": ["far", 75, 68], "half": 1, "kind": "deer", "now": 0.221, "px_now": 4.8, "sharp23": 0.809, "px_sharp23": 11.2, "mid31": 0.823, "px_mid31": 15.0}
+{"id": ["far", 20, 69], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 69], "half": 0, "kind": "deer", "now": 0.0, "px_now": 8.4, "sharp23": 0.228, "px_sharp23": 19.5, "mid31": 0.382, "px_mid31": 26.0}
+{"id": ["far", 140, 69], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 70], "half": 0, "kind": "dog", "now": 0.452, "px_now": 6.1, "sharp23": 0.733, "px_sharp23": 14.2, "mid31": 0.349, "px_mid31": 19.0}
+{"id": ["far", 110, 70], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.437, "px_sharp23": 9.0, "mid31": 0.401, "px_mid31": 12.0}
+{"id": ["far", 40, 71], "half": 0, "kind": "dog", "now": 0.196, "px_now": 7.4, "sharp23": 0.776, "px_sharp23": 17.2, "mid31": 0.839, "px_mid31": 23.0}
+{"id": ["far", 90, 71], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.0, "px_mid31": 12.0}
+{"id": ["far", 30, 72], "half": 0, "kind": "dog", "now": 0.61, "px_now": 7.8, "sharp23": 0.415, "px_sharp23": 18.0, "mid31": 0.805, "px_mid31": 24.0}
+{"id": ["far", 75, 72], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.287, "px_sharp23": 8.2, "mid31": 0.122, "px_mid31": 11.0}
+{"id": ["far", 20, 73], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 73], "half": 0, "kind": "deer", "now": 0.363, "px_now": 8.1, "sharp23": 0.331, "px_sharp23": 18.8, "mid31": 0.302, "px_mid31": 25.0}
+{"id": ["far", 140, 73], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.416, "px_sharp23": 6.8, "mid31": 0.395, "px_mid31": 9.0}
+{"id": ["far", 50, 74], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 8.1, "sharp23": 0.552, "px_sharp23": 18.8, "mid31": 0.84, "px_mid31": 25.0}
+{"id": ["far", 110, 74], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 40, 75], "half": 1, "kind": "deer", "now": 0.779, "px_now": 14.5, "sharp23": 0.784, "px_sharp23": 33.8, "mid31": 0.832, "px_mid31": 45.0}
+{"id": ["far", 90, 75], "half": 0, "kind": "deer", "now": 0.303, "px_now": 4.8, "sharp23": 0.807, "px_sharp23": 11.2, "mid31": 0.839, "px_mid31": 15.0}
+{"id": ["far", 30, 76], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 75, 76], "half": 1, "kind": "deer", "now": 0.423, "px_now": 5.2, "sharp23": 0.824, "px_sharp23": 12.0, "mid31": 0.771, "px_mid31": 16.0}
+{"id": ["far", 20, 77], "half": 0, "kind": "dog", "now": 0.16, "px_now": 11.6, "sharp23": 0.0, "px_sharp23": 27.0, "mid31": 0.575, "px_mid31": 36.0}
+{"id": ["far", 60, 77], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 140, 77], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.0, "sharp23": 0.0, "px_sharp23": 2.2, "mid31": 0.0, "px_mid31": 3.0}
+{"id": ["far", 50, 78], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.744, "px_sharp23": 9.0, "mid31": 0.434, "px_mid31": 12.0}
+{"id": ["far", 110, 78], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.076, "px_sharp23": 8.2, "mid31": 0.146, "px_mid31": 11.0}
+{"id": ["far", 40, 79], "half": 1, "kind": "deer", "now": 0.737, "px_now": 14.5, "sharp23": 0.844, "px_sharp23": 33.8, "mid31": 0.877, "px_mid31": 45.0}
+{"id": ["far", 90, 79], "half": 0, "kind": "deer", "now": 0.0, "px_now": 7.1, "sharp23": 0.0, "px_sharp23": 16.5, "mid31": 0.123, "px_mid31": 22.0}
+{"id": ["far", 30, 80], "half": 0, "kind": "dog", "now": 0.131, "px_now": 5.5, "sharp23": 0.055, "px_sharp23": 12.8, "mid31": 0.0, "px_mid31": 17.0}
+{"id": ["far", 75, 80], "half": 0, "kind": "deer", "now": 0.237, "px_now": 7.4, "sharp23": 0.648, "px_sharp23": 17.2, "mid31": 0.7, "px_mid31": 23.0}
+{"id": ["far", 20, 81], "half": 0, "kind": "dog", "now": 0.83, "px_now": 13.9, "sharp23": 0.845, "px_sharp23": 32.2, "mid31": 0.877, "px_mid31": 43.0}
+{"id": ["far", 60, 81], "half": 1, "kind": "deer", "now": 0.749, "px_now": 10.3, "sharp23": 0.856, "px_sharp23": 24.0, "mid31": 0.795, "px_mid31": 32.0}
+{"id": ["far", 140, 81], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 82], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.0, "px_sharp23": 12.0, "mid31": 0.0, "px_mid31": 16.0}
+{"id": ["far", 110, 82], "half": 1, "kind": "deer", "now": 0.19, "px_now": 4.5, "sharp23": 0.49, "px_sharp23": 10.5, "mid31": 0.257, "px_mid31": 14.0}
+{"id": ["far", 40, 83], "half": 1, "kind": "deer", "now": 0.78, "px_now": 16.5, "sharp23": 0.823, "px_sharp23": 38.2, "mid31": 0.195, "px_mid31": 51.0}
+{"id": ["far", 90, 83], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.301, "px_sharp23": 8.2, "mid31": 0.425, "px_mid31": 11.0}
+{"id": ["far", 30, 84], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 84], "half": 1, "kind": "deer", "now": 0.469, "px_now": 8.7, "sharp23": 0.097, "px_sharp23": 20.2, "mid31": 0.103, "px_mid31": 27.0}
+{"id": ["far", 20, 85], "half": 0, "kind": "deer", "now": 0.857, "px_now": 28.1, "sharp23": 0.182, "px_sharp23": 65.2, "mid31": 0.0, "px_mid31": 87.0}
+{"id": ["far", 60, 85], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.0, "px_sharp23": 12.0, "mid31": 0.507, "px_mid31": 16.0}
+{"id": ["far", 140, 85], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.0, "px_mid31": 7.0}
+{"id": ["far", 50, 86], "half": 1, "kind": "deer", "now": 0.0, "px_now": 8.4, "sharp23": 0.0, "px_sharp23": 19.5, "mid31": 0.0, "px_mid31": 26.0}
+{"id": ["far", 110, 86], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.516, "px_sharp23": 8.2, "mid31": 0.771, "px_mid31": 11.0}
+{"id": ["far", 40, 87], "half": 1, "kind": "deer", "now": 0.745, "px_now": 13.6, "sharp23": 0.833, "px_sharp23": 31.5, "mid31": 0.611, "px_mid31": 42.0}
+{"id": ["far", 90, 87], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.9, "sharp23": 0.724, "px_sharp23": 9.0, "mid31": 0.847, "px_mid31": 12.0}
+{"id": ["far", 30, 88], "half": 0, "kind": "dog", "now": 0.333, "px_now": 9.4, "sharp23": 0.458, "px_sharp23": 21.8, "mid31": 0.0, "px_mid31": 29.0}
+{"id": ["far", 75, 88], "half": 1, "kind": "deer", "now": 0.413, "px_now": 7.4, "sharp23": 0.363, "px_sharp23": 17.2, "mid31": 0.344, "px_mid31": 23.0}
+{"id": ["far", 20, 89], "half": 0, "kind": "sheep", "now": 0.491, "px_now": 20.4, "sharp23": 0.607, "px_sharp23": 47.2, "mid31": 0.767, "px_mid31": 63.0}
+{"id": ["far", 60, 89], "half": 0, "kind": "deer", "now": 0.309, "px_now": 6.1, "sharp23": 0.756, "px_sharp23": 14.2, "mid31": 0.429, "px_mid31": 19.0}
+{"id": ["far", 140, 89], "half": 1, "kind": "deer", "now": 0.06, "px_now": 3.9, "sharp23": 0.587, "px_sharp23": 9.0, "mid31": 0.829, "px_mid31": 12.0}
+{"id": ["far", 50, 90], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.0, "px_sharp23": 13.5, "mid31": 0.0, "px_mid31": 18.0}
+{"id": ["far", 110, 90], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.083, "px_sharp23": 6.0, "mid31": 0.287, "px_mid31": 8.0}
+{"id": ["far", 40, 91], "half": 0, "kind": "sheep", "now": 0.513, "px_now": 8.4, "sharp23": 0.806, "px_sharp23": 19.5, "mid31": 0.763, "px_mid31": 26.0}
+{"id": ["far", 90, 91], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.603, "px_sharp23": 11.2, "mid31": 0.826, "px_mid31": 15.0}
+{"id": ["far", 30, 92], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.421, "px_sharp23": 11.2, "mid31": 0.0, "px_mid31": 15.0}
+{"id": ["far", 75, 92], "half": 0, "kind": "sheep", "now": 0.233, "px_now": 4.2, "sharp23": 0.806, "px_sharp23": 9.8, "mid31": 0.809, "px_mid31": 13.0}
+{"id": ["far", 20, 93], "half": 0, "kind": "deer", "now": 0.629, "px_now": 30.1, "sharp23": 0.821, "px_sharp23": 69.8, "mid31": 0.765, "px_mid31": 93.0}
+{"id": ["far", 60, 93], "half": 1, "kind": "deer", "now": 0.266, "px_now": 6.8, "sharp23": 0.716, "px_sharp23": 15.8, "mid31": 0.752, "px_mid31": 21.0}
+{"id": ["far", 140, 93], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 50, 94], "half": 0, "kind": "deer", "now": 0.594, "px_now": 11.0, "sharp23": 0.784, "px_sharp23": 25.5, "mid31": 0.7, "px_mid31": 34.0}
+{"id": ["far", 110, 94], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 40, 95], "half": 1, "kind": "deer", "now": 0.686, "px_now": 13.9, "sharp23": 0.795, "px_sharp23": 32.2, "mid31": 0.849, "px_mid31": 43.0}
+{"id": ["far", 90, 95], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 30, 96], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 75, 96], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.089, "px_mid31": 12.0}
+{"id": ["far", 20, 97], "half": 1, "kind": "dog", "now": 0.702, "px_now": 12.3, "sharp23": 0.849, "px_sharp23": 28.5, "mid31": 0.847, "px_mid31": 38.0}
+{"id": ["far", 60, 97], "half": 0, "kind": "dog", "now": 0.154, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.146, "px_mid31": 13.0}
+{"id": ["far", 140, 97], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.072, "px_sharp23": 3.8, "mid31": 0.386, "px_mid31": 5.0}
+{"id": ["far", 50, 98], "half": 1, "kind": "deer", "now": 0.285, "px_now": 7.4, "sharp23": 0.177, "px_sharp23": 17.2, "mid31": 0.105, "px_mid31": 23.0}
+{"id": ["far", 110, 98], "half": 0, "kind": "deer", "now": 0.392, "px_now": 5.2, "sharp23": 0.787, "px_sharp23": 12.0, "mid31": 0.784, "px_mid31": 16.0}
+{"id": ["far", 40, 99], "half": 1, "kind": "deer", "now": 0.697, "px_now": 13.6, "sharp23": 0.068, "px_sharp23": 31.5, "mid31": 0.059, "px_mid31": 42.0}
+{"id": ["far", 90, 99], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["road", 1, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 5, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 9, 0], "half": 1, "now": 0.088, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 13, 0], "half": 1, "now": 0.0, "sharp23": 0.197, "mid31": 0.0}
+{"id": ["road", 17, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 21, 0], "half": 1, "now": 0.063, "sharp23": 0.0, "mid31": 0.052}
+{"id": ["road", 25, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 29, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 33, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 37, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 41, 0], "half": 0, "now": 0.0, "sharp23": 0.052, "mid31": 0.0}
+{"id": ["road", 45, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 49, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 53, 0], "half": 0, "now": 0.0, "sharp23": 0.434, "mid31": 0.262}
+{"id": ["road", 57, 0], "half": 1, "now": 0.0, "sharp23": 0.282, "mid31": 0.259}
+{"id": ["road", 61, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 65, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 69, 0], "half": 0, "now": 0.136, "sharp23": 0.437, "mid31": 0.062}
+{"id": ["road", 73, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 77, 0], "half": 1, "now": 0.0, "sharp23": 0.075, "mid31": 0.0}
+{"id": ["road", 81, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 85, 0], "half": 0, "now": 0.0, "sharp23": 0.071, "mid31": 0.0}
+{"id": ["road", 89, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 93, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 97, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 101, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 105, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 109, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 113, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 117, 0], "half": 1, "now": 0.314, "sharp23": 0.0, "mid31": 0.14}
+{"id": ["road", 121, 0], "half": 1, "now": 0.0, "sharp23": 0.082, "mid31": 0.0}
+{"id": ["road", 125, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.338}
+{"id": ["road", 129, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 133, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 137, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 141, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 145, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 149, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 153, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 157, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 161, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 165, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 169, 0], "half": 0, "now": 0.0, "sharp23": 0.144, "mid31": 0.066}
+{"id": ["road", 173, 0], "half": 0, "now": 0.102, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 177, 0], "half": 1, "now": 0.085, "sharp23": 0.054, "mid31": 0.0}
+{"id": ["road", 181, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 185, 0], "half": 0, "now": 0.0, "sharp23": 0.633, "mid31": 0.0}
+{"id": ["road", 189, 0], "half": 0, "now": 0.0, "sharp23": 0.45, "mid31": 0.473}
+{"id": ["road", 193, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 197, 0], "half": 1, "now": 0.0, "sharp23": 0.201, "mid31": 0.0}
+{"id": ["road", 201, 0], "half": 1, "now": 0.0, "sharp23": 0.115, "mid31": 0.0}
+{"id": ["road", 205, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 209, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 213, 0], "half": 0, "now": 0.0, "sharp23": 0.054, "mid31": 0.0}
+{"id": ["road", 217, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 221, 0], "half": 0, "now": 0.062, "sharp23": 0.15, "mid31": 0.0}
+{"id": ["road", 225, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 229, 0], "half": 0, "now": 0.0, "sharp23": 0.122, "mid31": 0.0}
+{"id": ["road", 233, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 237, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 241, 0], "half": 1, "now": 0.0, "sharp23": 0.154, "mid31": 0.098}
+{"id": ["road", 245, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 249, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 253, 0], "half": 1, "now": 0.111, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 257, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 261, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 265, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 269, 0], "half": 0, "now": 0.0, "sharp23": 0.13, "mid31": 0.0}
+{"id": ["road", 273, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 277, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 281, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 285, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 289, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 293, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 297, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 301, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 305, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 309, 0], "half": 0, "now": 0.055, "sharp23": 0.0, "mid31": 0.052}
+{"id": ["road", 313, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["far", 40, 0], "half": 0, "kind": "deer", "now": 0.083, "px_now": 13.9, "sharp23": 0.731, "px_sharp23": 32.2, "mid31": 0.582, "px_mid31": 43.0}
+{"id": ["far", 90, 0], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.573, "px_sharp23": 7.5, "mid31": 0.601, "px_mid31": 10.0}
+{"id": ["far", 30, 1], "half": 1, "kind": "dog", "now": 0.729, "px_now": 6.8, "sharp23": 0.832, "px_sharp23": 15.8, "mid31": 0.851, "px_mid31": 21.0}
+{"id": ["far", 75, 1], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.116, "px_sharp23": 5.2, "mid31": 0.113, "px_mid31": 7.0}
+{"id": ["far", 20, 2], "half": 0, "kind": "dog", "now": 0.708, "px_now": 9.0, "sharp23": 0.806, "px_sharp23": 21.0, "mid31": 0.878, "px_mid31": 28.0}
+{"id": ["far", 60, 2], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.401, "px_sharp23": 6.0, "mid31": 0.629, "px_mid31": 8.0}
+{"id": ["far", 140, 2], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.151, "px_sharp23": 6.8, "mid31": 0.728, "px_mid31": 9.0}
+{"id": ["far", 50, 3], "half": 0, "kind": "dog", "now": 0.36, "px_now": 4.8, "sharp23": 0.715, "px_sharp23": 11.2, "mid31": 0.78, "px_mid31": 15.0}
+{"id": ["far", 110, 3], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.2, "sharp23": 0.482, "px_sharp23": 7.5, "mid31": 0.38, "px_mid31": 10.0}
+{"id": ["far", 40, 4], "half": 0, "kind": "dog", "now": 0.519, "px_now": 7.8, "sharp23": 0.756, "px_sharp23": 18.0, "mid31": 0.788, "px_mid31": 24.0}
+{"id": ["far", 90, 4], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.168, "px_sharp23": 6.0, "mid31": 0.516, "px_mid31": 8.0}
+{"id": ["far", 30, 5], "half": 1, "kind": "sheep", "now": 0.395, "px_now": 12.0, "sharp23": 0.782, "px_sharp23": 27.8, "mid31": 0.0, "px_mid31": 37.0}
+{"id": ["far", 75, 5], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.39, "px_sharp23": 6.0, "mid31": 0.559, "px_mid31": 8.0}
+{"id": ["far", 20, 6], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 6], "half": 1, "kind": "sheep", "now": 0.152, "px_now": 6.1, "sharp23": 0.641, "px_sharp23": 14.2, "mid31": 0.47, "px_mid31": 19.0}
+{"id": ["far", 140, 6], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 50, 7], "half": 0, "kind": "dog", "now": 0.204, "px_now": 6.5, "sharp23": 0.833, "px_sharp23": 15.0, "mid31": 0.846, "px_mid31": 20.0}
+{"id": ["far", 110, 7], "half": 1, "kind": "deer", "now": 0.215, "px_now": 5.8, "sharp23": 0.679, "px_sharp23": 13.5, "mid31": 0.503, "px_mid31": 18.0}
+{"id": ["far", 40, 8], "half": 0, "kind": "dog", "now": 0.0, "px_now": 8.1, "sharp23": 0.442, "px_sharp23": 18.8, "mid31": 0.728, "px_mid31": 25.0}
+{"id": ["far", 90, 8], "half": 1, "kind": "deer", "now": 0.081, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 30, 9], "half": 0, "kind": "deer", "now": 0.808, "px_now": 15.8, "sharp23": 0.768, "px_sharp23": 36.8, "mid31": 0.377, "px_mid31": 49.0}
+{"id": ["far", 75, 9], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.2, "sharp23": 0.156, "px_sharp23": 9.8, "mid31": 0.555, "px_mid31": 13.0}
+{"id": ["far", 20, 10], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 10], "half": 0, "kind": "deer", "now": 0.0, "px_now": 10.0, "sharp23": 0.0, "px_sharp23": 23.2, "mid31": 0.0, "px_mid31": 31.0}
+{"id": ["far", 140, 10], "half": 1, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.553, "px_sharp23": 6.8, "mid31": 0.746, "px_mid31": 9.0}
+{"id": ["far", 50, 11], "half": 1, "kind": "deer", "now": 0.63, "px_now": 11.6, "sharp23": 0.181, "px_sharp23": 27.0, "mid31": 0.096, "px_mid31": 36.0}
+{"id": ["far", 110, 11], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.07, "px_sharp23": 6.8, "mid31": 0.253, "px_mid31": 9.0}
+{"id": ["far", 40, 12], "half": 1, "kind": "deer", "now": 0.0, "px_now": 11.6, "sharp23": 0.0, "px_sharp23": 27.0, "mid31": 0.0, "px_mid31": 36.0}
+{"id": ["far", 90, 12], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.113, "px_mid31": 7.0}
+{"id": ["far", 30, 13], "half": 0, "kind": "deer", "now": 0.828, "px_now": 14.9, "sharp23": 0.874, "px_sharp23": 34.5, "mid31": 0.0, "px_mid31": 46.0}
+{"id": ["far", 75, 13], "half": 0, "kind": "deer", "now": 0.138, "px_now": 7.8, "sharp23": 0.584, "px_sharp23": 18.0, "mid31": 0.833, "px_mid31": 24.0}
+{"id": ["far", 20, 14], "half": 1, "kind": "deer", "now": 0.775, "px_now": 29.4, "sharp23": 0.752, "px_sharp23": 68.2, "mid31": 0.85, "px_mid31": 91.0}
+{"id": ["far", 60, 14], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.789, "px_sharp23": 9.0, "mid31": 0.822, "px_mid31": 12.0}
+{"id": ["far", 140, 14], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.169, "px_mid31": 5.0}
+{"id": ["far", 50, 15], "half": 0, "kind": "sheep", "now": 0.66, "px_now": 7.1, "sharp23": 0.795, "px_sharp23": 16.5, "mid31": 0.837, "px_mid31": 22.0}
+{"id": ["far", 110, 15], "half": 0, "kind": "deer", "now": 0.081, "px_now": 4.8, "sharp23": 0.812, "px_sharp23": 11.2, "mid31": 0.688, "px_mid31": 15.0}
+{"id": ["far", 40, 16], "half": 1, "kind": "sheep", "now": 0.255, "px_now": 7.4, "sharp23": 0.502, "px_sharp23": 17.2, "mid31": 0.0, "px_mid31": 23.0}
+{"id": ["far", 90, 16], "half": 0, "kind": "deer", "now": 0.151, "px_now": 4.8, "sharp23": 0.362, "px_sharp23": 11.2, "mid31": 0.604, "px_mid31": 15.0}
+{"id": ["far", 30, 17], "half": 0, "kind": "deer", "now": 0.679, "px_now": 16.2, "sharp23": 0.813, "px_sharp23": 37.5, "mid31": 0.0, "px_mid31": 50.0}
+{"id": ["far", 75, 17], "half": 0, "kind": "deer", "now": 0.747, "px_now": 8.4, "sharp23": 0.813, "px_sharp23": 19.5, "mid31": 0.871, "px_mid31": 26.0}
+{"id": ["far", 20, 18], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 18], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.109, "px_sharp23": 6.8, "mid31": 0.386, "px_mid31": 9.0}
+{"id": ["far", 140, 18], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.3, "sharp23": 0.05, "px_sharp23": 5.2, "mid31": 0.164, "px_mid31": 7.0}
+{"id": ["far", 50, 19], "half": 0, "kind": "deer", "now": 0.282, "px_now": 7.4, "sharp23": 0.393, "px_sharp23": 17.2, "mid31": 0.517, "px_mid31": 23.0}
+{"id": ["far", 110, 19], "half": 0, "kind": "sheep", "now": 0.085, "px_now": 2.6, "sharp23": 0.552, "px_sharp23": 6.0, "mid31": 0.765, "px_mid31": 8.0}
+{"id": ["far", 40, 20], "half": 0, "kind": "deer", "now": 0.809, "px_now": 14.2, "sharp23": 0.795, "px_sharp23": 33.0, "mid31": 0.0, "px_mid31": 44.0}
+{"id": ["far", 90, 20], "half": 0, "kind": "sheep", "now": 0.117, "px_now": 3.9, "sharp23": 0.448, "px_sharp23": 9.0, "mid31": 0.189, "px_mid31": 12.0}
+{"id": ["far", 30, 21], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 21], "half": 0, "kind": "dog", "now": 0.114, "px_now": 4.2, "sharp23": 0.575, "px_sharp23": 9.8, "mid31": 0.512, "px_mid31": 13.0}
+{"id": ["far", 20, 22], "half": 0, "kind": "sheep", "now": 0.206, "px_now": 16.5, "sharp23": 0.793, "px_sharp23": 38.2, "mid31": 0.801, "px_mid31": 51.0}
+{"id": ["far", 60, 22], "half": 0, "kind": "deer", "now": 0.403, "px_now": 7.1, "sharp23": 0.693, "px_sharp23": 16.5, "mid31": 0.349, "px_mid31": 22.0}
+{"id": ["far", 140, 22], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.248, "px_sharp23": 6.8, "mid31": 0.156, "px_mid31": 9.0}
+{"id": ["far", 50, 23], "half": 0, "kind": "deer", "now": 0.709, "px_now": 10.3, "sharp23": 0.806, "px_sharp23": 24.0, "mid31": 0.735, "px_mid31": 32.0}
+{"id": ["far", 110, 23], "half": 1, "kind": "deer", "now": 0.48, "px_now": 5.5, "sharp23": 0.183, "px_sharp23": 12.8, "mid31": 0.083, "px_mid31": 17.0}
+{"id": ["far", 40, 24], "half": 1, "kind": "dog", "now": 0.0, "px_now": 6.1, "sharp23": 0.625, "px_sharp23": 14.2, "mid31": 0.797, "px_mid31": 19.0}
+{"id": ["far", 90, 24], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.506, "px_sharp23": 6.8, "mid31": 0.701, "px_mid31": 9.0}
+{"id": ["far", 30, 25], "half": 1, "kind": "dog", "now": 0.106, "px_now": 5.5, "sharp23": 0.211, "px_sharp23": 12.8, "mid31": 0.378, "px_mid31": 17.0}
+{"id": ["far", 75, 25], "half": 1, "kind": "deer", "now": 0.543, "px_now": 6.1, "sharp23": 0.676, "px_sharp23": 14.2, "mid31": 0.798, "px_mid31": 19.0}
+{"id": ["far", 20, 26], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 26], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.251, "px_sharp23": 10.5, "mid31": 0.611, "px_mid31": 14.0}
+{"id": ["far", 140, 26], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.814, "px_sharp23": 10.5, "mid31": 0.828, "px_mid31": 14.0}
+{"id": ["far", 50, 27], "half": 1, "kind": "sheep", "now": 0.545, "px_now": 6.8, "sharp23": 0.578, "px_sharp23": 15.8, "mid31": 0.571, "px_mid31": 21.0}
+{"id": ["far", 110, 27], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["far", 40, 28], "half": 0, "kind": "dog", "now": 0.228, "px_now": 7.8, "sharp23": 0.485, "px_sharp23": 18.0, "mid31": 0.401, "px_mid31": 24.0}
+{"id": ["far", 90, 28], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.521, "px_sharp23": 8.2, "mid31": 0.621, "px_mid31": 11.0}
+{"id": ["far", 30, 29], "half": 1, "kind": "deer", "now": 0.375, "px_now": 19.1, "sharp23": 0.217, "px_sharp23": 44.2, "mid31": 0.624, "px_mid31": 59.0}
+{"id": ["far", 75, 29], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.726, "px_sharp23": 10.5, "mid31": 0.877, "px_mid31": 14.0}
+{"id": ["far", 20, 30], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 30], "half": 0, "kind": "sheep", "now": 0.255, "px_now": 5.5, "sharp23": 0.401, "px_sharp23": 12.8, "mid31": 0.789, "px_mid31": 17.0}
+{"id": ["far", 140, 30], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.711, "px_sharp23": 10.5, "mid31": 0.786, "px_mid31": 14.0}
+{"id": ["far", 50, 31], "half": 0, "kind": "dog", "now": 0.168, "px_now": 6.1, "sharp23": 0.695, "px_sharp23": 14.2, "mid31": 0.7, "px_mid31": 19.0}
+{"id": ["far", 110, 31], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 40, 32], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 7.4, "sharp23": 0.77, "px_sharp23": 17.2, "mid31": 0.0, "px_mid31": 23.0}
+{"id": ["far", 90, 32], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.267, "px_sharp23": 4.5, "mid31": 0.34, "px_mid31": 6.0}
+{"id": ["far", 30, 33], "half": 0, "kind": "deer", "now": 0.136, "px_now": 18.4, "sharp23": 0.729, "px_sharp23": 42.8, "mid31": 0.0, "px_mid31": 57.0}
+{"id": ["far", 75, 33], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.28, "px_sharp23": 6.0, "mid31": 0.529, "px_mid31": 8.0}
+{"id": ["far", 20, 34], "half": 0, "kind": "dog", "now": 0.24, "px_now": 10.0, "sharp23": 0.408, "px_sharp23": 23.2, "mid31": 0.0, "px_mid31": 31.0}
+{"id": ["far", 60, 34], "half": 1, "kind": "deer", "now": 0.143, "px_now": 8.4, "sharp23": 0.339, "px_sharp23": 19.5, "mid31": 0.218, "px_mid31": 26.0}
+{"id": ["far", 140, 34], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.313, "px_sharp23": 5.2, "mid31": 0.578, "px_mid31": 7.0}
+{"id": ["far", 50, 35], "half": 1, "kind": "deer", "now": 0.09, "px_now": 11.3, "sharp23": 0.125, "px_sharp23": 26.2, "mid31": 0.062, "px_mid31": 35.0}
+{"id": ["far", 110, 35], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 40, 36], "half": 1, "kind": "dog", "now": 0.565, "px_now": 8.1, "sharp23": 0.762, "px_sharp23": 18.8, "mid31": 0.866, "px_mid31": 25.0}
+{"id": ["far", 90, 36], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.47, "px_sharp23": 8.2, "mid31": 0.643, "px_mid31": 11.0}
+{"id": ["far", 30, 37], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 75, 37], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.0, "px_sharp23": 7.5, "mid31": 0.298, "px_mid31": 10.0}
+{"id": ["far", 20, 38], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 38], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.453, "px_mid31": 12.0}
+{"id": ["far", 140, 38], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.324, "px_sharp23": 8.2, "mid31": 0.32, "px_mid31": 11.0}
+{"id": ["far", 50, 39], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.715, "px_sharp23": 13.5, "mid31": 0.817, "px_mid31": 18.0}
+{"id": ["far", 110, 39], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.307, "px_sharp23": 9.0, "mid31": 0.156, "px_mid31": 12.0}
+{"id": ["far", 40, 40], "half": 0, "kind": "dog", "now": 0.703, "px_now": 8.1, "sharp23": 0.757, "px_sharp23": 18.8, "mid31": 0.793, "px_mid31": 25.0}
+{"id": ["far", 90, 40], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.261, "px_sharp23": 6.0, "mid31": 0.137, "px_mid31": 8.0}
+{"id": ["far", 30, 41], "half": 1, "kind": "dog", "now": 0.187, "px_now": 5.8, "sharp23": 0.57, "px_sharp23": 13.5, "mid31": 0.711, "px_mid31": 18.0}
+{"id": ["far", 75, 41], "half": 0, "kind": "deer", "now": 0.118, "px_now": 6.1, "sharp23": 0.19, "px_sharp23": 14.2, "mid31": 0.267, "px_mid31": 19.0}
+{"id": ["far", 20, 42], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 42], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.181, "px_sharp23": 6.0, "mid31": 0.588, "px_mid31": 8.0}
+{"id": ["far", 140, 42], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.076, "px_sharp23": 3.0, "mid31": 0.112, "px_mid31": 4.0}
+{"id": ["far", 50, 43], "half": 0, "kind": "deer", "now": 0.228, "px_now": 7.1, "sharp23": 0.246, "px_sharp23": 16.5, "mid31": 0.587, "px_mid31": 22.0}
+{"id": ["far", 110, 43], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.674, "px_sharp23": 6.8, "mid31": 0.739, "px_mid31": 9.0}
+{"id": ["far", 40, 44], "half": 0, "kind": "dog", "now": 0.271, "px_now": 5.5, "sharp23": 0.774, "px_sharp23": 12.8, "mid31": 0.58, "px_mid31": 17.0}
+{"id": ["far", 90, 44], "half": 0, "kind": "deer", "now": 0.0, "px_now": 5.5, "sharp23": 0.809, "px_sharp23": 12.8, "mid31": 0.803, "px_mid31": 17.0}
+{"id": ["far", 30, 45], "half": 1, "kind": "deer", "now": 0.735, "px_now": 13.9, "sharp23": 0.866, "px_sharp23": 32.2, "mid31": 0.886, "px_mid31": 43.0}
+{"id": ["far", 75, 45], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.233, "px_sharp23": 4.5, "mid31": 0.356, "px_mid31": 6.0}
+{"id": ["far", 20, 46], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 46], "half": 0, "kind": "deer", "now": 0.0, "px_now": 6.8, "sharp23": 0.58, "px_sharp23": 15.8, "mid31": 0.425, "px_mid31": 21.0}
+{"id": ["far", 140, 46], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 50, 47], "half": 0, "kind": "deer", "now": 0.829, "px_now": 12.3, "sharp23": 0.748, "px_sharp23": 28.5, "mid31": 0.669, "px_mid31": 38.0}
+{"id": ["far", 110, 47], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 40, 48], "half": 1, "kind": "deer", "now": 0.495, "px_now": 14.5, "sharp23": 0.0, "px_sharp23": 33.8, "mid31": 0.0, "px_mid31": 45.0}
+{"id": ["far", 90, 48], "half": 1, "kind": "deer", "now": 0.0, "px_now": 6.5, "sharp23": 0.773, "px_sharp23": 15.0, "mid31": 0.792, "px_mid31": 20.0}
+{"id": ["far", 30, 49], "half": 0, "kind": "deer", "now": 0.503, "px_now": 14.9, "sharp23": 0.49, "px_sharp23": 34.5, "mid31": 0.61, "px_mid31": 46.0}
+{"id": ["far", 75, 49], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.356, "px_sharp23": 6.8, "mid31": 0.303, "px_mid31": 9.0}
+{"id": ["far", 20, 50], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 50], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.511, "px_sharp23": 12.0, "mid31": 0.786, "px_mid31": 16.0}
+{"id": ["far", 140, 50], "half": 1, "kind": "deer", "now": 0.256, "px_now": 4.2, "sharp23": 0.747, "px_sharp23": 9.8, "mid31": 0.692, "px_mid31": 13.0}
+{"id": ["far", 50, 51], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.753, "px_sharp23": 12.0, "mid31": 0.793, "px_mid31": 16.0}
+{"id": ["far", 110, 51], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.321, "px_sharp23": 6.0, "mid31": 0.29, "px_mid31": 8.0}
+{"id": ["far", 40, 52], "half": 0, "kind": "dog", "now": 0.061, "px_now": 4.2, "sharp23": 0.38, "px_sharp23": 9.8, "mid31": 0.555, "px_mid31": 13.0}
+{"id": ["far", 90, 52], "half": 0, "kind": "dog", "now": 0.13, "px_now": 3.6, "sharp23": 0.323, "px_sharp23": 8.2, "mid31": 0.387, "px_mid31": 11.0}
+{"id": ["far", 30, 53], "half": 1, "kind": "dog", "now": 0.0, "px_now": 10.7, "sharp23": 0.094, "px_sharp23": 24.8, "mid31": 0.0, "px_mid31": 33.0}
+{"id": ["far", 75, 53], "half": 1, "kind": "dog", "now": 0.05, "px_now": 2.6, "sharp23": 0.213, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 20, 54], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 54], "half": 1, "kind": "deer", "now": 0.181, "px_now": 8.7, "sharp23": 0.153, "px_sharp23": 20.2, "mid31": 0.0, "px_mid31": 27.0}
+{"id": ["far", 140, 54], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 1.9, "sharp23": 0.063, "px_sharp23": 4.5, "mid31": 0.204, "px_mid31": 6.0}
+{"id": ["far", 50, 55], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 6.8, "sharp23": 0.0, "px_sharp23": 15.8, "mid31": 0.0, "px_mid31": 21.0}
+{"id": ["far", 110, 55], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.23, "px_mid31": 4.0}
+{"id": ["far", 40, 56], "half": 0, "kind": "dog", "now": 0.0, "px_now": 6.5, "sharp23": 0.297, "px_sharp23": 15.0, "mid31": 0.163, "px_mid31": 20.0}
+{"id": ["far", 90, 56], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.8, "sharp23": 0.208, "px_sharp23": 11.2, "mid31": 0.1, "px_mid31": 15.0}
+{"id": ["far", 30, 57], "half": 1, "kind": "deer", "now": 0.728, "px_now": 22.0, "sharp23": 0.747, "px_sharp23": 51.0, "mid31": 0.763, "px_mid31": 68.0}
+{"id": ["far", 75, 57], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.568, "px_mid31": 11.0}
+{"id": ["far", 20, 58], "half": 1, "kind": "sheep", "now": 0.36, "px_now": 14.5, "sharp23": 0.86, "px_sharp23": 33.8, "mid31": 0.875, "px_mid31": 45.0}
+{"id": ["far", 60, 58], "half": 0, "kind": "sheep", "now": 0.434, "px_now": 4.5, "sharp23": 0.755, "px_sharp23": 10.5, "mid31": 0.877, "px_mid31": 14.0}
+{"id": ["far", 140, 58], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.2, "sharp23": 0.6, "px_sharp23": 7.5, "mid31": 0.71, "px_mid31": 10.0}
+{"id": ["far", 50, 59], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.196, "px_sharp23": 9.8, "mid31": 0.583, "px_mid31": 13.0}
+{"id": ["far", 110, 59], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.771, "px_sharp23": 13.5, "mid31": 0.712, "px_mid31": 18.0}
+{"id": ["far", 40, 60], "half": 0, "kind": "deer", "now": 0.84, "px_now": 12.6, "sharp23": 0.82, "px_sharp23": 29.2, "mid31": 0.863, "px_mid31": 39.0}
+{"id": ["far", 90, 60], "half": 0, "kind": "dog", "now": 0.052, "px_now": 2.9, "sharp23": 0.286, "px_sharp23": 6.8, "mid31": 0.684, "px_mid31": 9.0}
+{"id": ["far", 30, 61], "half": 0, "kind": "dog", "now": 0.67, "px_now": 7.1, "sharp23": 0.846, "px_sharp23": 16.5, "mid31": 0.861, "px_mid31": 22.0}
+{"id": ["far", 75, 61], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.201, "px_sharp23": 10.5, "mid31": 0.459, "px_mid31": 14.0}
+{"id": ["far", 20, 62], "half": 0, "kind": "dog", "now": 0.534, "px_now": 15.5, "sharp23": 0.384, "px_sharp23": 36.0, "mid31": 0.76, "px_mid31": 48.0}
+{"id": ["far", 60, 62], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.098, "px_mid31": 14.0}
+{"id": ["far", 140, 62], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.106, "px_mid31": 8.0}
+{"id": ["far", 50, 63], "half": 1, "kind": "deer", "now": 0.498, "px_now": 10.3, "sharp23": 0.708, "px_sharp23": 24.0, "mid31": 0.728, "px_mid31": 32.0}
+{"id": ["far", 110, 63], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 40, 64], "half": 1, "kind": "sheep", "now": 0.063, "px_now": 6.8, "sharp23": 0.857, "px_sharp23": 15.8, "mid31": 0.0, "px_mid31": 21.0}
+{"id": ["far", 90, 64], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.217, "px_mid31": 8.0}
+{"id": ["far", 30, 65], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 65], "half": 0, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.273, "px_sharp23": 14.2, "mid31": 0.305, "px_mid31": 19.0}
+{"id": ["far", 20, 66], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 66], "half": 0, "kind": "dog", "now": 0.166, "px_now": 3.9, "sharp23": 0.419, "px_sharp23": 9.0, "mid31": 0.234, "px_mid31": 12.0}
+{"id": ["far", 140, 66], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.067, "px_mid31": 4.0}
+{"id": ["far", 50, 67], "half": 0, "kind": "dog", "now": 0.278, "px_now": 6.1, "sharp23": 0.698, "px_sharp23": 14.2, "mid31": 0.812, "px_mid31": 19.0}
+{"id": ["far", 110, 67], "half": 1, "kind": "deer", "now": 0.173, "px_now": 4.8, "sharp23": 0.802, "px_sharp23": 11.2, "mid31": 0.753, "px_mid31": 15.0}
+{"id": ["far", 40, 68], "half": 0, "kind": "dog", "now": 0.0, "px_now": 7.1, "sharp23": 0.0, "px_sharp23": 16.5, "mid31": 0.0, "px_mid31": 22.0}
+{"id": ["far", 90, 68], "half": 0, "kind": "deer", "now": 0.132, "px_now": 4.5, "sharp23": 0.687, "px_sharp23": 10.5, "mid31": 0.832, "px_mid31": 14.0}
+{"id": ["far", 30, 69], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 75, 69], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.616, "px_sharp23": 9.0, "mid31": 0.815, "px_mid31": 12.0}
+{"id": ["far", 20, 70], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 70], "half": 0, "kind": "dog", "now": 0.087, "px_now": 5.2, "sharp23": 0.25, "px_sharp23": 12.0, "mid31": 0.291, "px_mid31": 16.0}
+{"id": ["far", 140, 70], "half": 1, "kind": "deer", "now": 0.069, "px_now": 3.9, "sharp23": 0.736, "px_sharp23": 9.0, "mid31": 0.822, "px_mid31": 12.0}
+{"id": ["far", 50, 71], "half": 1, "kind": "dog", "now": 0.0, "px_now": 6.1, "sharp23": 0.0, "px_sharp23": 14.2, "mid31": 0.0, "px_mid31": 19.0}
+{"id": ["far", 110, 71], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.578, "px_mid31": 8.0}
+{"id": ["far", 40, 72], "half": 0, "kind": "dog", "now": 0.756, "px_now": 6.5, "sharp23": 0.833, "px_sharp23": 15.0, "mid31": 0.879, "px_mid31": 20.0}
+{"id": ["far", 90, 72], "half": 0, "kind": "deer", "now": 0.0, "px_now": 5.5, "sharp23": 0.709, "px_sharp23": 12.8, "mid31": 0.75, "px_mid31": 17.0}
+{"id": ["far", 30, 73], "half": 0, "kind": "deer", "now": 0.857, "px_now": 17.5, "sharp23": 0.918, "px_sharp23": 40.5, "mid31": 0.846, "px_mid31": 54.0}
+{"id": ["far", 75, 73], "half": 0, "kind": "sheep", "now": 0.05, "px_now": 4.5, "sharp23": 0.155, "px_sharp23": 10.5, "mid31": 0.148, "px_mid31": 14.0}
+{"id": ["far", 20, 74], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 74], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.691, "px_sharp23": 11.2, "mid31": 0.715, "px_mid31": 15.0}
+{"id": ["far", 140, 74], "half": 0, "kind": "deer", "now": 0.151, "px_now": 3.6, "sharp23": 0.342, "px_sharp23": 8.2, "mid31": 0.215, "px_mid31": 11.0}
+{"id": ["far", 50, 75], "half": 0, "kind": "dog", "now": 0.302, "px_now": 4.8, "sharp23": 0.808, "px_sharp23": 11.2, "mid31": 0.783, "px_mid31": 15.0}
+{"id": ["far", 110, 75], "half": 1, "kind": "deer", "now": 0.151, "px_now": 4.8, "sharp23": 0.791, "px_sharp23": 11.2, "mid31": 0.741, "px_mid31": 15.0}
+{"id": ["far", 40, 76], "half": 1, "kind": "sheep", "now": 0.225, "px_now": 7.1, "sharp23": 0.319, "px_sharp23": 16.5, "mid31": 0.536, "px_mid31": 22.0}
+{"id": ["far", 90, 76], "half": 0, "kind": "sheep", "now": 0.203, "px_now": 4.5, "sharp23": 0.355, "px_sharp23": 10.5, "mid31": 0.417, "px_mid31": 14.0}
+{"id": ["far", 30, 77], "half": 1, "kind": "sheep", "now": 0.628, "px_now": 9.7, "sharp23": 0.796, "px_sharp23": 22.5, "mid31": 0.0, "px_mid31": 30.0}
+{"id": ["far", 75, 77], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.061, "px_mid31": 7.0}
+{"id": ["far", 20, 78], "half": 0, "kind": "sheep", "now": 0.855, "px_now": 20.7, "sharp23": 0.921, "px_sharp23": 48.0, "mid31": 0.884, "px_mid31": 64.0}
+{"id": ["far", 60, 78], "half": 0, "kind": "dog", "now": 0.312, "px_now": 4.8, "sharp23": 0.615, "px_sharp23": 11.2, "mid31": 0.778, "px_mid31": 15.0}
+{"id": ["far", 140, 78], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.612, "px_sharp23": 9.8, "mid31": 0.832, "px_mid31": 13.0}
+{"id": ["far", 50, 79], "half": 0, "kind": "deer", "now": 0.566, "px_now": 7.8, "sharp23": 0.823, "px_sharp23": 18.0, "mid31": 0.839, "px_mid31": 24.0}
+{"id": ["far", 110, 79], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 40, 80], "half": 0, "kind": "deer", "now": 0.486, "px_now": 14.5, "sharp23": 0.667, "px_sharp23": 33.8, "mid31": 0.331, "px_mid31": 45.0}
+{"id": ["far", 90, 80], "half": 0, "kind": "deer", "now": 0.465, "px_now": 6.5, "sharp23": 0.318, "px_sharp23": 15.0, "mid31": 0.097, "px_mid31": 20.0}
+{"id": ["far", 30, 81], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 75, 81], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.613, "px_sharp23": 7.5, "mid31": 0.738, "px_mid31": 10.0}
+{"id": ["far", 20, 82], "half": 0, "kind": "dog", "now": 0.278, "px_now": 8.4, "sharp23": 0.866, "px_sharp23": 19.5, "mid31": 0.0, "px_mid31": 26.0}
+{"id": ["far", 60, 82], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.145, "px_sharp23": 11.2, "mid31": 0.769, "px_mid31": 15.0}
+{"id": ["far", 140, 82], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.795, "px_sharp23": 9.8, "mid31": 0.814, "px_mid31": 13.0}
+{"id": ["far", 50, 83], "half": 1, "kind": "deer", "now": 0.439, "px_now": 9.0, "sharp23": 0.359, "px_sharp23": 21.0, "mid31": 0.238, "px_mid31": 28.0}
+{"id": ["far", 110, 83], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.112, "px_sharp23": 3.0, "mid31": 0.145, "px_mid31": 4.0}
+{"id": ["far", 40, 84], "half": 0, "kind": "deer", "now": 0.519, "px_now": 13.6, "sharp23": 0.617, "px_sharp23": 31.5, "mid31": 0.46, "px_mid31": 42.0}
+{"id": ["far", 90, 84], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.055, "px_sharp23": 10.5, "mid31": 0.109, "px_mid31": 14.0}
+{"id": ["far", 30, 85], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 85], "half": 1, "kind": "deer", "now": 0.0, "px_now": 8.4, "sharp23": 0.514, "px_sharp23": 19.5, "mid31": 0.346, "px_mid31": 26.0}
+{"id": ["far", 20, 86], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 86], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.0, "px_sharp23": 12.0, "mid31": 0.0, "px_mid31": 16.0}
+{"id": ["far", 140, 86], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 50, 87], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 8.4, "sharp23": 0.17, "px_sharp23": 19.5, "mid31": 0.707, "px_mid31": 26.0}
+{"id": ["far", 110, 87], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.178, "px_sharp23": 8.2, "mid31": 0.156, "px_mid31": 11.0}
+{"id": ["far", 40, 88], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.51, "px_sharp23": 9.8, "mid31": 0.486, "px_mid31": 13.0}
+{"id": ["far", 90, 88], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.265, "px_sharp23": 3.8, "mid31": 0.299, "px_mid31": 5.0}
+{"id": ["far", 30, 89], "half": 1, "kind": "deer", "now": 0.732, "px_now": 14.2, "sharp23": 0.892, "px_sharp23": 33.0, "mid31": 0.0, "px_mid31": 44.0}
+{"id": ["far", 75, 89], "half": 1, "kind": "sheep", "now": 0.11, "px_now": 4.8, "sharp23": 0.16, "px_sharp23": 11.2, "mid31": 0.158, "px_mid31": 15.0}
+{"id": ["far", 20, 90], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 90], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.344, "px_sharp23": 6.0, "mid31": 0.557, "px_mid31": 8.0}
+{"id": ["far", 140, 90], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.296, "px_sharp23": 9.0, "mid31": 0.344, "px_mid31": 12.0}
+{"id": ["far", 50, 91], "half": 1, "kind": "deer", "now": 0.088, "px_now": 8.4, "sharp23": 0.31, "px_sharp23": 19.5, "mid31": 0.218, "px_mid31": 26.0}
+{"id": ["far", 110, 91], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.092, "px_sharp23": 9.0, "mid31": 0.329, "px_mid31": 12.0}
+{"id": ["far", 40, 92], "half": 1, "kind": "sheep", "now": 0.368, "px_now": 7.4, "sharp23": 0.673, "px_sharp23": 17.2, "mid31": 0.598, "px_mid31": 23.0}
+{"id": ["far", 90, 92], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.2, "sharp23": 0.256, "px_sharp23": 12.0, "mid31": 0.421, "px_mid31": 16.0}
+{"id": ["far", 30, 93], "half": 0, "kind": "sheep", "now": 0.257, "px_now": 10.7, "sharp23": 0.441, "px_sharp23": 24.8, "mid31": 0.0, "px_mid31": 33.0}
+{"id": ["far", 75, 93], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.0, "px_mid31": 7.0}
+{"id": ["far", 20, 94], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 94], "half": 0, "kind": "deer", "now": 0.609, "px_now": 11.0, "sharp23": 0.723, "px_sharp23": 25.5, "mid31": 0.673, "px_mid31": 34.0}
+{"id": ["far", 140, 94], "half": 1, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.122, "px_mid31": 9.0}
+{"id": ["far", 50, 95], "half": 1, "kind": "sheep", "now": 0.094, "px_now": 7.1, "sharp23": 0.237, "px_sharp23": 16.5, "mid31": 0.384, "px_mid31": 22.0}
+{"id": ["far", 110, 95], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.441, "px_sharp23": 6.8, "mid31": 0.658, "px_mid31": 9.0}
+{"id": ["far", 40, 96], "half": 1, "kind": "dog", "now": 0.633, "px_now": 6.5, "sharp23": 0.81, "px_sharp23": 15.0, "mid31": 0.844, "px_mid31": 20.0}
+{"id": ["far", 90, 96], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["far", 30, 97], "half": 0, "kind": "dog", "now": 0.643, "px_now": 10.7, "sharp23": 0.71, "px_sharp23": 24.8, "mid31": 0.75, "px_mid31": 33.0}
+{"id": ["far", 75, 97], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.344, "px_mid31": 6.0}
+{"id": ["far", 20, 98], "half": 0, "kind": "sheep", "now": 0.666, "px_now": 17.5, "sharp23": 0.866, "px_sharp23": 40.5, "mid31": 0.271, "px_mid31": 54.0}
+{"id": ["far", 60, 98], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.058, "px_mid31": 14.0}
+{"id": ["far", 140, 98], "half": 0, "kind": "deer", "now": 0.137, "px_now": 4.8, "sharp23": 0.798, "px_sharp23": 11.2, "mid31": 0.714, "px_mid31": 15.0}
+{"id": ["far", 50, 99], "half": 0, "kind": "sheep", "now": 0.099, "px_now": 7.1, "sharp23": 0.783, "px_sharp23": 16.5, "mid31": 0.818, "px_mid31": 22.0}
+{"id": ["far", 110, 99], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["road", 2, 0], "half": 1, "now": 0.096, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 6, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 10, 0], "half": 1, "now": 0.125, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 14, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 18, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 22, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 26, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 30, 0], "half": 1, "now": 0.0, "sharp23": 0.051, "mid31": 0.0}
+{"id": ["road", 34, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 38, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 42, 0], "half": 1, "now": 0.607, "sharp23": 0.597, "mid31": 0.451}
+{"id": ["road", 46, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 50, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 54, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 58, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 62, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 66, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 70, 0], "half": 0, "now": 0.0, "sharp23": 0.228, "mid31": 0.0}
+{"id": ["road", 74, 0], "half": 0, "now": 0.0, "sharp23": 0.06, "mid31": 0.0}
+{"id": ["road", 78, 0], "half": 0, "now": 0.0, "sharp23": 0.2, "mid31": 0.332}
+{"id": ["road", 82, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 86, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 90, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 94, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 98, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 102, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 106, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 110, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 114, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 118, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 122, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 126, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 130, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 134, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 138, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 142, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 146, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 150, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 154, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 158, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 162, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 166, 0], "half": 0, "now": 0.668, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 170, 0], "half": 0, "now": 0.0, "sharp23": 0.278, "mid31": 0.294}
+{"id": ["road", 174, 0], "half": 0, "now": 0.335, "sharp23": 0.195, "mid31": 0.0}
+{"id": ["road", 178, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 182, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 186, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 190, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 194, 0], "half": 1, "now": 0.08, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 198, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 202, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 206, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 210, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 214, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 218, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 222, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 226, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 230, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 234, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 238, 0], "half": 1, "now": 0.106, "sharp23": 0.0, "mid31": 0.157}
+{"id": ["road", 242, 0], "half": 1, "now": 0.0, "sharp23": 0.302, "mid31": 0.0}
+{"id": ["road", 246, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 250, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 254, 0], "half": 1, "now": 0.312, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 258, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 262, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 266, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 270, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.245}
+{"id": ["road", 274, 0], "half": 1, "now": 0.15, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 278, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 282, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 286, 0], "half": 0, "now": 0.183, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 290, 0], "half": 1, "now": 0.0, "sharp23": 0.058, "mid31": 0.0}
+{"id": ["road", 294, 0], "half": 0, "now": 0.091, "sharp23": 0.0, "mid31": 0.188}
+{"id": ["road", 298, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 302, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 306, 0], "half": 0, "now": 0.597, "sharp23": 0.056, "mid31": 0.0}
+{"id": ["road", 310, 0], "half": 1, "now": 0.115, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 314, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["far", 50, 0], "half": 0, "kind": "deer", "now": 0.705, "px_now": 12.0, "sharp23": 0.686, "px_sharp23": 27.8, "mid31": 0.688, "px_mid31": 37.0}
+{"id": ["far", 110, 0], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.205, "px_sharp23": 6.8, "mid31": 0.27, "px_mid31": 9.0}
+{"id": ["far", 40, 1], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.0, "px_mid31": 14.0}
+{"id": ["far", 90, 1], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.0, "px_mid31": 14.0}
+{"id": ["far", 30, 2], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 2], "half": 1, "kind": "dog", "now": 0.165, "px_now": 4.2, "sharp23": 0.422, "px_sharp23": 9.8, "mid31": 0.626, "px_mid31": 13.0}
+{"id": ["far", 20, 3], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 3], "half": 1, "kind": "sheep", "now": 0.356, "px_now": 4.5, "sharp23": 0.396, "px_sharp23": 10.5, "mid31": 0.529, "px_mid31": 14.0}
+{"id": ["far", 140, 3], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.13, "px_sharp23": 9.0, "mid31": 0.792, "px_mid31": 12.0}
+{"id": ["far", 50, 4], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.0, "px_sharp23": 13.5, "mid31": 0.0, "px_mid31": 18.0}
+{"id": ["far", 110, 4], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.528, "px_mid31": 7.0}
+{"id": ["far", 40, 5], "half": 1, "kind": "sheep", "now": 0.084, "px_now": 10.3, "sharp23": 0.787, "px_sharp23": 24.0, "mid31": 0.82, "px_mid31": 32.0}
+{"id": ["far", 90, 5], "half": 1, "kind": "deer", "now": 0.332, "px_now": 6.8, "sharp23": 0.352, "px_sharp23": 15.8, "mid31": 0.0, "px_mid31": 21.0}
+{"id": ["far", 30, 6], "half": 1, "kind": "deer", "now": 0.296, "px_now": 19.4, "sharp23": 0.218, "px_sharp23": 45.0, "mid31": 0.268, "px_mid31": 60.0}
+{"id": ["far", 75, 6], "half": 0, "kind": "sheep", "now": 0.156, "px_now": 3.9, "sharp23": 0.15, "px_sharp23": 9.0, "mid31": 0.147, "px_mid31": 12.0}
+{"id": ["far", 20, 7], "half": 1, "kind": "dog", "now": 0.598, "px_now": 10.0, "sharp23": 0.791, "px_sharp23": 23.2, "mid31": 0.0, "px_mid31": 31.0}
+{"id": ["far", 60, 7], "half": 1, "kind": "deer", "now": 0.246, "px_now": 10.0, "sharp23": 0.344, "px_sharp23": 23.2, "mid31": 0.417, "px_mid31": 31.0}
+{"id": ["far", 140, 7], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 50, 8], "half": 0, "kind": "deer", "now": 0.692, "px_now": 9.4, "sharp23": 0.809, "px_sharp23": 21.8, "mid31": 0.83, "px_mid31": 29.0}
+{"id": ["far", 110, 8], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.207, "px_sharp23": 6.8, "mid31": 0.361, "px_mid31": 9.0}
+{"id": ["far", 40, 9], "half": 1, "kind": "deer", "now": 0.685, "px_now": 16.2, "sharp23": 0.624, "px_sharp23": 37.5, "mid31": 0.422, "px_mid31": 50.0}
+{"id": ["far", 90, 9], "half": 1, "kind": "deer", "now": 0.302, "px_now": 5.5, "sharp23": 0.766, "px_sharp23": 12.8, "mid31": 0.841, "px_mid31": 17.0}
+{"id": ["far", 30, 10], "half": 0, "kind": "dog", "now": 0.131, "px_now": 8.7, "sharp23": 0.786, "px_sharp23": 20.2, "mid31": 0.783, "px_mid31": 27.0}
+{"id": ["far", 75, 10], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.296, "px_sharp23": 7.5, "mid31": 0.754, "px_mid31": 10.0}
+{"id": ["far", 20, 11], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 11], "half": 0, "kind": "deer", "now": 0.218, "px_now": 6.8, "sharp23": 0.732, "px_sharp23": 15.8, "mid31": 0.742, "px_mid31": 21.0}
+{"id": ["far", 140, 11], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 12], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.204, "px_sharp23": 10.5, "mid31": 0.13, "px_mid31": 14.0}
+{"id": ["far", 110, 12], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.087, "px_sharp23": 4.5, "mid31": 0.095, "px_mid31": 6.0}
+{"id": ["far", 40, 13], "half": 1, "kind": "dog", "now": 0.188, "px_now": 6.5, "sharp23": 0.731, "px_sharp23": 15.0, "mid31": 0.593, "px_mid31": 20.0}
+{"id": ["far", 90, 13], "half": 0, "kind": "deer", "now": 0.163, "px_now": 5.2, "sharp23": 0.835, "px_sharp23": 12.0, "mid31": 0.854, "px_mid31": 16.0}
+{"id": ["far", 30, 14], "half": 0, "kind": "deer", "now": 0.749, "px_now": 13.6, "sharp23": 0.797, "px_sharp23": 31.5, "mid31": 0.853, "px_mid31": 42.0}
+{"id": ["far", 75, 14], "half": 1, "kind": "deer", "now": 0.068, "px_now": 7.8, "sharp23": 0.428, "px_sharp23": 18.0, "mid31": 0.468, "px_mid31": 24.0}
+{"id": ["far", 20, 15], "half": 1, "kind": "sheep", "now": 0.657, "px_now": 16.5, "sharp23": 0.796, "px_sharp23": 38.2, "mid31": 0.852, "px_mid31": 51.0}
+{"id": ["far", 60, 15], "half": 1, "kind": "dog", "now": 0.108, "px_now": 3.2, "sharp23": 0.26, "px_sharp23": 7.5, "mid31": 0.565, "px_mid31": 10.0}
+{"id": ["far", 140, 15], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.083, "px_sharp23": 6.0, "mid31": 0.64, "px_mid31": 8.0}
+{"id": ["far", 50, 16], "half": 1, "kind": "dog", "now": 0.278, "px_now": 4.8, "sharp23": 0.701, "px_sharp23": 11.2, "mid31": 0.661, "px_mid31": 15.0}
+{"id": ["far", 110, 16], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.342, "px_sharp23": 8.2, "mid31": 0.331, "px_mid31": 11.0}
+{"id": ["far", 40, 17], "half": 1, "kind": "deer", "now": 0.689, "px_now": 12.3, "sharp23": 0.162, "px_sharp23": 28.5, "mid31": 0.279, "px_mid31": 38.0}
+{"id": ["far", 90, 17], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.115, "px_sharp23": 5.2, "mid31": 0.16, "px_mid31": 7.0}
+{"id": ["far", 30, 18], "half": 0, "kind": "deer", "now": 0.714, "px_now": 18.7, "sharp23": 0.876, "px_sharp23": 43.5, "mid31": 0.135, "px_mid31": 58.0}
+{"id": ["far", 75, 18], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.0, "px_sharp23": 7.5, "mid31": 0.0, "px_mid31": 10.0}
+{"id": ["far", 20, 19], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 19], "half": 0, "kind": "deer", "now": 0.307, "px_now": 9.4, "sharp23": 0.132, "px_sharp23": 21.8, "mid31": 0.0, "px_mid31": 29.0}
+{"id": ["far", 140, 19], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 50, 20], "half": 0, "kind": "deer", "now": 0.0, "px_now": 8.1, "sharp23": 0.078, "px_sharp23": 18.8, "mid31": 0.0, "px_mid31": 25.0}
+{"id": ["far", 110, 20], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.207, "px_sharp23": 4.5, "mid31": 0.691, "px_mid31": 6.0}
+{"id": ["far", 40, 21], "half": 0, "kind": "dog", "now": 0.665, "px_now": 6.5, "sharp23": 0.762, "px_sharp23": 15.0, "mid31": 0.807, "px_mid31": 20.0}
+{"id": ["far", 90, 21], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.425, "px_sharp23": 9.8, "mid31": 0.773, "px_mid31": 13.0}
+{"id": ["far", 30, 22], "half": 1, "kind": "deer", "now": 0.604, "px_now": 12.0, "sharp23": 0.387, "px_sharp23": 27.8, "mid31": 0.592, "px_mid31": 37.0}
+{"id": ["far", 75, 22], "half": 0, "kind": "deer", "now": 0.212, "px_now": 6.5, "sharp23": 0.304, "px_sharp23": 15.0, "mid31": 0.494, "px_mid31": 20.0}
+{"id": ["far", 20, 23], "half": 0, "kind": "dog", "now": 0.506, "px_now": 11.0, "sharp23": 0.708, "px_sharp23": 25.5, "mid31": 0.0, "px_mid31": 34.0}
+{"id": ["far", 60, 23], "half": 0, "kind": "deer", "now": 0.0, "px_now": 6.5, "sharp23": 0.67, "px_sharp23": 15.0, "mid31": 0.49, "px_mid31": 20.0}
+{"id": ["far", 140, 23], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.053, "px_sharp23": 8.2, "mid31": 0.292, "px_mid31": 11.0}
+{"id": ["far", 50, 24], "half": 1, "kind": "dog", "now": 0.172, "px_now": 5.8, "sharp23": 0.0, "px_sharp23": 13.5, "mid31": 0.0, "px_mid31": 18.0}
+{"id": ["far", 110, 24], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.406, "px_sharp23": 6.0, "mid31": 0.511, "px_mid31": 8.0}
+{"id": ["far", 40, 25], "half": 1, "kind": "sheep", "now": 0.073, "px_now": 7.1, "sharp23": 0.839, "px_sharp23": 16.5, "mid31": 0.796, "px_mid31": 22.0}
+{"id": ["far", 90, 25], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.698, "px_sharp23": 6.8, "mid31": 0.725, "px_mid31": 9.0}
+{"id": ["far", 30, 26], "half": 0, "kind": "deer", "now": 0.482, "px_now": 16.8, "sharp23": 0.733, "px_sharp23": 39.0, "mid31": 0.0, "px_mid31": 52.0}
+{"id": ["far", 75, 26], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 20, 27], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 27], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.751, "px_sharp23": 9.8, "mid31": 0.776, "px_mid31": 13.0}
+{"id": ["far", 140, 27], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.05, "px_sharp23": 4.5, "mid31": 0.299, "px_mid31": 6.0}
+{"id": ["far", 50, 28], "half": 1, "kind": "deer", "now": 0.731, "px_now": 10.0, "sharp23": 0.847, "px_sharp23": 23.2, "mid31": 0.842, "px_mid31": 31.0}
+{"id": ["far", 110, 28], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.331, "px_mid31": 9.0}
+{"id": ["far", 40, 29], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.223, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 90, 29], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.34, "px_sharp23": 8.2, "mid31": 0.157, "px_mid31": 11.0}
+{"id": ["far", 30, 30], "half": 0, "kind": "dog", "now": 0.507, "px_now": 8.1, "sharp23": 0.78, "px_sharp23": 18.8, "mid31": 0.793, "px_mid31": 25.0}
+{"id": ["far", 75, 30], "half": 0, "kind": "sheep", "now": 0.33, "px_now": 4.8, "sharp23": 0.729, "px_sharp23": 11.2, "mid31": 0.802, "px_mid31": 15.0}
+{"id": ["far", 20, 31], "half": 0, "kind": "sheep", "now": 0.811, "px_now": 19.7, "sharp23": 0.875, "px_sharp23": 45.8, "mid31": 0.0, "px_mid31": 61.0}
+{"id": ["far", 60, 31], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.62, "px_sharp23": 9.0, "mid31": 0.68, "px_mid31": 12.0}
+{"id": ["far", 140, 31], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 32], "half": 1, "kind": "sheep", "now": 0.19, "px_now": 5.5, "sharp23": 0.54, "px_sharp23": 12.8, "mid31": 0.796, "px_mid31": 17.0}
+{"id": ["far", 110, 32], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 40, 33], "half": 0, "kind": "deer", "now": 0.0, "px_now": 12.9, "sharp23": 0.137, "px_sharp23": 30.0, "mid31": 0.071, "px_mid31": 40.0}
+{"id": ["far", 90, 33], "half": 1, "kind": "deer", "now": 0.0, "px_now": 6.8, "sharp23": 0.591, "px_sharp23": 15.8, "mid31": 0.441, "px_mid31": 21.0}
+{"id": ["far", 30, 34], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 34], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.0, "px_mid31": 12.0}
+{"id": ["far", 20, 35], "half": 0, "kind": "dog", "now": 0.056, "px_now": 8.4, "sharp23": 0.25, "px_sharp23": 19.5, "mid31": 0.801, "px_mid31": 26.0}
+{"id": ["far", 60, 35], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.091, "px_sharp23": 11.2, "mid31": 0.113, "px_mid31": 15.0}
+{"id": ["far", 140, 35], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.411, "px_sharp23": 6.8, "mid31": 0.569, "px_mid31": 9.0}
+{"id": ["far", 50, 36], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 6.1, "sharp23": 0.375, "px_sharp23": 14.2, "mid31": 0.742, "px_mid31": 19.0}
+{"id": ["far", 110, 36], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.126, "px_mid31": 8.0}
+{"id": ["far", 40, 37], "half": 0, "kind": "dog", "now": 0.299, "px_now": 4.2, "sharp23": 0.764, "px_sharp23": 9.8, "mid31": 0.817, "px_mid31": 13.0}
+{"id": ["far", 90, 37], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.717, "px_sharp23": 10.5, "mid31": 0.875, "px_mid31": 14.0}
+{"id": ["far", 30, 38], "half": 0, "kind": "deer", "now": 0.657, "px_now": 13.6, "sharp23": 0.809, "px_sharp23": 31.5, "mid31": 0.824, "px_mid31": 42.0}
+{"id": ["far", 75, 38], "half": 1, "kind": "deer", "now": 0.336, "px_now": 7.4, "sharp23": 0.193, "px_sharp23": 17.2, "mid31": 0.231, "px_mid31": 23.0}
+{"id": ["far", 20, 39], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 39], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.123, "px_mid31": 11.0}
+{"id": ["far", 140, 39], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.0, "sharp23": 0.0, "px_sharp23": 2.2, "mid31": 0.0, "px_mid31": 3.0}
+{"id": ["far", 50, 40], "half": 1, "kind": "deer", "now": 0.372, "px_now": 7.4, "sharp23": 0.797, "px_sharp23": 17.2, "mid31": 0.848, "px_mid31": 23.0}
+{"id": ["far", 110, 40], "half": 1, "kind": "deer", "now": 0.086, "px_now": 5.8, "sharp23": 0.272, "px_sharp23": 13.5, "mid31": 0.0, "px_mid31": 18.0}
+{"id": ["far", 40, 41], "half": 0, "kind": "deer", "now": 0.764, "px_now": 10.3, "sharp23": 0.845, "px_sharp23": 24.0, "mid31": 0.794, "px_mid31": 32.0}
+{"id": ["far", 90, 41], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.837, "px_sharp23": 13.5, "mid31": 0.792, "px_mid31": 18.0}
+{"id": ["far", 30, 42], "half": 0, "kind": "dog", "now": 0.193, "px_now": 9.4, "sharp23": 0.817, "px_sharp23": 21.8, "mid31": 0.863, "px_mid31": 29.0}
+{"id": ["far", 75, 42], "half": 0, "kind": "sheep", "now": 0.11, "px_now": 5.5, "sharp23": 0.499, "px_sharp23": 12.8, "mid31": 0.502, "px_mid31": 17.0}
+{"id": ["far", 20, 43], "half": 0, "kind": "dog", "now": 0.168, "px_now": 15.5, "sharp23": 0.824, "px_sharp23": 36.0, "mid31": 0.0, "px_mid31": 48.0}
+{"id": ["far", 60, 43], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.477, "px_sharp23": 6.8, "mid31": 0.728, "px_mid31": 9.0}
+{"id": ["far", 140, 43], "half": 0, "kind": "deer", "now": 0.115, "px_now": 3.6, "sharp23": 0.705, "px_sharp23": 8.2, "mid31": 0.592, "px_mid31": 11.0}
+{"id": ["far", 50, 44], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 7.4, "sharp23": 0.0, "px_sharp23": 17.2, "mid31": 0.0, "px_mid31": 23.0}
+{"id": ["far", 110, 44], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.537, "px_sharp23": 6.8, "mid31": 0.543, "px_mid31": 9.0}
+{"id": ["far", 40, 45], "half": 0, "kind": "dog", "now": 0.622, "px_now": 6.8, "sharp23": 0.85, "px_sharp23": 15.8, "mid31": 0.805, "px_mid31": 21.0}
+{"id": ["far", 90, 45], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.189, "px_sharp23": 10.5, "mid31": 0.51, "px_mid31": 14.0}
+{"id": ["far", 30, 46], "half": 1, "kind": "deer", "now": 0.764, "px_now": 17.8, "sharp23": 0.781, "px_sharp23": 41.2, "mid31": 0.0, "px_mid31": 55.0}
+{"id": ["far", 75, 46], "half": 0, "kind": "deer", "now": 0.204, "px_now": 6.8, "sharp23": 0.58, "px_sharp23": 15.8, "mid31": 0.639, "px_mid31": 21.0}
+{"id": ["far", 20, 47], "half": 1, "kind": "deer", "now": 0.707, "px_now": 30.4, "sharp23": 0.57, "px_sharp23": 70.5, "mid31": 0.673, "px_mid31": 94.0}
+{"id": ["far", 60, 47], "half": 1, "kind": "deer", "now": 0.135, "px_now": 7.4, "sharp23": 0.613, "px_sharp23": 17.2, "mid31": 0.733, "px_mid31": 23.0}
+{"id": ["far", 140, 47], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 50, 48], "half": 1, "kind": "dog", "now": 0.424, "px_now": 5.2, "sharp23": 0.138, "px_sharp23": 12.0, "mid31": 0.697, "px_mid31": 16.0}
+{"id": ["far", 110, 48], "half": 1, "kind": "deer", "now": 0.105, "px_now": 3.9, "sharp23": 0.379, "px_sharp23": 9.0, "mid31": 0.788, "px_mid31": 12.0}
+{"id": ["far", 40, 49], "half": 0, "kind": "dog", "now": 0.732, "px_now": 7.4, "sharp23": 0.873, "px_sharp23": 17.2, "mid31": 0.0, "px_mid31": 23.0}
+{"id": ["far", 90, 49], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.061, "px_sharp23": 4.5, "mid31": 0.336, "px_mid31": 6.0}
+{"id": ["far", 30, 50], "half": 0, "kind": "deer", "now": 0.751, "px_now": 15.2, "sharp23": 0.893, "px_sharp23": 35.2, "mid31": 0.79, "px_mid31": 47.0}
+{"id": ["far", 75, 50], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.447, "px_sharp23": 9.8, "mid31": 0.543, "px_mid31": 13.0}
+{"id": ["far", 20, 51], "half": 1, "kind": "sheep", "now": 0.675, "px_now": 13.9, "sharp23": 0.86, "px_sharp23": 32.2, "mid31": 0.876, "px_mid31": 43.0}
+{"id": ["far", 60, 51], "half": 1, "kind": "deer", "now": 0.485, "px_now": 9.0, "sharp23": 0.493, "px_sharp23": 21.0, "mid31": 0.476, "px_mid31": 28.0}
+{"id": ["far", 140, 51], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.2, "sharp23": 0.174, "px_sharp23": 7.5, "mid31": 0.0, "px_mid31": 10.0}
+{"id": ["far", 50, 52], "half": 0, "kind": "deer", "now": 0.478, "px_now": 8.1, "sharp23": 0.168, "px_sharp23": 18.8, "mid31": 0.0, "px_mid31": 25.0}
+{"id": ["far", 110, 52], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 40, 53], "half": 0, "kind": "deer", "now": 0.073, "px_now": 14.9, "sharp23": 0.11, "px_sharp23": 34.5, "mid31": 0.098, "px_mid31": 46.0}
+{"id": ["far", 90, 53], "half": 1, "kind": "dog", "now": 0.066, "px_now": 3.2, "sharp23": 0.419, "px_sharp23": 7.5, "mid31": 0.641, "px_mid31": 10.0}
+{"id": ["far", 30, 54], "half": 1, "kind": "dog", "now": 0.776, "px_now": 9.4, "sharp23": 0.884, "px_sharp23": 21.8, "mid31": 0.884, "px_mid31": 29.0}
+{"id": ["far", 75, 54], "half": 1, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.0, "px_sharp23": 14.2, "mid31": 0.0, "px_mid31": 19.0}
+{"id": ["far", 20, 55], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 55], "half": 1, "kind": "deer", "now": 0.107, "px_now": 8.1, "sharp23": 0.0, "px_sharp23": 18.8, "mid31": 0.056, "px_mid31": 25.0}
+{"id": ["far", 140, 55], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.129, "px_sharp23": 3.8, "mid31": 0.367, "px_mid31": 5.0}
+{"id": ["far", 50, 56], "half": 0, "kind": "deer", "now": 0.0, "px_now": 10.0, "sharp23": 0.098, "px_sharp23": 23.2, "mid31": 0.086, "px_mid31": 31.0}
+{"id": ["far", 110, 56], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 40, 57], "half": 0, "kind": "deer", "now": 0.656, "px_now": 12.6, "sharp23": 0.766, "px_sharp23": 29.2, "mid31": 0.821, "px_mid31": 39.0}
+{"id": ["far", 90, 57], "half": 1, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.255, "px_sharp23": 14.2, "mid31": 0.629, "px_mid31": 19.0}
+{"id": ["far", 30, 58], "half": 0, "kind": "deer", "now": 0.53, "px_now": 18.4, "sharp23": 0.791, "px_sharp23": 42.8, "mid31": 0.443, "px_mid31": 57.0}
+{"id": ["far", 75, 58], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.125, "px_sharp23": 6.0, "mid31": 0.283, "px_mid31": 8.0}
+{"id": ["far", 20, 59], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 59], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.0, "px_mid31": 14.0}
+{"id": ["far", 140, 59], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 50, 60], "half": 1, "kind": "deer", "now": 0.117, "px_now": 12.0, "sharp23": 0.065, "px_sharp23": 27.8, "mid31": 0.0, "px_mid31": 37.0}
+{"id": ["far", 110, 60], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.656, "px_sharp23": 8.2, "mid31": 0.826, "px_mid31": 11.0}
+{"id": ["far", 40, 61], "half": 0, "kind": "dog", "now": 0.643, "px_now": 5.5, "sharp23": 0.823, "px_sharp23": 12.8, "mid31": 0.877, "px_mid31": 17.0}
+{"id": ["far", 90, 61], "half": 1, "kind": "deer", "now": 0.182, "px_now": 5.2, "sharp23": 0.835, "px_sharp23": 12.0, "mid31": 0.852, "px_mid31": 16.0}
+{"id": ["far", 30, 62], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 12.3, "sharp23": 0.487, "px_sharp23": 28.5, "mid31": 0.545, "px_mid31": 38.0}
+{"id": ["far", 75, 62], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.67, "px_sharp23": 13.5, "mid31": 0.516, "px_mid31": 18.0}
+{"id": ["far", 20, 63], "half": 0, "kind": "deer", "now": 0.51, "px_now": 31.7, "sharp23": 0.838, "px_sharp23": 73.5, "mid31": 0.155, "px_mid31": 98.0}
+{"id": ["far", 60, 63], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.085, "px_sharp23": 9.0, "mid31": 0.764, "px_mid31": 12.0}
+{"id": ["far", 140, 63], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.068, "px_sharp23": 4.5, "mid31": 0.596, "px_mid31": 6.0}
+{"id": ["far", 50, 64], "half": 0, "kind": "dog", "now": 0.408, "px_now": 4.5, "sharp23": 0.796, "px_sharp23": 10.5, "mid31": 0.837, "px_mid31": 14.0}
+{"id": ["far", 110, 64], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 40, 65], "half": 1, "kind": "dog", "now": 0.053, "px_now": 4.8, "sharp23": 0.51, "px_sharp23": 11.2, "mid31": 0.725, "px_mid31": 15.0}
+{"id": ["far", 90, 65], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.339, "px_sharp23": 6.8, "mid31": 0.293, "px_mid31": 9.0}
+{"id": ["far", 30, 66], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 66], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 20, 67], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 67], "half": 0, "kind": "deer", "now": 0.0, "px_now": 10.3, "sharp23": 0.217, "px_sharp23": 24.0, "mid31": 0.235, "px_mid31": 32.0}
+{"id": ["far", 140, 67], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.098, "px_sharp23": 9.0, "mid31": 0.0, "px_mid31": 12.0}
+{"id": ["far", 50, 68], "half": 0, "kind": "deer", "now": 0.223, "px_now": 11.0, "sharp23": 0.33, "px_sharp23": 25.5, "mid31": 0.271, "px_mid31": 34.0}
+{"id": ["far", 110, 68], "half": 0, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.778, "px_sharp23": 13.5, "mid31": 0.8, "px_mid31": 18.0}
+{"id": ["far", 40, 69], "half": 0, "kind": "deer", "now": 0.528, "px_now": 12.3, "sharp23": 0.524, "px_sharp23": 28.5, "mid31": 0.0, "px_mid31": 38.0}
+{"id": ["far", 90, 69], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.2, "sharp23": 0.27, "px_sharp23": 7.5, "mid31": 0.678, "px_mid31": 10.0}
+{"id": ["far", 30, 70], "half": 0, "kind": "dog", "now": 0.556, "px_now": 10.3, "sharp23": 0.662, "px_sharp23": 24.0, "mid31": 0.795, "px_mid31": 32.0}
+{"id": ["far", 75, 70], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.16, "px_sharp23": 4.5, "mid31": 0.24, "px_mid31": 6.0}
+{"id": ["far", 20, 71], "half": 0, "kind": "sheep", "now": 0.812, "px_now": 19.1, "sharp23": 0.861, "px_sharp23": 44.2, "mid31": 0.866, "px_mid31": 59.0}
+{"id": ["far", 60, 71], "half": 0, "kind": "deer", "now": 0.682, "px_now": 8.4, "sharp23": 0.8, "px_sharp23": 19.5, "mid31": 0.776, "px_mid31": 26.0}
+{"id": ["far", 140, 71], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.06, "px_sharp23": 3.8, "mid31": 0.227, "px_mid31": 5.0}
+{"id": ["far", 50, 72], "half": 1, "kind": "dog", "now": 0.261, "px_now": 6.1, "sharp23": 0.828, "px_sharp23": 14.2, "mid31": 0.768, "px_mid31": 19.0}
+{"id": ["far", 110, 72], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.053, "px_sharp23": 6.0, "mid31": 0.275, "px_mid31": 8.0}
+{"id": ["far", 40, 73], "half": 0, "kind": "deer", "now": 0.684, "px_now": 12.6, "sharp23": 0.771, "px_sharp23": 29.2, "mid31": 0.812, "px_mid31": 39.0}
+{"id": ["far", 90, 73], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.5, "sharp23": 0.774, "px_sharp23": 12.8, "mid31": 0.637, "px_mid31": 17.0}
+{"id": ["far", 30, 74], "half": 0, "kind": "deer", "now": 0.333, "px_now": 16.2, "sharp23": 0.687, "px_sharp23": 37.5, "mid31": 0.0, "px_mid31": 50.0}
+{"id": ["far", 75, 74], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.26, "px_sharp23": 6.0, "mid31": 0.564, "px_mid31": 8.0}
+{"id": ["far", 20, 75], "half": 1, "kind": "sheep", "now": 0.701, "px_now": 18.1, "sharp23": 0.87, "px_sharp23": 42.0, "mid31": 0.0, "px_mid31": 56.0}
+{"id": ["far", 60, 75], "half": 0, "kind": "dog", "now": 0.145, "px_now": 4.2, "sharp23": 0.568, "px_sharp23": 9.8, "mid31": 0.633, "px_mid31": 13.0}
+{"id": ["far", 140, 75], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.6, "sharp23": 0.072, "px_sharp23": 6.0, "mid31": 0.559, "px_mid31": 8.0}
+{"id": ["far", 50, 76], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 6.8, "sharp23": 0.0, "px_sharp23": 15.8, "mid31": 0.0, "px_mid31": 21.0}
+{"id": ["far", 110, 76], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.201, "px_sharp23": 4.5, "mid31": 0.238, "px_mid31": 6.0}
+{"id": ["far", 40, 77], "half": 1, "kind": "deer", "now": 0.782, "px_now": 11.3, "sharp23": 0.801, "px_sharp23": 26.2, "mid31": 0.832, "px_mid31": 35.0}
+{"id": ["far", 90, 77], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 30, 78], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 78], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 20, 79], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 79], "half": 1, "kind": "deer", "now": 0.717, "px_now": 11.0, "sharp23": 0.749, "px_sharp23": 25.5, "mid31": 0.637, "px_mid31": 34.0}
+{"id": ["far", 140, 79], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.403, "px_sharp23": 8.2, "mid31": 0.288, "px_mid31": 11.0}
+{"id": ["far", 50, 80], "half": 0, "kind": "deer", "now": 0.625, "px_now": 11.0, "sharp23": 0.716, "px_sharp23": 25.5, "mid31": 0.587, "px_mid31": 34.0}
+{"id": ["far", 110, 80], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.9, "sharp23": 0.372, "px_sharp23": 9.0, "mid31": 0.341, "px_mid31": 12.0}
+{"id": ["far", 40, 81], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 6.5, "sharp23": 0.161, "px_sharp23": 15.0, "mid31": 0.213, "px_mid31": 20.0}
+{"id": ["far", 90, 81], "half": 0, "kind": "deer", "now": 0.064, "px_now": 5.2, "sharp23": 0.265, "px_sharp23": 12.0, "mid31": 0.346, "px_mid31": 16.0}
+{"id": ["far", 30, 82], "half": 1, "kind": "dog", "now": 0.502, "px_now": 5.5, "sharp23": 0.504, "px_sharp23": 12.8, "mid31": 0.592, "px_mid31": 17.0}
+{"id": ["far", 75, 82], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.166, "px_sharp23": 8.2, "mid31": 0.576, "px_mid31": 11.0}
+{"id": ["far", 20, 83], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 83], "half": 0, "kind": "sheep", "now": 0.119, "px_now": 4.5, "sharp23": 0.824, "px_sharp23": 10.5, "mid31": 0.848, "px_mid31": 14.0}
+{"id": ["far", 140, 83], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.0, "px_sharp23": 3.8, "mid31": 0.0, "px_mid31": 5.0}
+{"id": ["far", 50, 84], "half": 1, "kind": "sheep", "now": 0.461, "px_now": 7.8, "sharp23": 0.198, "px_sharp23": 18.0, "mid31": 0.218, "px_mid31": 24.0}
+{"id": ["far", 110, 84], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.482, "px_sharp23": 6.8, "mid31": 0.281, "px_mid31": 9.0}
+{"id": ["far", 40, 85], "half": 0, "kind": "sheep", "now": 0.415, "px_now": 10.0, "sharp23": 0.249, "px_sharp23": 23.2, "mid31": 0.493, "px_mid31": 31.0}
+{"id": ["far", 90, 85], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.076, "px_mid31": 9.0}
+{"id": ["far", 30, 86], "half": 1, "kind": "dog", "now": 0.477, "px_now": 6.8, "sharp23": 0.457, "px_sharp23": 15.8, "mid31": 0.107, "px_mid31": 21.0}
+{"id": ["far", 75, 86], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.504, "px_sharp23": 6.0, "mid31": 0.746, "px_mid31": 8.0}
+{"id": ["far", 20, 87], "half": 0, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 87], "half": 0, "kind": "deer", "now": 0.326, "px_now": 8.7, "sharp23": 0.504, "px_sharp23": 20.2, "mid31": 0.277, "px_mid31": 27.0}
+{"id": ["far", 140, 87], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.264, "px_mid31": 6.0}
+{"id": ["far", 50, 88], "half": 1, "kind": "deer", "now": 0.769, "px_now": 9.0, "sharp23": 0.823, "px_sharp23": 21.0, "mid31": 0.807, "px_mid31": 28.0}
+{"id": ["far", 110, 88], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.091, "px_sharp23": 5.2, "mid31": 0.237, "px_mid31": 7.0}
+{"id": ["far", 40, 89], "half": 1, "kind": "dog", "now": 0.351, "px_now": 7.8, "sharp23": 0.282, "px_sharp23": 18.0, "mid31": 0.337, "px_mid31": 24.0}
+{"id": ["far", 90, 89], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.053, "px_sharp23": 3.8, "mid31": 0.136, "px_mid31": 5.0}
+{"id": ["far", 30, 90], "half": 1, "kind": "dog", "now": 0.0, "px_now": 7.1, "sharp23": 0.39, "px_sharp23": 16.5, "mid31": 0.0, "px_mid31": 22.0}
+{"id": ["far", 75, 90], "half": 0, "kind": "dog", "now": 0.075, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.174, "px_mid31": 13.0}
+{"id": ["far", 20, 91], "half": 1, "kind": "sheep", "now": 0.708, "px_now": 14.5, "sharp23": 0.872, "px_sharp23": 33.8, "mid31": 0.881, "px_mid31": 45.0}
+{"id": ["far", 60, 91], "half": 1, "kind": "deer", "now": 0.661, "px_now": 10.7, "sharp23": 0.773, "px_sharp23": 24.8, "mid31": 0.801, "px_mid31": 33.0}
+{"id": ["far", 140, 91], "half": 1, "kind": "deer", "now": 0.062, "px_now": 3.9, "sharp23": 0.767, "px_sharp23": 9.0, "mid31": 0.786, "px_mid31": 12.0}
+{"id": ["far", 50, 92], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.335, "px_sharp23": 13.5, "mid31": 0.501, "px_mid31": 18.0}
+{"id": ["far", 110, 92], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.118, "px_sharp23": 6.8, "mid31": 0.055, "px_mid31": 9.0}
+{"id": ["far", 40, 93], "half": 1, "kind": "sheep", "now": 0.406, "px_now": 7.8, "sharp23": 0.523, "px_sharp23": 18.0, "mid31": 0.0, "px_mid31": 24.0}
+{"id": ["far", 90, 93], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.455, "px_sharp23": 8.2, "mid31": 0.192, "px_mid31": 11.0}
+{"id": ["far", 30, 94], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 94], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.078, "px_sharp23": 7.5, "mid31": 0.075, "px_mid31": 10.0}
+{"id": ["far", 20, 95], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 95], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["far", 140, 95], "half": 0, "kind": "deer", "now": 0.066, "px_now": 3.6, "sharp23": 0.601, "px_sharp23": 8.2, "mid31": 0.742, "px_mid31": 11.0}
+{"id": ["far", 50, 96], "half": 0, "kind": "deer", "now": 0.746, "px_now": 12.3, "sharp23": 0.657, "px_sharp23": 28.5, "mid31": 0.748, "px_mid31": 38.0}
+{"id": ["far", 110, 96], "half": 0, "kind": "deer", "now": 0.107, "px_now": 5.2, "sharp23": 0.605, "px_sharp23": 12.0, "mid31": 0.498, "px_mid31": 16.0}
+{"id": ["far", 40, 97], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.0, "px_sharp23": 11.2, "mid31": 0.0, "px_mid31": 15.0}
+{"id": ["far", 90, 97], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.111, "px_sharp23": 6.0, "mid31": 0.22, "px_mid31": 8.0}
+{"id": ["far", 30, 98], "half": 1, "kind": "dog", "now": 0.732, "px_now": 10.7, "sharp23": 0.697, "px_sharp23": 24.8, "mid31": 0.815, "px_mid31": 33.0}
+{"id": ["far", 75, 98], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.696, "px_sharp23": 9.0, "mid31": 0.805, "px_mid31": 12.0}
+{"id": ["far", 20, 99], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 99], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.5, "sharp23": 0.181, "px_sharp23": 10.5, "mid31": 0.573, "px_mid31": 14.0}
+{"id": ["far", 140, 99], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.059, "px_mid31": 7.0}
+{"id": ["road", 3, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 7, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 11, 0], "half": 1, "now": 0.0, "sharp23": 0.053, "mid31": 0.0}
+{"id": ["road", 15, 0], "half": 0, "now": 0.353, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 19, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 23, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 27, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 31, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 35, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 39, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 43, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 47, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 51, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 55, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 59, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 63, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 67, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 71, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.052}
+{"id": ["road", 75, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 79, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 83, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 87, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 91, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 95, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 99, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 103, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 107, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 111, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 115, 0], "half": 0, "now": 0.359, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 119, 0], "half": 1, "now": 0.0, "sharp23": 0.198, "mid31": 0.0}
+{"id": ["road", 123, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 127, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 131, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 135, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 139, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 143, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 147, 0], "half": 0, "now": 0.0, "sharp23": 0.062, "mid31": 0.0}
+{"id": ["road", 151, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 155, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 159, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 163, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 167, 0], "half": 0, "now": 0.071, "sharp23": 0.104, "mid31": 0.099}
+{"id": ["road", 171, 0], "half": 0, "now": 0.0, "sharp23": 0.067, "mid31": 0.085}
+{"id": ["road", 175, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 179, 0], "half": 0, "now": 0.257, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 183, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 187, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 191, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.054}
+{"id": ["road", 195, 0], "half": 1, "now": 0.332, "sharp23": 0.182, "mid31": 0.0}
+{"id": ["road", 199, 0], "half": 1, "now": 0.0, "sharp23": 0.145, "mid31": 0.0}
+{"id": ["road", 203, 0], "half": 0, "now": 0.258, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 207, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 211, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 215, 0], "half": 0, "now": 0.076, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 219, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 223, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 227, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 231, 0], "half": 1, "now": 0.203, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 235, 0], "half": 0, "now": 0.0, "sharp23": 0.062, "mid31": 0.0}
+{"id": ["road", 239, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.082}
+{"id": ["road", 243, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 247, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 251, 0], "half": 1, "now": 0.0, "sharp23": 0.112, "mid31": 0.062}
+{"id": ["road", 255, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 259, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 263, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 267, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 271, 0], "half": 0, "now": 0.451, "sharp23": 0.0, "mid31": 0.053}
+{"id": ["road", 275, 0], "half": 0, "now": 0.05, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 279, 0], "half": 0, "now": 0.148, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 283, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 287, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 291, 0], "half": 1, "now": 0.075, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 295, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 299, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 303, 0], "half": 0, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["road", 307, 0], "half": 0, "now": 0.117, "sharp23": 0.078, "mid31": 0.0}
+{"id": ["road", 311, 0], "half": 1, "now": 0.0, "sharp23": 0.0, "mid31": 0.0}
+{"id": ["far", 20, 0], "half": 0, "kind": "dog", "now": 0.54, "px_now": 11.0, "sharp23": 0.787, "px_sharp23": 25.5, "mid31": 0.778, "px_mid31": 34.0}
+{"id": ["far", 60, 0], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.082, "px_sharp23": 7.5, "mid31": 0.19, "px_mid31": 10.0}
+{"id": ["far", 140, 0], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.392, "px_sharp23": 6.8, "mid31": 0.641, "px_mid31": 9.0}
+{"id": ["far", 50, 1], "half": 0, "kind": "deer", "now": 0.74, "px_now": 9.7, "sharp23": 0.735, "px_sharp23": 22.5, "mid31": 0.778, "px_mid31": 30.0}
+{"id": ["far", 110, 1], "half": 0, "kind": "deer", "now": 0.0, "px_now": 5.8, "sharp23": 0.586, "px_sharp23": 13.5, "mid31": 0.801, "px_mid31": 18.0}
+{"id": ["far", 40, 2], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.664, "px_sharp23": 12.0, "mid31": 0.806, "px_mid31": 16.0}
+{"id": ["far", 90, 2], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.0, "px_mid31": 14.0}
+{"id": ["far", 30, 3], "half": 1, "kind": "deer", "now": 0.326, "px_now": 16.2, "sharp23": 0.253, "px_sharp23": 37.5, "mid31": 0.518, "px_mid31": 50.0}
+{"id": ["far", 75, 3], "half": 1, "kind": "sheep", "now": 0.112, "px_now": 3.9, "sharp23": 0.347, "px_sharp23": 9.0, "mid31": 0.505, "px_mid31": 12.0}
+{"id": ["far", 20, 4], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 4], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 5.2, "sharp23": 0.0, "px_sharp23": 12.0, "mid31": 0.0, "px_mid31": 16.0}
+{"id": ["far", 140, 4], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.388, "px_sharp23": 5.2, "mid31": 0.548, "px_mid31": 7.0}
+{"id": ["far", 50, 5], "half": 1, "kind": "deer", "now": 0.463, "px_now": 8.7, "sharp23": 0.361, "px_sharp23": 20.2, "mid31": 0.325, "px_mid31": 27.0}
+{"id": ["far", 110, 5], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.235, "px_sharp23": 3.8, "mid31": 0.35, "px_mid31": 5.0}
+{"id": ["far", 40, 6], "half": 0, "kind": "dog", "now": 0.218, "px_now": 6.5, "sharp23": 0.75, "px_sharp23": 15.0, "mid31": 0.829, "px_mid31": 20.0}
+{"id": ["far", 90, 6], "half": 0, "kind": "deer", "now": 0.175, "px_now": 5.8, "sharp23": 0.812, "px_sharp23": 13.5, "mid31": 0.794, "px_mid31": 18.0}
+{"id": ["far", 30, 7], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 7], "half": 0, "kind": "deer", "now": 0.0, "px_now": 7.8, "sharp23": 0.0, "px_sharp23": 18.0, "mid31": 0.252, "px_mid31": 24.0}
+{"id": ["far", 20, 8], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 8], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.2, "px_sharp23": 9.8, "mid31": 0.704, "px_mid31": 13.0}
+{"id": ["far", 140, 8], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.164, "px_sharp23": 3.8, "mid31": 0.088, "px_mid31": 5.0}
+{"id": ["far", 50, 9], "half": 0, "kind": "sheep", "now": 0.163, "px_now": 5.8, "sharp23": 0.622, "px_sharp23": 13.5, "mid31": 0.716, "px_mid31": 18.0}
+{"id": ["far", 110, 9], "half": 1, "kind": "deer", "now": 0.175, "px_now": 4.2, "sharp23": 0.668, "px_sharp23": 9.8, "mid31": 0.821, "px_mid31": 13.0}
+{"id": ["far", 40, 10], "half": 0, "kind": "sheep", "now": 0.65, "px_now": 9.7, "sharp23": 0.786, "px_sharp23": 22.5, "mid31": 0.804, "px_mid31": 30.0}
+{"id": ["far", 90, 10], "half": 0, "kind": "sheep", "now": 0.09, "px_now": 3.9, "sharp23": 0.299, "px_sharp23": 9.0, "mid31": 0.408, "px_mid31": 12.0}
+{"id": ["far", 30, 11], "half": 0, "kind": "dog", "now": 0.445, "px_now": 9.0, "sharp23": 0.691, "px_sharp23": 21.0, "mid31": 0.836, "px_mid31": 28.0}
+{"id": ["far", 75, 11], "half": 0, "kind": "deer", "now": 0.745, "px_now": 8.7, "sharp23": 0.758, "px_sharp23": 20.2, "mid31": 0.794, "px_mid31": 27.0}
+{"id": ["far", 20, 12], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 12], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 140, 12], "half": 0, "kind": "deer", "now": 0.118, "px_now": 3.9, "sharp23": 0.583, "px_sharp23": 9.0, "mid31": 0.825, "px_mid31": 12.0}
+{"id": ["far", 50, 13], "half": 1, "kind": "deer", "now": 0.754, "px_now": 12.0, "sharp23": 0.558, "px_sharp23": 27.8, "mid31": 0.483, "px_mid31": 37.0}
+{"id": ["far", 110, 13], "half": 0, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.169, "px_sharp23": 14.2, "mid31": 0.435, "px_mid31": 19.0}
+{"id": ["far", 40, 14], "half": 1, "kind": "deer", "now": 0.772, "px_now": 13.3, "sharp23": 0.806, "px_sharp23": 30.8, "mid31": 0.797, "px_mid31": 41.0}
+{"id": ["far", 90, 14], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.424, "px_sharp23": 5.2, "mid31": 0.627, "px_mid31": 7.0}
+{"id": ["far", 30, 15], "half": 0, "kind": "dog", "now": 0.14, "px_now": 8.7, "sharp23": 0.09, "px_sharp23": 20.2, "mid31": 0.0, "px_mid31": 27.0}
+{"id": ["far", 75, 15], "half": 0, "kind": "deer", "now": 0.602, "px_now": 6.8, "sharp23": 0.795, "px_sharp23": 15.8, "mid31": 0.724, "px_mid31": 21.0}
+{"id": ["far", 20, 16], "half": 0, "kind": "dog", "now": 0.577, "px_now": 13.3, "sharp23": 0.611, "px_sharp23": 30.8, "mid31": 0.837, "px_mid31": 41.0}
+{"id": ["far", 60, 16], "half": 1, "kind": "deer", "now": 0.288, "px_now": 7.8, "sharp23": 0.649, "px_sharp23": 18.0, "mid31": 0.756, "px_mid31": 24.0}
+{"id": ["far", 140, 16], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.336, "px_sharp23": 6.0, "mid31": 0.281, "px_mid31": 8.0}
+{"id": ["far", 50, 17], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.565, "px_sharp23": 12.0, "mid31": 0.75, "px_mid31": 16.0}
+{"id": ["far", 110, 17], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.197, "px_mid31": 7.0}
+{"id": ["far", 40, 18], "half": 0, "kind": "deer", "now": 0.792, "px_now": 13.6, "sharp23": 0.754, "px_sharp23": 31.5, "mid31": 0.871, "px_mid31": 42.0}
+{"id": ["far", 90, 18], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.476, "px_sharp23": 6.8, "mid31": 0.768, "px_mid31": 9.0}
+{"id": ["far", 30, 19], "half": 0, "kind": "deer", "now": 0.0, "px_now": 12.3, "sharp23": 0.414, "px_sharp23": 28.5, "mid31": 0.0, "px_mid31": 38.0}
+{"id": ["far", 75, 19], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.327, "px_sharp23": 10.5, "mid31": 0.458, "px_mid31": 14.0}
+{"id": ["far", 20, 20], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 20], "half": 1, "kind": "deer", "now": 0.0, "px_now": 6.1, "sharp23": 0.406, "px_sharp23": 14.2, "mid31": 0.75, "px_mid31": 19.0}
+{"id": ["far", 140, 20], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.2, "sharp23": 0.131, "px_sharp23": 7.5, "mid31": 0.133, "px_mid31": 10.0}
+{"id": ["far", 50, 21], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.5, "sharp23": 0.752, "px_sharp23": 12.8, "mid31": 0.822, "px_mid31": 17.0}
+{"id": ["far", 110, 21], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.483, "px_sharp23": 5.2, "mid31": 0.533, "px_mid31": 7.0}
+{"id": ["far", 40, 22], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.8, "sharp23": 0.429, "px_sharp23": 13.5, "mid31": 0.724, "px_mid31": 18.0}
+{"id": ["far", 90, 22], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.172, "px_sharp23": 3.0, "mid31": 0.106, "px_mid31": 4.0}
+{"id": ["far", 30, 23], "half": 1, "kind": "sheep", "now": 0.768, "px_now": 12.3, "sharp23": 0.835, "px_sharp23": 28.5, "mid31": 0.899, "px_mid31": 38.0}
+{"id": ["far", 75, 23], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.9, "sharp23": 0.0, "px_sharp23": 9.0, "mid31": 0.192, "px_mid31": 12.0}
+{"id": ["far", 20, 24], "half": 1, "kind": "sheep", "now": 0.603, "px_now": 15.8, "sharp23": 0.757, "px_sharp23": 36.8, "mid31": 0.0, "px_mid31": 49.0}
+{"id": ["far", 60, 24], "half": 1, "kind": "sheep", "now": 0.169, "px_now": 4.8, "sharp23": 0.071, "px_sharp23": 11.2, "mid31": 0.168, "px_mid31": 15.0}
+{"id": ["far", 140, 24], "half": 0, "kind": "deer", "now": 0.116, "px_now": 3.9, "sharp23": 0.261, "px_sharp23": 9.0, "mid31": 0.151, "px_mid31": 12.0}
+{"id": ["far", 50, 25], "half": 1, "kind": "dog", "now": 0.533, "px_now": 5.5, "sharp23": 0.84, "px_sharp23": 12.8, "mid31": 0.851, "px_mid31": 17.0}
+{"id": ["far", 110, 25], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.158, "px_mid31": 14.0}
+{"id": ["far", 40, 26], "half": 0, "kind": "dog", "now": 0.555, "px_now": 6.1, "sharp23": 0.821, "px_sharp23": 14.2, "mid31": 0.888, "px_mid31": 19.0}
+{"id": ["far", 90, 26], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.427, "px_sharp23": 5.2, "mid31": 0.666, "px_mid31": 7.0}
+{"id": ["far", 30, 27], "half": 0, "kind": "deer", "now": 0.724, "px_now": 18.4, "sharp23": 0.86, "px_sharp23": 42.8, "mid31": 0.84, "px_mid31": 57.0}
+{"id": ["far", 75, 27], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 4.2, "sharp23": 0.318, "px_sharp23": 9.8, "mid31": 0.79, "px_mid31": 13.0}
+{"id": ["far", 20, 28], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 28], "half": 0, "kind": "deer", "now": 0.177, "px_now": 6.8, "sharp23": 0.0, "px_sharp23": 15.8, "mid31": 0.086, "px_mid31": 21.0}
+{"id": ["far", 140, 28], "half": 1, "kind": "deer", "now": 0.27, "px_now": 3.6, "sharp23": 0.24, "px_sharp23": 8.2, "mid31": 0.338, "px_mid31": 11.0}
+{"id": ["far", 50, 29], "half": 0, "kind": "deer", "now": 0.534, "px_now": 8.1, "sharp23": 0.823, "px_sharp23": 18.8, "mid31": 0.867, "px_mid31": 25.0}
+{"id": ["far", 110, 29], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.229, "px_sharp23": 5.2, "mid31": 0.561, "px_mid31": 7.0}
+{"id": ["far", 40, 30], "half": 0, "kind": "dog", "now": 0.057, "px_now": 4.2, "sharp23": 0.401, "px_sharp23": 9.8, "mid31": 0.812, "px_mid31": 13.0}
+{"id": ["far", 90, 30], "half": 0, "kind": "deer", "now": 0.248, "px_now": 5.2, "sharp23": 0.807, "px_sharp23": 12.0, "mid31": 0.81, "px_mid31": 16.0}
+{"id": ["far", 30, 31], "half": 1, "kind": "dog", "now": 0.0, "px_now": 7.8, "sharp23": 0.729, "px_sharp23": 18.0, "mid31": 0.0, "px_mid31": 24.0}
+{"id": ["far", 75, 31], "half": 0, "kind": "dog", "now": 0.057, "px_now": 3.2, "sharp23": 0.182, "px_sharp23": 7.5, "mid31": 0.123, "px_mid31": 10.0}
+{"id": ["far", 20, 32], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 32], "half": 0, "kind": "deer", "now": 0.598, "px_now": 7.8, "sharp23": 0.838, "px_sharp23": 18.0, "mid31": 0.817, "px_mid31": 24.0}
+{"id": ["far", 140, 32], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.231, "px_mid31": 9.0}
+{"id": ["far", 50, 33], "half": 0, "kind": "deer", "now": 0.74, "px_now": 10.7, "sharp23": 0.828, "px_sharp23": 24.8, "mid31": 0.83, "px_mid31": 33.0}
+{"id": ["far", 110, 33], "half": 0, "kind": "deer", "now": 0.556, "px_now": 5.5, "sharp23": 0.745, "px_sharp23": 12.8, "mid31": 0.792, "px_mid31": 17.0}
+{"id": ["far", 40, 34], "half": 1, "kind": "dog", "now": 0.13, "px_now": 4.2, "sharp23": 0.743, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 90, 34], "half": 0, "kind": "deer", "now": 0.139, "px_now": 6.1, "sharp23": 0.757, "px_sharp23": 14.2, "mid31": 0.569, "px_mid31": 19.0}
+{"id": ["far", 30, 35], "half": 1, "kind": "dog", "now": 0.135, "px_now": 7.8, "sharp23": 0.857, "px_sharp23": 18.0, "mid31": 0.0, "px_mid31": 24.0}
+{"id": ["far", 75, 35], "half": 0, "kind": "deer", "now": 0.625, "px_now": 5.5, "sharp23": 0.835, "px_sharp23": 12.8, "mid31": 0.817, "px_mid31": 17.0}
+{"id": ["far", 20, 36], "half": 0, "kind": "deer", "now": 0.315, "px_now": 30.1, "sharp23": 0.731, "px_sharp23": 69.8, "mid31": 0.553, "px_mid31": 93.0}
+{"id": ["far", 60, 36], "half": 0, "kind": "sheep", "now": 0.324, "px_now": 6.1, "sharp23": 0.456, "px_sharp23": 14.2, "mid31": 0.682, "px_mid31": 19.0}
+{"id": ["far", 140, 36], "half": 0, "kind": "deer", "now": 0.0, "px_now": 2.6, "sharp23": 0.279, "px_sharp23": 6.0, "mid31": 0.303, "px_mid31": 8.0}
+{"id": ["far", 50, 37], "half": 0, "kind": "dog", "now": 0.294, "px_now": 5.5, "sharp23": 0.774, "px_sharp23": 12.8, "mid31": 0.795, "px_mid31": 17.0}
+{"id": ["far", 110, 37], "half": 0, "kind": "deer", "now": 0.092, "px_now": 4.5, "sharp23": 0.089, "px_sharp23": 10.5, "mid31": 0.114, "px_mid31": 14.0}
+{"id": ["far", 40, 38], "half": 1, "kind": "dog", "now": 0.434, "px_now": 8.1, "sharp23": 0.652, "px_sharp23": 18.8, "mid31": 0.0, "px_mid31": 25.0}
+{"id": ["far", 90, 38], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.411, "px_sharp23": 9.8, "mid31": 0.401, "px_mid31": 13.0}
+{"id": ["far", 30, 39], "half": 1, "kind": "dog", "now": 0.193, "px_now": 6.5, "sharp23": 0.771, "px_sharp23": 15.0, "mid31": 0.861, "px_mid31": 20.0}
+{"id": ["far", 75, 39], "half": 0, "kind": "deer", "now": 0.0, "px_now": 7.8, "sharp23": 0.098, "px_sharp23": 18.0, "mid31": 0.302, "px_mid31": 24.0}
+{"id": ["far", 20, 40], "half": 0, "kind": "deer", "now": 0.383, "px_now": 20.4, "sharp23": 0.75, "px_sharp23": 47.2, "mid31": 0.791, "px_mid31": 63.0}
+{"id": ["far", 60, 40], "half": 0, "kind": "dog", "now": 0.156, "px_now": 4.8, "sharp23": 0.192, "px_sharp23": 11.2, "mid31": 0.761, "px_mid31": 15.0}
+{"id": ["far", 140, 40], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.403, "px_sharp23": 9.8, "mid31": 0.394, "px_mid31": 13.0}
+{"id": ["far", 50, 41], "half": 0, "kind": "dog", "now": 0.212, "px_now": 4.2, "sharp23": 0.773, "px_sharp23": 9.8, "mid31": 0.844, "px_mid31": 13.0}
+{"id": ["far", 110, 41], "half": 1, "kind": "deer", "now": 0.231, "px_now": 5.5, "sharp23": 0.681, "px_sharp23": 12.8, "mid31": 0.59, "px_mid31": 17.0}
+{"id": ["far", 40, 42], "half": 1, "kind": "deer", "now": 0.73, "px_now": 14.2, "sharp23": 0.886, "px_sharp23": 33.0, "mid31": 0.833, "px_mid31": 44.0}
+{"id": ["far", 90, 42], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.2, "sharp23": 0.442, "px_sharp23": 7.5, "mid31": 0.749, "px_mid31": 10.0}
+{"id": ["far", 30, 43], "half": 1, "kind": "deer", "now": 0.615, "px_now": 16.2, "sharp23": 0.134, "px_sharp23": 37.5, "mid31": 0.616, "px_mid31": 50.0}
+{"id": ["far", 75, 43], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.722, "px_sharp23": 9.0, "mid31": 0.703, "px_mid31": 12.0}
+{"id": ["far", 20, 44], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 44], "half": 1, "kind": "deer", "now": 0.651, "px_now": 7.1, "sharp23": 0.778, "px_sharp23": 16.5, "mid31": 0.844, "px_mid31": 22.0}
+{"id": ["far", 140, 44], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 45], "half": 1, "kind": "dog", "now": 0.127, "px_now": 4.8, "sharp23": 0.058, "px_sharp23": 11.2, "mid31": 0.0, "px_mid31": 15.0}
+{"id": ["far", 110, 45], "half": 0, "kind": "deer", "now": 0.0, "px_now": 3.9, "sharp23": 0.623, "px_sharp23": 9.0, "mid31": 0.854, "px_mid31": 12.0}
+{"id": ["far", 40, 46], "half": 0, "kind": "sheep", "now": 0.115, "px_now": 7.4, "sharp23": 0.46, "px_sharp23": 17.2, "mid31": 0.453, "px_mid31": 23.0}
+{"id": ["far", 90, 46], "half": 1, "kind": "deer", "now": 0.136, "px_now": 7.1, "sharp23": 0.264, "px_sharp23": 16.5, "mid31": 0.146, "px_mid31": 22.0}
+{"id": ["far", 30, 47], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 75, 47], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 5.5, "sharp23": 0.0, "px_sharp23": 12.8, "mid31": 0.068, "px_mid31": 17.0}
+{"id": ["far", 20, 48], "half": 1, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 48], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 5.5, "sharp23": 0.577, "px_sharp23": 12.8, "mid31": 0.589, "px_mid31": 17.0}
+{"id": ["far", 140, 48], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.0, "px_mid31": 6.0}
+{"id": ["far", 50, 49], "half": 1, "kind": "deer", "now": 0.781, "px_now": 12.6, "sharp23": 0.784, "px_sharp23": 29.2, "mid31": 0.778, "px_mid31": 39.0}
+{"id": ["far", 110, 49], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.206, "px_mid31": 7.0}
+{"id": ["far", 40, 50], "half": 1, "kind": "dog", "now": 0.519, "px_now": 7.8, "sharp23": 0.703, "px_sharp23": 18.0, "mid31": 0.802, "px_mid31": 24.0}
+{"id": ["far", 90, 50], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.053, "px_sharp23": 8.2, "mid31": 0.078, "px_mid31": 11.0}
+{"id": ["far", 30, 51], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 51], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["far", 20, 52], "half": 1, "kind": "deer", "now": 0.704, "px_now": 25.5, "sharp23": 0.789, "px_sharp23": 59.2, "mid31": 0.719, "px_mid31": 79.0}
+{"id": ["far", 60, 52], "half": 0, "kind": "dog", "now": 0.0, "px_now": 4.8, "sharp23": 0.0, "px_sharp23": 11.2, "mid31": 0.423, "px_mid31": 15.0}
+{"id": ["far", 140, 52], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.741, "px_sharp23": 8.2, "mid31": 0.768, "px_mid31": 11.0}
+{"id": ["far", 50, 53], "half": 0, "kind": "deer", "now": 0.633, "px_now": 12.3, "sharp23": 0.833, "px_sharp23": 28.5, "mid31": 0.715, "px_mid31": 38.0}
+{"id": ["far", 110, 53], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 3.9, "sharp23": 0.507, "px_sharp23": 9.0, "mid31": 0.816, "px_mid31": 12.0}
+{"id": ["far", 40, 54], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.355, "px_sharp23": 9.0, "mid31": 0.761, "px_mid31": 12.0}
+{"id": ["far", 90, 54], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.0, "px_sharp23": 6.0, "mid31": 0.0, "px_mid31": 8.0}
+{"id": ["far", 30, 55], "half": 0, "kind": "dog", "now": 0.377, "px_now": 6.1, "sharp23": 0.603, "px_sharp23": 14.2, "mid31": 0.771, "px_mid31": 19.0}
+{"id": ["far", 75, 55], "half": 1, "kind": "dog", "now": 0.072, "px_now": 4.2, "sharp23": 0.174, "px_sharp23": 9.8, "mid31": 0.19, "px_mid31": 13.0}
+{"id": ["far", 20, 56], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 56], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 5.5, "sharp23": 0.591, "px_sharp23": 12.8, "mid31": 0.682, "px_mid31": 17.0}
+{"id": ["far", 140, 56], "half": 1, "kind": "deer", "now": 0.079, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.0, "px_mid31": 13.0}
+{"id": ["far", 50, 57], "half": 0, "kind": "dog", "now": 0.0, "px_now": 5.2, "sharp23": 0.721, "px_sharp23": 12.0, "mid31": 0.847, "px_mid31": 16.0}
+{"id": ["far", 110, 57], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.0, "px_mid31": 9.0}
+{"id": ["far", 40, 58], "half": 1, "kind": "deer", "now": 0.068, "px_now": 15.8, "sharp23": 0.586, "px_sharp23": 36.8, "mid31": 0.845, "px_mid31": 49.0}
+{"id": ["far", 90, 58], "half": 1, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.496, "px_sharp23": 9.8, "mid31": 0.579, "px_mid31": 13.0}
+{"id": ["far", 30, 59], "half": 0, "kind": "dog", "now": 0.312, "px_now": 9.0, "sharp23": 0.47, "px_sharp23": 21.0, "mid31": 0.462, "px_mid31": 28.0}
+{"id": ["far", 75, 59], "half": 1, "kind": "deer", "now": 0.746, "px_now": 8.4, "sharp23": 0.791, "px_sharp23": 19.5, "mid31": 0.735, "px_mid31": 26.0}
+{"id": ["far", 20, 60], "half": 0, "kind": "deer", "out": 1}
+{"id": ["far", 60, 60], "half": 1, "kind": "dog", "now": 0.217, "px_now": 2.9, "sharp23": 0.649, "px_sharp23": 6.8, "mid31": 0.714, "px_mid31": 9.0}
+{"id": ["far", 140, 60], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.217, "px_sharp23": 6.0, "mid31": 0.345, "px_mid31": 8.0}
+{"id": ["far", 50, 61], "half": 0, "kind": "dog", "now": 0.653, "px_now": 6.1, "sharp23": 0.833, "px_sharp23": 14.2, "mid31": 0.847, "px_mid31": 19.0}
+{"id": ["far", 110, 61], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.184, "px_sharp23": 6.0, "mid31": 0.293, "px_mid31": 8.0}
+{"id": ["far", 40, 62], "half": 0, "kind": "dog", "now": 0.252, "px_now": 5.2, "sharp23": 0.582, "px_sharp23": 12.0, "mid31": 0.0, "px_mid31": 16.0}
+{"id": ["far", 90, 62], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.573, "px_sharp23": 8.2, "mid31": 0.775, "px_mid31": 11.0}
+{"id": ["far", 30, 63], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 75, 63], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 4.5, "sharp23": 0.0, "px_sharp23": 10.5, "mid31": 0.0, "px_mid31": 14.0}
+{"id": ["far", 20, 64], "half": 1, "kind": "dog", "now": 0.0, "px_now": 9.0, "sharp23": 0.787, "px_sharp23": 21.0, "mid31": 0.0, "px_mid31": 28.0}
+{"id": ["far", 60, 64], "half": 0, "kind": "deer", "now": 0.533, "px_now": 8.1, "sharp23": 0.774, "px_sharp23": 18.8, "mid31": 0.794, "px_mid31": 25.0}
+{"id": ["far", 140, 64], "half": 0, "kind": "deer", "now": 0.19, "px_now": 4.5, "sharp23": 0.432, "px_sharp23": 10.5, "mid31": 0.397, "px_mid31": 14.0}
+{"id": ["far", 50, 65], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.154, "px_sharp23": 9.0, "mid31": 0.051, "px_mid31": 12.0}
+{"id": ["far", 110, 65], "half": 1, "kind": "deer", "now": 0.322, "px_now": 4.2, "sharp23": 0.524, "px_sharp23": 9.8, "mid31": 0.794, "px_mid31": 13.0}
+{"id": ["far", 40, 66], "half": 1, "kind": "deer", "now": 0.657, "px_now": 10.0, "sharp23": 0.731, "px_sharp23": 23.2, "mid31": 0.833, "px_mid31": 31.0}
+{"id": ["far", 90, 66], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.081, "px_sharp23": 5.2, "mid31": 0.09, "px_mid31": 7.0}
+{"id": ["far", 30, 67], "half": 0, "kind": "deer", "now": 0.6, "px_now": 12.0, "sharp23": 0.766, "px_sharp23": 27.8, "mid31": 0.867, "px_mid31": 37.0}
+{"id": ["far", 75, 67], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.276, "px_sharp23": 5.2, "mid31": 0.355, "px_mid31": 7.0}
+{"id": ["far", 20, 68], "half": 0, "kind": "sheep", "out": 1}
+{"id": ["far", 60, 68], "half": 0, "kind": "deer", "now": 0.051, "px_now": 6.5, "sharp23": 0.838, "px_sharp23": 15.0, "mid31": 0.858, "px_mid31": 20.0}
+{"id": ["far", 140, 68], "half": 1, "kind": "deer", "now": 0.092, "px_now": 4.5, "sharp23": 0.741, "px_sharp23": 10.5, "mid31": 0.76, "px_mid31": 14.0}
+{"id": ["far", 50, 69], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 7.4, "sharp23": 0.185, "px_sharp23": 17.2, "mid31": 0.086, "px_mid31": 23.0}
+{"id": ["far", 110, 69], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.44, "px_mid31": 9.0}
+{"id": ["far", 40, 70], "half": 0, "kind": "deer", "now": 0.695, "px_now": 15.5, "sharp23": 0.728, "px_sharp23": 36.0, "mid31": 0.84, "px_mid31": 48.0}
+{"id": ["far", 90, 70], "half": 0, "kind": "deer", "now": 0.0, "px_now": 4.2, "sharp23": 0.297, "px_sharp23": 9.8, "mid31": 0.582, "px_mid31": 13.0}
+{"id": ["far", 30, 71], "half": 0, "kind": "sheep", "now": 0.086, "px_now": 10.7, "sharp23": 0.71, "px_sharp23": 24.8, "mid31": 0.825, "px_mid31": 33.0}
+{"id": ["far", 75, 71], "half": 1, "kind": "deer", "now": 0.073, "px_now": 6.5, "sharp23": 0.696, "px_sharp23": 15.0, "mid31": 0.748, "px_mid31": 20.0}
+{"id": ["far", 20, 72], "half": 1, "kind": "sheep", "now": 0.749, "px_now": 19.7, "sharp23": 0.906, "px_sharp23": 45.8, "mid31": 0.923, "px_mid31": 61.0}
+{"id": ["far", 60, 72], "half": 0, "kind": "deer", "now": 0.663, "px_now": 10.0, "sharp23": 0.777, "px_sharp23": 23.2, "mid31": 0.734, "px_mid31": 31.0}
+{"id": ["far", 140, 72], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 1.9, "sharp23": 0.0, "px_sharp23": 4.5, "mid31": 0.109, "px_mid31": 6.0}
+{"id": ["far", 50, 73], "half": 0, "kind": "deer", "now": 0.773, "px_now": 10.0, "sharp23": 0.843, "px_sharp23": 23.2, "mid31": 0.791, "px_mid31": 31.0}
+{"id": ["far", 110, 73], "half": 1, "kind": "deer", "now": 0.133, "px_now": 4.8, "sharp23": 0.734, "px_sharp23": 11.2, "mid31": 0.788, "px_mid31": 15.0}
+{"id": ["far", 40, 74], "half": 1, "kind": "deer", "now": 0.318, "px_now": 10.7, "sharp23": 0.771, "px_sharp23": 24.8, "mid31": 0.641, "px_mid31": 33.0}
+{"id": ["far", 90, 74], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.288, "px_sharp23": 6.0, "mid31": 0.531, "px_mid31": 8.0}
+{"id": ["far", 30, 75], "half": 1, "kind": "dog", "now": 0.669, "px_now": 7.4, "sharp23": 0.75, "px_sharp23": 17.2, "mid31": 0.761, "px_mid31": 23.0}
+{"id": ["far", 75, 75], "half": 0, "kind": "dog", "now": 0.151, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.068, "px_mid31": 13.0}
+{"id": ["far", 20, 76], "half": 1, "kind": "dog", "out": 1}
+{"id": ["far", 60, 76], "half": 0, "kind": "deer", "now": 0.398, "px_now": 10.0, "sharp23": 0.785, "px_sharp23": 23.2, "mid31": 0.674, "px_mid31": 31.0}
+{"id": ["far", 140, 76], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.3, "sharp23": 0.0, "px_sharp23": 3.0, "mid31": 0.0, "px_mid31": 4.0}
+{"id": ["far", 50, 77], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 8.1, "sharp23": 0.207, "px_sharp23": 18.8, "mid31": 0.344, "px_mid31": 25.0}
+{"id": ["far", 110, 77], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.0, "sharp23": 0.0, "px_sharp23": 2.2, "mid31": 0.051, "px_mid31": 3.0}
+{"id": ["far", 40, 78], "half": 1, "kind": "deer", "now": 0.299, "px_now": 10.0, "sharp23": 0.844, "px_sharp23": 23.2, "mid31": 0.788, "px_mid31": 31.0}
+{"id": ["far", 90, 78], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.0, "px_sharp23": 6.8, "mid31": 0.145, "px_mid31": 9.0}
+{"id": ["far", 30, 79], "half": 0, "kind": "deer", "now": 0.157, "px_now": 12.3, "sharp23": 0.106, "px_sharp23": 28.5, "mid31": 0.215, "px_mid31": 38.0}
+{"id": ["far", 75, 79], "half": 0, "kind": "sheep", "now": 0.215, "px_now": 4.2, "sharp23": 0.555, "px_sharp23": 9.8, "mid31": 0.437, "px_mid31": 13.0}
+{"id": ["far", 20, 80], "half": 1, "kind": "deer", "now": 0.475, "px_now": 25.9, "sharp23": 0.245, "px_sharp23": 60.0, "mid31": 0.203, "px_mid31": 80.0}
+{"id": ["far", 60, 80], "half": 1, "kind": "sheep", "now": 0.256, "px_now": 6.1, "sharp23": 0.214, "px_sharp23": 14.2, "mid31": 0.573, "px_mid31": 19.0}
+{"id": ["far", 140, 80], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.6, "sharp23": 0.128, "px_sharp23": 3.8, "mid31": 0.23, "px_mid31": 5.0}
+{"id": ["far", 50, 81], "half": 1, "kind": "dog", "now": 0.0, "px_now": 5.5, "sharp23": 0.372, "px_sharp23": 12.8, "mid31": 0.32, "px_mid31": 17.0}
+{"id": ["far", 110, 81], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.386, "px_sharp23": 4.5, "mid31": 0.673, "px_mid31": 6.0}
+{"id": ["far", 40, 82], "half": 0, "kind": "dog", "now": 0.205, "px_now": 5.5, "sharp23": 0.19, "px_sharp23": 12.8, "mid31": 0.336, "px_mid31": 17.0}
+{"id": ["far", 90, 82], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.135, "px_sharp23": 6.0, "mid31": 0.245, "px_mid31": 8.0}
+{"id": ["far", 30, 83], "half": 0, "kind": "deer", "now": 0.755, "px_now": 16.5, "sharp23": 0.865, "px_sharp23": 38.2, "mid31": 0.0, "px_mid31": 51.0}
+{"id": ["far", 75, 83], "half": 0, "kind": "dog", "now": 0.055, "px_now": 2.3, "sharp23": 0.0, "px_sharp23": 5.2, "mid31": 0.0, "px_mid31": 7.0}
+{"id": ["far", 20, 84], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 84], "half": 1, "kind": "dog", "now": 0.0, "px_now": 4.2, "sharp23": 0.0, "px_sharp23": 9.8, "mid31": 0.326, "px_mid31": 13.0}
+{"id": ["far", 140, 84], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.0, "sharp23": 0.0, "px_sharp23": 2.2, "mid31": 0.0, "px_mid31": 3.0}
+{"id": ["far", 50, 85], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.565, "px_sharp23": 7.5, "mid31": 0.632, "px_mid31": 10.0}
+{"id": ["far", 110, 85], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.3, "sharp23": 0.2, "px_sharp23": 5.2, "mid31": 0.163, "px_mid31": 7.0}
+{"id": ["far", 40, 86], "half": 0, "kind": "deer", "now": 0.719, "px_now": 15.8, "sharp23": 0.741, "px_sharp23": 36.8, "mid31": 0.703, "px_mid31": 49.0}
+{"id": ["far", 90, 86], "half": 1, "kind": "deer", "now": 0.0, "px_now": 5.5, "sharp23": 0.757, "px_sharp23": 12.8, "mid31": 0.663, "px_mid31": 17.0}
+{"id": ["far", 30, 87], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 75, 87], "half": 0, "kind": "sheep", "now": 0.186, "px_now": 4.2, "sharp23": 0.265, "px_sharp23": 9.8, "mid31": 0.247, "px_mid31": 13.0}
+{"id": ["far", 20, 88], "half": 1, "kind": "deer", "out": 1}
+{"id": ["far", 60, 88], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.9, "sharp23": 0.357, "px_sharp23": 9.0, "mid31": 0.753, "px_mid31": 12.0}
+{"id": ["far", 140, 88], "half": 1, "kind": "deer", "now": 0.0, "px_now": 3.6, "sharp23": 0.084, "px_sharp23": 8.2, "mid31": 0.794, "px_mid31": 11.0}
+{"id": ["far", 50, 89], "half": 0, "kind": "deer", "now": 0.728, "px_now": 12.0, "sharp23": 0.467, "px_sharp23": 27.8, "mid31": 0.388, "px_mid31": 37.0}
+{"id": ["far", 110, 89], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 2.6, "sharp23": 0.296, "px_sharp23": 6.0, "mid31": 0.44, "px_mid31": 8.0}
+{"id": ["far", 40, 90], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 8.7, "sharp23": 0.22, "px_sharp23": 20.2, "mid31": 0.524, "px_mid31": 27.0}
+{"id": ["far", 90, 90], "half": 1, "kind": "dog", "now": 0.188, "px_now": 3.6, "sharp23": 0.536, "px_sharp23": 8.2, "mid31": 0.527, "px_mid31": 11.0}
+{"id": ["far", 30, 91], "half": 0, "kind": "deer", "now": 0.443, "px_now": 15.5, "sharp23": 0.566, "px_sharp23": 36.0, "mid31": 0.0, "px_mid31": 48.0}
+{"id": ["far", 75, 91], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 4.8, "sharp23": 0.818, "px_sharp23": 11.2, "mid31": 0.855, "px_mid31": 15.0}
+{"id": ["far", 20, 92], "half": 1, "kind": "sheep", "now": 0.861, "px_now": 16.8, "sharp23": 0.859, "px_sharp23": 39.0, "mid31": 0.869, "px_mid31": 52.0}
+{"id": ["far", 60, 92], "half": 0, "kind": "deer", "now": 0.091, "px_now": 5.8, "sharp23": 0.686, "px_sharp23": 13.5, "mid31": 0.8, "px_mid31": 18.0}
+{"id": ["far", 140, 92], "half": 1, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.098, "px_sharp23": 4.5, "mid31": 0.399, "px_mid31": 6.0}
+{"id": ["far", 50, 93], "half": 1, "kind": "dog", "now": 0.0, "px_now": 3.2, "sharp23": 0.446, "px_sharp23": 7.5, "mid31": 0.762, "px_mid31": 10.0}
+{"id": ["far", 110, 93], "half": 1, "kind": "sheep", "now": 0.0, "px_now": 3.6, "sharp23": 0.287, "px_sharp23": 8.2, "mid31": 0.447, "px_mid31": 11.0}
+{"id": ["far", 40, 94], "half": 0, "kind": "dog", "now": 0.131, "px_now": 4.2, "sharp23": 0.529, "px_sharp23": 9.8, "mid31": 0.72, "px_mid31": 13.0}
+{"id": ["far", 90, 94], "half": 0, "kind": "sheep", "now": 0.0, "px_now": 2.9, "sharp23": 0.062, "px_sharp23": 6.8, "mid31": 0.69, "px_mid31": 9.0}
+{"id": ["far", 30, 95], "half": 1, "kind": "deer", "now": 0.747, "px_now": 20.4, "sharp23": 0.75, "px_sharp23": 47.2, "mid31": 0.84, "px_mid31": 63.0}
+{"id": ["far", 75, 95], "half": 1, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.228, "px_sharp23": 6.0, "mid31": 0.122, "px_mid31": 8.0}
+{"id": ["far", 20, 96], "half": 0, "kind": "dog", "out": 1}
+{"id": ["far", 60, 96], "half": 0, "kind": "dog", "now": 0.0, "px_now": 3.6, "sharp23": 0.0, "px_sharp23": 8.2, "mid31": 0.0, "px_mid31": 11.0}
+{"id": ["far", 140, 96], "half": 0, "kind": "deer", "now": 0.21, "px_now": 4.5, "sharp23": 0.703, "px_sharp23": 10.5, "mid31": 0.785, "px_mid31": 14.0}
+{"id": ["far", 50, 97], "half": 0, "kind": "deer", "now": 0.079, "px_now": 7.4, "sharp23": 0.728, "px_sharp23": 17.2, "mid31": 0.771, "px_mid31": 23.0}
+{"id": ["far", 110, 97], "half": 0, "kind": "dog", "now": 0.0, "px_now": 1.9, "sharp23": 0.237, "px_sharp23": 4.5, "mid31": 0.654, "px_mid31": 6.0}
+{"id": ["far", 40, 98], "half": 1, "kind": "deer", "now": 0.563, "px_now": 15.8, "sharp23": 0.0, "px_sharp23": 36.8, "mid31": 0.0, "px_mid31": 49.0}
+{"id": ["far", 90, 98], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.6, "sharp23": 0.248, "px_sharp23": 6.0, "mid31": 0.434, "px_mid31": 8.0}
+{"id": ["far", 30, 99], "half": 0, "kind": "dog", "now": 0.408, "px_now": 7.1, "sharp23": 0.673, "px_sharp23": 16.5, "mid31": 0.0, "px_mid31": 22.0}
+{"id": ["far", 75, 99], "half": 0, "kind": "dog", "now": 0.0, "px_now": 2.9, "sharp23": 0.485, "px_sharp23": 6.8, "mid31": 0.665, "px_mid31": 9.0}

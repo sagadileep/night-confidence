@@ -1,0 +1,4 @@
+roads 315 animals 817 at 40-75 m 400
+our camera, strength as live | found at 40-75 m 44.8 [40.  49.8] | wrong in 100 5.1 [2.9 7.6] 16 pictures | {20: 89, 30: 72, 40: 64, 50: 56, 60: 34, 75: 25, 90: 10, 110: 8, 140: 4}
+sharp camera, two looks | found at 40-75 m 70.8 [66. 75.] | wrong in 100 4.1 [1.9 6.3] 13 pictures | {20: 91, 30: 80, 40: 79, 50: 75, 60: 70, 75: 59, 90: 61, 110: 53, 140: 39}
+{np.str_('deer'): (74, 80, 152), np.str_('dog'): (23, 63, 175), np.str_('sheep'): (36, 70, 73)} ours, sharp, number
