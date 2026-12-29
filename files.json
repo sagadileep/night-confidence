@@ -1,0 +1,213 @@
+{
+ "roads4.npz": {
+  "to": "in",
+  "sha256": "d9e7677ad4879e37cb08ffb7bb001ca592bd8b45d5a9991cab75d9a54a2cc7af",
+  "from": "far1-in",
+  "parts": [
+   "roads4.npz.00",
+   "roads4.npz.01",
+   "roads4.npz.02",
+   "roads4.npz.03",
+   "roads4.npz.04",
+   "roads4.npz.05",
+   "roads4.npz.06"
+  ]
+ },
+ "car.npz": {
+  "to": "in",
+  "sha256": "c15b8f77efa2e077f059b409c24dcd247096d8a28ab6770629744b1e42ed3d94",
+  "from": "far1-in",
+  "parts": [
+   "car.npz.00",
+   "car.npz.01",
+   "car.npz.02",
+   "car.npz.03",
+   "car.npz.04",
+   "car.npz.05"
+  ]
+ },
+ "start.pt": {
+  "to": "in",
+  "sha256": "d4c0e6bc9ddfcda7275ea312cf68e2875cc90c0e05c028f598b5485832951ca4",
+  "from": "far1-in",
+  "parts": [
+   "start.pt.00"
+  ]
+ },
+ "drone_train.npz": {
+  "to": "in",
+  "sha256": "17cf67dac37a38587ea194896f630f0088f65ed987e6c7e599e38d3344a9d0ac",
+  "from": "animals3-in",
+  "parts": [
+   "drone_train.npz"
+  ]
+ },
+ "flir_dogs.npz": {
+  "to": "in",
+  "sha256": "059fbc7610bbf47340a3c987f980100f215bb5bdad6329cb6f28fc9c2ef2d7a4",
+  "from": "animals3-in",
+  "parts": [
+   "flir_dogs.npz"
+  ]
+ },
+ "flir_roads.npz": {
+  "to": "in",
+  "sha256": "3c0b1506b1da2723e13916e78a2e1e2c9a057dd3aa44fda1b6c662bc00882a08",
+  "from": "animals3-in",
+  "parts": [
+   "flir_roads.npz"
+  ]
+ },
+ "roads.npz": {
+  "to": "in",
+  "sha256": "38818d8176397330afef660b30ef0febfd1acd7de333a3a0743bac92a8c9d7f4",
+  "from": "animals3-in",
+  "parts": [
+   "roads.npz"
+  ]
+ },
+ "roads2.npz": {
+  "to": "in",
+  "sha256": "6a67eb60f69a21f4d642f741af8da378995b7232b1665f09af99ca4a8f1c3777",
+  "from": "animals3-in",
+  "parts": [
+   "roads2.npz"
+  ]
+ },
+ "roads3.npz": {
+  "to": "in",
+  "sha256": "c179ddc07dd8a059715acf4ad9b13f70b51389aebdbfb759c21c59ee5823d033",
+  "from": "animals3-in",
+  "parts": [
+   "roads3.npz"
+  ]
+ },
+ "shapes.npz": {
+  "to": "in",
+  "sha256": "ef23b66197c49a14ee83bfe953cdc284b567e28ef2c7c4813ebeaadd9f208279",
+  "from": "animals3-in",
+  "parts": [
+   "shapes.npz"
+  ]
+ },
+ "shapes3d.npz": {
+  "to": "in",
+  "sha256": "ea98a9b1dfaa3341466f3b465298e6751d847efbe1ca4d4716e35c00e7438c03",
+  "from": "animals3-in",
+  "parts": [
+   "shapes3d.npz"
+  ]
+ },
+ "nz0.npz": {
+  "to": "nz",
+  "sha256": "898c98f484834c8ea1708ae9bbd11685441df35f648cc7411e0202397122d71a",
+  "from": "animals3-in",
+  "parts": [
+   "nz0.npz"
+  ]
+ },
+ "nz0.json": {
+  "to": "nz",
+  "sha256": "c90e417c02a5b0df035cc7e5517612b8e2dd377e2a51a11cc962c2dd3794af5f",
+  "from": "animals3-in",
+  "parts": [
+   "nz0.json"
+  ]
+ },
+ "nz1.npz": {
+  "to": "nz",
+  "sha256": "4753bda5cf1fc8999865b0e41f433f52af18bcf2e017f6a962fd0569b73556a8",
+  "from": "animals3-in",
+  "parts": [
+   "nz1.npz"
+  ]
+ },
+ "nz1.json": {
+  "to": "nz",
+  "sha256": "a3e734e4f1c375a072fa6be1cb3f9261ae67da441095334f4b61ddde3a2a724e",
+  "from": "animals3-in",
+  "parts": [
+   "nz1.json"
+  ]
+ },
+ "nz2.npz": {
+  "to": "nz",
+  "sha256": "b05f65434d83e0bee78f998ac465da86de4239cef8fcf43423432992c1addefb",
+  "from": "animals3-in",
+  "parts": [
+   "nz2.npz"
+  ]
+ },
+ "nz2.json": {
+  "to": "nz",
+  "sha256": "5726c95eb5d49ed33f999e4cbc0462e091d5e42bf1d42b2199e106d7976efad5",
+  "from": "animals3-in",
+  "parts": [
+   "nz2.json"
+  ]
+ },
+ "nz3.npz": {
+  "to": "nz",
+  "sha256": "0736ae0e5f26268e380e49f2897bafff07329303e24811e7930a032aa6a88707",
+  "from": "animals3-in",
+  "parts": [
+   "nz3.npz"
+  ]
+ },
+ "nz3.json": {
+  "to": "nz",
+  "sha256": "c78cd40cb6648cb69052063103071a0ee14c4b6f800be1526fc3b75708d6cf3b",
+  "from": "animals3-in",
+  "parts": [
+   "nz3.json"
+  ]
+ },
+ "nz4.npz": {
+  "to": "nz",
+  "sha256": "4d7ce7f043864fb63b3ea78f488393c281b8ba5a602dd4dbf6ac1de1f39749ad",
+  "from": "animals3-in",
+  "parts": [
+   "nz4.npz"
+  ]
+ },
+ "nz4.json": {
+  "to": "nz",
+  "sha256": "229c22e4c9afa9e4095dbe22d5d23ed344769380b7139fb21443bd1f2c89e794",
+  "from": "animals3-in",
+  "parts": [
+   "nz4.json"
+  ]
+ },
+ "nz5.npz": {
+  "to": "nz",
+  "sha256": "449aed5d0d841faea92ab6fc0785b3323088dcdad28acdbad9c6d7ead49f6cba",
+  "from": "animals3-in",
+  "parts": [
+   "nz5.npz"
+  ]
+ },
+ "nz5.json": {
+  "to": "nz",
+  "sha256": "2078d611fccdf251aa790d488991c6af68c62514ccc197ceedaa54ffa45bd8a9",
+  "from": "animals3-in",
+  "parts": [
+   "nz5.json"
+  ]
+ },
+ "clean.json": {
+  "to": "in",
+  "sha256": "4f9975de2fc369bc8bea9317592a043096aa80b639006ae5f18509e18ca75316",
+  "from": "animals3-in",
+  "parts": [
+   "clean.json"
+  ]
+ },
+ "sort.json": {
+  "to": "in",
+  "sha256": "56978509970cb3787d3c76c983072a8627cdf4f92daea92193d19c2020043241",
+  "from": "animals3-in",
+  "parts": [
+   "sort.json"
+  ]
+ }
+}
