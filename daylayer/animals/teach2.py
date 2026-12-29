@@ -115,8 +115,9 @@ def main():
                 for c0 in range(0,BS,micro):
                     q=(bi>=c0)&(bi<c0+micro); xx=x[c0:c0+micro]
                     with torch.autocast(DEV,torch.float16 if DEV=='cuda' and not BF else torch.bfloat16): y=m(xx)
-                    lab=lambda: dict(batch_idx=(bi[q]-c0).to(DEV),cls=torch.zeros(int(q.sum()),1,device=DEV),bboxes=bb[q].to(DEV),img=xx); loss,i1=crit(fl(y),lab())
-                    if SAFE and not bool(torch.isfinite(loss).all()): again+=1; y=m(xx.float()); loss,i1=crit(fl(y),lab())
+                    lab=lambda: dict(batch_idx=(bi[q]-c0).to(DEV),cls=torch.zeros(int(q.sum()),1,device=DEV),bboxes=bb[q].to(DEV),img=xx); ok=lambda v: bool(torch.isfinite(v).all()) if isinstance(v,torch.Tensor) else all(ok(c) for c in (v.values() if isinstance(v,dict) else v)); sound=not SAFE or ok(y)
+                    if sound: loss,i1=crit(fl(y),lab())
+                    if SAFE and not (sound and ok(loss)): again+=1; y=loss=i1=None; y=m(xx.float()); loss,i1=crit(fl(y),lab())
                     sc.scale(loss.sum()).backward(); it=it+np.array([float(v) for v in (i1.values() if isinstance(i1,dict) else i1)][:3])*len(xx)/BS
                 break
             except torch.OutOfMemoryError:
