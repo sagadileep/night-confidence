@@ -68,11 +68,12 @@ class Real:
         if m.any():
             f=a.copy(); w=1-m.astype(np.float32); k=(13,13); f=cv2.blur(a*w,k)/np.maximum(cv2.blur(w,k),.02); g=np.random.default_rng(int(a.sum())%99991); f=np.where(cv2.blur(w,k)>.02,f,np.median(a)); a=np.where(m>0,f+g.normal(0,1.5,a.shape),a)
         return a
-PAINT=os.environ.get('PAINT','')=='1'
+PAINT=os.environ.get('PAINT','')=='1'; FARRUN=os.environ.get('FARRUN','')=='1'      # the far run: new roads, small animals far away, and the middle of the picture twice as large (RULES7.md)
+ZOOM=.25 if FARRUN else 0.
 class Mix:
     def __init__(s,real,shapes,roads,drone,extra,seed,solid=None):
         s.S=solid; s.S3={} if solid is None else {k:np.flatnonzero(solid['K']=='3d_'+k) for k in P3}; s.E3=None if solid is None else np.r_[0,np.cumsum(solid['n'].ravel())]
-        s.r,s.g=real,np.random.default_rng(seed); s.hard=[]; s.roads,s.drone,s.extra=roads,drone,extra; Z=shapes; s.M,s.G,s.K=Z['M'],Z['G'],Z['K']; s.per=np.flatnonzero(s.K=='person'); a=np.flatnonzero(s.K!='person'); K=s.K; s.fam=dict(deer=[i for i in a if 'eer' in K[i]],boar=[i for i in a if K[i] in('wild_boar','collared_peccary','bear')],rest=[i for i in a if K[i] in('horse','cow','sheep','dog','zebra','mouflon')])
+        s.r,s.g=real,np.random.default_rng(seed); s.hard=[]; s.new_=[]; s.hard4=[]; s.roads,s.drone,s.extra=roads,drone,extra; Z=shapes; s.M,s.G,s.K=Z['M'],Z['G'],Z['K']; s.per=np.flatnonzero(s.K=='person'); a=np.flatnonzero(s.K!='person'); K=s.K; s.fam=dict(deer=[i for i in a if 'eer' in K[i]],boar=[i for i in a if K[i] in('wild_boar','collared_peccary','bear')],rest=[i for i in a if K[i] in('horse','cow','sheep','dog','zebra','mouflon')])
     def solid(s,k):
         """one of the 3D animals: how warm each place is (0-1.2) and its outline"""
         g=s.g; i=s.S3[k][g.integers(len(s.S3[k]))]; b,e=s.S['b'],s.E3; A=cv2.imdecode(b[e[2*i]:e[2*i+1]],0).astype(np.float32)/255; G=cv2.imdecode(b[e[2*i+1]:e[2*i+2]],0).astype(np.float32)/255; lo=g.uniform(.05,.75); return np.clip(lo+(g.uniform(.95,1.2)-lo)*G**g.uniform(.7,1.6),.03,1.2),A
@@ -119,37 +120,62 @@ class Mix:
             if g.random()<.6: one*=np.clip(cv2.resize(g.random((24,30)).astype(np.float32),(480,384),interpolation=cv2.INTER_CUBIC)*1.6-.1,0,1)
             m+=cv2.GaussianBlur(one,(0,0),g.uniform(.5,1.2))*g.uniform(6,34)*(1 if g.random()<.8 else -1)
         return im+m
-    def road(s):
-        g=s.g; im=s.roads[g.integers(len(s.roads))].astype(np.float32); L=[]
-        if PAINT and g.random()<.4: im=s.paint(im)
+    def other(s):
+        """one of the new roads (road_prep.py), half of the time one that fools the detector. -> picture, its line (pixels a metre for every pixel below, the line) or None"""
+        g=s.g; H=s.hard4 if len(s.hard4) and g.random()<.5 else s.new_; return H[g.integers(len(H))]
+    def road(s,depth=0):
+        g=s.g; geo=None
+        if FARRUN and len(s.new_) and g.random()<.45: im,geo=s.other(); im=im.astype(np.float32)
+        else: im=s.roads[g.integers(len(s.roads))].astype(np.float32)
+        L=[]
+        if PAINT and geo is None and g.random()<.4: im=s.paint(im)
         if g.random()<.5: im=im[:,::-1].copy()
         if g.random()<.4: im=im*g.uniform(.4,1.3)+g.uniform(-10,35)
         tilt=g.normal(0,9); I=[]; base=float(np.exp(g.uniform(np.log(9),np.log(115))))
         if g.random()<.8:
-            n=1+int(g.random()<.3)+int(g.random()<.15); real=g.random()<.6; k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum'],p=[.34,.2,.14,.06,.1,.05,.07,.04]) if real else g.choice(['deer','boar','rest'],p=[.5,.25,.25])
+            n=1+int(g.random()<.3)+int(g.random()<.15); real=g.random()<(.88 if FARRUN else .6); k=g.choice(['deer','sheep','dog','goat','wallaby','cat','leporidae','possum'],p=[.34,.2,.14,.06,.1,.05,.07,.04]) if real else g.choice(['deer','boar','rest'],p=[.5,.25,.25])
             if real and s.r.car and g.random()<.3: k=str(g.choice(['boar','fox'],p=[.75,.25]))
             if real and k not in s.r.cb: k='deer'
             I=[('r',k,s.r.cut[s.r.cb[k][g.integers(len(s.r.cb[k]))]]) if real else ('o',None,s.fam[k][g.integers(len(s.fam[k]))]) for _ in range(n)]
             if s.S3 and g.random()<SOLID: k=str(g.choice(list(P3),p=np.array(list(P3.values()))/sum(P3.values()))); I=[('s',k,None) for _ in range(n)]
+        seen=[]
         if g.random()<.45: I+=[('m','human',s.r.man[g.integers(len(s.r.man))]) if g.random()<.6 and s.r.man else ('p',None,s.per[g.integers(len(s.per))]) for _ in range(1+int(g.random()<.4))]
         for w,k,q in I:
-            t=TALL[k] if w in 'rm' else SIZE3[k] if w=='s' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ros' and g.random()<(.35 if w=='s' else .5) else g.uniform(np.log(4.5),np.log(65)))); px=F*g.uniform(*t)/z   # half of them far away: the light has to come early
+            t=TALL[k] if w in 'rm' else SIZE3[k] if w=='s' else (1.5,1.9) if w=='p' else SIZE.get(str(s.K[q]),DEER); z=float(np.exp(g.uniform(np.log(20),np.log(75)) if w in 'ros' and g.random()<(.35 if w=='s' else .5) else g.uniform(np.log(4.5),np.log(65)))); m_=g.uniform(*t); px=F*m_/z   # half of them far away: the light has to come early
+            if FARRUN and w in 'ros' and g.random()<.45: px=float(np.exp(g.uniform(np.log(5.),np.log(13.)))); z=F*m_/px      # as small as boar, dog or sheep at 40 to 80 m
+            foot=ground(z,tilt)+g.normal(0,3)
+            if geo is not None:                          # another camera, looking down from a mast or bridge: how large something is there, comes from the cars and people in its pictures
+                foot=geo[1]+px/(m_*geo[0])
+                if foot>383 or foot<2: foot=g.uniform(max(geo[1]+30,40),380); px=m_*geo[0]*(foot-geo[1])
             if w in 'rm':
                 if px>4*q[3]: px=q[3]*g.uniform(1.2,4)
-                H_,A=q[1],q[2]; A=cv2.resize(A,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(0,1); H_=cv2.resize(H_,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(.05,1.2); z=F*np.mean(t)/px
+                H_,A=q[1],q[2]; A=cv2.resize(A,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(0,1); H_=cv2.resize(H_,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC).clip(.05,1.2); foot=foot if geo is not None else ground(F*np.mean(t)/px,tilt)+g.normal(0,3)
             elif w=='s': H_,A=s.solid(k)
             else: H_,A=heat(s.M[q],s.G[q],g),s.M[q]/255.
             if px<5: continue
             if w in 'mp' and g.random()<.35:
                 n=H_.shape[0]; c=int(n*g.uniform(.35,.7)); H_,A=(H_[c:],A[c:]) if g.random()<.7 else (H_[:c],A[:c]); px=px*H_.shape[0]/n
-            b=paste(im,H_,A,g.uniform(5,475),ground(z,tilt)+g.normal(0,3),px,max(base*g.uniform(.7,1.3),24 if px<16 else 9),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
-            if b is not None and w in 'ros' and b[3]-b[1]>=4: L.append(b)
+            before=im.copy() if FARRUN and w in 'ros' else None
+            for tries in range(6 if before is not None else 1):
+                b=paste(im,H_,A,g.uniform(5,475),foot,px,max(base*g.uniform(.7,1.3),24 if px<16 else 9),g,cut=g.uniform(0,.4) if g.random()<.3 else 0,flip=g.random()<.5,blur=g.uniform(.4,1.1),move=g.uniform(1,4) if g.random()<.2 else 0)
+                if before is None or s.clear(im,before,b): break
+                im[:]=before; b=None                     # too small, or not to be told from what is around it: taken out, another spot
+            if b is None: continue
+            if b is not None and w in 'ros' and b[3]-b[1]>=4: L.append(b); seen.append((b,im[int(b[1]):int(b[3]),int(b[0]):int(b[2])].copy()))
         if g.random()<.5: s.stripe(im)
         if g.random()<.35: s.stripe(im)
         if g.random()<.4: s.under(im)
         for _ in range(g.integers(0,3)): s.blob(im)
         if g.random()<.3: s.hot(im)
+        if FARRUN and depth<6 and any((abs(im[int(b[1]):int(b[3]),int(b[0]):int(b[2])]-c)>6).mean()>.4 for b,c in seen): return s.road(depth+1)      # something else covers an animal: another picture
         return im,L
+    @staticmethod
+    def clear(im,before,b):
+        """can the animal be told from what is around it? It has to differ from there by more than the surroundings differ in themselves"""
+        if b is None or b[3]-b[1]<4: return False
+        x0,y0,x1,y1=[int(v) for v in b]; w,h=x1-x0,y1-y0; m=max(3,h//3); a,q=np.clip(im,0,255),np.clip(before,0,255); X0,Y0,X1,Y1=max(x0-m,0),max(y0-m,0),min(x1+m,480),min(y1+m,384); d=abs(a[y0:y1,x0:x1]-q[y0:y1,x0:x1]); k=d>.4*np.percentile(d,95); ring=np.r_[q[Y0:y0,X0:X1].ravel(),q[y1:Y1,X0:X1].ravel(),q[y0:y1,X0:x0].ravel(),q[y0:y1,x1:X1].ravel()]
+        if k.sum()<5 or ring.size<12: return False
+        return abs(float(a[y0:y1,x0:x1][k].mean())-float(np.median(ring)))>=max(10.,1.4*float(ring.std()))
     def nz(s):
         g=s.g
         if g.random()<.25: a,B,_=s.r.N[g.integers(len(s.r.N))]
@@ -163,7 +189,7 @@ class Mix:
         return im.astype(np.float32),L
     def car(s):
         """a real picture with deer from a car, 256 x 192, as our camera could show it"""
-        g=s.g; q=list(s.r.car); p=np.array([dict(car=.55,forest=.3,bridge=.15).get(k,.1) for k in q]); q=s.r.car[q[g.choice(len(q),p=p/p.sum())]]; a,B=q[g.integers(len(q))]; a=cv2.imdecode(a,0); H,W=a.shape; k=float(np.exp(g.uniform(np.log(1.875),np.log(3.6)))) if g.random()<.7 else g.uniform(1.1,1.875); k*=192/H; w,h=W*k,H*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); L=[]
+        g=s.g; q=list(s.r.car); p=np.array([dict(car=.55,forest=.3,bridge=.15).get(k,.1) for k in q]); q=s.r.car[q[g.choice(len(q),p=p/p.sum())]]; a,B=q[g.integers(len(q))]; a=cv2.imdecode(a,0); H,W=a.shape; k=float(np.exp(g.uniform(np.log(1.875),np.log(3.6)))) if g.random()<.7 else g.uniform(.7 if FARRUN else 1.1,1.875); k*=192/H; w,h=W*k,H*k; tx=g.uniform(min(0,480-w),max(0,480-w)); ty=g.uniform(min(0,384-h),max(0,384-h)); L=[]
         if B and w>486: b=B[g.integers(len(B))]; tx=float(np.clip(g.uniform(80,400)-(b[0]+b[2])/2*k,480-w,0)); ty=float(np.clip(g.uniform(90,310)-(b[1]+b[3])/2*k,384-h,0)) if h>384 else ty
         im=cv2.warpAffine(a.astype(np.float32),np.float32([[k,0,tx],[0,k,ty]]),(480,384),flags=cv2.INTER_LINEAR,borderValue=float(np.median(a)))
         for x0,y0,x1,y1 in B:
@@ -195,6 +221,7 @@ class Mix:
         elif r<.73: im,L=s.nz()
         elif r<.76: im,L=s.given(s.drone)
         elif r<.81 and s.extra: im,L=s.given(s.extra)
+        elif FARRUN and len(s.new_) and g.random()<.5: im,L=s.given([(s.other()[0],[])])
         elif len(s.hard) and r<.92: a=s.hard[g.integers(len(s.hard))]; im,L=s.given([(s.paint(a) if PAINT and g.random()<.4 else a,[])])
         else: a=s.roads[g.integers(len(s.roads))]; im,L=s.given([(s.paint(a) if PAINT and g.random()<.6 else a,[])])
         if g.random()<.5: im=im+g.normal(0,g.uniform(.5,4),im.shape)
@@ -205,4 +232,14 @@ class Mix:
             im=im+cv2.resize(g.normal(0,g.uniform(0,2.2),(384,1)).astype(np.float32),(480,384),interpolation=cv2.INTER_NEAREST)+g.normal(0,g.uniform(.3,2.),im.shape)
         if g.random()<.12:                              # the car turns: everything is smeared sideways
             n=int(g.integers(3,12)); k=np.zeros((n,n),np.float32); cv2.line(k,(0,n//2),(n-1,n//2+int(g.integers(-1,2))),1.,1); im=cv2.filter2D(im.astype(np.float32),-1,k/k.sum())
+        if ZOOM and g.random()<ZOOM: im,L=s.closer(im,L)
         return three(np.clip(im,0,255).astype(np.uint8)),L
+    def closer(s,im,L):
+        """a quarter of the picture twice as large, as the live program looks into the distance"""
+        g=s.g; x0,y0=int(g.integers(60,181)),int(g.integers(70,151)); small=[b for b in L if b[3]-b[1]<40]
+        if small and g.random()<.85: b=small[g.integers(len(small))]; x0=int(np.clip((b[0]+b[2])/2-g.uniform(20,220),0,240)); y0=int(np.clip((b[1]+b[3])/2-g.uniform(20,172),0,192))
+        a=cv2.resize(np.clip(im,0,255).astype(np.uint8)[y0:y0+192,x0:x0+240],(480,384),interpolation=cv2.INTER_CUBIC).astype(np.float32); O=[]
+        for b in L:
+            q=[(b[0]-x0)*2,(b[1]-y0)*2,(b[2]-x0)*2,(b[3]-y0)*2]; c=[max(q[0],0),max(q[1],0),min(q[2],480),min(q[3],384)]
+            if c[2]-c[0]>3 and c[3]-c[1]>3 and (c[2]-c[0])*(c[3]-c[1])>.3*(q[2]-q[0])*(q[3]-q[1]): O.append(c)
+        return a,O

@@ -21,6 +21,13 @@ class Lazy:
     def __add__(s,o): q=Lazy(()); q.b=s.b+o.b; q.i=s.i+[len(s.b)+k for k in o.i]; return q
     def __len__(s): return len(s.i)
     def __getitem__(s,k): return cv2.imdecode(s.b[s.i[k]],0)
+class Other:
+    """the new roads with their line, kept packed"""
+    def __init__(s,only=None,drop=()):
+        z=np.load(f'{INP}/roads4.npz'); e=np.cumsum(z['n']); b=z['b']; J=json.loads(str(z['J'])); d=set(drop); s.i=[i for i in (range(len(J)) if only is None else only) if i not in d]; s.b,s.J=[b[i-k:i] for i,k in zip(e,z['n'])],J
+    def pick(s,i): q=Other.__new__(Other); q.b,q.J,q.i=s.b,s.J,list(i); return q
+    def __len__(s): return len(s.i)
+    def __getitem__(s,k): i=s.i[k]; return cv2.imdecode(s.b[i],0),s.J[i][2]
 class Named:
     """pictures with boxes, kept packed too"""
     def __init__(s,n): z=np.load(f'{INP}/{n}.npz'); e=np.cumsum(z['n']); b=z['b']; s.q=[(b[i-k:i],j[0]) for i,k,j in zip(e,z['n'],json.loads(str(z['J'])))]
@@ -29,6 +36,7 @@ class Named:
 class Set(torch.utils.data.IterableDataset):
     def __iter__(s):
         cv2.setNumThreads(1); w=torch.utils.data.get_worker_info(); real=Real(DATA,clean=json.load(open(OUT+'/clean.json')) if os.path.exists(OUT+'/clean.json') else None); sort=json.load(open(OUT+'/sort.json')) if os.path.exists(OUT+'/sort.json') else dict(hard=[],drop=[]); r=Lazy(('roads','roads2','roads3')); f=Lazy(('flir_roads',),sort['drop']); m=Mix(real,dict(np.load(INP+'/shapes.npz',allow_pickle=True)),r.pick(r.i*2)+f,Named('drone_train'),[q[:2] for q in unpack('flir_dogs')],int(time.time()*1000)%2**31+7919*(w.id if w else 0),dict(np.load(INP+'/shapes3d.npz')) if os.path.exists(INP+'/shapes3d.npz') else None); m.hard=r.pick(sort['hard'])
+        if FARRUN: o=Other(drop=sort['drop4']); m.new_=o; m.hard4=o.pick([i for i in sort['hard4'] if i not in set(sort['drop4'])])
         while True:
             X=np.zeros((BS,384,480,3),np.uint8); bi,bb=[],[]
             for i in range(BS):
