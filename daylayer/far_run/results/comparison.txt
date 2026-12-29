@@ -1,0 +1,22 @@
+same animals True
+whole picture
+   35 % new | at 0.5 wrong in 100: 50 % far, 63 % near (strength 0.32) | at 1.0 wrong in 100: 54 % far, 69 % near (strength 0.27) | at 2.5 wrong in 100: 59 % far, 74 % near (strength 0.19) | at 5.0 wrong in 100: 64 % far, 80 % near (strength 0.13) | at .18: 60 %, wrong 2.6
+   65 % new | at 0.5 wrong in 100: 44 % far, 58 % near (strength 0.39) | at 1.0 wrong in 100: 51 % far, 63 % near (strength 0.32) | at 2.5 wrong in 100: 56 % far, 69 % near (strength 0.24) | at 5.0 wrong in 100: 65 % far, 78 % near (strength 0.16) | at .18: 61 %, wrong 3.8
+   now | at 0.5 wrong in 100: 47 % far, 66 % near (strength 0.31) | at 1.0 wrong in 100: 52 % far, 71 % near (strength 0.26) | at 2.5 wrong in 100: 56 % far, 75 % near (strength 0.20) | at 5.0 wrong in 100: 63 % far, 82 % near (strength 0.11) | at .18: 58 %, wrong 2.5
+   4000 | at 0.5 wrong in 100: 35 % far, 43 % near (strength 0.53) | at 1.0 wrong in 100: 41 % far, 54 % near (strength 0.44) | at 2.5 wrong in 100: 51 % far, 61 % near (strength 0.32) | at 5.0 wrong in 100: 58 % far, 68 % near (strength 0.24) | at .18: 63 %, wrong 6.7
+   6000 | at 0.5 wrong in 100: 37 % far, 49 % near (strength 0.49) | at 1.0 wrong in 100: 44 % far, 56 % near (strength 0.40) | at 2.5 wrong in 100: 53 % far, 64 % near (strength 0.29) | at 5.0 wrong in 100: 59 % far, 74 % near (strength 0.20) | at .18: 63 %, wrong 5.8
+whole + middle, best of both
+   35 % new | at 0.5 wrong in 100: 50 % far, 62 % near (strength 0.38) | at 1.0 wrong in 100: 55 % far, 70 % near (strength 0.30) | at 2.5 wrong in 100: 60 % far, 80 % near (strength 0.21) | at 5.0 wrong in 100: 65 % far, 84 % near (strength 0.16) | at .18: 64 %, wrong 3.4
+   65 % new | at 0.5 wrong in 100: 44 % far, 56 % near (strength 0.45) | at 1.0 wrong in 100: 53 % far, 65 % near (strength 0.35) | at 2.5 wrong in 100: 59 % far, 75 % near (strength 0.25) | at 5.0 wrong in 100: 65 % far, 82 % near (strength 0.17) | at .18: 64 %, wrong 4.7
+   now | at 0.5 wrong in 100: 47 % far, 69 % near (strength 0.34) | at 1.0 wrong in 100: 51 % far, 70 % near (strength 0.29) | at 2.5 wrong in 100: 57 % far, 79 % near (strength 0.23) | at 5.0 wrong in 100: 63 % far, 83 % near (strength 0.15) | at .18: 60 %, wrong 3.8
+   4000 | at 0.5 wrong in 100: 37 % far, 46 % near (strength 0.53) | at 1.0 wrong in 100: 45 % far, 56 % near (strength 0.46) | at 2.5 wrong in 100: 55 % far, 66 % near (strength 0.33) | at 5.0 wrong in 100: 60 % far, 73 % near (strength 0.26) | at .18: 68 %, wrong 7.6
+   6000 | at 0.5 wrong in 100: 41 % far, 52 % near (strength 0.50) | at 1.0 wrong in 100: 46 % far, 59 % near (strength 0.43) | at 2.5 wrong in 100: 55 % far, 69 % near (strength 0.32) | at 5.0 wrong in 100: 63 % far, 78 % near (strength 0.22) | at .18: 69 %, wrong 6.6
+middle only counts a quarter less
+   35 % new | at 0.5 wrong in 100: 52 % far, 65 % near (strength 0.34) | at 1.0 wrong in 100: 55 % far, 70 % near (strength 0.28) | at 2.5 wrong in 100: 61 % far, 77 % near (strength 0.21) | at 5.0 wrong in 100: 64 % far, 85 % near (strength 0.14) | at .18: 63 %, wrong 3.3
+   65 % new | at 0.5 wrong in 100: 46 % far, 59 % near (strength 0.39) | at 1.0 wrong in 100: 53 % far, 63 % near (strength 0.33) | at 2.5 wrong in 100: 58 % far, 72 % near (strength 0.25) | at 5.0 wrong in 100: 65 % far, 80 % near (strength 0.17) | at .18: 64 %, wrong 4.4
+   now | at 0.5 wrong in 100: 46 % far, 68 % near (strength 0.33) | at 1.0 wrong in 100: 50 % far, 70 % near (strength 0.29) | at 2.5 wrong in 100: 58 % far, 78 % near (strength 0.21) | at 5.0 wrong in 100: 62 % far, 83 % near (strength 0.14) | at .18: 60 %, wrong 3.2
+   4000 | at 0.5 wrong in 100: 35 % far, 43 % near (strength 0.53) | at 1.0 wrong in 100: 42 % far, 54 % near (strength 0.45) | at 2.5 wrong in 100: 54 % far, 63 % near (strength 0.33) | at 5.0 wrong in 100: 59 % far, 73 % near (strength 0.25) | at .18: 65 %, wrong 7.3
+   6000 | at 0.5 wrong in 100: 38 % far, 49 % near (strength 0.49) | at 1.0 wrong in 100: 45 % far, 58 % near (strength 0.40) | at 2.5 wrong in 100: 54 % far, 66 % near (strength 0.31) | at 5.0 wrong in 100: 61 % far, 77 % near (strength 0.22) | at .18: 67 %, wrong 6.5
+6000 minus now at 2.5 wrong in 100: -2.8 points, 95 % range [-6.7  1.1] n 179
+35 % new minus now at 2.5 wrong in 100: 3.4 points, 95 % range [1.1 6.1] n 179
+65 % new minus now at 2.5 wrong in 100: 0.6 points, 95 % range [-2.2  3.4] n 179

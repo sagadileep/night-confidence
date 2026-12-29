@@ -93,12 +93,18 @@ def sift(net):
     json.dump(C,open(OUT+'/clean.json','w')); print('wiped finds without a name',n,'in',len(C),'pictures'); R=run(net,[q[0] for q in unpack('roads')],.1); Q=run(net,[q[0] for q in unpack('flir_roads')],.3); T_=[(max([d[0] for d in x] or [0]),k,i) for k,L in(('roads',R),('flir',Q)) for i,x in enumerate(L)]; hard=[i for q,k,i in T_ if k=='roads' and q>.12]; drop=[i for q,k,i in T_ if k=='flir' and q>.45]; json.dump(dict(hard=hard,drop=drop),open(OUT+'/sort.json','w')); print('hard roads',len(hard),'FLIR pictures left out',len(drop)); I=dict(roads=unpack('roads'),flir=unpack('flir_roads')); A=dict(roads=R,flir=Q)
     for q,k,i in [e for e in sorted(T_,reverse=True) if e[0]>0][:60]: c=cv2.cvtColor(I[k][i][0],cv2.COLOR_GRAY2BGR); d=max(A[k][i]); cv2.rectangle(c,(int(d[1])-3,int(d[2])-3),(int(d[3])+3,int(d[4])+3),(0,200,255),1); cv2.putText(c,f'{q:.2f} {k}',(4,14),0,.5,(0,255,255),1); S.append(cv2.resize(c,(300,240)))
     S=S[:len(S)//10*10]; cv2.imwrite(OUT+'/look.jpg',np.vstack([np.hstack(S[i:i+10]) for i in range(0,len(S),10)]),[1,80])
+def small(m):
+    """half precision to save space, except the spread values of BatchNorm: they can be over its limit and would become infinite"""
+    n=copy.deepcopy(m).cpu().half()
+    for q,o in zip(n.modules(),m.modules()):
+        if isinstance(q,torch.nn.BatchNorm2d): q.running_var=o.running_var.detach().cpu().float().clone()
+    return n
 def main():
     from ultralytics.nn.tasks import DetectionModel; from ultralytics.utils.loss import v8DetectionLoss
     if not START: from ultralytics import YOLO
     micro=int(os.environ.get('MICRO',str(BS)))         # a small card takes the 32 pictures in several bites
     if micro<BS and DEV=='cuda': torch.cuda.set_per_process_memory_fraction(.9)
-    torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
+    torch.backends.cudnn.benchmark=True; torch.manual_seed(5); m=DetectionModel('yolov8s.yaml',ch=3,nc=1,verbose=False); w=(torch.load(START,map_location='cpu',weights_only=False)['model'] if START else YOLO('yolov8s.pt').model).float().state_dict(); o=m.state_dict(); k={a:b for a,b in w.items() if a in o and o[a].shape==b.shape}; bad=[q for q,v in k.items() if v.is_floating_point() and not torch.isfinite(v).all()]; assert not bad,f'the start file is damaged: {bad}'; m.load_state_dict(k,strict=False); print('taken over',len(k),'of',len(o),DEV,flush=True); m.names={0:'animal'}; m.args=SimpleNamespace(box=7.5,cls=.5,dfl=1.5,epochs=1); m.to(DEV).train()
     if micro<BS: [q.eval() for q in m.modules() if isinstance(q,torch.nn.BatchNorm2d)]
     CH,KE=(nz('check'),unpack('kept')) if os.environ.get('CHECK','1')=='1' else ([],[]); print('check pictures',len(CH),'road',len(KE),flush=True)
     if START and not os.path.exists(OUT+'/clean.json'): sift(m)
@@ -128,10 +134,11 @@ def main():
             for a,c in zip(ema.state_dict().values(),m.state_dict().values()):
                 if a.dtype.is_floating_point: a.lerp_(c.to(a.dtype),1-d)
                 else: a.copy_(c)
+        if s%100==0 and not all(torch.isfinite(v).all() for v in ema.state_dict().values() if v.is_floating_point()): print('a broken number in the network at step',s+1,flush=True); sys.exit(3)
         if not np.isfinite(it).all(): print('the numbers ran away at step',s+1,flush=True); sys.exit(3)
         if s%20==19:
             avg=it if avg is None else .9*avg+.1*it
         if s%100==99: print(s+1,'/',T,'loss',avg.round(3).tolist(),f'{(s+1)*BS/(time.time()-t0):.0f} pictures/s',round(time.time()-t0),'s',*(['done again',again] if again else []),flush=True)
         if s%EV==EV-1 or s==T-1:
-            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); os.environ.get('SNAP') and torch.save(dict(model=copy.deepcopy(ema).cpu().half(),step=s+1,train_args={}),f"{OUT}/snap_{int(os.environ['SNAP'])+s+1}.pt"); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); os.environ.get('CHECK','1')=='1' and check(ema,CH,KE)
+            torch.save(dict(model=copy.deepcopy(ema).cpu(),step=s+1,train_args={}),OUT+'/animal.pt.part'); os.replace(OUT+'/animal.pt.part',OUT+'/animal.pt'); os.environ.get('SNAP') and torch.save(dict(model=small(ema),step=s+1,train_args={}),f"{OUT}/snap_{int(os.environ['SNAP'])+s+1}.pt"); print('saved',s+1,flush=True); torch.cuda.is_available() and torch.cuda.empty_cache(); os.environ.get('CHECK','1')=='1' and check(ema,CH,KE)
 if __name__=='__main__': main()

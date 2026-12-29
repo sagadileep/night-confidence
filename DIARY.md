@@ -1072,6 +1072,13 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What went wrong / what I learned:** RIFIR is not usable, its pictures are nearly black. Some of our set-in small animals were so faint or covered that nobody could see them, but they were taught as animals. Now each one has to stand out from what is around it. The present detector takes wheels, lamps, worn spots and leaves for animals on the new roads: a weak point that our old test roads did not show.
 **Next:** The far run on the laptop, then the exams, one of them on 800 roads that no version has ever seen.
 
+## 29 December 2026, evening: the far run did not pass
+**Goal:** Find small animals at 40 to 75 m, at least 67 % in one picture.
+**Done:** The run went through on Colab in 72 minutes. Tested on kept-back roads with 179 animals.
+**Result:** Not passed. It finds 63 % instead of 58 %, but makes more than twice as many wrong finds. As strict as the present version it finds 53 %. The present version stays.
+**What went wrong / what I learned:** More teaching does not help here, the limit is the picture. 28 % of these animals cannot be told from what is around them, they are 4 to 9 points tall. There was also a mistake in the start file (4 values too large for the small number format). It was mended and tested, and it did not decide the result. The teaching program now refuses such a file.
+**Next:** No more runs of this kind. More distance needs a sharper heat picture, for example a second heat camera with a longer lens for the road far ahead.
+
 ## Next steps
 
 **Now**

@@ -1,4 +1,6 @@
-# The far run (for the laptop)
+# The far run
+
+**Done on 29 December 2026, not passed.** The present version stays. Result: end of `../animals/RULES7.md`, numbers in `results`. Do not run it again as it is.
 
 Teaches the animal detector small animals far away, on new roads. Rules and marks were written before it started: `../animals/RULES7.md`.
 
