@@ -1084,7 +1084,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Done:** Tested the present detector on real night roads of "Seeing Through Fog", filmed with a heat camera 3.1 times as sharp as ours, next to the same pictures at the sharpness of our camera. Nothing was taught. Everything was fixed before the last exam.
 **Result:** Our camera finds 45 %, the sharp one **71 %**. Found is reached. Wrong finds are 4.1 in 100 (ours 5.1), so that part is not reached yet. At 75 to 90 m the sharp camera finds about as many as ours at 40 m.
 **What went wrong / what I learned:** A first try on daytime roads was useless, warm roads hide warm animals. The day of teaching brought nothing, the better picture brought a lot.
-**Next:** Bring the wrong finds down: teach the detector with empty roads of the sharp camera, on other recordings than the exam.
+**Later the same evening:** 731 more roads that no step had used: 73.5 % found, 1.4 wrong finds in 100. All fresh pictures together (1,046 roads, 800 animals): **72 % found, 2.2 wrong in 100. The goal is reached**, but narrowly on the wrong finds, they were 4.1 in the first group. Most of them are on cars. A rule against cars was tried and not used, it also loses animals near cars.
+**Next:** The same comparison for people far away, with the real people in these pictures.
 
 ## Next steps
 

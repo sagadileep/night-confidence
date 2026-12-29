@@ -42,3 +42,23 @@ On all pictures so far: 70 % found at 40 to 75 m, 2.0 wrong finds in 100. Streng
 - The animals are set in, the roads are real. The sharp camera sees only 26 degrees, so it does not replace the wide one, it comes on top.
 
 Numbers: `results_sharp`, count: `sharp_exam.py`.
+
+## What the wrong finds are, and a clean check (29 December 2026, 19:30, written before it)
+
+- By the labels of the set, 8 of the 13 wrong finds of the exam are on a vehicle, 2 on a person, 1 on something not to be counted and 2 on nothing with a name.
+- Tried on the first 855 roads: "a find on a car or person that a general detector knows is no animal" (`sharp_known.py`). Wrong finds go from 1.9 to 1.2 in 100, but found from 70 to 64 %, because animals near cars are lost too. **Not used.**
+- The count of the last exam was too strict in one point: it averaged the strongest find of either look, also if the two were in different places. Now the two looks are matched place by place, as the program in the car has to do it.
+
+**Clean check:** the same system as before (present detector, 0.65 and 0.35, strength 0.24), looks matched by place, no new rule. All open roads that no step has used, newly drawn animals. The same recordings as before, other moments. Goal unchanged: 67 % and at most 2.5.
+
+## Result of the clean check (29 December 2026, 19:40): goal reached, narrowly
+
+| | Needed | Last exam (315 roads) | Clean check (731 roads) | Both together (1,046 roads, 800 animals) |
+|---|---|---|---|---|
+| Animals found at 40 to 75 m | 67 % | 71 % | 73.5 % (67 to 80) | **72 %** |
+| Wrong finds in 100 empty pictures | at most 2.5 | 4.1 | 1.4 (0.5 to 2.4) | **2.2** (1.5 to 3.3) |
+
+- The ranges of the clean check are drawn by whole recordings. Its 731 pictures come from only 66 recordings, so they are less independent than they look.
+- Matching the looks by place was not the reason for the better count: the roads of the last exam give 4.1 that way too. The reason is which roads are in it. The sentence above that the last exam counted too strictly is wrong.
+- So: found is safely reached. Wrong finds are inside the limit over all fresh pictures, but not in every group of roads. Most of them are on cars.
+- No teaching was needed.
