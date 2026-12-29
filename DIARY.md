@@ -1061,6 +1061,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - False animal lights in the ten drives 2 → 0, animals found the same (108 of 120). The price: at 26 km/h and slower some lights come later, never with less than 2.7 s left.
 - Leftover install files deleted on the laptop (351 MB), after checking that they were exact copies.
 
+## 29 December 2026: more data
+
+- Searched again for heat pictures. Animals from the ground hardly exist openly beyond what we use. Three good road sets were found, one of them from RWTH Aachen, with country roads, motorways, rain, fog and snow.
+- `road_data/GET_DATA.bat` loads only the heat pictures. One part of each of two sets is kept as an exam from the start.
+
 ## Next steps
 
 **Now**
