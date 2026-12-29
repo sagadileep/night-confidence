@@ -39,3 +39,5 @@ About half of the far people stand out from their surroundings at the marked pla
 6. The Ulm pictures may not leave the laptop, so the run belongs there, not in Colab. The detector stays private.
 
 **Limits:** the result recordings have now been used several times. For our present, less sharp camera nobody at 60 to 100 m is taller than about 13 points, and none of the tests showed a gain of 3 points there.
+
+**Added at 23:30:** the detector of 25 December joined with the rain detector (mean of the two strengths) finds 31.0 % at 60 to 100 m, 6.3 points more than the live pair (3.7 to 9.0), and 3.9 points more at 15 to 50 m. Seen by accident while testing the exam program, so not a planned proof. The run and its marks: [../people_run/RULES.md](../people_run/RULES.md).

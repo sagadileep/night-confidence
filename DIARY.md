@@ -1100,6 +1100,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - **Does not work:** enlarging the horizon, adding up several pictures, far people from one foreign camera. **Not enough:** joining our two detectors better (+2.6 points, but worse close by).
 - **Works:** teaching with pictures of the camera itself: +3.5 points at 60 to 100 m (0.5 to 6.7), +7 to +11 closer. So the mark of 3 points is possible, narrowly, with the sharp camera.
 
+- **People run built** ([rules](daylayer/people_run/RULES.md)): four teaching parts on the laptop, waits for the other run by itself. While testing it: the detector of 25 December together with the rain detector finds 31 instead of 25 of 100 people at 60 to 100 m, without any new teaching. That is the new bar.
+
 ## Next steps
 
 **Now**
