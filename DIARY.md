@@ -1087,6 +1087,13 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Later the same evening:** 731 more roads that no step had used: 73.5 % found, 1.4 wrong finds in 100. All fresh pictures together (1,046 roads, 800 animals): **72 % found, 2.2 wrong in 100. The goal is reached**, but narrowly on the wrong finds, they were 4.1 in the first group. Most of them are on cars. A rule against cars was tried and not used, it also loses animals near cars.
 **Next:** The same comparison for people far away, with the real people in these pictures.
 
+## 29 December 2026, late: people far away, not passed
+**Goal:** Show with real people that the sharper heat camera doubles the distance, as it did with animals.
+**Done:** 4,437 night pictures of the Ulm set (clear, fog, snow), real people, measured distances. Rules written and published before the count.
+**Result:** Not passed. At 60 to 100 m the sharp camera finds 3.6 times as many people as ours, but that is only 12.5 % instead of 3.5 %. The distance is not doubled.
+**What went wrong / what I learned:** The camera is not the weak part here, the people detectors are. They were never taught small people far away. The animal detector was.
+**Next:** Teach the people detector people far away, on other pictures. The Ulm nights stay the exam.
+
 ## Next steps
 
 **Now**

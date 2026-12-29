@@ -15,3 +15,30 @@
 3. with at most **1.2** false alarms in 10 pictures.
 
 Known before: on 25 December these detectors were counted on the sharp pictures up to 60 m (`../next_car/RESULT.md`). Beyond 60 m, and for our camera, nothing was counted.
+
+# Result (29 December 2026, 21:30): not passed. Two of three marks reached
+
+4,437 pictures of 547 recordings, people who are not hidden, limit from the learning recordings.
+
+| Distance | 15-30 m | 30-50 m | 50-60 m | 60-80 m | 80-100 m | 100-130 m | **60-100 m** | False alarms in 10 pictures |
+|---|---|---|---|---|---|---|---|---|
+| Our camera | 55 % | 38 % | 16 % | 5 % | 0 % | 0 % | **3.5 %** (2 to 5) | 0.44 |
+| Sharp camera | 48 % | 42 % | 24 % | 17 % | 4 % | 2 % | **12.5 %** (10 to 15) | 0.47 |
+
+1. At least twice as many at 60 to 100 m: **yes**, 3.6 times (2.7 to 5.0).
+2. As many as ours at 30 to 50 m (twice the distance): **no**, 12.5 against 38 %.
+3. At most 1.2 false alarms in 10 pictures: **yes**.
+
+## Why (looked at afterwards, only to explain it, `why.py`)
+
+The limit from the clear learning nights is stricter than needed (0.45 instead of 1 false alarm in 10). With exactly 1 in 10 on the result recordings:
+
+| | 15-30 m | 30-50 m | 60-80 m | 80-100 m | 60-100 m |
+|---|---|---|---|---|---|
+| Our camera | 64 % | 54 % | 17 % | 4 % | 12 % |
+| Sharp camera | 59 % | 53 % | 31 % | 13 % | 25 % |
+| Sharp camera, detector taught on it (25 December) | 66 % | 64 % | 35 % | 15 % | 28 % |
+
+- The sharp camera helps far away (2 times as many), but not close up. With people the picture is not the only limit: at 60 to 80 m a person is still about 30 points tall in the sharp picture, and most are missed.
+- **The people detectors are the weak part.** They were taught on other cameras and mostly on people close by. The animal detector was taught small, far animals on purpose, the people detectors never were.
+- Part of the misses is the test itself: the labels come from the normal camera, which does not take its picture at the same moment.
