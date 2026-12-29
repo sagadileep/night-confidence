@@ -1094,6 +1094,12 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What went wrong / what I learned:** The camera is not the weak part here, the people detectors are. They were never taught small people far away. The animal detector was.
 **Next:** Teach the people detector people far away, on other pictures. The Ulm nights stay the exam.
 
+## 29 December 2026 (late evening): far people, research before the next run
+
+- No training. First read what worked elsewhere, then tested each idea on pictures we already have: [RESEARCH.md](daylayer/far_people/RESEARCH.md).
+- **Does not work:** enlarging the horizon, adding up several pictures, far people from one foreign camera. **Not enough:** joining our two detectors better (+2.6 points, but worse close by).
+- **Works:** teaching with pictures of the camera itself: +3.5 points at 60 to 100 m (0.5 to 6.7), +7 to +11 closer. So the mark of 3 points is possible, narrowly, with the sharp camera.
+
 ## Next steps
 
 **Now**
