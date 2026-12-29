@@ -1068,7 +1068,7 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 ## 29 December 2026: more roads, and animals that are still far away
 **Goal:** Light earlier on fast roads. Teach the detector with more data.
-**Done:** Looked first at where the metres are lost. Animals that are easy to see get their light at 40 to 66 m. Late are the small ones: boar, dogs and sheep are only 5 to 8 points tall at 50 m. Two new road sets went through a check, 7,389 pictures. The present detector searched all of them, and I went through all 728 pictures with a find. 13 of them show real dogs on a lead, so they must not be taught as empty road. The rules for the exam were written before the run (`RULES7.md`).
+**Done:** Looked first at where the metres are lost. Animals that are easy to see get their light at 40 to 66 m. Late are the small ones: boar, dogs and sheep are only 5 to 8 points tall at 50 m. Two new road sets went through a check, 7,389 pictures. The present detector searched all of them, and Claude (the AI assistant) looked through all 728 pictures with a find. 13 of them show real dogs on a lead, so they must not be taught as empty road. The rules for the exam were written before the run (`RULES7.md`).
 **What went wrong / what I learned:** RIFIR is not usable, its pictures are nearly black. Some of our set-in small animals were so faint or covered that nobody could see them, but they were taught as animals. Now each one has to stand out from what is around it. The present detector takes wheels, lamps, worn spots and leaves for animals on the new roads: a weak point that our old test roads did not show.
 **Next:** The far run on the laptop, then the exams, one of them on 800 roads that no version has ever seen.
 
