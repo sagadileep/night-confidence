@@ -34,7 +34,7 @@ def busy():
         if p.isdigit():
             try: c=open(f'/proc/{p}/cmdline','rb').read().replace(b'\0',b' ')
             except Exception: continue
-            n+=b'nightconf/code6/deer_run' in c or b'nightconf/code7/paint_run' in c
+            n+=b'nightconf/code6/deer_run' in c or b'nightconf/code7/paint_run' in c or c.startswith(b'/root/ironrein/env_llm/bin/')      # the last one: Iron Rein, fills the whole card
     return n
 if __name__=='__main__':
     os.makedirs(A8,exist_ok=True); os.makedirs(RES,exist_ok=True); W=0
@@ -44,8 +44,9 @@ if __name__=='__main__':
         if not os.path.exists(to) or os.path.getsize(to)!=os.path.getsize(new): shutil.copyfile(new,to+'.part'); os.replace(to+'.part',to)
         if not os.path.exists(CAR): run([H+'/deer_data.py',os.environ['DEER'],CAR])
         while busy():
-            if W%10==0: say('version 3,',time.strftime('%H:%M'),'waiting until the run in the other window is finished. Leave both windows open.')
-            W+=1; time.sleep(60)
+            if W%10==0: say(time.strftime('%H:%M'),'waiting until the run in the other window (Iron Rein) is finished, then this one starts by itself. Leave both windows open.')
+            W+=1; time.sleep(float(os.environ.get('NAP','60')))
+            if not busy(): time.sleep(float(os.environ.get('NAP','60'))*2)      # really finished, not only between two parts
         import torch,ultralytics,torchvision
     except Exception as e: log('IMPORT '+repr(e)); bye('\nSTOPPED: a helper did not start: '+repr(e)[:200]+'\nWrite "stopped" to Claude.',1)
     if not torch.cuda.is_available() and not os.environ.get('CPU_OK'): log('NO CARD'); bye('\nSTOPPED: the graphics card was not found. Write "stopped" to Claude.',1)
