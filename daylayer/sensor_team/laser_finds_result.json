@@ -1,0 +1,109 @@
+{
+ "result": {
+  "present system": {
+   "strict": {
+    "all": 75.2,
+    "snow": 61.4,
+    "dry+rain": 84.2,
+    "30-60 m": 63.1
+   },
+   "loose": {
+    "all": 86.9,
+    "snow": 75.8,
+    "dry+rain": 94.2,
+    "30-60 m": 79.2
+   }
+  },
+  "with all-in-one": {
+   "strict": {
+    "all": 76.6,
+    "snow": 62.8,
+    "dry+rain": 85.7,
+    "30-60 m": 66.7
+   },
+   "loose": {
+    "all": 86.9,
+    "snow": 75.3,
+    "dry+rain": 94.4,
+    "30-60 m": 80.4
+   }
+  },
+  "present system + laser finds": {
+   "strict": {
+    "all": 79.3,
+    "snow": 69.1,
+    "dry+rain": 86.0,
+    "30-60 m": 67.1
+   },
+   "loose": {
+    "all": 92.4,
+    "snow": 87.9,
+    "dry+rain": 95.3,
+    "30-60 m": 85.5
+   }
+  },
+  "with all-in-one + laser finds": {
+   "strict": {
+    "all": 79.5,
+    "snow": 68.6,
+    "dry+rain": 86.5,
+    "30-60 m": 68.6
+   },
+   "loose": {
+    "all": 90.4,
+    "snow": 83.9,
+    "dry+rain": 94.7,
+    "30-60 m": 83.1
+   }
+  }
+ },
+ "chance_range_of_the_gain": {
+  "all strict": [
+   1.3,
+   4.0,
+   8.1
+  ],
+  "all loose": [
+   0.5,
+   5.0,
+   13.0
+  ],
+  "snow strict": [
+   0.0,
+   7.6,
+   21.2
+  ],
+  "snow loose": [
+   0.0,
+   10.7,
+   34.7
+  ],
+  "dry+rain strict": [
+   0.6,
+   2.0,
+   3.6
+  ],
+  "dry+rain loose": [
+   0.0,
+   1.2,
+   3.4
+  ]
+ },
+ "stacking": {
+  "grain_same_as_before": {
+   "light_snow": 0.64,
+   "heavy_snow": 0.74,
+   "dry": 0.41,
+   "rain": 0.57
+  },
+  "faint_snow_people": {
+   "one": 4.1,
+   "four_lined_up": 4.1,
+   "eight_lined_up": 4.0,
+   "four": 3.6,
+   "eight": 2.3
+  }
+ },
+ "false_finds_looked_at": 26,
+ "people_among_them": 0
+}

@@ -1128,6 +1128,12 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **All-in-one run done** ([result](daylayer/all_in_one/RESULT.md)): one heat detector for people and animals. Alone it is better than both older ones (snow 75 against 69 and 64, other nights 82 against 66 and 77) and finds 93 % of the deer. The joined system gains little: 77 of 100, before 75. Marks for snow and all nights missed. 26 of 27 people get a light, before 24. In snow only shoes and legs still glow.
 
+## 30 December 2026, evening: stacking is dead, the laser may find too
+- Stacking heat pictures against snow noise: measured before building, brings nothing. The grain repeats from picture to picture (64 to 74 % the same in snow). Not built.
+- Instead a warm thing of human size in the laser may become a find too. Light at the person, strict: 75 to 79 of 100, snow 61 to 69. Loose: 87 to 92, snow 76 to 88.
+- Two marks missed by less than a point (snow 70, all 80), two reached. The gain over all nights is above chance (1.3 to 8.1 points).
+- Warning: the people were labelled with the laser's help, so this flatters the laser. [Result](daylayer/sensor_team/RESULT_LASER_FINDS.md)
+
 ## Next steps
 
 **Now**
