@@ -25,7 +25,7 @@ Needed: 1.5 s reaction and 7 m/s² braking on a dry road (our assumption).
 | Camera | Person is 18 to 22 points tall at | Good up to |
 |---|---|---|
 | Present heat camera | 35 to 43 m | 50 to 58 km/h |
-| Sharp heat camera (3.1 times) | 108 to 132 m | 107 to 121 km/h |
+| Sharp heat camera (3.1 times) | 108 to 132 m | 107 to 122 km/h |
 
 At 97 m a person is 8 points tall in our present camera (almost nothing found) and 25 points in the sharp one. **The lens is the limit, not the teaching.** No training can replace the missing points.
 
