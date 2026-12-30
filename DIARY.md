@@ -1120,6 +1120,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **Licence corrected** (30 December): the Korean drives (DSERT-RoLL) are CC BY-NC 4.0, research only, not CC BY 4.0 as this repository and the film credits said. Pages corrected; the finished films still carry the old line.
 
+- **Heat leads, radar, laser and normal camera help: counted** ([result](daylayer/sensor_team/RESULT.md)), 42 night drives, 27 people, up to 60 m. All four 71 of 100 at 1 false in 100 (heat alone 64), 82 at 1 in 10 (76). Goal of 90 missed; the laser alone is right 80 % of the time on doubtful finds but gave nothing at the strict limit, because the edge of one car fools heat, radar and laser together. In snow 30 % of the people are never proposed by the heat detectors.
+
 ## Next steps
 
 **Now**

@@ -34,7 +34,9 @@ So three ordinary helpers do the work of one very good one. No sensor decides al
 
 **What exists:** steering a laser towards interesting places is known, by camera, by earlier tracks, or by its own weak finds ([overview in this paper](https://arxiv.org/pdf/2608.24282), [patent](https://patents.google.com/patent/US10281582B2/en)). Steering it by a heat camera's doubt was not found in one search. No proof that it is new.
 
-**Test possible with recordings we have:** the Korean drives (DSERT-RoLL) hold heat, radar and laser together, labelled people up to 60 m. The laser was left out so far because the labels were made with it. That must be handled in the rules, or the laser looks too good.
+**Counted since: [sensor_team/RESULT.md](sensor_team/RESULT.md).** The laser was right 80 % of the time, radar 63 %, the normal camera without extra light 50 %. The helpers share mistakes, so the table above is too friendly.
+
+**How it was set up:** the Korean drives (DSERT-RoLL) hold heat, radar and laser together, labelled people up to 60 m. The laser was left out so far because the labels were made with it. That must be handled in the rules, or the laser looks too good.
 
 ## What exists already
 - [LiDAS](https://doi.org/10.48550/arXiv.2512.08912) (Valeo, Mines Paris): headlights steered by the normal camera so that it sees better. No heat camera, no radar. Best gain at 20 to 60 m, about the same as normal lights beyond 70 m (read as an automatic summary).

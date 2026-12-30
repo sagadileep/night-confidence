@@ -163,6 +163,7 @@ def helpers(M, base, FA, n):
 
 
 def main(DO=None):
+    global M
     M, A = ready(DO); pf = os.path.join(HERE, 'people_without_label.json'); PE = json.load(open(pf)) if os.path.exists(pf) else []
     S = {v: judge(M, (HEAT, *H)) for v, H in VERS.items()}; R = {v: merge(M, s) for v, s in S.items()}; OUT = {}
     for nm, p in (('as labelled', ()), *((('people without label taken out', PE),) if PE else ())):
