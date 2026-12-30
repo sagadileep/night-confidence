@@ -1148,6 +1148,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - Keeping the light on for 1 s even when no sensor sees anything any more: fails (79 to 50 at the strict limit), ten times as many false finds.
 - Keeping it only while a weak find is still there: 79.3 to 83.7. A candidate, not proven: not the version chosen before the count, and the range of the gain just includes 0. [Result](daylayer/sensor_team/RESULT_HOLD.md)
 
+## 30 December 2026, late: exam for holding on, people part passed
+- On five night drives of another car and heat camera (KAIST), never used for this before: 78.4 to 83.3 of 100 at the strict limit, range of the gain 2.2 to 7.1.
+- 184 of the 249 strongest "false" finds there are real people without a label. [Result](daylayer/sensor_team/RESULT_HOLD_EXAM.md)
+
 ## Next steps
 
 **Now**

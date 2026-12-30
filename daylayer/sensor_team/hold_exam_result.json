@@ -1,0 +1,37 @@
+{
+ "pictures": 2800,
+ "people": 2286,
+ "pieces": 30,
+ "now, strict": 78.4,
+ "hold 1 s with a weak find, strict": 83.3,
+ "gain strict (90 % range)": [
+  2.2,
+  4.5,
+  7.1
+ ],
+ "now, loose": 88.8,
+ "hold 1 s with a weak find, loose": 88.8,
+ "gain loose (90 % range)": [
+  0.0,
+  0.0,
+  0.2
+ ],
+ "set03": {
+  "strict now": 83.4,
+  "strict hold 1 s with a weak find": 87.4,
+  "loose now": 92.1,
+  "loose hold 1 s with a weak find": 92.1
+ },
+ "set04": {
+  "strict now": 69.9,
+  "strict hold 1 s with a weak find": 76.0,
+  "loose now": 82.7,
+  "loose hold 1 s with a weak find": 82.7
+ },
+ "set05": {
+  "strict now": 87.6,
+  "strict hold 1 s with a weak find": 91.4,
+  "loose now": 95.6,
+  "loose hold 1 s with a weak find": 95.6
+ }
+}
