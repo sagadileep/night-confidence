@@ -1114,6 +1114,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **What it takes for a person** ([measured](daylayer/stop_in_time/MISTAKES.md)): eleven measures of a human in the heat picture, with limits. On each one 81 to 96 % of the mistakes lie inside the human limits, 44 % on all at once. Sorting by limits does not work. They are not forgotten people: the normal camera confirms 96 % of the people and 5 % of the mistakes. So a second sensor has to decide.
 
+- **The concept is now one line** ([page](daylayer/CONCEPT_LIGHT_CHECK.md)): heat leads, radar adds distance and movement, and in doubt the headlight points there and the normal camera checks. Theory: enough light and time at 100 km/h, dark clothes are the hard case. Not tested yet.
+
 ## Next steps
 
 **Now**
