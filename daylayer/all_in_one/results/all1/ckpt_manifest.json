@@ -1,0 +1,11 @@
+{
+ "run": "all1",
+ "saved": "2026-12-30 13:52:30",
+ "note": "exam finds",
+ "files": {
+  "all.pt": "8b082f36ca6f797f7eefa7595bed03d027510c736941049028cef97035519724",
+  "all_rounds.csv": "0e6d3134eed6bf7b443673ee94eb55a68b2c28609d01ccfbab686dc2f513bb76",
+  "exam_finds.json": "33e42d522dae9ec019bddf1ac20bb25c53b15e63b490e668ceb08dec8d7f9dfe",
+  "lesson.json": "bd76b311a4d331752b4a06b476dc199207731a4e585bb83115fb42d633fd6bbb"
+ }
+}
