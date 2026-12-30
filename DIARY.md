@@ -1107,6 +1107,9 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - [Result](daylayer/people_run/RESULT.md): one newly taught detector finds 30 instead of 25 of 100 people at 60 to 100 m and 65 instead of 53 at 30 to 50 m. **But it does not beat the bar of 31** set the evening before: mark 1 reached, mark 2 not.
 - All ways stop at 30 to 32. The heat picture alone seems to be at its limit with this kind of teaching. Many of the people it misses are found by the normal camera, so the next step is both cameras together.
 
+- **Why nothing passed** ([theory](daylayer/people_run/THEORY.md)): the exam was the wrong one (known since 26 December, used again by mistake), and a person must be about 20 points tall in the heat picture. Our present camera gives that only up to 35 to 43 m, enough for about 50 km/h. The sharp one gives it up to 108 to 132 m, enough for 100 km/h. The lens is the limit, not the teaching.
+- Goal, written down: 9 of 10 people noticed early enough to stop at 100 km/h.
+
 ## Next steps
 
 **Now**
