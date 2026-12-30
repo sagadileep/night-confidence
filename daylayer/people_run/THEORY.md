@@ -32,3 +32,5 @@ At 97 m a person is 8 points tall in our present camera (almost nothing found) a
 **Limits:** the night traffic part has only 2 sequences, the known-distance part one person at one place in summer. The sharp camera sees only 26° wide, so it has to work next to the present one. Curves, hills and hidden people are not in this calculation.
 
 **Next exam:** stopping in time at 100 km/h, on recordings with known distances, present against sharp camera, several pictures in a row. No teaching.
+
+**Added after the exam:** marks 1 and 2 missed, and the "8 points = almost nothing" was too simple for a person alone on a free road. See [../stop_in_time/RESULT.md](../stop_in_time/RESULT.md).

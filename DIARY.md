@@ -1110,6 +1110,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - **Why nothing passed** ([theory](daylayer/people_run/THEORY.md)): the exam was the wrong one (known since 26 December, used again by mistake), and a person must be about 20 points tall in the heat picture. Our present camera gives that only up to 35 to 43 m, enough for about 50 km/h. The sharp one gives it up to 108 to 132 m, enough for 100 km/h. The lens is the limit, not the teaching.
 - Goal, written down: 9 of 10 people noticed early enough to stop at 100 km/h.
 
+- **Stop-in-time exam** ([result](daylayer/stop_in_time/RESULT.md)), strict alarm limit, no teaching: at 80 km/h 97 of 100 drives in time with the sharp camera (present camera 9). At 100 km/h 58 (present camera 0). **The goal of 90 is not reached yet.** With a loose limit it would be 95: the people are seen, but false finds stand in the way.
+
 ## Next steps
 
 **Now**

@@ -1,0 +1,678 @@
+{
+ "traffic_pictures": 1889,
+ "people_pictures": 1776,
+ "recordings": [
+  "summer/rural/night/no_dog_no_bike_no_obstruction_man",
+  "summer/urban/night/no_dog_no_bike_no_obstruction_man",
+  "winter/rural/night/dog_no_bike_no_obstruction_man",
+  "winter/rural/night/no_dog_no_bike_no_obstruction_man",
+  "winter/rural/night/no_dog_no_bike_no_obstruction_woman",
+  "winter/urban/night/no_dog_no_bike_no_obstruction_man"
+ ],
+ "present 1 in 100": {
+  "one look": {
+   "10": 95,
+   "20": 99,
+   "30": 98,
+   "40": 94,
+   "50": 83,
+   "60": 68,
+   "70": 45,
+   "80": 28,
+   "90": 12,
+   "100": 3,
+   "110": 1,
+   "120": 2,
+   "130": 0,
+   "140": 0,
+   "150": 0,
+   "160": 0,
+   "170": 0,
+   "180": 0,
+   "190": 0,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 99.9,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 95.2,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 60.6,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 86.7
+   },
+   "mean": 90.4,
+   "wet_mean": 85.6,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 61,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 66,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 38,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 62,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 53,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 48
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 5.1,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 28.9,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 14.7,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 2.4,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 1.6
+   },
+   "mean": 8.8,
+   "wet_mean": 0.9,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 57,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 53,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 30,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 56,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 46,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 41
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.9,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 0.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 0.1,
+   "wet_mean": 0.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 55,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 46,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 27,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 53,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 43,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 37
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 0.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 0.0,
+   "wet_mean": 0.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 52,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 43,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 26,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 49,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 42,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 34
+   }
+  }
+ },
+ "sharp 1 in 100": {
+  "one look": {
+   "10": 98,
+   "20": 100,
+   "30": 98,
+   "40": 99,
+   "50": 95,
+   "60": 90,
+   "70": 84,
+   "80": 93,
+   "90": 85,
+   "100": 84,
+   "110": 78,
+   "120": 53,
+   "130": 43,
+   "140": 24,
+   "150": 19,
+   "160": 0,
+   "170": 4,
+   "180": 0,
+   "190": 0,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 103,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 122,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 103,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 138,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 96,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 104
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 98.1,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 97.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 86.8,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 99.5
+   },
+   "mean": 96.9,
+   "wet_mean": 88.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 98,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 117,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 98,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 130,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 87,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 40.4,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 91.2,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 37.6,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 97.4,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 24.3,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 56.5
+   },
+   "mean": 57.9,
+   "wet_mean": 14.3,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 94,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 114,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 94,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 126,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 84,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 98
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.9,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 33.6,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 0.3,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 5.8,
+   "wet_mean": 0.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 91,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 112,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 90,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 123,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 79,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 95
+   }
+  }
+ },
+ "both 1 in 100": {
+  "one look": {
+   "10": 98,
+   "20": 100,
+   "30": 98,
+   "40": 99,
+   "50": 92,
+   "60": 89,
+   "70": 83,
+   "80": 83,
+   "90": 81,
+   "100": 72,
+   "110": 58,
+   "120": 40,
+   "130": 31,
+   "140": 11,
+   "150": 6,
+   "160": 0,
+   "170": 0,
+   "180": 0,
+   "190": 0,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 99.9,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 93,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 121,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 89,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 120,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 84,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 102
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 91.2,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 99.6,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 84.3,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 70.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 96.3
+   },
+   "mean": 90.2,
+   "wet_mean": 71.8,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 87,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 116,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 82,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 114,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 77,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 98
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 13.3,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 78.2,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 13.6,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 85.7,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 7.4,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 38.1
+   },
+   "mean": 39.4,
+   "wet_mean": 6.8,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 84,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 112,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 78,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 111,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 73,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 95
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 6.5,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 0.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 1.1,
+   "wet_mean": 0.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 80,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 108,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 76,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 108,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 69,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 91
+   }
+  }
+ },
+ "present 1 in 10": {
+  "one look": {
+   "10": 99,
+   "20": 100,
+   "30": 100,
+   "40": 100,
+   "50": 99,
+   "60": 89,
+   "70": 79,
+   "80": 88,
+   "90": 67,
+   "100": 55,
+   "110": 41,
+   "120": 24,
+   "130": 15,
+   "140": 0,
+   "150": 0,
+   "160": 0,
+   "170": 0,
+   "180": 0,
+   "190": 0,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 85,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 117,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 48,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 94,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 84,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 102
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 96.6,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 97.3,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 4.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 93.8,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 81.5,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 95.2
+   },
+   "mean": 78.1,
+   "wet_mean": 53.4,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 82,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 111,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 42,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 89,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 79,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 97
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 8.2,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 67.8,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 19.9,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 3.2,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 37.1
+   },
+   "mean": 22.7,
+   "wet_mean": 1.4,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 79,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 106,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 39,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 85,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 76,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 94
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 0.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 0.0,
+   "wet_mean": 0.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 77,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 102,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 37,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 83,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 74,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 90
+   }
+  }
+ },
+ "sharp 1 in 10": {
+  "one look": {
+   "10": 99,
+   "20": 100,
+   "30": 100,
+   "40": 100,
+   "50": 100,
+   "60": 100,
+   "70": 92,
+   "80": 99,
+   "90": 99,
+   "100": 96,
+   "110": 97,
+   "120": 86,
+   "130": 87,
+   "140": 72,
+   "150": 61,
+   "160": 21,
+   "170": 21,
+   "180": 8,
+   "190": 8,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 131,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 123,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 142,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 143,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 134,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 112
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 123,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 118,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 137,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 139,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 129,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 107
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 95.6,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 93.8,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 97.7,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 95.5,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 88.6
+   },
+   "mean": 95.2,
+   "wet_mean": 53.9,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 120,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 115,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 133,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 136,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 126,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 105
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 18.9,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 51.7,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 79.4,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 30.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 30.0,
+   "wet_mean": 0.3,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 117,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 112,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 130,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 133,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 124,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 102
+   }
+  }
+ },
+ "both 1 in 10": {
+  "one look": {
+   "10": 99,
+   "20": 100,
+   "30": 100,
+   "40": 100,
+   "50": 99,
+   "60": 100,
+   "70": 92,
+   "80": 98,
+   "90": 98,
+   "100": 91,
+   "110": 92,
+   "120": 76,
+   "130": 64,
+   "140": 57,
+   "150": 47,
+   "160": 4,
+   "170": 17,
+   "180": 8,
+   "190": 8,
+   "200": 0
+  },
+  "50": {
+   "needed": 35,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 100.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 100.0,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 118,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 123,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 133,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 142,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 127,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 108
+   }
+  },
+  "80": {
+   "needed": 69,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 99.9,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100.0
+   },
+   "mean": 100.0,
+   "wet_mean": 98.9,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 112,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 118,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 121,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 138,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 118,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 105
+   }
+  },
+  "100": {
+   "needed": 97,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 84.8,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 94.8,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 78.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 100.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 71.5,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 79.8
+   },
+   "mean": 84.8,
+   "wet_mean": 35.9,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 109,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 115,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 109,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 135,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 111,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 103
+   }
+  },
+  "120": {
+   "needed": 129,
+   "dry": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 5.9,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 0.0,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 23.2,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 72.0,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 15.0,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 0.0
+   },
+   "mean": 19.3,
+   "wet_mean": 0.4,
+   "light_at_m": {
+    "summer/rural/night/no_dog_no_bike_no_obstruction_man": 107,
+    "summer/urban/night/no_dog_no_bike_no_obstruction_man": 112,
+    "winter/rural/night/dog_no_bike_no_obstruction_man": 103,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_man": 132,
+    "winter/rural/night/no_dog_no_bike_no_obstruction_woman": 107,
+    "winter/urban/night/no_dog_no_bike_no_obstruction_man": 100
+   }
+  }
+ },
+ "marks": {
+  "m1": false,
+  "m2": false,
+  "m3": true
+ },
+ "false finds per drive at the strict limit": {
+  "sharp": {
+   "8": 5,
+   "4": 5,
+   "11": 8
+  },
+  "present": {
+   "8": 3,
+   "12": 2,
+   "4": 7,
+   "11": 6
+  }
+ }
+}
