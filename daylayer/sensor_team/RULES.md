@@ -25,3 +25,19 @@ The people were labelled with the help of the laser. Someone only the heat camer
 
 ## Added before the count
 The laser measurement was set up only on the 565 labelled people, without looking at any false find. It reaches the right place for 90 %, median height 1.60 m (labels 1.80 m, the lowest 25 cm above the road are left out of the search). It hits 99 % of the labelled people: that is the trap described above, people it misses have no label.
+
+---
+# Second count: teach the system what the look-alikes are, in numbers (30 December 2026, written before the count)
+
+**Why:** [fingerprints.json](fingerprints.json). One number alone already tells a person from each kind of look-alike in 88 to 99 of 100 comparisons (posts 88, warm spots 88, buildings 93, cars 94, trees 96, parked bikes 99), but it is a different number for each kind. The system so far knew only some of these numbers and could only draw one straight line through all of them.
+
+**What it can bring at best** (the mistake is simply gone): the five known kinds 71 to 75 of 100 at the strict limit, all kinds 81; at the loose limit 82 to 84. So the 90 cannot be reached this way: 14 of 100 people are never proposed by the finder. More than 3 points are possible, so it is worth the count.
+
+**What is new**
+- Eleven heat numbers of every find (warmer than beside, evenly warm, head, warm from top to bottom, free on both sides and so on), next to laser, radar and normal camera.
+- It is taught six kinds of things, not only person or not: person, car, post or tree or building, parked bike, warm spot. The kinds of the look-alikes come from looking at the pictures, 222 finds. All other finds without a label are taught as "something else".
+- Two ways of weighing, one with lines, one with small decision trees. Their mean counts. Nothing is chosen afterwards.
+- Finds that are, or perhaps are, people without a label are not used for teaching.
+
+**Judged as before:** four nights teach, the fifth is judged. **Marks:** at least 3 points more than all four at the strict limit with the lower end of the 90 % range above 0, nothing lost at the loose limit. One count.
+**Weak point:** I looked at these mistakes on all five nights before I chose the numbers, so a gain here has to be shown again on other recordings.

@@ -1,0 +1,1203 @@
+{
+ "numbers": {
+  "width/height": {
+   "person": [
+    0.35,
+    0.47,
+    0.74
+   ],
+   "car": [
+    0.35,
+    0.47,
+    0.86
+   ],
+   "post": [
+    0.29,
+    0.36,
+    0.65
+   ],
+   "tree": [
+    0.51,
+    0.54,
+    0.69
+   ],
+   "parked bike": [
+    0.58,
+    1.06,
+    1.56
+   ],
+   "building": [
+    0.34,
+    0.44,
+    0.72
+   ],
+   "warm spot, unclear": [
+    0.53,
+    0.64,
+    0.83
+   ]
+  },
+  "warmer than beside (grey steps)": {
+   "person": [
+    8.76,
+    48.47,
+    84.95
+   ],
+   "car": [
+    -4.36,
+    16.28,
+    71.67
+   ],
+   "post": [
+    -2.79,
+    6.17,
+    33.07
+   ],
+   "tree": [
+    -2.66,
+    3.41,
+    46.13
+   ],
+   "parked bike": [
+    -18.98,
+    -5.23,
+    8.82
+   ],
+   "building": [
+    12.58,
+    29.27,
+    46.61
+   ],
+   "warm spot, unclear": [
+    -1.07,
+    4.54,
+    39.06
+   ]
+  },
+  "hottest spot (grey steps)": {
+   "person": [
+    37.92,
+    74.09,
+    102.77
+   ],
+   "car": [
+    15.62,
+    57.68,
+    104.73
+   ],
+   "post": [
+    4.54,
+    48.85,
+    79.42
+   ],
+   "tree": [
+    16.31,
+    18.87,
+    65.19
+   ],
+   "parked bike": [
+    20.51,
+    28.99,
+    36.2
+   ],
+   "building": [
+    34.06,
+    52.83,
+    77.19
+   ],
+   "warm spot, unclear": [
+    12.45,
+    37.27,
+    94.84
+   ]
+  },
+  "evenly warm": {
+   "person": [
+    0.22,
+    0.73,
+    0.95
+   ],
+   "car": [
+    -0.3,
+    0.4,
+    0.72
+   ],
+   "post": [
+    -0.25,
+    0.18,
+    0.55
+   ],
+   "tree": [
+    -0.16,
+    0.19,
+    0.85
+   ],
+   "parked bike": [
+    -0.6,
+    -0.16,
+    0.21
+   ],
+   "building": [
+    0.2,
+    0.65,
+    0.8
+   ],
+   "warm spot, unclear": [
+    -0.04,
+    0.21,
+    0.54
+   ]
+  },
+  "head warm": {
+   "person": [
+    0.15,
+    0.67,
+    0.97
+   ],
+   "car": [
+    -0.64,
+    0.34,
+    0.64
+   ],
+   "post": [
+    -0.18,
+    0.35,
+    0.92
+   ],
+   "tree": [
+    -0.4,
+    0.01,
+    0.67
+   ],
+   "parked bike": [
+    0.18,
+    0.66,
+    0.83
+   ],
+   "building": [
+    0.04,
+    0.68,
+    0.79
+   ],
+   "warm spot, unclear": [
+    -0.08,
+    0.07,
+    0.33
+   ]
+  },
+  "warm share": {
+   "person": [
+    0.15,
+    0.31,
+    0.51
+   ],
+   "car": [
+    0.15,
+    0.37,
+    0.65
+   ],
+   "post": [
+    0.12,
+    0.21,
+    0.32
+   ],
+   "tree": [
+    0.14,
+    0.22,
+    0.38
+   ],
+   "parked bike": [
+    0.11,
+    0.17,
+    0.27
+   ],
+   "building": [
+    0.11,
+    0.26,
+    0.54
+   ],
+   "warm spot, unclear": [
+    0.09,
+    0.14,
+    0.26
+   ]
+  },
+  "free on both sides": {
+   "person": [
+    -0.0,
+    0.41,
+    0.87
+   ],
+   "car": [
+    -0.61,
+    -0.12,
+    0.18
+   ],
+   "post": [
+    -1.03,
+    0.03,
+    0.46
+   ],
+   "tree": [
+    -0.34,
+    -0.04,
+    0.56
+   ],
+   "parked bike": [
+    -1.0,
+    -0.47,
+    0.16
+   ],
+   "building": [
+    0.15,
+    0.45,
+    0.71
+   ],
+   "warm spot, unclear": [
+    -0.3,
+    0.13,
+    0.41
+   ]
+  },
+  "top narrower": {
+   "person": [
+    0.13,
+    0.49,
+    1.4
+   ],
+   "car": [
+    0.15,
+    0.32,
+    0.95
+   ],
+   "post": [
+    0.12,
+    0.61,
+    5.08
+   ],
+   "tree": [
+    0.14,
+    1.0,
+    1.0
+   ],
+   "parked bike": [
+    1.53,
+    2.91,
+    15.07
+   ],
+   "building": [
+    0.1,
+    0.68,
+    1.23
+   ],
+   "warm spot, unclear": [
+    0.09,
+    0.17,
+    1.0
+   ]
+  },
+  "warm top to bottom": {
+   "person": [
+    0.56,
+    0.97,
+    1.0
+   ],
+   "car": [
+    0.41,
+    0.81,
+    1.0
+   ],
+   "post": [
+    0.24,
+    0.55,
+    0.91
+   ],
+   "tree": [
+    0.09,
+    0.22,
+    0.93
+   ],
+   "parked bike": [
+    0.11,
+    0.5,
+    0.79
+   ],
+   "building": [
+    0.53,
+    0.81,
+    1.0
+   ],
+   "warm spot, unclear": [
+    0.28,
+    0.59,
+    0.85
+   ]
+  },
+  "busy beside": {
+   "person": [
+    0.06,
+    0.29,
+    0.54
+   ],
+   "car": [
+    0.39,
+    0.62,
+    2.09
+   ],
+   "post": [
+    0.23,
+    0.41,
+    1.17
+   ],
+   "tree": [
+    0.22,
+    0.42,
+    0.49
+   ],
+   "parked bike": [
+    0.39,
+    0.64,
+    1.0
+   ],
+   "building": [
+    0.13,
+    0.27,
+    0.47
+   ],
+   "warm spot, unclear": [
+    0.06,
+    0.24,
+    0.55
+   ]
+  },
+  "real height m": {
+   "person": [
+    1.35,
+    1.65,
+    5.44
+   ],
+   "car": [
+    1.39,
+    1.63,
+    1.71
+   ],
+   "post": [
+    0.77,
+    1.62,
+    5.75
+   ],
+   "tree": [
+    3.62,
+    7.72,
+    8.66
+   ],
+   "parked bike": [
+    0.68,
+    1.05,
+    1.12
+   ],
+   "building": [
+    2.73,
+    9.87,
+    12.0
+   ],
+   "warm spot, unclear": [
+    1.4,
+    4.22,
+    6.29
+   ]
+  },
+  "real width m": {
+   "person": [
+    0.58,
+    0.8,
+    4.5
+   ],
+   "car": [
+    0.82,
+    2.25,
+    2.36
+   ],
+   "post": [
+    0.41,
+    0.63,
+    2.51
+   ],
+   "tree": [
+    1.29,
+    1.81,
+    4.61
+   ],
+   "parked bike": [
+    0.73,
+    0.81,
+    1.96
+   ],
+   "building": [
+    0.9,
+    2.08,
+    3.91
+   ],
+   "warm spot, unclear": [
+    0.52,
+    2.2,
+    4.64
+   ]
+  },
+  "laser: distance does not fit size": {
+   "person": [
+    0.02,
+    0.11,
+    0.32
+   ],
+   "car": [
+    0.02,
+    0.07,
+    0.54
+   ],
+   "post": [
+    0.06,
+    0.48,
+    0.79
+   ],
+   "tree": [
+    0.03,
+    0.21,
+    0.44
+   ],
+   "parked bike": [
+    0.36,
+    0.54,
+    0.63
+   ],
+   "building": [
+    0.06,
+    0.89,
+    0.91
+   ],
+   "warm spot, unclear": [
+    0.1,
+    0.3,
+    0.69
+   ]
+  },
+  "laser hits against a person": {
+   "person": [
+    -0.91,
+    -0.26,
+    0.14
+   ],
+   "car": [
+    -0.56,
+    -0.09,
+    0.15
+   ],
+   "post": [
+    -3.33,
+    -0.64,
+    -0.09
+   ],
+   "tree": [
+    -0.57,
+    -0.25,
+    0.08
+   ],
+   "parked bike": [
+    -7.54,
+    -1.01,
+    -0.41
+   ],
+   "building": [
+    -0.73,
+    -0.29,
+    0.16
+   ],
+   "warm spot, unclear": [
+    -3.58,
+    -0.53,
+    -0.07
+   ]
+  },
+  "moving radar echoes": {
+   "person": [
+    0.0,
+    0.0,
+    24.0
+   ],
+   "car": [
+    0.0,
+    0.0,
+    16.8
+   ],
+   "post": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tree": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parked bike": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "building": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "warm spot, unclear": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "radar echoes": {
+   "person": [
+    0.0,
+    22.0,
+    83.2
+   ],
+   "car": [
+    9.2,
+    25.0,
+    44.6
+   ],
+   "post": [
+    0.0,
+    5.0,
+    31.5
+   ],
+   "tree": [
+    0.0,
+    0.0,
+    17.6
+   ],
+   "parked bike": [
+    0.0,
+    5.0,
+    21.8
+   ],
+   "building": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "warm spot, unclear": [
+    0.0,
+    2.0,
+    31.0
+   ]
+  },
+  "normal camera: person": {
+   "person": [
+    0.0,
+    0.17,
+    0.78
+   ],
+   "car": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "post": [
+    0.0,
+    0.0,
+    0.18
+   ],
+   "tree": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parked bike": [
+    0.07,
+    0.56,
+    0.8
+   ],
+   "building": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "warm spot, unclear": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "normal camera: on a car": {
+   "person": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "car": [
+    0.6,
+    0.89,
+    0.9
+   ],
+   "post": [
+    0.0,
+    0.0,
+    0.09
+   ],
+   "tree": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parked bike": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "building": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "warm spot, unclear": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "one_number_alone": {
+  "car": [
+   [
+    94,
+    "normal camera: on a car"
+   ],
+   [
+    87,
+    "free on both sides"
+   ],
+   [
+    86,
+    "busy beside"
+   ],
+   [
+    78,
+    "normal camera: person"
+   ],
+   [
+    78,
+    "head warm"
+   ],
+   [
+    77,
+    "evenly warm"
+   ],
+   [
+    71,
+    "warm top to bottom"
+   ],
+   [
+    71,
+    "real width m"
+   ],
+   [
+    70,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    62,
+    "laser hits against a person"
+   ],
+   [
+    61,
+    "top narrower"
+   ],
+   [
+    60,
+    "hottest spot (grey steps)"
+   ],
+   [
+    59,
+    "laser: distance does not fit size"
+   ],
+   [
+    56,
+    "real height m"
+   ],
+   [
+    55,
+    "warm share"
+   ],
+   [
+    54,
+    "width/height"
+   ],
+   [
+    53,
+    "radar echoes"
+   ],
+   [
+    53,
+    "moving radar echoes"
+   ]
+  ],
+  "post": [
+   [
+    88,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    85,
+    "evenly warm"
+   ],
+   [
+    84,
+    "warm top to bottom"
+   ],
+   [
+    79,
+    "laser: distance does not fit size"
+   ],
+   [
+    78,
+    "free on both sides"
+   ],
+   [
+    77,
+    "hottest spot (grey steps)"
+   ],
+   [
+    73,
+    "warm share"
+   ],
+   [
+    71,
+    "laser hits against a person"
+   ],
+   [
+    70,
+    "busy beside"
+   ],
+   [
+    69,
+    "normal camera: person"
+   ],
+   [
+    68,
+    "width/height"
+   ],
+   [
+    68,
+    "real width m"
+   ],
+   [
+    68,
+    "radar echoes"
+   ],
+   [
+    66,
+    "head warm"
+   ],
+   [
+    63,
+    "moving radar echoes"
+   ],
+   [
+    58,
+    "real height m"
+   ],
+   [
+    55,
+    "top narrower"
+   ],
+   [
+    53,
+    "normal camera: on a car"
+   ]
+  ],
+  "tree": [
+   [
+    96,
+    "real height m"
+   ],
+   [
+    85,
+    "hottest spot (grey steps)"
+   ],
+   [
+    84,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    82,
+    "warm top to bottom"
+   ],
+   [
+    80,
+    "normal camera: person"
+   ],
+   [
+    79,
+    "head warm"
+   ],
+   [
+    78,
+    "radar echoes"
+   ],
+   [
+    78,
+    "evenly warm"
+   ],
+   [
+    77,
+    "real width m"
+   ],
+   [
+    75,
+    "free on both sides"
+   ],
+   [
+    70,
+    "width/height"
+   ],
+   [
+    70,
+    "warm share"
+   ],
+   [
+    67,
+    "moving radar echoes"
+   ],
+   [
+    66,
+    "busy beside"
+   ],
+   [
+    61,
+    "top narrower"
+   ],
+   [
+    58,
+    "laser: distance does not fit size"
+   ],
+   [
+    55,
+    "laser hits against a person"
+   ],
+   [
+    52,
+    "normal camera: on a car"
+   ]
+  ],
+  "parked bike": [
+   [
+    99,
+    "real height m"
+   ],
+   [
+    96,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    96,
+    "evenly warm"
+   ],
+   [
+    93,
+    "top narrower"
+   ],
+   [
+    93,
+    "laser: distance does not fit size"
+   ],
+   [
+    92,
+    "free on both sides"
+   ],
+   [
+    91,
+    "hottest spot (grey steps)"
+   ],
+   [
+    89,
+    "width/height"
+   ],
+   [
+    88,
+    "warm top to bottom"
+   ],
+   [
+    86,
+    "laser hits against a person"
+   ],
+   [
+    85,
+    "busy beside"
+   ],
+   [
+    80,
+    "warm share"
+   ],
+   [
+    72,
+    "radar echoes"
+   ],
+   [
+    67,
+    "normal camera: person"
+   ],
+   [
+    67,
+    "moving radar echoes"
+   ],
+   [
+    55,
+    "head warm"
+   ],
+   [
+    54,
+    "real width m"
+   ],
+   [
+    52,
+    "normal camera: on a car"
+   ]
+  ],
+  "building": [
+   [
+    93,
+    "real height m"
+   ],
+   [
+    86,
+    "radar echoes"
+   ],
+   [
+    84,
+    "laser: distance does not fit size"
+   ],
+   [
+    80,
+    "normal camera: person"
+   ],
+   [
+    72,
+    "real width m"
+   ],
+   [
+    71,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    69,
+    "hottest spot (grey steps)"
+   ],
+   [
+    67,
+    "moving radar echoes"
+   ],
+   [
+    66,
+    "warm top to bottom"
+   ],
+   [
+    66,
+    "evenly warm"
+   ],
+   [
+    62,
+    "head warm"
+   ],
+   [
+    55,
+    "width/height"
+   ],
+   [
+    54,
+    "warm share"
+   ],
+   [
+    53,
+    "free on both sides"
+   ],
+   [
+    52,
+    "top narrower"
+   ],
+   [
+    52,
+    "normal camera: on a car"
+   ],
+   [
+    52,
+    "laser hits against a person"
+   ],
+   [
+    50,
+    "busy beside"
+   ]
+  ],
+  "warm spot, unclear": [
+   [
+    88,
+    "head warm"
+   ],
+   [
+    86,
+    "warmer than beside (grey steps)"
+   ],
+   [
+    86,
+    "warm top to bottom"
+   ],
+   [
+    86,
+    "evenly warm"
+   ],
+   [
+    84,
+    "warm share"
+   ],
+   [
+    81,
+    "width/height"
+   ],
+   [
+    80,
+    "normal camera: person"
+   ],
+   [
+    77,
+    "laser: distance does not fit size"
+   ],
+   [
+    75,
+    "real height m"
+   ],
+   [
+    75,
+    "free on both sides"
+   ],
+   [
+    74,
+    "hottest spot (grey steps)"
+   ],
+   [
+    73,
+    "top narrower"
+   ],
+   [
+    70,
+    "radar echoes"
+   ],
+   [
+    68,
+    "laser hits against a person"
+   ],
+   [
+    65,
+    "moving radar echoes"
+   ],
+   [
+    62,
+    "real width m"
+   ],
+   [
+    54,
+    "busy beside"
+   ],
+   [
+    51,
+    "normal camera: on a car"
+   ]
+  ]
+ },
+ "best_possible": {
+  "heat alone": {
+   "now": [
+    64.4,
+    76.1
+   ],
+   "without car": [
+    65.0,
+    76.1
+   ],
+   "without post": [
+    65.8,
+    77.5
+   ],
+   "without tree": [
+    64.4,
+    76.1
+   ],
+   "without parked bike": [
+    64.4,
+    76.1
+   ],
+   "without building": [
+    64.4,
+    76.1
+   ],
+   "without warm spot, unclear": [
+    65.8,
+    79.3
+   ],
+   "without the five known kinds": [
+    67.3,
+    80.0
+   ],
+   "without any": [
+    75.8,
+    82.1
+   ]
+  },
+  "all four": {
+   "now": [
+    70.8,
+    82.1
+   ],
+   "without car": [
+    70.8,
+    82.3
+   ],
+   "without post": [
+    72.0,
+    83.0
+   ],
+   "without tree": [
+    70.8,
+    82.3
+   ],
+   "without parked bike": [
+    71.5,
+    82.3
+   ],
+   "without building": [
+    70.8,
+    82.3
+   ],
+   "without warm spot, unclear": [
+    71.2,
+    83.0
+   ],
+   "without the five known kinds": [
+    74.5,
+    83.5
+   ],
+   "without any": [
+    81.2,
+    83.9
+   ]
+  }
+ },
+ "count": {
+  "person": 429,
+  "car": 17,
+  "post": 78,
+  "tree": 13,
+  "parked bike": 13,
+  "building": 12,
+  "warm spot, unclear": 89
+ }
+}
