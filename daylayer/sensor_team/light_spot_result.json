@@ -1,0 +1,72 @@
+{
+ "pictures": 1700,
+ "moments": 565,
+ "camera": {
+  "cam": {
+   "dark <15": {
+    "keeps": 26,
+    "fooled": 5
+   },
+   "15-30": {
+    "keeps": 68,
+    "fooled": 13
+   },
+   "30-60": {
+    "keeps": 76,
+    "fooled": 3
+   },
+   "60+": {
+    "keeps": 48,
+    "fooled": 15
+   },
+   "lit >=30": {
+    "keeps": 64,
+    "fooled": 8
+   }
+  },
+  "zoom": {
+   "dark <15": {
+    "keeps": 36,
+    "fooled": 3
+   },
+   "15-30": {
+    "keeps": 74,
+    "fooled": 3
+   },
+   "30-60": {
+    "keeps": 79,
+    "fooled": 1
+   },
+   "60+": {
+    "keeps": 53,
+    "fooled": 4
+   },
+   "lit >=30": {
+    "keeps": 68,
+    "fooled": 2
+   }
+  }
+ },
+ "doubtful_moments": 105,
+ "doubtful_not_confirmed": 85,
+ "doubtful_confirmed_by_zoom": 19.0,
+ "zoomed_look_in_the_system": {
+  "before": 79.3,
+  "all": 81.4,
+  "snow": 69.1,
+  "dry+rain": 89.5,
+  "30-60 m": 71.4
+ },
+ "gain_range": [
+  -1.0,
+  1.7,
+  5.0
+ ],
+ "by_eye_of_43": {
+  "dark": 8,
+  "hidden_behind_a_car": 6,
+  "at_the_edge_of_the_picture": 4,
+  "glare_or_dirty_lens": 20,
+  "visible_without_glare": 5
+ }
+}

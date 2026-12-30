@@ -1134,6 +1134,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - Two marks missed by less than a point (snow 70, all 80), two reached. The gain over all nights is above chance (1.3 to 8.1 points).
 - Warning: the people were labelled with the laser's help, so this flatters the laser. [Result](daylayer/sensor_team/RESULT_LASER_FINDS.md)
 
+## 30 December 2026, night: what the light spot can and cannot do
+- The normal camera zooms into the doubtful place instead of looking at the whole picture. In medium light it keeps 80 % of the people and is fooled by 1 % of the false finds.
+- But of the people the other sensors doubt it confirms only 19 %. Looking at 43 of the others: 20 have glare or dirt on the lens, 8 are dark, 6 hidden behind a car, 4 at the edge, 5 visible.
+- So light alone will not reach 90 here. The whole system goes from 79 to 81 with the zoomed look, which can still be chance. [Result](daylayer/sensor_team/RESULT_LIGHT_SPOT.md)
+
 ## Next steps
 
 **Now**
