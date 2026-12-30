@@ -1102,6 +1102,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **People run built** ([rules](daylayer/people_run/RULES.md)): four teaching parts on the laptop, waits for the other run by itself. While testing it: the detector of 25 December together with the rain detector finds 31 instead of 25 of 100 people at 60 to 100 m, without any new teaching. That is the new bar.
 
+## 30 December 2026: the people run
+
+- [Result](daylayer/people_run/RESULT.md): one newly taught detector finds 30 instead of 25 of 100 people at 60 to 100 m and 65 instead of 53 at 30 to 50 m. **But it does not beat the bar of 31** set the evening before: mark 1 reached, mark 2 not.
+- All ways stop at 30 to 32. The heat picture alone seems to be at its limit with this kind of teaching. Many of the people it misses are found by the normal camera, so the next step is both cameras together.
+
 ## Next steps
 
 **Now**
