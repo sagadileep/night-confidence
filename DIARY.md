@@ -1126,6 +1126,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **All-in-one run ready for Colab** ([rules](daylayer/all_in_one/RULES.md)): people, faint snow people, pairs, animals and look-alikes in one heat detector. The rehearsal caught a mistake: many teaching people were daytime people colder than the street. They are left out now.
 
+- **All-in-one run done** ([result](daylayer/all_in_one/RESULT.md)): one heat detector for people and animals. Alone it is better than both older ones (snow 75 against 69 and 64, other nights 82 against 66 and 77) and finds 93 % of the deer. The joined system gains little: 77 of 100, before 75. Marks for snow and all nights missed. 26 of 27 people get a light, before 24. In snow only shoes and legs still glow.
+
 ## Next steps
 
 **Now**

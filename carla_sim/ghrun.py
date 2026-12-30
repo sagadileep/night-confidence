@@ -188,7 +188,7 @@ class Run:
         if not os.path.exists(os.path.join(self.dir, RESULT_MARK)):
             raise Stop(f'finish() needs {RESULT_MARK} in the run folder')
         paths = [f'{self.rel}/{p}' for p in result_files]
-        self.git('add', '--', *paths)
+        self.git('add', '-f', '--', *paths)          # detector files are on the ignore list
         self.git('commit', '-m', f'Results: {self.run}')
         for k in range(3):
             self.git('pull', '--rebase', self.remote, 'main', check=False, quiet=True)

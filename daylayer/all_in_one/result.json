@@ -1,0 +1,270 @@
+{
+ "before": {
+  "heat alone": {
+   "light": {
+    "strict": {
+     "all": 69.6,
+     "snow": 56.5,
+     "dry+rain": 78.1,
+     "30-60 m": 57.3
+    },
+    "loose": {
+     "all": 81.2,
+     "snow": 65.0,
+     "dry+rain": 91.8,
+     "30-60 m": 74.9
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 64.4,
+     "snow": 45.3,
+     "dry+rain": 76.9,
+     "30-60 m": 57.3
+    },
+    "loose": {
+     "all": 76.1,
+     "snow": 53.8,
+     "dry+rain": 90.6,
+     "30-60 m": 74.9
+    }
+   }
+  },
+  "heat + radar + laser": {
+   "light": {
+    "strict": {
+     "all": 68.8,
+     "snow": 57.4,
+     "dry+rain": 76.3,
+     "30-60 m": 54.1
+    },
+    "loose": {
+     "all": 86.4,
+     "snow": 72.6,
+     "dry+rain": 95.3,
+     "30-60 m": 80.8
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 64.2,
+     "snow": 46.6,
+     "dry+rain": 75.7,
+     "30-60 m": 54.1
+    },
+    "loose": {
+     "all": 81.4,
+     "snow": 61.9,
+     "dry+rain": 94.2,
+     "30-60 m": 80.8
+    }
+   }
+  },
+  "all four": {
+   "light": {
+    "strict": {
+     "all": 75.2,
+     "snow": 61.4,
+     "dry+rain": 84.2,
+     "30-60 m": 63.1
+    },
+    "loose": {
+     "all": 86.9,
+     "snow": 75.8,
+     "dry+rain": 94.2,
+     "30-60 m": 79.2
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 70.8,
+     "snow": 52.0,
+     "dry+rain": 83.0,
+     "30-60 m": 63.1
+    },
+    "loose": {
+     "all": 82.1,
+     "snow": 65.9,
+     "dry+rain": 92.7,
+     "30-60 m": 79.2
+    }
+   }
+  }
+ },
+ "new": {
+  "heat alone": {
+   "light": {
+    "strict": {
+     "all": 65.5,
+     "snow": 48.9,
+     "dry+rain": 76.3,
+     "30-60 m": 56.5
+    },
+    "loose": {
+     "all": 81.6,
+     "snow": 63.7,
+     "dry+rain": 93.3,
+     "30-60 m": 74.9
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 58.2,
+     "snow": 31.8,
+     "dry+rain": 75.4,
+     "30-60 m": 56.1
+    },
+    "loose": {
+     "all": 76.8,
+     "snow": 54.7,
+     "dry+rain": 91.2,
+     "30-60 m": 74.1
+    }
+   }
+  },
+  "heat + radar + laser": {
+   "light": {
+    "strict": {
+     "all": 74.2,
+     "snow": 57.8,
+     "dry+rain": 84.8,
+     "30-60 m": 64.3
+    },
+    "loose": {
+     "all": 86.9,
+     "snow": 73.5,
+     "dry+rain": 95.6,
+     "30-60 m": 81.2
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 69.2,
+     "snow": 47.1,
+     "dry+rain": 83.6,
+     "30-60 m": 63.5
+    },
+    "loose": {
+     "all": 82.3,
+     "snow": 64.6,
+     "dry+rain": 93.9,
+     "30-60 m": 80.8
+    }
+   }
+  },
+  "all four": {
+   "light": {
+    "strict": {
+     "all": 76.6,
+     "snow": 62.8,
+     "dry+rain": 85.7,
+     "30-60 m": 66.7
+    },
+    "loose": {
+     "all": 86.9,
+     "snow": 75.3,
+     "dry+rain": 94.4,
+     "30-60 m": 80.4
+    }
+   },
+   "old way": {
+    "strict": {
+     "all": 72.9,
+     "snow": 53.8,
+     "dry+rain": 85.4,
+     "30-60 m": 66.3
+    },
+    "loose": {
+     "all": 82.5,
+     "snow": 66.8,
+     "dry+rain": 92.7,
+     "30-60 m": 80.0
+    }
+   }
+  }
+ },
+ "chance_range_of_the_gain": {
+  "all strict": [
+   -2.1,
+   0.9,
+   3.8
+  ],
+  "all loose": [
+   -2.3,
+   0.2,
+   2.6
+  ],
+  "snow strict": [
+   -5.7,
+   0.4,
+   6.7
+  ],
+  "snow loose": [
+   -7.0,
+   0.0,
+   4.7
+  ],
+  "dry+rain strict": [
+   -2.1,
+   0.9,
+   4.2
+  ],
+  "dry+rain loose": [
+   -2.5,
+   0.5,
+   3.4
+  ]
+ },
+ "pictures": 1700,
+ "people_moments": 565,
+ "people_without_label_added": [
+  [
+   "Clear/2025_04_14_04_08_56/3",
+   [
+    132.0,
+    179.9,
+    141.0,
+    195.6
+   ]
+  ],
+  [
+   "Clear/2025_06_27_02_37_51/69",
+   [
+    301.1,
+    177.4,
+    323.2,
+    220.2
+   ]
+  ]
+ ],
+ "deer": {
+  "pictures": 356,
+  "deer": 632,
+  "wrong_finds": 67,
+  "strength": 0.53,
+  "found": 588,
+  "percent": 93.0,
+  "called_a_person": 0
+ },
+ "person_by_person_strict": {
+  "people": 27,
+  "before": 24,
+  "new": 26
+ },
+ "finder_alone_light_at_person": {
+  "1 false in 10 pictures": {
+   "old": {
+    "snow": 64,
+    "other": 77
+   },
+   "rain": {
+    "snow": 69,
+    "other": 66
+   },
+   "new": {
+    "snow": 75,
+    "other": 82
+   }
+  }
+ }
+}

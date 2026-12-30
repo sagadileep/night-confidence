@@ -6,3 +6,4 @@ weights/
 !daylayer/thermal_rain/results/**/B.pt
 !daylayer/thermal_rain/start.pt
 !daylayer/thermal_rain/results/**/C.pt
+!daylayer/all_in_one/results/**/all.pt
