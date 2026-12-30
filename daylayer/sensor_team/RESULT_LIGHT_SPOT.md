@@ -11,10 +11,10 @@ Limit about 0.15 for both.
 
 | Brightness of the place | Whole picture: keeps / fooled | **Zoomed look: keeps / fooled** |
 |---|---|---|
-| Dark (below 15) | 26 / 5 % | 36 / 2 % |
+| Dark (below 15) | 26 / 5 % | 36 / 3 % |
 | 15 to 30 | 68 / 13 % | 74 / 3 % |
-| **30 to 60** | 76 / 3 % | **80 / 1 %** |
-| Above 60 (mostly glare) | 48 / 15 % | 51 / 5 % |
+| **30 to 60** | 76 / 3 % | **79 / 1 %** |
+| Above 60 (mostly glare) | 48 / 15 % | 53 / 4 % |
 
 **Marks, on all lit places (from 30 up, limit chosen on other nights):** fooled 4 % (mark at most 10): reached. Keeps 68 % (mark at least 80): **missed**.
 
