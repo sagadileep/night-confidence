@@ -1116,6 +1116,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **The concept is now one line** ([page](daylayer/CONCEPT_LIGHT_CHECK.md)): heat leads, radar adds distance and movement, and in doubt the headlight points there and the normal camera checks. Theory: enough light and time at 100 km/h, dark clothes are the hard case. Not tested yet.
 
+- **Laser and all sensors weighed together** ([same page](daylayer/CONCEPT_LIGHT_CHECK.md)), theory: to reach 90 of 100, one helper beside the heat camera must be right 89 % of the time, two 81 %, three only 76 % (if their errors are independent). Next: test it on the Korean drives.
+
 ## Next steps
 
 **Now**
