@@ -22,3 +22,6 @@
 The people were labelled with the help of the laser. Someone only the heat camera sees may have no label. Then the heat camera is punished and the laser is praised for the wrong reason. So:
 - Every false find of any version above the loose limit is looked at in the heat and the normal picture **without** the laser and without knowing which version it came from. What is clearly a person is taken out of the false finds for all versions. Both results are reported, before and after.
 - A person the laser does not hit has probably no label either. This cannot be repaired here and is said in the result.
+
+## Added before the count
+The laser measurement was set up only on the 565 labelled people, without looking at any false find. It reaches the right place for 90 %, median height 1.60 m (labels 1.80 m, the lowest 25 cm above the road are left out of the search). It hits 99 % of the labelled people: that is the trap described above, people it misses have no label.
