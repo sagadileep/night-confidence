@@ -1,0 +1,72 @@
+{
+ "heat alone": {
+  "0.25": {
+   "strict": 69.2,
+   "loose": 80.9
+  },
+  "0.35": {
+   "strict": 69.6,
+   "loose": 81.2
+  },
+  "0.5": {
+   "strict": 71.5,
+   "loose": 83.2
+  }
+ },
+ "heat + radar": {
+  "0.25": {
+   "strict": 71.0,
+   "loose": 81.9
+  },
+  "0.35": {
+   "strict": 71.3,
+   "loose": 82.1
+  },
+  "0.5": {
+   "strict": 73.3,
+   "loose": 83.7
+  }
+ },
+ "heat + radar + laser": {
+  "0.25": {
+   "strict": 68.5,
+   "loose": 86.2
+  },
+  "0.35": {
+   "strict": 68.8,
+   "loose": 86.4
+  },
+  "0.5": {
+   "strict": 70.4,
+   "loose": 86.5
+  }
+ },
+ "all four": {
+  "0.25": {
+   "strict": 75.0,
+   "loose": 86.9
+  },
+  "0.35": {
+   "strict": 75.2,
+   "loose": 86.9
+  },
+  "0.5": {
+   "strict": 76.8,
+   "loose": 87.3
+  }
+ },
+ "taught in numbers": {
+  "0.25": {
+   "strict": 74.2,
+   "loose": 86.5
+  },
+  "0.35": {
+   "strict": 74.5,
+   "loose": 86.7
+  },
+  "0.5": {
+   "strict": 76.1,
+   "loose": 87.1
+  }
+ }
+}

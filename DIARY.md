@@ -1122,6 +1122,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **Heat leads, radar, laser and normal camera help: counted** ([result](daylayer/sensor_team/RESULT.md)), 42 night drives, 27 people, up to 60 m. All four 71 of 100 at 1 false in 100 (heat alone 64), 82 at 1 in 10 (76). Goal of 90 missed; the laser alone is right 80 % of the time on doubtful finds but gave nothing at the strict limit, because the edge of one car fools heat, radar and laser together. In snow 30 % of the people are never proposed by the heat detectors.
 
+- **People, animals and look-alikes measured in numbers** ([page](daylayer/sensor_team/FINGERPRINTS.md)). A car's edge and a post are as tall as a person, but each look-alike has one number that gives it away. Teaching these numbers to the joining part brought nothing (69 against 71). The "never found" people showed a mistake in my counting: pairs were counted as half missed. Light at the person: 75 strict, 87 loose, without snow 84 and 94. Snow is the biggest gap; theory: up to 84 and 95 if the finder learns faint bodies.
+
 ## Next steps
 
 **Now**
