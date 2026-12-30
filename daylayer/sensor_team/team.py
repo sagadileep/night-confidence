@@ -44,6 +44,7 @@ def laser(d, c, P, v, S):
     if not len(g): o['l_n'] = float(np.log(.5 / (give + .5))); return o
     i = g[0]; zl = float(np.median(z[i:i + n[i]])); C = Q[abs(Q[:, 2] - zl) < .5 + .02 * zl]; x, y = np.median(C[:, 3]), np.median(C[:, 4])
     A = P[(abs(P[:, 2] - zl) < .4 + .008 * zl) & (abs(P[:, 4] - y) < 4)]; ha = A[:, 5] - A[:, 3:5] @ v[:2] - v[2]; k = ha > .25; A, ha = A[k], ha[k]; s = np.sort(A[:, 4]); gap = .15 + .006 * zl
+    if not len(s): o['l_n'] = float(np.log(.5 / (give + .5))); return o
     l = r = int(np.clip(np.searchsorted(s, y), 0, len(s) - 1))
     while l > 0 and s[l] - s[l - 1] < gap: l -= 1
     while r < len(s) - 1 and s[r + 1] - s[r] < gap: r += 1

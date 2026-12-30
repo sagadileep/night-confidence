@@ -1,7 +1,7 @@
 """Part A of the hold exam: false finds on 23 night drives that were never judged, all sensors, without the second heat detector. Rules: RULES_HOLD_EXAM.md
 usage: python hold_exam_false.py <data> <ten> <exam finds> <laser> <cache> <new data> <new finds> <new laser> <drives.json>"""
 import sys, os, json, pickle, collections, numpy as np
-ND, NF, NL, NW = sys.argv[6:10]; sys.argv = sys.argv[:6]; DSO = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+ND, NF, NL, NW = sys.argv[6:10]; sys.argv = sys.argv[:6]; DSO, TENF, EXF = sys.argv[1:4]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import team as TM; J = TM.J; NEW = json.load(open(NW))['all']; OLDD = list(TM.DR); f = os.path.join(TM.CA, 'exam_a.pkl'); rd = lambda q, e=None: json.load(open(os.path.join(q, e + '.json')))
 class Empty(dict):
     def __missing__(s, k): return []
@@ -13,7 +13,7 @@ def finds(DR, sets, root):
         print(n, flush=True)
     return D, O
 if __name__ == '__main__':
-    J.WIDE = False; do, dn, nw = [{'old': rd(q, 'old'), 'cam': rd(q, 'cam'), 'rain': Empty()} for q in (sys.argv[2], sys.argv[3], NF)]
+    J.WIDE = False; do, dn, nw = [{'old': rd(q, 'old'), 'cam': rd(q, 'cam'), 'rain': Empty()} for q in (TENF, EXF, NF)]
     D, O = finds(OLDD, lambda n: do if n in J.T else dn, DSO); D2, O2 = finds(NEW, lambda n: nw, ND); D.update(D2); O.update(O2); night = TM.night; feat, truth = TM.feat, TM.truth
     Fv = {n: [[feat(c, ('memory',)) for c in o['C']] for o in O[n]] for n in D}; Y = {n: [[truth(D[n], k, c) for c in O[n][k]['C']] for k in range(0, D[n].n, 3)] for n in OLDD}; M = {}; las = TM.LAS
     for g in sorted({night(n) for n in D}):                                   # weights only ever from the old drives, never from the same night

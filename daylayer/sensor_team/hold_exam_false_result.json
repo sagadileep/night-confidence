@@ -1,0 +1,44 @@
+{
+ "now": {
+  "pictures": 1008,
+  "strict": {
+   "old drives, people": 76.1,
+   "new drives, false finds": 0,
+   "per 100 pictures": 0.0,
+   "new drives, moments of the one person": [
+    0,
+    10
+   ]
+  },
+  "loose": {
+   "old drives, people": 88.0,
+   "new drives, false finds": 46,
+   "per 100 pictures": 4.56,
+   "new drives, moments of the one person": [
+    3,
+    10
+   ]
+  }
+ },
+ "hold 1 s with a weak find": {
+  "pictures": 1008,
+  "strict": {
+   "old drives, people": 80.2,
+   "new drives, false finds": 0,
+   "per 100 pictures": 0.0,
+   "new drives, moments of the one person": [
+    0,
+    10
+   ]
+  },
+  "loose": {
+   "old drives, people": 89.4,
+   "new drives, false finds": 49,
+   "per 100 pictures": 4.86,
+   "new drives, moments of the one person": [
+    3,
+    10
+   ]
+  }
+ }
+}

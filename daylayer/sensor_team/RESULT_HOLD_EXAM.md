@@ -22,3 +22,19 @@ Five night drives (KAIST, sets 03, 04, 05), another car and heat camera, 2,800 p
 **Read with care:** this tests the rule with a heat camera alone, not the whole system. Judged by eye by one person (the AI). In many moments the same people are seen again and again; the range is from 30 s pieces drawn again.
 
 Data: KAIST Multispectral Pedestrian (Hwang et al., CVPR 2015), CC BY-NC-SA 4.0, no pictures here. Outlines: [tight masks](https://huggingface.co/datasets/Suranjan-G/tight_kaist_pedestrians), CC BY 4.0.
+
+## Part A, false finds: passed
+23 Korean night drives (DSERT-RoLL) that were never judged before, all sensors, 1,008 pictures. The second heat detector was left out because it learned from some of them. Limits fixed on the 42 old drives. [Numbers](hold_exam_false_result.json)
+
+| | Without | With holding |
+|---|---|---|
+| Old drives, people at the strict limit (this reduced system) | 76.1 | 80.2 |
+| **New drives, false finds at the strict limit** | **0** | **0** |
+| New drives, false finds at the loose limit (10 in 100 pictures expected) | 46 (4.6 in 100) | 49 (4.9 in 100) |
+
+Mark: at most 2 in 100 at the strict limit: **reached**. These roads are quiet, busy streets give more.
+**Not good:** the only labelled person in these drives (10 moments) is missed at the strict limit in all 10 and found at the loose limit in 3, with and without holding. One person says little, but it is a miss.
+
+**Both parts passed: holding on for 1 second belongs to the system from now on.** On the 42 old drives the full system stands at 83.7 of 100 at the strict limit (snow 74, dry and rain 90). That number itself comes from drives used many times.
+
+A programming error for places without any laser point left was corrected in `team.py` before any number of part A was seen.

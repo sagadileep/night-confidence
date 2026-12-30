@@ -1150,7 +1150,9 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 ## 30 December 2026, late: exam for holding on, people part passed
 - On five night drives of another car and heat camera (KAIST), never used for this before: 78.4 to 83.3 of 100 at the strict limit, range of the gain 2.2 to 7.1.
-- 184 of the 249 strongest "false" finds there are real people without a label. [Result](daylayer/sensor_team/RESULT_HOLD_EXAM.md)
+- 184 of the 249 strongest "false" finds there are real people without a label.
+- False finds part passed too: 23 never judged Korean night drives with all sensors, 0 false finds in 1,008 pictures at the strict limit. The only labelled person there is missed, though.
+- Holding on for 1 second belongs to the system now: 83.7 of 100 at the strict limit on the 42 old drives. [Result](daylayer/sensor_team/RESULT_HOLD_EXAM.md)
 
 ## Next steps
 
