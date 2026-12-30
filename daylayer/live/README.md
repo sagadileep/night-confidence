@@ -47,4 +47,4 @@ The setup now shows its error and can be repeated (R): the second one on the sam
 
 **Not real yet:** the drives are recordings. Own speed and movement come from the recording, as a car knows them from its wheels. The grip for the stopping line is assumed (dry 7, wet 5 m/s²). Fast overtaking vehicles can be drawn a little beside their real place.
 
-Files: `live.py` (program), `gaze.py` (webcam eyes; its three models come from the mediapipe package 0.10.18, converted with tf2onnx), `brain.py` (the system), `pack.py` (packs drives), drives from [DSERT-RoLL](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL), CC BY 4.0.
+Files: `live.py` (program), `gaze.py` (webcam eyes; its three models come from the mediapipe package 0.10.18, converted with tf2onnx), `brain.py` (the system), `pack.py` (packs drives), drives from [DSERT-RoLL](https://huggingface.co/datasets/jeongyh98/DSERT-RoLL), CC BY-NC 4.0.

@@ -1118,6 +1118,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **Laser and all sensors weighed together** ([same page](daylayer/CONCEPT_LIGHT_CHECK.md)), theory: to reach 90 of 100, one helper beside the heat camera must be right 89 % of the time, two 81 %, three only 76 % (if their errors are independent). Next: test it on the Korean drives.
 
+- **Licence corrected** (30 December): the Korean drives (DSERT-RoLL) are CC BY-NC 4.0, research only, not CC BY 4.0 as this repository and the film credits said. Pages corrected; the finished films still carry the old line.
+
 ## Next steps
 
 **Now**

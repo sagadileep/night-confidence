@@ -10,7 +10,7 @@ This is the final form that everything else is designed for. The driver wears a 
 - **Towards the driver:** the usual mirror for the view behind, and under it the **alignment sensor**. It sees where the driver's head is
   and how it is turned, so the view sits exactly in the windscreen.
 
-**What this picture is:** the road is a real night drive (DSERT-RoLL, CC BY 4.0) with our clear view, and the small dot marks a person that
+**What this picture is:** the road is a real night drive (DSERT-RoLL, CC BY-NC 4.0) with our clear view, and the small dot marks a person that
 our system really found, 24 m away. The cabin is a model of our own (`cabin.py`), and the picture is a design, not a product.
 
 **What is open:** the view must follow the head almost at once, and if the picture fails the driver must see the real road immediately. With

@@ -38,7 +38,7 @@ paint lies flat, an animal stands up.
 **A test drive to watch:** [film/Night_Confidence_Deer_Test.mp4](film/Night_Confidence_Deer_Test.mp4). At 69 km/h the light comes at 31 m, and we need about 44 m to stop. That is exactly what has to get better.
 
 **Files:** see3.py, mix.py, teach2.py, second.py (teaching), night.py, now.py, night_colab.ipynb (Colab, GitHub only), evidence.py, animals.py (live), exam3.py, exam3_result.json, models/. live_with_animals.patch, evidence.py, see3.py and animals.py are ready for the live program.
-**Data:** New Zealand Wildlife Thermal Imaging (Cacophony Project, CDLA-Permissive), DSERT-RoLL (CC BY 4.0), FLIR ADAS, COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0).
+**Data:** New Zealand Wildlife Thermal Imaging (Cacophony Project, CDLA-Permissive), DSERT-RoLL (CC BY-NC 4.0), FLIR ADAS, COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0).
 KAIST and Illinois only measured, no pictures published.
 
 ---
@@ -72,7 +72,7 @@ The Ford set (26,127 heat pictures of deer from a car at night, arXiv 2304.05345
 
 **Files:** shapes.py, compose.py, make.py, again.py (teaching pictures), teach.py, teach_closer.py, choose.py, choose2.py (strength), exam.py, exam_result.json; animals.py, live_with_animals.patch and
 deer_drive.py (ready for the live program once the exam is passed; system.py tests that and has not been run yet).
-**Data:** COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0), Polish deer and boar by Popek and others (MIT), DSERT-RoLL (CC BY 4.0).
+**Data:** COCO outlines (CC BY 4.0), Missouri Camera Traps and ENA24 (CDLA-Permissive), ThermalDroneDeer (CC BY 4.0), Polish deer and boar by Popek and others (MIT), DSERT-RoLL (CC BY-NC 4.0).
 The Illinois film has no licence: only measured here, not published and not used for teaching.
 
 **Third round, full lesson (27 December 2026):** better on the same 60 set-in animals (51 to 53 lights, 46 to 51 in time), worse on the unknown Illinois film (27 to 15 of 208). Still not in the live program. Files: `models/*_round3.onnx`, `results_round3/`, `repair.py`. See the diary.

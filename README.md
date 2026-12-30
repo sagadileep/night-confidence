@@ -222,7 +222,7 @@ The model weights (`yolov8s.pt`, about 22 MB) download on the first run. Without
 
 ## Data and credits
 
-- **Joined film, snow film, ten-drive tests and night exam:** DSERT-RoLL (Jeong et al.), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures are modified.
+- **Joined film, snow film, ten-drive tests and night exam:** DSERT-RoLL (Cho et al., CVPR 2026), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), not for commercial use (earlier versions of this page and the credits in the films wrongly said CC BY 4.0). Pictures are modified.
 - **Rain and radar film:** CMHT Autonomous Dataset, McMaster University (Zhang et al. 2025), CC0. Pictures are modified; number plates are blurred.
 - **San Francisco film and memory test:** PandaSet by Scale AI and Hesai, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) plus its dataset terms. Pictures are modified; heads and number plates are blurred. The licensors do not endorse this project.
 - **Who can get in our way:** PIE (Rasouli et al., ICCV 2019), MIT licence, annotations only.

@@ -164,7 +164,7 @@ def E(ts):
         v=A_(1.9+.08*i); x,y=int(72+i*240),836
         if v>0: rm=rmask(216,162,14)[...,None]*v; o=im[y:y+162,x:x+216]; o[:]=(o*(1-rm)+q*rm).astype(np.uint8)
     T(im,'Saga Dileep Sai',W/2,1092,46,'Bold',al=A_(2.),an='c',disp=True); T(im,'M.Sc. student, RWTH Aachen. Independent project.',W/2,1140,32,'Medium',INK,al=A_(2.),an='c')
-    for i,l in enumerate(('Recordings: DSERT-RoLL dataset, CC BY 4.0, processed. Deer: Cacophony Project.','Distances recalculated afterwards. Built with the help of AI tools.','Research prototype, not for use on the road.')): T(im,l,W/2,1236+i*38,26,'Medium',DIM,al=A_(.3),an='c')
+    for i,l in enumerate(('Recordings: DSERT-RoLL dataset, CC BY-NC 4.0, processed. Deer: Cacophony Project.','Distances recalculated afterwards. Built with the help of AI tools.','Research prototype, not for use on the road.')): T(im,l,W/2,1236+i*38,26,'Medium',DIM,al=A_(.3),an='c')
     return im
 DEERS=np.load('deer.npy')
 SC=dict(A=(A,TA),B=(B,TB),C=(C,TC),D=(Ds,TD),E=(E,TE))
