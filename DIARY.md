@@ -1124,6 +1124,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **People, animals and look-alikes measured in numbers** ([page](daylayer/sensor_team/FINGERPRINTS.md)). A car's edge and a post are as tall as a person, but each look-alike has one number that gives it away. Teaching these numbers to the joining part brought nothing (69 against 71). The "never found" people showed a mistake in my counting: pairs were counted as half missed. Light at the person: 75 strict, 87 loose, without snow 84 and 94. Snow is the biggest gap; theory: up to 84 and 95 if the finder learns faint bodies.
 
+- **All-in-one run ready for Colab** ([rules](daylayer/all_in_one/RULES.md)): people, faint snow people, pairs, animals and look-alikes in one heat detector. The rehearsal caught a mistake: many teaching people were daytime people colder than the street. They are left out now.
+
 ## Next steps
 
 **Now**
