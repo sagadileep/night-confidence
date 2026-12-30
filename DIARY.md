@@ -1144,6 +1144,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - Learned: pictures from the own camera help much more than foreign ones.
 - New lead: 51 of the 117 lost moments come within 2 seconds after the same person was already sure. Hold on to people once found. [Result](daylayer/sensor_team/RESULT_NIGHT_EYE.md)
 
+## 30 December 2026, night: hold on to people once found
+- Keeping the light on for 1 s even when no sensor sees anything any more: fails (79 to 50 at the strict limit), ten times as many false finds.
+- Keeping it only while a weak find is still there: 79.3 to 83.7. A candidate, not proven: not the version chosen before the count, and the range of the gain just includes 0. [Result](daylayer/sensor_team/RESULT_HOLD.md)
+
 ## Next steps
 
 **Now**
