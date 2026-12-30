@@ -1139,6 +1139,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - But of the people the other sensors doubt it confirms only 19 %. Looking at 43 of the others: 20 have glare or dirt on the lens, 8 are dark, 6 hidden behind a car, 4 at the edge, 5 visible.
 - So light alone will not reach 90 here. The whole system goes from 79 to 81 with the zoomed look, which can still be chance. [Result](daylayer/sensor_team/RESULT_LIGHT_SPOT.md)
 
+## 30 December 2026, night: teaching the zoomed camera, small test, not passed
+- The camera look was taught with US night pictures (glare and drops added) and the other Korean nights. It confirms 27 % of the people in doubt (mark 40), the system goes from 79.3 to 82.8 (mark 84). No big run.
+- Learned: pictures from the own camera help much more than foreign ones.
+- New lead: 51 of the 117 lost moments come within 2 seconds after the same person was already sure. Hold on to people once found. [Result](daylayer/sensor_team/RESULT_NIGHT_EYE.md)
+
 ## Next steps
 
 **Now**
