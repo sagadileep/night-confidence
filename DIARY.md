@@ -1112,6 +1112,8 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 
 - **Stop-in-time exam** ([result](daylayer/stop_in_time/RESULT.md)), strict alarm limit, no teaching: at 80 km/h 97 of 100 drives in time with the sharp camera (present camera 9). At 100 km/h 58 (present camera 0). **The goal of 90 is not reached yet.** With a loose limit it would be 95: the people are seen, but false finds stand in the way.
 
+- **What it takes for a person** ([measured](daylayer/stop_in_time/MISTAKES.md)): eleven measures of a human in the heat picture, with limits. On each one 81 to 96 % of the mistakes lie inside the human limits, 44 % on all at once. Sorting by limits does not work. They are not forgotten people: the normal camera confirms 96 % of the people and 5 % of the mistakes. So a second sensor has to decide.
+
 ## Next steps
 
 **Now**

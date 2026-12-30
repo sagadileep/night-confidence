@@ -24,3 +24,5 @@ Drives of 100 in which the light comes early enough to stop on a dry road, mean 
 The page said that people of 8 points are almost never found. In busy traffic pictures, yes. For one person alone on a free road the present camera found 55 % in single looks at 100 m, with the loose limit. With the strict limit it was 3 %. The shrunk picture is also cleaner than the picture of a real coarse camera, so the present camera looks too good here, not too bad.
 
 **Limits:** 6 recordings with few different people, standing camera, free straight road, person in full view: the best case. How long false finds stay on the screen is not measured. The false finds are counted from only 18 pictures at the strict limit, so that limit is rough.
+
+**Correction (12:15):** the false finds come from a camera with a wider lens (about 790 picture points) than the people (1,200). The alarm limits are therefore only close to those of the sharp camera. Details: [MISTAKES.md](MISTAKES.md).
