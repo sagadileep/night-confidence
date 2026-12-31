@@ -11,3 +11,8 @@
 2. `four` in no recording more than 5 points below old.
 3. Goal: 90.
 **Weak points:** two men, a standing camera, free road. The path is made with the help of all four detectors together, so a ride where all are blind far away would still be judged by the line. The false-find side is not fresh; checked by setting the limit on three drives and counting on the fourth.
+
+## Change before the count (31 December, 12:45)
+Only the paths had been looked at, no detector had been counted. The straight line fitted the near part (error 3 to 4 %) but not the length in 6 of 8 rides: the cyclist does not ride at one speed over the whole recording. So the far part would have been wrong, and that is what matters. **New:** he is followed step by step. Starting from the near part, the finds shared by at least three detectors, now of any size, are followed picture by picture outwards, as long as size (within 20 %) and place (half a height, at least 6 points) go on from the last fifteen. The distance is the running middle of 1.8 m x 1,200 / height, never turning back. Between two such points it is drawn straight. Beyond the farthest one nothing is known, and those pictures are not used: there he counts as not seen, for every detector.
+A ride is used if it can be followed to at least 97 m (needed at 100 km/h). At 120 km/h only rides followed to 129 m count.
+Everything else stays.

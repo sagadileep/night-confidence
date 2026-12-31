@@ -1159,6 +1159,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - But old and new make different mistakes. Averaged, nothing learned: 80 of 100 at the strict limit, 100 at 80 km/h. Seen afterwards, so it needs a fresh exam.
 - The detector twice as large finished at noon: 71 alone (one try), 84 together with the others. The mix of four is fixed, the exam on 8 unused night rides is prepared (an exam at sunset was dropped: the heat camera is for the night). [Result](daylayer/night_run/RESULT.md)
 
+## 31 December 2026, noon: the mix passes its exam at night
+- Dileep: the heat camera is for the night, not for sunset or day. The sunset exam was dropped before counting.
+- Instead: 8 unused night rides of a cyclist. At 100 km/h the mix of four stops in time in 93 of 100 drives, the old detector in 87. Goal of 90 reached for the cyclist.
+- For people on foot the mix stands at 84. Weak: woman in winter, man with a dog, one country ride (52), and 120 km/h. [Result](daylayer/night_run/RESULT_NIGHT_RIDES.md)
+
 ## Next steps
 
 **Now**
