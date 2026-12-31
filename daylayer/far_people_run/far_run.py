@@ -17,14 +17,39 @@ def bye(t,code=0):
     say(t); t0=time.time()
     while SHOW.unfinished_tasks and time.time()-t0<20: time.sleep(.1)
     os._exit(code)
+QUIET=dict(train=600,look=900,rides=900); TRIES=8      # a part that says nothing for so many seconds is frozen
+def state(why):
+    """what the computer was doing, written down for the search afterwards"""
+    say('  what I see:',why)
+    for c in(['free','-m'],['/usr/lib/wsl/lib/nvidia-smi','--query-gpu=memory.used,utilization.gpu,temperature.gpu,clocks_throttle_reasons.active','--format=csv'],['ps','-eo','pid,stat,etimes,rss,wchan:24,args','--sort=-rss'],['dmesg']):
+        try: o=subprocess.run(c,capture_output=True,text=True,timeout=20).stdout.strip().split('\n'); say('  '+'\n  '.join(q[:150] for q in(o[-12:] if c[0]=='dmesg' else o[:9])))
+        except Exception as e: say('  ',c[0],'gave no answer:',type(e).__name__)
 def run(*a):
-    p=subprocess.Popen([sys.executable,'-u',H+'/teach_far.py',*map(str,a)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env=dict(os.environ,PYTHONIOENCODING='utf-8',YOLO_VERBOSE='False',PYTHONWARNINGS='ignore',YOLO_OFFLINE='True')); t=0.
-    with open(LOG,'a',encoding='utf-8') as o:
-        for l in p.stdout:
-            o.write(l); o.flush(); SHOW.put(l)
-            if time.time()-t>60: t=time.time(); note()
-    note()
-    if p.wait(): bye(f'\nSTOPPED with an error in {" ".join(map(str,a))} ({p.returncode}). Write "stopped" to Claude, the reason is saved.',1)
+    """one part. If it freezes it is closed and started again; it goes on where the last finished round or look was saved"""
+    limit=float(os.environ.get('QUIET',QUIET.get(a[0],3600)))
+    for n in range(TRIES):
+        p=subprocess.Popen([sys.executable,'-u',H+'/teach_far.py',*map(str,a)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env=dict(os.environ,PYTHONIOENCODING='utf-8',YOLO_VERBOSE='False',PYTHONWARNINGS='ignore',YOLO_OFFLINE='True')); I=queue.Queue()
+        def listen(p=p,I=I):
+            for l in p.stdout: I.put(l)
+            I.put(None)
+        threading.Thread(target=listen,daemon=True).start(); t=0.; frozen=False
+        with open(LOG,'a',encoding='utf-8') as o:
+            while True:
+                try: l=I.get(timeout=limit)
+                except queue.Empty: frozen=True; break
+                if l is None: break
+                o.write(l); o.flush(); SHOW.put(l)
+                if time.time()-t>60: t=time.time(); note()
+        note()
+        if not frozen:
+            if p.wait(): bye(f'\nSTOPPED with an error in {" ".join(map(str,a))} ({p.returncode}). Write "stopped" to Claude, the reason is saved.',1)
+            return
+        say(f'\n{time.strftime("%H:%M")} no sign of life for {limit/60:.0f} minutes: frozen. I start this part again by myself ({n+1}).'); state(' '.join(map(str,a)))
+        subprocess.run(['pkill','-9','-f',H+'/teach_far.py']); p.kill()
+        try: p.wait(timeout=90)
+        except subprocess.TimeoutExpired: bye('STOPPED: the frozen part cannot be closed, the graphics card hangs. Restart the laptop, then start this again. Nothing that was saved is lost.',1)
+        time.sleep(NAP if NAP<15 else 15)
+    bye(f'STOPPED: frozen {TRIES} times. Write "stopped" to Claude.',1)
 def busy():
     """another of our runs is at work"""
     for p in os.listdir('/proc'):

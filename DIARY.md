@@ -1170,6 +1170,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Result:** 10 of 12 known people recognised (needed 10), 3 of 12 empty spots called a person (allowed 2). Not passed, so our numbers stay: 84 for the mix of four on foot. He called 55 of 76 finds a person, so many labels are probably missing, but this sheet cannot prove it.
 **Decision:** no softening of the rule afterwards. A better sheet with larger pictures after the far-people run. See daylayer/night_run/RESULT_EYES.md.
 
+## 31 December 2026: The far-people run froze
+**What went wrong:** the teaching stopped moving at 13:42 in round 1 of 10, with no error. The reason is not known yet.
+**Done:** the run now notices when a part says nothing for 10 minutes (teaching) or 15 (looking), writes down what the computer was doing, closes the frozen part and goes on from the last saved round. Rehearsed with a part that freezes on purpose. Teaching, exam and marks are unchanged.
+
 ## Next steps
 
 **Now**

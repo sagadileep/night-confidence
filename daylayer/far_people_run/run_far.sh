@@ -17,5 +17,6 @@ install() {
 }
 if [ ! -f "$B/ready_v1" ]; then install 2>&1 | tee "$RES/install_log.txt"; [ -f "$B/ready_v1" ] || { echo; echo 'The installation did not work. Write "stopped" to Claude, the reason is saved.'; exit 1; }; fi
 export CAR="$HERE/../next_car"
+if pgrep -f 'nightconf/code13/' >/dev/null; then L="$B/people11/log.txt"; { echo; echo "$(date +%H:%M) an earlier start is still there. What it was doing:"; ps -eo pid,stat,etimes,rss,wchan:24,args --sort=-rss | head -9 | cut -c1-150; free -m; timeout 20 /usr/lib/wsl/lib/nvidia-smi --query-gpu=memory.used,utilization.gpu,temperature.gpu --format=csv || echo "the graphics card gives no answer"; dmesg | tail -12 | cut -c1-150; } 2>&1 | tee -a "$L"; fi
 pkill -9 -f 'nightconf/code13/' 2>/dev/null; sleep 1      # an earlier, frozen start must not be in the way
 mkdir -p "$B/code13"; cp "$HERE"/teach_far.py "$HERE"/far_run.py "$B/code13/"; cd "$B/code13" && exec "$P" -u "$B/code13/far_run.py"
