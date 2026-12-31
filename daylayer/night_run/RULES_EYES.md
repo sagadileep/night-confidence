@@ -1,0 +1,7 @@
+# Are the "false finds" people? Dileep's eyes decide. Rules (31 December 2026, 13:20)
+**First sheet:** the 30 strongest false finds of the mix of four in the 1,889 night traffic pictures (no label at the place). Dileep looked at them in the heat picture, close up: 28 look like people, number 26 is unclear, number 28 cannot be told. In the normal camera's pictures of the same moments he could hardly see them.
+Our automatic check of 30 December ("only 5 % of the mistakes are people") used a way from one camera's picture to the other that fits badly (usual error 60 to 100 points). It is withdrawn.
+**Not used as a result yet,** because he knew that all of them were finds of the program, and the old detector's own finds were mostly not among them.
+**Second sheet:** 100 places in mixed order, no strengths, nothing said about where they come from: 76 more finds of the mix and of the old detector, 12 people who do have a label, and 12 warm spots where neither a detector nor a label sees anybody.
+**Counts if** he recognises at least 10 of the 12 labelled people and calls at most 2 of the 12 empty spots a person. Then every find he calls a person is taken out of the false finds, for all detectors in the same way; unclear ones stay false. The limits (1 in 100) are set again and the stop-in-time exam is counted again for the old detector and the mix.
+The marks of the far-people run stay as they were written.
