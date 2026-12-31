@@ -17,7 +17,7 @@ def bye(t,code=0):
     say(t); t0=time.time()
     while SHOW.unfinished_tasks and time.time()-t0<20: time.sleep(.1)
     os._exit(code)
-QUIET=dict(train=600,look=900,rides=900); TRIES=8      # a part that says nothing for so many seconds is frozen
+QUIET=dict(train=1500,look=1800,rides=1800); TRIES=8      # a part that says nothing for so many seconds is frozen
 def state(why):
     """what the computer was doing, written down for the search afterwards"""
     say('  what I see:',why)
