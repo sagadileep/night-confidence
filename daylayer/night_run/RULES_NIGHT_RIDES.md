@@ -1,0 +1,13 @@
+# Old and new together: exam on 8 night rides. Rules, written before the count (31 December 2026, 12:30)
+**Only night.** An exam at sunset was prepared and dropped before anything was counted: Dileep pointed out that the heat camera is there for the night, by day eyes, normal camera and radar are enough.
+**Why an exam:** on the 6 night recordings the average of old and new stops in time at 100 km/h in 84 of 100 drives, the old one alone in 59, the larger new one alone in 71. The averaging was thought of after seeing those recordings.
+**The mix is fixed: `four` = old, `all` 1, `all` 2, `med` 1, equal weight**, averaged on the log-odds scale, overlap 0.45, no find = 0.02. Three of them gave 86, but nothing is picked by luck.
+**Pictures:** all 8 LYNRED night recordings with a cyclist riding along the road (country 7 and 20 km/h from 250 to 10 m, town 7 and 20 km/h from 120 to 10 m, country in winter 10 to 150 m), every third picture. No detector learned from LYNRED, and this test has never used these recordings.
+**Where the cyclist is:** there are no labels. The distance comes from the size in the picture (rider with bike 1.8 m, lens 1,200) of finds that at least three of the four detectors share, at a height of 25 points or more, followed over time. He rides at a steady speed, so a straight line of distance over time is laid through them and drawn out to the far end; his path in the picture is the same done with 1/distance. A find counts if its middle lies within half a height (at least 6 points) of that path and it is half to twice as tall. A recording whose line does not fit (more than 10 % off in the near part, or a length that disagrees with the 250/120/150 m in the folder name by more than a quarter) is reported and left out.
+**Limits:** exactly as they came out on the 1,889 night traffic pictures (1 false in 100; 1 in 10).
+**Drive up to him:** as in the stop-in-time test: 3 looks a second, for each look one picture of the ride in which he is at that distance or up to 10 m further, light after two looks in a row, 2,000 drives a recording. If the recording ends before, he is not seen there.
+**Marks (100 km/h, dry, 97 m, strict limit):**
+1. `four` at least 10 points above old, mean of the recordings, unless old is above 85; then not worse.
+2. `four` in no recording more than 5 points below old.
+3. Goal: 90.
+**Weak points:** two men, a standing camera, free road. The path is made with the help of all four detectors together, so a ride where all are blind far away would still be judged by the line. The false-find side is not fresh; checked by setting the limit on three drives and counting on the fourth.

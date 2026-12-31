@@ -34,7 +34,7 @@ Old and new make different mistakes. Of the 18 strongest false finds of each, on
 | Old + `mix` 1 + `mix` 2 | 99 | 68 | 80 | 99 | 21 |
 | `all` 1 + `all` 2, without old | 98 | 58 | 80 | 99 | 8 |
 
-**Read with care:** this was looked at after the result was known, on the same 6 recordings. It is a strong hint, not a proof. It holds in every combination of old and new, so it is not one lucky pick. It needs an exam on recordings this test has not used: [rules](RULES_TOGETHER.md), written before.
+**Read with care:** this was looked at after the result was known, on the same 6 recordings. It is a strong hint, not a proof. It holds in every combination of old and new, so it is not one lucky pick. It needs an exam on recordings this test has not used: [rules](RULES_NIGHT_RIDES.md), written before.
 Still weak: the man with a dog and the woman in winter (about half in time at 100 km/h). At 120 km/h only 4 to 10 of 100. All the other limits of the [stop-in-time exam](../stop_in_time/RESULT.md) stay: few people, standing camera, free road.
 
 The detectors stay private on the laptop (Ulm pictures). Source of the exam pictures: LYNRED Mobility Dataset, only numbers here.

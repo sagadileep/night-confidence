@@ -1157,7 +1157,7 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 ## 31 December 2026: the night run, missed alone, strong together
 - 5,363 Ulm night pictures with snow and fog taught the sharp camera's detector on the laptop. Alone it stops in time at 100 km/h in 48 and 57 of 100 drives, the old one in 59. Marks missed.
 - But old and new make different mistakes. Averaged, nothing learned: 80 of 100 at the strict limit, 100 at 80 km/h. Seen afterwards, so it needs a fresh exam.
-- The detector twice as large finished at noon: 71 alone (one try), 84 together with the others. The mix of four is fixed, the exam on five unused recordings is prepared. [Result](daylayer/night_run/RESULT.md)
+- The detector twice as large finished at noon: 71 alone (one try), 84 together with the others. The mix of four is fixed, the exam on 8 unused night rides is prepared (an exam at sunset was dropped: the heat camera is for the night). [Result](daylayer/night_run/RESULT.md)
 
 ## Next steps
 

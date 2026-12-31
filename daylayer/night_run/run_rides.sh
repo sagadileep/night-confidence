@@ -1,5 +1,5 @@
 #!/bin/bash
-# Night Confidence, the exam for old and new together, inside Linux for Windows (WSL). Everything it installs and loads goes into /root/nightconf
+# Night Confidence, the exam on the night rides, inside Linux for Windows (WSL). Everything it installs and loads goes into /root/nightconf
 HERE="$(pwd)"; export NC_HOME=/root/nightconf HERE RES="$HERE/results" PYTHONNOUSERSITE=1 TMPDIR=/root/nightconf/tmp MPLBACKEND=Agg; B=$NC_HOME; P="$B/env/bin/python"; mkdir -p "$TMPDIR" "$RES"
 export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
 if ! /usr/lib/wsl/lib/nvidia-smi -L; then echo "The graphics card is not visible here." | tee "$RES/log.txt"; echo 'Write "stopped" to Claude.'; exit 1; fi
@@ -17,5 +17,5 @@ install() {
 }
 if [ ! -f "$B/ready_v1" ]; then install 2>&1 | tee "$RES/install_log.txt"; [ -f "$B/ready_v1" ] || { echo; echo 'The installation did not work. Write "stopped" to Claude, the reason is saved.'; exit 1; }; fi
 export CAR="$HERE/../next_car"
-mkdir -p "$B/code11"; cp "$HERE"/teach_night.py "$HERE"/together.py "$B/code11/"; cd "$B/code11"
-{ "$P" -u together.py look && "$P" -u together.py count && echo && echo 'FINISHED. Write "check" to Claude.' || echo 'STOPPED. Write "stopped" to Claude, the reason is saved.'; } 2>&1 | tee "$RES/together_log.txt"
+mkdir -p "$B/code12"; cp "$HERE"/teach_night.py "$HERE"/rides.py "$B/code12/"; cd "$B/code12"
+{ if "$P" -u rides.py look; then echo; echo 'FINISHED. Write "check" to Claude.'; touch "$RES/rides.done"; else echo 'STOPPED. Write "stopped" to Claude, the reason is saved.'; fi; } 2>&1 | tee "$RES/rides_log.txt"
