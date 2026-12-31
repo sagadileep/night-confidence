@@ -1154,6 +1154,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - False finds part passed too: 23 never judged Korean night drives with all sensors, 0 false finds in 1,008 pictures at the strict limit. The only labelled person there is missed, though.
 - Holding on for 1 second belongs to the system now: 83.7 of 100 at the strict limit on the 42 old drives. [Result](daylayer/sensor_team/RESULT_HOLD_EXAM.md)
 
+## 31 December 2026: the night run, missed alone, strong together
+- 5,363 Ulm night pictures with snow and fog taught the sharp camera's detector on the laptop. Alone it stops in time at 100 km/h in 48 and 57 of 100 drives, the old one in 59. Marks missed.
+- But old and new make different mistakes. Averaged, nothing learned: 80 of 100 at the strict limit, 100 at 80 km/h. Seen afterwards, so it needs a fresh exam. [Result](daylayer/night_run/RESULT.md)
+
 ## Next steps
 
 **Now**
