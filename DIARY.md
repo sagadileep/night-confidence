@@ -1174,6 +1174,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What went wrong:** the teaching stopped moving at 13:42 in round 1 of 10, with no error. The reason is not known yet.
 **Done:** the run now notices when a part says nothing for 10 minutes (teaching) or 15 (looking), writes down what the computer was doing, closes the frozen part and goes on from the last saved round. Rehearsed with a part that freezes on purpose. Teaching, exam and marks are unchanged.
 
+## 31 December 2026: A larger input picture helps a lot, first look
+**Seen:** the same detectors with 1,280 instead of 960 points: the mix of old, all2 and med1 is in time in 94 of 100 drives (people on foot, 100 km/h, strict) instead of 83 to 84. Same six known recordings and put together afterwards, so no result yet. Rules for the exam on the 8 night rides: daylayer/far_people_run/RULES_BIG_INPUT.md.
+**The freezing:** a second freeze at 14:22, noticed and started again by itself. The card was almost full (3.84 GB in use) and the driver had reported a lack of memory before; that is the likely reason.
+
 ## Next steps
 
 **Now**
