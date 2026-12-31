@@ -1165,6 +1165,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - For people on foot the mix stands at 84. Weak: woman in winter, man with a dog, one country ride (52), and 120 km/h. [Result](daylayer/night_run/RESULT_NIGHT_RIDES.md)
 - Film of three of the rides, old against the four, made on the laptop (`night_run/film/film.py`). First light at 129 against 122 m, 121 against 107 m, in town both at once. Private: the licence of the pictures does not allow sharing.
 
+## 31 December 2026: Are our false finds real people? The blind check failed by one
+**Done:** Dileep looked at 30 strong false finds (28 look like people), then at 100 places in mixed order with hidden checks.
+**Result:** 10 of 12 known people recognised (needed 10), 3 of 12 empty spots called a person (allowed 2). Not passed, so our numbers stay: 84 for the mix of four on foot. He called 55 of 76 finds a person, so many labels are probably missing, but this sheet cannot prove it.
+**Decision:** no softening of the rule afterwards. A better sheet with larger pictures after the far-people run. See daylayer/night_run/RESULT_EYES.md.
+
 ## Next steps
 
 **Now**
