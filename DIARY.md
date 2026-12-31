@@ -1163,6 +1163,7 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 - Dileep: the heat camera is for the night, not for sunset or day. The sunset exam was dropped before counting.
 - Instead: 8 unused night rides of a cyclist. At 100 km/h the mix of four stops in time in 93 of 100 drives, the old detector in 87. Goal of 90 reached for the cyclist.
 - For people on foot the mix stands at 84. Weak: woman in winter, man with a dog, one country ride (52), and 120 km/h. [Result](daylayer/night_run/RESULT_NIGHT_RIDES.md)
+- Film of three of the rides, old against the four, made on the laptop (`night_run/film/film.py`). First light at 129 against 122 m, 121 against 107 m, in town both at once. Private: the licence of the pictures does not allow sharing.
 
 ## Next steps
 
