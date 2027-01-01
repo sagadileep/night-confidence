@@ -1187,6 +1187,12 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Result:** three detectors with the larger input: 94.1 on the 8 night rides (mix of four 92.9), no ride worse, but the weakest ride stayed at 54 (needed 61.5). Two of three marks, so by our own rule it is not the main version yet.
 **Next:** third eye test, one large place after the other, with the picture before and after. Rules: daylayer/night_run/RULES_EYES_3.md.
 
+## 1 January 2027: Our "mistakes" were mostly real people
+**Result:** Dileep passed the third eye test without one miss in the hidden checks (15 of 15 people, 0 of 20 empty spots). 77 of the 99 strongest false finds are people or cyclists nobody had labelled.
+**Numbers, 100 km/h, strict, three detectors with the larger input:** 94 on foot and 94 on the night rides with the labels as they came; 100 and 100 after the eye test. 120 km/h: 24 and 6, after it 49 and 48. Both numbers are always given together.
+**Decision:** the three detectors with the larger input are the version we go on with: in both exams and both ways of counting at least as good as the mix of four, with one detector less. (The mark for the weakest ride had failed by the old labels; that stays written down.)
+**Next:** 120 km/h, a second judge, and false finds over the whole chain of sensors.
+
 ## Next steps
 
 **Now**
