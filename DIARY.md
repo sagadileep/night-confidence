@@ -1215,6 +1215,9 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Decision:** no light spots in lit streets. There is enough light there, and putting light on so many people would disturb them. On a dark road the light is right, because it helps both sides: the people in the car and the person or animal walking in the dark.
 **What follows:** the light needs to know whether the road is dark. The night films were lit town streets, so they show how seldom the light is wrong, and not the place where it will be used. The same count is still missing for a dark country road.
 
+## 2 January 2027: Built: our heat camera against a normal camera on the same pictures
+**What it is:** the strongest public detectors look at the normal pictures of the same 1,889 moments of night. The best of them is compared with ours at equally many false finds. Rules and marks first: daylayer/camera_run/RULES.md.
+
 ## Next steps
 
 **Now**
