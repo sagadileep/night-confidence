@@ -1202,6 +1202,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Dropped:** the rule that every head lies near one line in the picture. It would lose 1.4 to 3 % of real people and remove about one mistake.
 **Next:** the night videos of the stereo part of LYNRED, to test the light with two looks in a row. See daylayer/night_run/FALSE_ALARMS.md.
 
+## 1 January 2027: Built: the night films from a moving car
+**What it is:** three minutes of night driving as film, two heat cameras. First time we can count how often the light would come on for nothing, and check the real height of a find with the second camera. Rules and marks first: daylayer/film_run/RULES.md.
+**Found before the start:** two of the three films come from the same drives as some pictures our limit was set on. Written into the rules.
+
 ## Next steps
 
 **Now**
