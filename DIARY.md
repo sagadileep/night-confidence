@@ -1183,6 +1183,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What I learned:** many shrunken, faint people in the lesson made the detectors jumpy with small things and worse with a cyclist close by. Bigger pictures look like the better way than more teaching: 94 on foot with the old detectors, to be tested on the night rides next.
 **Next:** the larger-input exam on the 8 night rides.
 
+## 1 January 2027: The bigger picture on the night rides, and a better eye test
+**Result:** three detectors with the larger input: 94.1 on the 8 night rides (mix of four 92.9), no ride worse, but the weakest ride stayed at 54 (needed 61.5). Two of three marks, so by our own rule it is not the main version yet.
+**Next:** third eye test, one large place after the other, with the picture before and after. Rules: daylayer/night_run/RULES_EYES_3.md.
+
 ## Next steps
 
 **Now**
