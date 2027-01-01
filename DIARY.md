@@ -1178,6 +1178,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Seen:** the same detectors with 1,280 instead of 960 points: the mix of old, all2 and med1 is in time in 94 of 100 drives (people on foot, 100 km/h, strict) instead of 83 to 84. Same six known recordings and put together afterwards, so no result yet. Rules for the exam on the 8 night rides: daylayer/far_people_run/RULES_BIG_INPUT.md.
 **The freezing:** a second freeze at 14:22, noticed and started again by itself. The card was almost full (3.84 GB in use) and the driver had reported a lack of memory before; that is the likely reason.
 
+## 1 January 2027: The far-people run did not pass
+**Result:** with the two newly taught detectors the mix is in time in 83 of 100 drives on foot (before 84) and in 85 on the night rides (before 93). All marks failed; the mix of four stays.
+**What I learned:** many shrunken, faint people in the lesson made the detectors jumpy with small things and worse with a cyclist close by. Bigger pictures look like the better way than more teaching: 94 on foot with the old detectors, to be tested on the night rides next.
+**Next:** the larger-input exam on the 8 night rides.
+
 ## Next steps
 
 **Now**
