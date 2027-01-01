@@ -1218,6 +1218,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 ## 2 January 2027: Built: our heat camera against a normal camera on the same pictures
 **What it is:** the strongest public detectors look at the normal pictures of the same 1,889 moments of night. The best of them is compared with ours at equally many false finds. Rules and marks first: daylayer/camera_run/RULES.md.
 
+## 2 January 2027: In lit streets a normal camera is just as good
+**Result:** on the same 1,889 night pictures our heat camera finds 33 of 100 people and the best normal camera 34, at 1 false find in 100 pictures. All marks failed.
+**What I learned:** of 4,918 people only 18 stand in a dim place and none in the dark. Where it gets darker (700 people) ours finds 32 and the normal camera 17. This was looked at afterwards, without marks. It is the reason for the decision to be there for dark roads only.
+**Next:** a comparison on a dark road.
+
 ## Next steps
 
 **Now**
