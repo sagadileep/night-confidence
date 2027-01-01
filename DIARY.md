@@ -1197,6 +1197,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Result:** a friend who does not work on the project repeated the eye test, with a new order and new hidden checks: 14 of 15 known people, 0 of 20 empty spots. Both call 64 of the 99 strongest false finds a person. Counted only with those: 100 on foot and 100 on the night rides at 100 km/h (94 and 94 with the labels as they came), 49 and 44 at 120 km/h.
 **Next:** the false alarms that are left (antennas, traffic lights).
 
+## 1 January 2027: Few false alarms are left
+**Seen:** in about 94 minutes of night driving (1,889 pictures, one every three seconds) 2,767 finds are people and 11 to 20 are not. The limit was set on the same pictures, so this is a look and no exam.
+**Dropped:** the rule that every head lies near one line in the picture. It would lose 1.4 to 3 % of real people and remove about one mistake.
+**Next:** the night videos of the stereo part of LYNRED, to test the light with two looks in a row. See daylayer/night_run/FALSE_ALARMS.md.
+
 ## Next steps
 
 **Now**
