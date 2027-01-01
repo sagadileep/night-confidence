@@ -1193,6 +1193,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Decision:** the three detectors with the larger input are the version we go on with: in both exams and both ways of counting at least as good as the mix of four, with one detector less. (The mark for the weakest ride had failed by the old labels; that stays written down.)
 **Next:** 120 km/h, a second judge, and false finds over the whole chain of sensors.
 
+## 1 January 2027: A second judge confirms it
+**Result:** a friend who does not work on the project repeated the eye test, with a new order and new hidden checks: 14 of 15 known people, 0 of 20 empty spots. Both call 64 of the 99 strongest false finds a person. Counted only with those: 100 on foot and 100 on the night rides at 100 km/h (94 and 94 with the labels as they came), 49 and 44 at 120 km/h.
+**Next:** the false alarms that are left (antennas, traffic lights).
+
 ## Next steps
 
 **Now**

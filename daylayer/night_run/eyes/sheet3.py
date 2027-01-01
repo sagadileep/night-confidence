@@ -12,7 +12,7 @@ U=[]
 for f in [*f3[:60],*f4[:60],*fo[:40]]:
     if not same(f,U): U.append(f)
 print('finds: three1280 60, four 60, old 40 ->',len(U),'places; also in f3 of f4:',sum(same(f,f3[:60]) for f in f4[:60]))
-random.seed(31); P_=[(k,b,'find') for _,k,b in U]
+random.seed(int(os.environ.get('SEED','31'))); P_=[(k,b,'find') for _,k,b in U]
 lab=[(k,b) for _,s,_,k,G in Q for c,b in G if c==2 and 16<=b[3]-b[1]<=60]; P_+=[(k,b,'known') for k,b in random.sample(lab,15)]
 n=0
 while n<20:
@@ -32,5 +32,5 @@ I=[]
 for k,b,_ in P_:
     im=pic(k); u,v=(b[0]+b[2])/2,(b[1]+b[3])/2; h=max(b[3]-b[1],16); i=int(k[6:-4]); nb=[f'image_{i+d:08d}.png' for d in(-1,1)]; cu,cv_=min(max(u,120),520),min(max(v,80),400)
     I.append([crop(im,u,v,h*2.2,h*2.2,380),crop(im,cu,cv_,240,160,720,b),*[crop(pic(q),cu,cv_,240,160,360) if SEQ.get(q)==SEQ[k] else '' for q in nb]])
-json.dump(P_,open('results/sheet3_key.json','w'))
-html=open('eyes/eyes3_page.html').read().replace('/*PICS*/[]',json.dumps(I)); open(os.environ['OUTH'],'w').write(html); print('places',len(P_),collections.Counter(p[2] for p in P_),'page MB',round(len(html)/1e6,1))
+json.dump(P_,open(os.environ.get('KEY','results/sheet3_key.json'),'w'))
+html=open(os.environ.get('PAGE','eyes/eyes3_page.html')).read().replace('/*PICS*/[]',json.dumps(I)); open(os.environ['OUTH'],'w').write(html); print('places',len(P_),collections.Counter(p[2] for p in P_),'page MB',round(len(html)/1e6,1))
