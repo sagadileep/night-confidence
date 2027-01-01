@@ -1206,6 +1206,11 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What it is:** three minutes of night driving as film, two heat cameras. First time we can count how often the light would come on for nothing, and check the real height of a find with the second camera. Rules and marks first: daylayer/film_run/RULES.md.
 **Found before the start:** two of the three films come from the same drives as some pictures our limit was set on. Written into the rules.
 
+## 1 January 2027: The night films from a moving car
+**Result:** in three minutes of night driving in town the light comes on 124 times for a person and almost never for nothing: 0.07 a minute, or 1.2 a minute if everything unclear counts as a mistake. Once on a person, it is on in 98 % of the looks. Two judges, both passed.
+**Failed:** the size check with two cameras. It loses 10 in 100 real people, so it stays out. The distance itself works.
+**Next:** who gets light in a busy street; how many people are missed on a moving drive; the page for an expert reader.
+
 ## Next steps
 
 **Now**
