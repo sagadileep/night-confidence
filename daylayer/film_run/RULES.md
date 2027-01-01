@@ -10,3 +10,7 @@
 3. Once the light is on a real person, it is on in at least 90 % of the looks until he leaves the picture or is hidden.
 4. Goal: 0 in the three minutes, with the size check.
 **What it can not show:** three minutes are little. Even 0 in 3 minutes would only mean: probably less than 1 a minute (95 %, rule of three). Dry town streets, summer. People the system never finds are not counted here.
+
+## Added after the detectors had looked, before anybody judged a place (1 January 2027, 22:25)
+- **Zero point between the two cameras:** it can not be taken over from the day films. The turn of one camera against the other is different on every drive (1.2 to 2.7 degrees; one degree is 14 points). So it is set for each night film by itself, from picture features (SIFT) and the far-away edge of their shift (1 %), still without any detector. Check with the sure finds (strength over 0.5): middle height 1.58, 1.63 and 1.43 m, so the measure makes sense. Close by (under 15 m) the heights are too small, probably two people taken for one.
+- **Eye test:** the light comes on at 187 different places in the ten counts together. Each is shown as eight pictures over about a second and one still. Hidden checks: 15 labelled people from LYNRED's range recordings (standing camera), 20 warm spots from the films where no detector has even a weak find, followed by picture matching. Each judge gets an own order and own checks. Passed with at least 12 of 15 and at most 2 of 20, as before.
