@@ -1211,6 +1211,10 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **Failed:** the size check with two cameras. It loses 10 in 100 real people, so it stays out. The distance itself works.
 **Next:** who gets light in a busy street; how many people are missed on a moving drive; the page for an expert reader.
 
+## 1 January 2027: Decision by Dileep: the light is for dark roads
+**Decision:** no light spots in lit streets. There is enough light there, and putting light on so many people would disturb them. On a dark road the light is right, because it helps both sides: the people in the car and the person or animal walking in the dark.
+**What follows:** the light needs to know whether the road is dark. The night films were lit town streets, so they show how seldom the light is wrong, and not the place where it will be used. The same count is still missing for a dark country road.
+
 ## Next steps
 
 **Now**
