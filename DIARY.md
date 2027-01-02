@@ -1223,6 +1223,14 @@ worse at long range on the French country road (28 % instead of 80 % at 110 to 1
 **What I learned:** of 4,918 people only 18 stand in a dim place and none in the dark. Where it gets darker (700 people) ours finds 32 and the normal camera 17. This was looked at afterwards, without marks. It is the reason for the decision to be there for dark roads only.
 **Next:** a comparison on a dark road.
 
+## 2 January 2027: how wide should the heat camera look?
+Richard Minsoo Go answered: first interfaces, then cost and position of every part, then which car version gets what. So we now go through the system part by part.
+
+- **Place:** at the mirror behind a special window, with heater, water-repellent layer and the car's wiper. Not built, not tested.
+- **Angle:** first guess 24 degrees, it was wrong. Tested on our 925 real crash sites: with 640 points **30 degrees** is best (78 of 100 in time, 24 degrees 75, 42 degrees 60). A camera with 1,280 points at 42 degrees reaches 86 of the 87 that the roads allow.
+- **Mistake on the way:** I had the angle of our exam camera wrong (it is 30 degrees), and random comparison spots were first counted as crash sites. Both corrected before the result.
+- **Gap:** fast animals from the side. [Result](daylayer/camera_angle/README.md)
+
 ## Next steps
 
 **Now**
